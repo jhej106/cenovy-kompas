@@ -865,7 +865,7 @@
       "category_slug": "drugstore",
       "subcategory_slug": "paper_goods",
       "ean_primary": null,
-      "current_package_size": 10.0,
+      "current_package_size": 100.0,
       "current_package_unit": "ks",
       "base_unit": "ks"
     },
@@ -2284,7 +2284,7 @@
       "category_slug": "pantry",
       "subcategory_slug": "canned_sauces",
       "ean_primary": null,
-      "current_package_size": 65.0,
+      "current_package_size": 195.0,
       "current_package_unit": "g",
       "base_unit": "kg"
     },
@@ -3241,7 +3241,7 @@
       "category_slug": "pantry",
       "subcategory_slug": "sweets_snacks",
       "ean_primary": null,
-      "current_package_size": 40.0,
+      "current_package_size": 160.0,
       "current_package_unit": "g",
       "base_unit": "kg"
     },
@@ -4033,7 +4033,7 @@
       "category_slug": "other",
       "subcategory_slug": "other_other",
       "ean_primary": null,
-      "current_package_size": 100.0,
+      "current_package_size": 1200.0,
       "current_package_unit": "g",
       "base_unit": "kg"
     },
@@ -5408,7 +5408,7 @@
       "category_slug": "beverages",
       "subcategory_slug": "soft_drinks",
       "ean_primary": null,
-      "current_package_size": 2000.0,
+      "current_package_size": 1320.0,
       "current_package_unit": "ml",
       "base_unit": "l"
     },
@@ -6838,7 +6838,7 @@
       "category_slug": "drugstore",
       "subcategory_slug": "hygiene_cosmetics",
       "ean_primary": null,
-      "current_package_size": 75.0,
+      "current_package_size": 150.0,
       "current_package_unit": "ml",
       "base_unit": "l"
     },
@@ -7608,7 +7608,7 @@
       "category_slug": "frozen",
       "subcategory_slug": "frozen_other",
       "ean_primary": null,
-      "current_package_size": 90.0,
+      "current_package_size": 180.0,
       "current_package_unit": "g",
       "base_unit": "kg"
     },
@@ -8015,7 +8015,7 @@
       "category_slug": "bakery",
       "subcategory_slug": "bakery_other",
       "ean_primary": null,
-      "current_package_size": 500.0,
+      "current_package_size": 180.0,
       "current_package_unit": "g",
       "base_unit": "kg"
     },
@@ -8939,7 +8939,7 @@
       "category_slug": "other",
       "subcategory_slug": "other_other",
       "ean_primary": null,
-      "current_package_size": 85.0,
+      "current_package_size": 2040.0,
       "current_package_unit": "g",
       "base_unit": "kg"
     },
@@ -9346,7 +9346,7 @@
       "category_slug": "pantry",
       "subcategory_slug": "canned_sauces",
       "ean_primary": null,
-      "current_package_size": 170.0,
+      "current_package_size": 160.0,
       "current_package_unit": "g",
       "base_unit": "kg"
     },
@@ -10094,7 +10094,7 @@
       "category_slug": "other",
       "subcategory_slug": "other_other",
       "ean_primary": null,
-      "current_package_size": 85.0,
+      "current_package_size": 340.0,
       "current_package_unit": "g",
       "base_unit": "kg"
     },
@@ -11645,7 +11645,7 @@
       "category_slug": "pantry",
       "subcategory_slug": "pantry_other",
       "ean_primary": null,
-      "current_package_size": 140.0,
+      "current_package_size": 420.0,
       "current_package_unit": "g",
       "base_unit": "kg"
     },
@@ -12657,7 +12657,7 @@
       "category_slug": "beverages",
       "subcategory_slug": "soft_drinks",
       "ean_primary": null,
-      "current_package_size": 2250.0,
+      "current_package_size": 9000.0,
       "current_package_unit": "ml",
       "base_unit": "l"
     },
@@ -13548,7 +13548,7 @@
       "category_slug": "beverages",
       "subcategory_slug": "soft_drinks",
       "ean_primary": null,
-      "current_package_size": 1500.0,
+      "current_package_size": 8000.0,
       "current_package_unit": "ml",
       "base_unit": "l"
     },
@@ -14142,7 +14142,7 @@
       "category_slug": "dairy",
       "subcategory_slug": "cheese",
       "ean_primary": null,
-      "current_package_size": 120.0,
+      "current_package_size": 240.0,
       "current_package_unit": "g",
       "base_unit": "kg"
     },
@@ -15616,7 +15616,7 @@
       "category_slug": "drugstore",
       "subcategory_slug": "paper_goods",
       "ean_primary": null,
-      "current_package_size": 80.0,
+      "current_package_size": 320.0,
       "current_package_unit": "ks",
       "base_unit": "ks"
     },
@@ -18740,7 +18740,7 @@
       "category_slug": "dairy",
       "subcategory_slug": "yogurt_desserts",
       "ean_primary": null,
-      "current_package_size": 100.0,
+      "current_package_size": 400.0,
       "current_package_unit": "g",
       "base_unit": "kg"
     },
@@ -18938,7 +18938,7 @@
       "category_slug": "pantry",
       "subcategory_slug": "pantry_other",
       "ean_primary": null,
-      "current_package_size": 125.0,
+      "current_package_size": 250.0,
       "current_package_unit": "g",
       "base_unit": "kg"
     },
@@ -19884,7 +19884,7 @@
       "category_slug": "other",
       "subcategory_slug": "other_other",
       "ean_primary": null,
-      "current_package_size": 85.0,
+      "current_package_size": 340.0,
       "current_package_unit": "g",
       "base_unit": "kg"
     },
@@ -20225,7 +20225,7 @@
       "category_slug": "other",
       "subcategory_slug": "other_other",
       "ean_primary": null,
-      "current_package_size": 100.0,
+      "current_package_size": 1200.0,
       "current_package_unit": "g",
       "base_unit": "kg"
     },
@@ -21655,7 +21655,7 @@
       "category_slug": "other",
       "subcategory_slug": "other_other",
       "ean_primary": null,
-      "current_package_size": 85.0,
+      "current_package_size": 3400.0,
       "current_package_unit": "g",
       "base_unit": "kg"
     },
@@ -21952,7 +21952,7 @@
       "category_slug": "other",
       "subcategory_slug": "other_other",
       "ean_primary": null,
-      "current_package_size": 85.0,
+      "current_package_size": 680.0,
       "current_package_unit": "g",
       "base_unit": "kg"
     },
@@ -22480,7 +22480,7 @@
       "category_slug": "beverages",
       "subcategory_slug": "soft_drinks",
       "ean_primary": null,
-      "current_package_size": 250.0,
+      "current_package_size": 1000.0,
       "current_package_unit": "ml",
       "base_unit": "l"
     },
@@ -23404,7 +23404,7 @@
       "category_slug": "pantry",
       "subcategory_slug": "canned_sauces",
       "ean_primary": null,
-      "current_package_size": 70.0,
+      "current_package_size": 280.0,
       "current_package_unit": "g",
       "base_unit": "kg"
     },
@@ -25692,7 +25692,7 @@
       "category_slug": "drugstore",
       "subcategory_slug": "paper_goods",
       "ean_primary": null,
-      "current_package_size": 10.0,
+      "current_package_size": 100.0,
       "current_package_unit": "ks",
       "base_unit": "ks"
     },
@@ -25967,7 +25967,7 @@
       "category_slug": "pantry",
       "subcategory_slug": "canned_sauces",
       "ean_primary": null,
-      "current_package_size": 56.0,
+      "current_package_size": 224.0,
       "current_package_unit": "g",
       "base_unit": "kg"
     },
@@ -27551,7 +27551,7 @@
       "category_slug": "meat",
       "subcategory_slug": "meat_other",
       "ean_primary": null,
-      "current_package_size": 200.0,
+      "current_package_size": 400.0,
       "current_package_unit": "g",
       "base_unit": "kg"
     },
@@ -27661,7 +27661,7 @@
       "category_slug": "other",
       "subcategory_slug": "other_other",
       "ean_primary": null,
-      "current_package_size": 85.0,
+      "current_package_size": 340.0,
       "current_package_unit": "g",
       "base_unit": "kg"
     },
@@ -28057,7 +28057,7 @@
       "category_slug": "frozen",
       "subcategory_slug": "ice_cream",
       "ean_primary": null,
-      "current_package_size": 90.0,
+      "current_package_size": 540.0,
       "current_package_unit": "ml",
       "base_unit": "l"
     },
@@ -28079,7 +28079,7 @@
       "category_slug": "frozen",
       "subcategory_slug": "ice_cream",
       "ean_primary": null,
-      "current_package_size": 120.0,
+      "current_package_size": 960.0,
       "current_package_unit": "ml",
       "base_unit": "l"
     },
@@ -28156,7 +28156,7 @@
       "category_slug": "frozen",
       "subcategory_slug": "ice_cream",
       "ean_primary": null,
-      "current_package_size": 75.0,
+      "current_package_size": 300.0,
       "current_package_unit": "ml",
       "base_unit": "l"
     },
@@ -28178,7 +28178,7 @@
       "category_slug": "frozen",
       "subcategory_slug": "ice_cream",
       "ean_primary": null,
-      "current_package_size": 55.0,
+      "current_package_size": 330.0,
       "current_package_unit": "ml",
       "base_unit": "l"
     },
@@ -28211,7 +28211,7 @@
       "category_slug": "frozen",
       "subcategory_slug": "ice_cream",
       "ean_primary": null,
-      "current_package_size": 90.0,
+      "current_package_size": 720.0,
       "current_package_unit": "ml",
       "base_unit": "l"
     },
@@ -28222,7 +28222,7 @@
       "category_slug": "frozen",
       "subcategory_slug": "ice_cream",
       "ean_primary": null,
-      "current_package_size": 50.0,
+      "current_package_size": 300.0,
       "current_package_unit": "ml",
       "base_unit": "l"
     },
@@ -28233,7 +28233,7 @@
       "category_slug": "frozen",
       "subcategory_slug": "ice_cream",
       "ean_primary": null,
-      "current_package_size": 50.0,
+      "current_package_size": 300.0,
       "current_package_unit": "ml",
       "base_unit": "l"
     },
@@ -28244,7 +28244,7 @@
       "category_slug": "frozen",
       "subcategory_slug": "ice_cream",
       "ean_primary": null,
-      "current_package_size": 50.0,
+      "current_package_size": 400.0,
       "current_package_unit": "ml",
       "base_unit": "l"
     },

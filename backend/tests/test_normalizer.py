@@ -211,3 +211,88 @@ def test_zero_cost_subcategory_classifier() -> None:
     assert classify_subcategory("Řezníkův talíř Ostravská klobása", "meat") == "sausages_ham"
     assert classify_subcategory("Neznámá specialita XYZ", "frozen") == "frozen_other"
 
+
+def test_packaged_multipack_guard_prevents_inflated_unit_prices() -> None:
+    """Ověří, že multipack v 1 krabici (nanuky, kapsičky, Kofola) se nerozdělí na 1 ks."""
+    # 1. Zmrzlina multipack: AI omylem nastavila price_is_per_single_piece=True a min_quantity=4
+    popsicles = RawFlyerItem(
+        raw_name="Zmrzlina Minecraft multipack",
+        category_slug="frozen",
+        package_text="4 x 75 ml",
+        regular_promo_price_czk=74.90,
+        min_quantity=4,
+        price_is_per_single_piece=True,
+    )
+    norm_pop = normalize_raw_flyer_item(
+        popsicles, valid_from="2026-12-23", valid_to="2026-12-29"
+    )
+    assert norm_pop.package_size == pytest.approx(300.0)
+    assert norm_pop.unit_price_czk == pytest.approx(249.67, abs=0.01)
+    assert norm_pop.min_quantity == 1
+
+    # 2. Kapsičky pro kočky 40 x 85 g za 239,90 Kč
+    pouches = RawFlyerItem(
+        raw_name="Prevital Kapsičky pro kočky",
+        category_slug="other",
+        package_text="40 x 85 g",
+        regular_promo_price_czk=239.90,
+        min_quantity=40,
+        price_is_per_single_piece=True,
+    )
+    norm_pouches = normalize_raw_flyer_item(
+        pouches, valid_from="2026-12-23", valid_to="2026-12-29"
+    )
+    assert norm_pouches.package_size == pytest.approx(3400.0)
+    assert norm_pouches.unit_price_czk == pytest.approx(70.56, abs=0.01)
+    assert norm_pouches.min_quantity == 1
+
+    # 3. Kofola 4 x 2 l za 89,90 Kč (celý balík 8 l -> 11,24 Kč/l)
+    kofola = RawFlyerItem(
+        raw_name="Kofola",
+        brand="Kofola",
+        category_slug="beverages",
+        package_text="4 x 2 l",
+        regular_promo_price_czk=89.90,
+        min_quantity=4,
+        price_is_per_single_piece=True,
+    )
+    norm_kofola = normalize_raw_flyer_item(
+        kofola, valid_from="2026-12-23", valid_to="2026-12-29"
+    )
+    assert norm_kofola.package_size == pytest.approx(8000.0)
+    assert norm_kofola.unit_price_czk == pytest.approx(11.24, abs=0.01)
+    assert norm_kofola.min_quantity == 1
+
+    # 4. Skutečná množstevní sleva za 1 ks: Capri-Sun 10 x 200 ml za 6,90 Kč/ks -> zůstává 1 ks!
+    capri = RawFlyerItem(
+        raw_name="Capri-Sun Ovocný nápoj",
+        category_slug="beverages",
+        package_text="10 x 200 ml",
+        regular_promo_price_czk=6.90,
+        min_quantity=10,
+        price_is_per_single_piece=True,
+    )
+    norm_capri = normalize_raw_flyer_item(
+        capri, valid_from="2026-12-23", valid_to="2026-12-29"
+    )
+    assert norm_capri.package_size == pytest.approx(200.0)
+    assert norm_capri.unit_price_czk == pytest.approx(34.50, abs=0.01)
+    assert norm_capri.min_quantity == 10
+
+    # 5. Rozsahový multipack "6 x 45–55 ml" (Míša multipack za 89,90 Kč -> 330 ml, 272,42 Kč/l)
+    misa_mp = RawFlyerItem(
+        raw_name="Zmrzlina Míša multipack",
+        category_slug="frozen",
+        package_text="6 x 45–55 ml",
+        regular_promo_price_czk=89.90,
+        min_quantity=1,
+        price_is_per_single_piece=False,
+    )
+    norm_misa = normalize_raw_flyer_item(
+        misa_mp, valid_from="2026-12-23", valid_to="2026-12-29"
+    )
+    assert norm_misa.package_size == pytest.approx(330.0)
+    assert norm_misa.unit_price_czk == pytest.approx(272.42, abs=0.01)
+    assert norm_misa.min_quantity == 1
+
+

@@ -299,6 +299,53 @@
       "shrinkflation": null
     },
     {
+      "offer_id": "kaufland_zapad:prod_78d64fcff4b6:6166",
+      "product_id": "prod_78d64fcff4b6",
+      "canonical_name": "Tento Papírové kapesníky",
+      "brand": "Tento",
+      "category_slug": "drugstore",
+      "subcategory_slug": "paper_goods",
+      "ean_primary": null,
+      "chain_id": "kaufland",
+      "price_zone_id": "kaufland_zapad",
+      "price_czk": 27.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 0.28,
+      "loyalty_unit_price_czk": null,
+      "package_size": 100.0,
+      "package_unit": "ks",
+      "base_unit": "ks",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-21",
+      "valid_to": "2026-12-27",
+      "last_verified_at": "2026-12-25T22:35:06+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
       "offer_id": "kaufland_zapad:prod_cbedddab3acd:6168",
       "product_id": "prod_cbedddab3acd",
       "canonical_name": "Fino Pytle na odpad Zeus FLEX",
@@ -317,7 +364,7 @@
       "package_unit": "ml",
       "base_unit": "l",
       "is_per_100g": false,
-      "min_quantity": 8,
+      "min_quantity": 1,
       "valid_from": "2026-12-21",
       "valid_to": "2026-12-27",
       "last_verified_at": "2026-12-25T22:35:06+00:00",
@@ -412,53 +459,6 @@
       "base_unit": "ks",
       "is_per_100g": false,
       "min_quantity": 1,
-      "valid_from": "2026-12-21",
-      "valid_to": "2026-12-27",
-      "last_verified_at": "2026-12-25T22:35:06+00:00",
-      "standard_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "loyalty_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "shrinkflation": null
-    },
-    {
-      "offer_id": "kaufland_zapad:prod_78d64fcff4b6:6166",
-      "product_id": "prod_78d64fcff4b6",
-      "canonical_name": "Tento Papírové kapesníky",
-      "brand": "Tento",
-      "category_slug": "drugstore",
-      "subcategory_slug": "paper_goods",
-      "ean_primary": null,
-      "chain_id": "kaufland",
-      "price_zone_id": "kaufland_zapad",
-      "price_czk": 27.9,
-      "loyalty_price_czk": null,
-      "loyalty_only": false,
-      "unit_price_czk": 2.79,
-      "loyalty_unit_price_czk": null,
-      "package_size": 10.0,
-      "package_unit": "ks",
-      "base_unit": "ks",
-      "is_per_100g": false,
-      "min_quantity": 10,
       "valid_from": "2026-12-21",
       "valid_to": "2026-12-27",
       "last_verified_at": "2026-12-25T22:35:06+00:00",
@@ -1068,6 +1068,53 @@
       "package_size": 12.0,
       "package_unit": "ks",
       "base_unit": "ks",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-21",
+      "valid_to": "2026-12-27",
+      "last_verified_at": "2026-12-25T22:35:06+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
+      "offer_id": "kaufland_zapad:prod_a0ab7af2faef:5820",
+      "product_id": "prod_a0ab7af2faef",
+      "canonical_name": "KOFOLA Limonáda",
+      "brand": "Kofola",
+      "category_slug": "beverages",
+      "subcategory_slug": "soft_drinks",
+      "ean_primary": null,
+      "chain_id": "kaufland",
+      "price_zone_id": "kaufland_zapad",
+      "price_czk": 89.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 9.99,
+      "loyalty_unit_price_czk": null,
+      "package_size": 9000.0,
+      "package_unit": "ml",
+      "base_unit": "l",
       "is_per_100g": false,
       "min_quantity": 1,
       "valid_from": "2026-12-21",
@@ -4012,53 +4059,6 @@
       "shrinkflation": null
     },
     {
-      "offer_id": "kaufland_zapad:prod_a0ab7af2faef:5820",
-      "product_id": "prod_a0ab7af2faef",
-      "canonical_name": "KOFOLA Limonáda",
-      "brand": "Kofola",
-      "category_slug": "beverages",
-      "subcategory_slug": "soft_drinks",
-      "ean_primary": null,
-      "chain_id": "kaufland",
-      "price_zone_id": "kaufland_zapad",
-      "price_czk": 89.9,
-      "loyalty_price_czk": null,
-      "loyalty_only": false,
-      "unit_price_czk": 39.96,
-      "loyalty_unit_price_czk": null,
-      "package_size": 2250.0,
-      "package_unit": "ml",
-      "base_unit": "l",
-      "is_per_100g": false,
-      "min_quantity": 4,
-      "valid_from": "2026-12-21",
-      "valid_to": "2026-12-27",
-      "last_verified_at": "2026-12-25T22:35:06+00:00",
-      "standard_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "loyalty_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "shrinkflation": null
-    },
-    {
       "offer_id": "kaufland_zapad:prod_c57805649ffc:6009",
       "product_id": "prod_c57805649ffc",
       "canonical_name": "Hollandia Jogurt bílý",
@@ -6456,6 +6456,53 @@
       "shrinkflation": null
     },
     {
+      "offer_id": "kaufland_zapad:prod_67ba048dbdbe:6174",
+      "product_id": "prod_67ba048dbdbe",
+      "canonical_name": "Prevital/Propesko Kapsičky pro kočky/pro psy",
+      "brand": "Prevital/Propesko",
+      "category_slug": "other",
+      "subcategory_slug": "other_other",
+      "ean_primary": null,
+      "chain_id": "kaufland",
+      "price_zone_id": "kaufland_zapad",
+      "price_czk": 239.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 70.56,
+      "loyalty_unit_price_czk": null,
+      "package_size": 3400.0,
+      "package_unit": "g",
+      "base_unit": "kg",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-21",
+      "valid_to": "2026-12-27",
+      "last_verified_at": "2026-12-25T22:35:06+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
       "offer_id": "kaufland_zapad:prod_934397b9aacd:6192",
       "product_id": "prod_934397b9aacd",
       "canonical_name": "MACHLAND Okurky korničonky",
@@ -6849,6 +6896,53 @@
       "package_size": 1000.0,
       "package_unit": "g",
       "base_unit": "kg",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-21",
+      "valid_to": "2026-12-27",
+      "last_verified_at": "2026-12-25T22:35:06+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
+      "offer_id": "kaufland_zapad:prod_ac46a6d9e348:5836",
+      "product_id": "prod_ac46a6d9e348",
+      "canonical_name": "Jar Prostředek na nádobí",
+      "brand": "Jar",
+      "category_slug": "drugstore",
+      "subcategory_slug": "laundry_cleaning",
+      "ean_primary": null,
+      "chain_id": "kaufland",
+      "price_zone_id": "kaufland_zapad",
+      "price_czk": 139.9,
+      "loyalty_price_czk": 109.9,
+      "loyalty_only": false,
+      "unit_price_czk": 77.72,
+      "loyalty_unit_price_czk": 61.06,
+      "package_size": 1800.0,
+      "package_unit": "ml",
+      "base_unit": "l",
       "is_per_100g": false,
       "min_quantity": 1,
       "valid_from": "2026-12-21",
@@ -11391,6 +11485,100 @@
       "shrinkflation": null
     },
     {
+      "offer_id": "kaufland_zapad:prod_3b8ef6689db2:5822",
+      "product_id": "prod_3b8ef6689db2",
+      "canonical_name": "PURINA ONE Kapsičky pro kočky/pro psy",
+      "brand": "PURINA ONE",
+      "category_slug": "other",
+      "subcategory_slug": "other_other",
+      "ean_primary": null,
+      "chain_id": "kaufland",
+      "price_zone_id": "kaufland_zapad",
+      "price_czk": 49.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 146.76,
+      "loyalty_unit_price_czk": null,
+      "package_size": 340.0,
+      "package_unit": "g",
+      "base_unit": "kg",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-21",
+      "valid_to": "2026-12-27",
+      "last_verified_at": "2026-12-25T22:35:06+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
+      "offer_id": "kaufland_zapad:prod_e4c4274d297f:6175",
+      "product_id": "prod_e4c4274d297f",
+      "canonical_name": "Purina Gourmet Gold Konzerva pro kočky",
+      "brand": "Purina Gourmet",
+      "category_slug": "other",
+      "subcategory_slug": "other_other",
+      "ean_primary": null,
+      "chain_id": "kaufland",
+      "price_zone_id": "kaufland_zapad",
+      "price_czk": 99.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 146.91,
+      "loyalty_unit_price_czk": null,
+      "package_size": 680.0,
+      "package_unit": "g",
+      "base_unit": "kg",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-21",
+      "valid_to": "2026-12-27",
+      "last_verified_at": "2026-12-25T22:35:06+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
       "offer_id": "kaufland_zapad:prod_239f32023bcc:6003",
       "product_id": "prod_239f32023bcc",
       "canonical_name": "Laura Šlehačka ve spreji",
@@ -11739,53 +11927,6 @@
       "base_unit": "kg",
       "is_per_100g": false,
       "min_quantity": 1,
-      "valid_from": "2026-12-21",
-      "valid_to": "2026-12-27",
-      "last_verified_at": "2026-12-25T22:35:06+00:00",
-      "standard_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "loyalty_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "shrinkflation": null
-    },
-    {
-      "offer_id": "kaufland_zapad:prod_ac46a6d9e348:5836",
-      "product_id": "prod_ac46a6d9e348",
-      "canonical_name": "Jar Prostředek na nádobí",
-      "brand": "Jar",
-      "category_slug": "drugstore",
-      "subcategory_slug": "laundry_cleaning",
-      "ean_primary": null,
-      "chain_id": "kaufland",
-      "price_zone_id": "kaufland_zapad",
-      "price_czk": 139.9,
-      "loyalty_price_czk": 109.9,
-      "loyalty_only": false,
-      "unit_price_czk": 155.44,
-      "loyalty_unit_price_czk": 122.11,
-      "package_size": 900.0,
-      "package_unit": "ml",
-      "base_unit": "l",
-      "is_per_100g": false,
-      "min_quantity": 2,
       "valid_from": "2026-12-21",
       "valid_to": "2026-12-27",
       "last_verified_at": "2026-12-25T22:35:06+00:00",
@@ -15715,6 +15856,53 @@
       "shrinkflation": null
     },
     {
+      "offer_id": "kaufland_zapad:prod_7a4ad44596e8:5847",
+      "product_id": "prod_7a4ad44596e8",
+      "canonical_name": "Bohemia Extra dlouhé tyčinky",
+      "brand": "Bohemia",
+      "category_slug": "pantry",
+      "subcategory_slug": "sweets_snacks",
+      "ean_primary": null,
+      "chain_id": "kaufland",
+      "price_zone_id": "kaufland_zapad",
+      "price_czk": 39.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 249.38,
+      "loyalty_unit_price_czk": null,
+      "package_size": 160.0,
+      "package_unit": "g",
+      "base_unit": "kg",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-21",
+      "valid_to": "2026-12-27",
+      "last_verified_at": "2026-12-25T22:35:06+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
       "offer_id": "kaufland_zapad:prod_8c9bc2c99233:6079",
       "product_id": "prod_8c9bc2c99233",
       "canonical_name": "K-CLASSIC Směs kešu a brusinek",
@@ -16952,6 +17140,53 @@
       "unit_price_czk": 284.5,
       "loyalty_unit_price_czk": null,
       "package_size": 200.0,
+      "package_unit": "g",
+      "base_unit": "kg",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-21",
+      "valid_to": "2026-12-27",
+      "last_verified_at": "2026-12-25T22:35:06+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
+      "offer_id": "kaufland_zapad:prod_1d09f4a54a53:6191",
+      "product_id": "prod_1d09f4a54a53",
+      "canonical_name": "SUN&SEA Tuňák",
+      "brand": "Sun&Sea",
+      "category_slug": "pantry",
+      "subcategory_slug": "canned_sauces",
+      "ean_primary": null,
+      "chain_id": "kaufland",
+      "price_zone_id": "kaufland_zapad",
+      "price_czk": 79.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 285.36,
+      "loyalty_unit_price_czk": null,
+      "package_size": 280.0,
       "package_unit": "g",
       "base_unit": "kg",
       "is_per_100g": false,
@@ -19992,53 +20227,6 @@
       "shrinkflation": null
     },
     {
-      "offer_id": "kaufland_zapad:prod_3b8ef6689db2:5822",
-      "product_id": "prod_3b8ef6689db2",
-      "canonical_name": "PURINA ONE Kapsičky pro kočky/pro psy",
-      "brand": "PURINA ONE",
-      "category_slug": "other",
-      "subcategory_slug": "other_other",
-      "ean_primary": null,
-      "chain_id": "kaufland",
-      "price_zone_id": "kaufland_zapad",
-      "price_czk": 49.9,
-      "loyalty_price_czk": null,
-      "loyalty_only": false,
-      "unit_price_czk": 587.06,
-      "loyalty_unit_price_czk": null,
-      "package_size": 85.0,
-      "package_unit": "g",
-      "base_unit": "kg",
-      "is_per_100g": false,
-      "min_quantity": 4,
-      "valid_from": "2026-12-21",
-      "valid_to": "2026-12-27",
-      "last_verified_at": "2026-12-25T22:35:06+00:00",
-      "standard_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "loyalty_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "shrinkflation": null
-    },
-    {
       "offer_id": "kaufland_zapad:prod_4f513c1d9d16:6014",
       "product_id": "prod_4f513c1d9d16",
       "canonical_name": "JEMČA Bylinný čaj",
@@ -20509,53 +20697,6 @@
       "shrinkflation": null
     },
     {
-      "offer_id": "kaufland_zapad:prod_7a4ad44596e8:5847",
-      "product_id": "prod_7a4ad44596e8",
-      "canonical_name": "Bohemia Extra dlouhé tyčinky",
-      "brand": "Bohemia",
-      "category_slug": "pantry",
-      "subcategory_slug": "sweets_snacks",
-      "ean_primary": null,
-      "chain_id": "kaufland",
-      "price_zone_id": "kaufland_zapad",
-      "price_czk": 39.9,
-      "loyalty_price_czk": null,
-      "loyalty_only": false,
-      "unit_price_czk": 997.5,
-      "loyalty_unit_price_czk": null,
-      "package_size": 40.0,
-      "package_unit": "g",
-      "base_unit": "kg",
-      "is_per_100g": false,
-      "min_quantity": 4,
-      "valid_from": "2026-12-21",
-      "valid_to": "2026-12-27",
-      "last_verified_at": "2026-12-25T22:35:06+00:00",
-      "standard_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "loyalty_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "shrinkflation": null
-    },
-    {
       "offer_id": "kaufland_zapad:prod_f7c97e03f97a:5956",
       "product_id": "prod_f7c97e03f97a",
       "canonical_name": "NEKTON Kaviár z kapelínů",
@@ -20763,100 +20904,6 @@
       "base_unit": "kg",
       "is_per_100g": false,
       "min_quantity": 1,
-      "valid_from": "2026-12-21",
-      "valid_to": "2026-12-27",
-      "last_verified_at": "2026-12-25T22:35:06+00:00",
-      "standard_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "loyalty_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "shrinkflation": null
-    },
-    {
-      "offer_id": "kaufland_zapad:prod_1d09f4a54a53:6191",
-      "product_id": "prod_1d09f4a54a53",
-      "canonical_name": "SUN&SEA Tuňák",
-      "brand": "Sun&Sea",
-      "category_slug": "pantry",
-      "subcategory_slug": "canned_sauces",
-      "ean_primary": null,
-      "chain_id": "kaufland",
-      "price_zone_id": "kaufland_zapad",
-      "price_czk": 79.9,
-      "loyalty_price_czk": null,
-      "loyalty_only": false,
-      "unit_price_czk": 1141.43,
-      "loyalty_unit_price_czk": null,
-      "package_size": 70.0,
-      "package_unit": "g",
-      "base_unit": "kg",
-      "is_per_100g": false,
-      "min_quantity": 4,
-      "valid_from": "2026-12-21",
-      "valid_to": "2026-12-27",
-      "last_verified_at": "2026-12-25T22:35:06+00:00",
-      "standard_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "loyalty_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "shrinkflation": null
-    },
-    {
-      "offer_id": "kaufland_zapad:prod_e4c4274d297f:6175",
-      "product_id": "prod_e4c4274d297f",
-      "canonical_name": "Purina Gourmet Gold Konzerva pro kočky",
-      "brand": "Purina Gourmet",
-      "category_slug": "other",
-      "subcategory_slug": "other_other",
-      "ean_primary": null,
-      "chain_id": "kaufland",
-      "price_zone_id": "kaufland_zapad",
-      "price_czk": 99.9,
-      "loyalty_price_czk": null,
-      "loyalty_only": false,
-      "unit_price_czk": 1175.29,
-      "loyalty_unit_price_czk": null,
-      "package_size": 85.0,
-      "package_unit": "g",
-      "base_unit": "kg",
-      "is_per_100g": false,
-      "min_quantity": 8,
       "valid_from": "2026-12-21",
       "valid_to": "2026-12-27",
       "last_verified_at": "2026-12-25T22:35:06+00:00",
@@ -21139,53 +21186,6 @@
       "base_unit": "l",
       "is_per_100g": false,
       "min_quantity": 1,
-      "valid_from": "2026-12-21",
-      "valid_to": "2026-12-27",
-      "last_verified_at": "2026-12-25T22:35:06+00:00",
-      "standard_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "loyalty_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "shrinkflation": null
-    },
-    {
-      "offer_id": "kaufland_zapad:prod_67ba048dbdbe:6174",
-      "product_id": "prod_67ba048dbdbe",
-      "canonical_name": "Prevital/Propesko Kapsičky pro kočky/pro psy",
-      "brand": "Prevital/Propesko",
-      "category_slug": "other",
-      "subcategory_slug": "other_other",
-      "ean_primary": null,
-      "chain_id": "kaufland",
-      "price_zone_id": "kaufland_zapad",
-      "price_czk": 239.9,
-      "loyalty_price_czk": null,
-      "loyalty_only": false,
-      "unit_price_czk": 2822.35,
-      "loyalty_unit_price_czk": null,
-      "package_size": 85.0,
-      "package_unit": "g",
-      "base_unit": "kg",
-      "is_per_100g": false,
-      "min_quantity": 40,
       "valid_from": "2026-12-21",
       "valid_to": "2026-12-27",
       "last_verified_at": "2026-12-25T22:35:06+00:00",

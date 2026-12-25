@@ -637,7 +637,7 @@ export function LegalMethodologyModal({
                         </a>
                       )}
                       <span className="text-[10px] tracking-wide text-slate-400 dark:text-slate-500">
-                        Cenový Kompas v1.1 · by jhej106
+                        Cenový Kompas v1.2.1 · by jhej106
                       </span>
                     </div>
                   </div>

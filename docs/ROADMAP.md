@@ -10,7 +10,8 @@
 flowchart LR
     v10["v1.0 – Česká PWA pro 5 řetězců (Hotovo)"] --> v11["v1.1 – Pokročilé filtry (0 Kč) a O aplikaci (Hotovo)"]
     v11 --> v12["v1.2 – Anglická dokumentace repozitáře (Hotovo)"]
-    v12 --> v13["v1.3 – Přepínač jazyka CZ / EN přímo v aplikaci"]
+    v12 --> v121["v1.2.1 – Oprava multipacků a jednotkových cen (Hotovo)"]
+    v121 --> v13["v1.3 – Přepínač jazyka CZ / EN přímo v aplikaci"]
 ```
 
 ### 1. Anglická dokumentace projektu (`README_EN.md` a `docs/en/`) — Hotovo (`v1.2`)

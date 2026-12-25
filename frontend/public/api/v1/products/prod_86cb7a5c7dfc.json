@@ -5,7 +5,7 @@
     "brand": "Coca-Cola",
     "category_slug": "beverages",
     "ean_primary": null,
-    "current_package_size": 2000.0,
+    "current_package_size": 1320.0,
     "current_package_unit": "ml",
     "base_unit": "l",
     "created_at": "2026-12-25T21:21:10+00:00",
@@ -60,12 +60,12 @@
         "flyer_id": 11,
         "price_czk": 59.9,
         "loyalty_price_czk": null,
-        "unit_price_czk": 181.52,
+        "unit_price_czk": 45.38,
         "loyalty_unit_price_czk": null,
-        "package_size": 330.0,
+        "package_size": 1320.0,
         "package_unit": "ml",
         "is_per_100g": false,
-        "min_quantity": 4,
+        "min_quantity": 1,
         "loyalty_only": false,
         "price_type": "flyer_promo",
         "valid_from": "2026-12-27",
@@ -258,5 +258,21 @@
       "shrinkflation": null
     }
   ],
-  "shrinkflation_events": []
+  "shrinkflation_events": [
+    {
+      "product_id": "prod_86cb7a5c7dfc",
+      "price_zone_id": "albert_hypermarket",
+      "old_valid_from": "2026-12-27",
+      "new_valid_from": "2026-12-27",
+      "old_package_size": 2000.0,
+      "new_package_size": 1320.0,
+      "package_unit": "ml",
+      "base_unit": "l",
+      "size_drop_pct": 34.0,
+      "old_unit_price_czk": 18.45,
+      "new_unit_price_czk": 45.38,
+      "unit_price_change_pct": 146.0,
+      "factual_summary_cz": "Zaznamenaná změna velikosti balení z 2000 ml na 1320 ml (-34 %); jednotková cena se změnila z 18,45 na 45,38 Kč/l (+146 %)."
+    }
+  ]
 }

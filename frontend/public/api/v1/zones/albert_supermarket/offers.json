@@ -3012,6 +3012,53 @@
       "shrinkflation": null
     },
     {
+      "offer_id": "albert_supermarket:prod_7ed751244876:3603",
+      "product_id": "prod_7ed751244876",
+      "canonical_name": "Zmrzlina Dream & Co. Kornout multipack",
+      "brand": "Dream & Co.",
+      "category_slug": "frozen",
+      "subcategory_slug": "ice_cream",
+      "ean_primary": null,
+      "chain_id": "albert",
+      "price_zone_id": "albert_supermarket",
+      "price_czk": 79.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 83.23,
+      "loyalty_unit_price_czk": null,
+      "package_size": 960.0,
+      "package_unit": "ml",
+      "base_unit": "l",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-23",
+      "valid_to": "2026-12-29",
+      "last_verified_at": "2026-12-25T21:55:31+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
       "offer_id": "albert_supermarket:prod_56f6f72849bc:2778",
       "product_id": "prod_56f6f72849bc",
       "canonical_name": "Bernard Sváteční ležák se džbánkem",
@@ -8243,6 +8290,53 @@
       "shrinkflation": null
     },
     {
+      "offer_id": "albert_supermarket:prod_c5746dd23913:2630",
+      "product_id": "prod_c5746dd23913",
+      "canonical_name": "Zmrzlina Cornetto multipack",
+      "brand": "Cornetto",
+      "category_slug": "frozen",
+      "subcategory_slug": "ice_cream",
+      "ean_primary": null,
+      "chain_id": "albert",
+      "price_zone_id": "albert_supermarket",
+      "price_czk": 99.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 185.0,
+      "loyalty_unit_price_czk": null,
+      "package_size": 540.0,
+      "package_unit": "ml",
+      "base_unit": "l",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-23",
+      "valid_to": "2026-12-29",
+      "last_verified_at": "2026-12-25T21:55:31+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
       "offer_id": "albert_supermarket:prod_e16707023cee:3649",
       "product_id": "prod_e16707023cee",
       "canonical_name": "Bohemia Sekt",
@@ -9547,6 +9641,53 @@
       "min_quantity": 1,
       "valid_from": "2026-12-23",
       "valid_to": "2026-12-29",
+      "last_verified_at": "2026-12-25T21:55:31+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
+      "offer_id": "albert_supermarket:prod_1372a1acdd10:1808",
+      "product_id": "prod_1372a1acdd10",
+      "canonical_name": "Obložený chlebíček",
+      "brand": null,
+      "category_slug": "pantry",
+      "subcategory_slug": "pantry_other",
+      "ean_primary": null,
+      "chain_id": "albert",
+      "price_zone_id": "albert_supermarket",
+      "price_czk": 49.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 199.6,
+      "loyalty_unit_price_czk": null,
+      "package_size": 250.0,
+      "package_unit": "g",
+      "base_unit": "kg",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-23",
+      "valid_to": "2027-01-03",
       "last_verified_at": "2026-12-25T21:55:31+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
@@ -13145,6 +13286,100 @@
       "shrinkflation": null
     },
     {
+      "offer_id": "albert_supermarket:prod_34ffc327133d:3033",
+      "product_id": "prod_34ffc327133d",
+      "canonical_name": "Zmrzlina Minecraft multipack",
+      "brand": "Minecraft",
+      "category_slug": "frozen",
+      "subcategory_slug": "ice_cream",
+      "ean_primary": null,
+      "chain_id": "albert",
+      "price_zone_id": "albert_supermarket",
+      "price_czk": 74.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 249.67,
+      "loyalty_unit_price_czk": null,
+      "package_size": 300.0,
+      "package_unit": "ml",
+      "base_unit": "l",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-23",
+      "valid_to": "2026-12-29",
+      "last_verified_at": "2026-12-25T21:18:50+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
+      "offer_id": "albert_supermarket:prod_8438e1f18f62:3767",
+      "product_id": "prod_8438e1f18f62",
+      "canonical_name": "Zmrzlina Twister multipack",
+      "brand": "Twister",
+      "category_slug": "frozen",
+      "subcategory_slug": "ice_cream",
+      "ean_primary": null,
+      "chain_id": "albert",
+      "price_zone_id": "albert_supermarket",
+      "price_czk": 99.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 249.75,
+      "loyalty_unit_price_czk": null,
+      "package_size": 400.0,
+      "package_unit": "ml",
+      "base_unit": "l",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-23",
+      "valid_to": "2026-12-29",
+      "last_verified_at": "2026-12-25T21:55:31+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
       "offer_id": "albert_supermarket:prod_cfe8e550c20d:2917",
       "product_id": "prod_cfe8e550c20d",
       "canonical_name": "Excellent Curado Sušená plec na kosti",
@@ -14478,6 +14713,53 @@
       "package_size": 185.0,
       "package_unit": "g",
       "base_unit": "kg",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-23",
+      "valid_to": "2026-12-29",
+      "last_verified_at": "2026-12-25T21:55:31+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
+      "offer_id": "albert_supermarket:prod_09511c6ac329:3032",
+      "product_id": "prod_09511c6ac329",
+      "canonical_name": "Zmrzlina Míša multipack",
+      "brand": "Míša",
+      "category_slug": "frozen",
+      "subcategory_slug": "ice_cream",
+      "ean_primary": null,
+      "chain_id": "albert",
+      "price_zone_id": "albert_supermarket",
+      "price_czk": 89.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 272.42,
+      "loyalty_unit_price_czk": null,
+      "package_size": 330.0,
+      "package_unit": "ml",
+      "base_unit": "l",
       "is_per_100g": false,
       "min_quantity": 1,
       "valid_from": "2026-12-23",
@@ -16833,6 +17115,100 @@
       "valid_from": "2026-12-23",
       "valid_to": "2027-01-03",
       "last_verified_at": "2026-12-25T21:55:31+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
+      "offer_id": "albert_supermarket:prod_c510b06f92ca:3602",
+      "product_id": "prod_c510b06f92ca",
+      "canonical_name": "Zmrzlina Solero multipack",
+      "brand": "Solero",
+      "category_slug": "frozen",
+      "subcategory_slug": "ice_cream",
+      "ean_primary": null,
+      "chain_id": "albert",
+      "price_zone_id": "albert_supermarket",
+      "price_czk": 94.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 316.33,
+      "loyalty_unit_price_czk": null,
+      "package_size": 300.0,
+      "package_unit": "ml",
+      "base_unit": "l",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-23",
+      "valid_to": "2026-12-29",
+      "last_verified_at": "2026-12-25T21:55:31+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
+      "offer_id": "albert_supermarket:prod_df01d8627d4c:2633",
+      "product_id": "prod_df01d8627d4c",
+      "canonical_name": "Zmrzlina Solero mini multipack",
+      "brand": "Solero",
+      "category_slug": "frozen",
+      "subcategory_slug": "ice_cream",
+      "ean_primary": null,
+      "chain_id": "albert",
+      "price_zone_id": "albert_supermarket",
+      "price_czk": 94.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 316.33,
+      "loyalty_unit_price_czk": null,
+      "package_size": 300.0,
+      "package_unit": "ml",
+      "base_unit": "l",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-23",
+      "valid_to": "2026-12-29",
+      "last_verified_at": "2026-12-25T21:18:50+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -20310,53 +20686,6 @@
       "min_quantity": 1,
       "valid_from": "2026-12-23",
       "valid_to": "2026-12-29",
-      "last_verified_at": "2026-12-25T21:55:31+00:00",
-      "standard_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "loyalty_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "shrinkflation": null
-    },
-    {
-      "offer_id": "albert_supermarket:prod_1372a1acdd10:1808",
-      "product_id": "prod_1372a1acdd10",
-      "canonical_name": "Obložený chlebíček",
-      "brand": null,
-      "category_slug": "pantry",
-      "subcategory_slug": "pantry_other",
-      "ean_primary": null,
-      "chain_id": "albert",
-      "price_zone_id": "albert_supermarket",
-      "price_czk": 49.9,
-      "loyalty_price_czk": null,
-      "loyalty_only": false,
-      "unit_price_czk": 399.2,
-      "loyalty_unit_price_czk": null,
-      "package_size": 125.0,
-      "package_unit": "g",
-      "base_unit": "kg",
-      "is_per_100g": false,
-      "min_quantity": 1,
-      "valid_from": "2026-12-23",
-      "valid_to": "2027-01-03",
       "last_verified_at": "2026-12-25T21:55:31+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
@@ -25694,53 +26023,6 @@
       "shrinkflation": null
     },
     {
-      "offer_id": "albert_supermarket:prod_7ed751244876:3603",
-      "product_id": "prod_7ed751244876",
-      "canonical_name": "Zmrzlina Dream & Co. Kornout multipack",
-      "brand": "Dream & Co.",
-      "category_slug": "frozen",
-      "subcategory_slug": "ice_cream",
-      "ean_primary": null,
-      "chain_id": "albert",
-      "price_zone_id": "albert_supermarket",
-      "price_czk": 79.9,
-      "loyalty_price_czk": null,
-      "loyalty_only": false,
-      "unit_price_czk": 665.83,
-      "loyalty_unit_price_czk": null,
-      "package_size": 120.0,
-      "package_unit": "ml",
-      "base_unit": "l",
-      "is_per_100g": false,
-      "min_quantity": 8,
-      "valid_from": "2026-12-23",
-      "valid_to": "2026-12-29",
-      "last_verified_at": "2026-12-25T21:55:31+00:00",
-      "standard_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "loyalty_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "shrinkflation": null
-    },
-    {
       "offer_id": "albert_supermarket:prod_15fc33d560de:3615",
       "product_id": "prod_15fc33d560de",
       "canonical_name": "Lavazza Caffé Espresso",
@@ -27997,53 +28279,6 @@
       "shrinkflation": null
     },
     {
-      "offer_id": "albert_supermarket:prod_34ffc327133d:3033",
-      "product_id": "prod_34ffc327133d",
-      "canonical_name": "Zmrzlina Minecraft multipack",
-      "brand": "Minecraft",
-      "category_slug": "frozen",
-      "subcategory_slug": "ice_cream",
-      "ean_primary": null,
-      "chain_id": "albert",
-      "price_zone_id": "albert_supermarket",
-      "price_czk": 74.9,
-      "loyalty_price_czk": null,
-      "loyalty_only": false,
-      "unit_price_czk": 998.67,
-      "loyalty_unit_price_czk": null,
-      "package_size": 75.0,
-      "package_unit": "ml",
-      "base_unit": "l",
-      "is_per_100g": false,
-      "min_quantity": 4,
-      "valid_from": "2026-12-23",
-      "valid_to": "2026-12-29",
-      "last_verified_at": "2026-12-25T21:18:50+00:00",
-      "standard_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "loyalty_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "shrinkflation": null
-    },
-    {
       "offer_id": "albert_supermarket:prod_f083ae8e061d:2443",
       "product_id": "prod_f083ae8e061d",
       "canonical_name": "Ferrero Collection",
@@ -28113,53 +28348,6 @@
       "valid_from": "2026-12-23",
       "valid_to": "2026-12-29",
       "last_verified_at": "2026-12-25T21:18:50+00:00",
-      "standard_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "loyalty_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "shrinkflation": null
-    },
-    {
-      "offer_id": "albert_supermarket:prod_c5746dd23913:2630",
-      "product_id": "prod_c5746dd23913",
-      "canonical_name": "Zmrzlina Cornetto multipack",
-      "brand": "Cornetto",
-      "category_slug": "frozen",
-      "subcategory_slug": "ice_cream",
-      "ean_primary": null,
-      "chain_id": "albert",
-      "price_zone_id": "albert_supermarket",
-      "price_czk": 99.9,
-      "loyalty_price_czk": null,
-      "loyalty_only": false,
-      "unit_price_czk": 1110.0,
-      "loyalty_unit_price_czk": null,
-      "package_size": 90.0,
-      "package_unit": "ml",
-      "base_unit": "l",
-      "is_per_100g": false,
-      "min_quantity": 6,
-      "valid_from": "2026-12-23",
-      "valid_to": "2026-12-29",
-      "last_verified_at": "2026-12-25T21:55:31+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -29501,53 +29689,6 @@
       "shrinkflation": null
     },
     {
-      "offer_id": "albert_supermarket:prod_09511c6ac329:3032",
-      "product_id": "prod_09511c6ac329",
-      "canonical_name": "Zmrzlina Míša multipack",
-      "brand": "Míša",
-      "category_slug": "frozen",
-      "subcategory_slug": "ice_cream",
-      "ean_primary": null,
-      "chain_id": "albert",
-      "price_zone_id": "albert_supermarket",
-      "price_czk": 89.9,
-      "loyalty_price_czk": null,
-      "loyalty_only": false,
-      "unit_price_czk": 1634.55,
-      "loyalty_unit_price_czk": null,
-      "package_size": 55.0,
-      "package_unit": "ml",
-      "base_unit": "l",
-      "is_per_100g": false,
-      "min_quantity": 1,
-      "valid_from": "2026-12-23",
-      "valid_to": "2026-12-29",
-      "last_verified_at": "2026-12-25T21:55:31+00:00",
-      "standard_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "loyalty_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "shrinkflation": null
-    },
-    {
       "offer_id": "albert_supermarket:prod_4e86eef79c23:2606",
       "product_id": "prod_4e86eef79c23",
       "canonical_name": "Lindt Hochfein Pralinky",
@@ -29617,147 +29758,6 @@
       "valid_from": "2026-12-23",
       "valid_to": "2026-12-29",
       "last_verified_at": "2026-12-25T21:18:50+00:00",
-      "standard_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "loyalty_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "shrinkflation": null
-    },
-    {
-      "offer_id": "albert_supermarket:prod_c510b06f92ca:3602",
-      "product_id": "prod_c510b06f92ca",
-      "canonical_name": "Zmrzlina Solero multipack",
-      "brand": "Solero",
-      "category_slug": "frozen",
-      "subcategory_slug": "ice_cream",
-      "ean_primary": null,
-      "chain_id": "albert",
-      "price_zone_id": "albert_supermarket",
-      "price_czk": 94.9,
-      "loyalty_price_czk": null,
-      "loyalty_only": false,
-      "unit_price_czk": 1898.0,
-      "loyalty_unit_price_czk": null,
-      "package_size": 50.0,
-      "package_unit": "ml",
-      "base_unit": "l",
-      "is_per_100g": false,
-      "min_quantity": 6,
-      "valid_from": "2026-12-23",
-      "valid_to": "2026-12-29",
-      "last_verified_at": "2026-12-25T21:55:31+00:00",
-      "standard_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "loyalty_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "shrinkflation": null
-    },
-    {
-      "offer_id": "albert_supermarket:prod_df01d8627d4c:2633",
-      "product_id": "prod_df01d8627d4c",
-      "canonical_name": "Zmrzlina Solero mini multipack",
-      "brand": "Solero",
-      "category_slug": "frozen",
-      "subcategory_slug": "ice_cream",
-      "ean_primary": null,
-      "chain_id": "albert",
-      "price_zone_id": "albert_supermarket",
-      "price_czk": 94.9,
-      "loyalty_price_czk": null,
-      "loyalty_only": false,
-      "unit_price_czk": 1898.0,
-      "loyalty_unit_price_czk": null,
-      "package_size": 50.0,
-      "package_unit": "ml",
-      "base_unit": "l",
-      "is_per_100g": false,
-      "min_quantity": 6,
-      "valid_from": "2026-12-23",
-      "valid_to": "2026-12-29",
-      "last_verified_at": "2026-12-25T21:18:50+00:00",
-      "standard_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "loyalty_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "shrinkflation": null
-    },
-    {
-      "offer_id": "albert_supermarket:prod_8438e1f18f62:3767",
-      "product_id": "prod_8438e1f18f62",
-      "canonical_name": "Zmrzlina Twister multipack",
-      "brand": "Twister",
-      "category_slug": "frozen",
-      "subcategory_slug": "ice_cream",
-      "ean_primary": null,
-      "chain_id": "albert",
-      "price_zone_id": "albert_supermarket",
-      "price_czk": 99.9,
-      "loyalty_price_czk": null,
-      "loyalty_only": false,
-      "unit_price_czk": 1998.0,
-      "loyalty_unit_price_czk": null,
-      "package_size": 50.0,
-      "package_unit": "ml",
-      "base_unit": "l",
-      "is_per_100g": false,
-      "min_quantity": 8,
-      "valid_from": "2026-12-23",
-      "valid_to": "2026-12-29",
-      "last_verified_at": "2026-12-25T21:55:31+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,

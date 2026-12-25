@@ -78,3 +78,18 @@ Po prvních dvou živých bězích (`run #51849244393` a `run #51853480548`) už
 | **Penny** | Web Discovery (`penny.cz/nabidky/letaky` -> REWE FlippingBook `files.rewe.co.at/.../downloads/<title>.pdf`) | Ruční PDF přes `inbox_flyers/` | **Nemá e-mailový newsletter**; akční týden začíná ve středu; odfiltrována *Zpráva o udržitelnosti*. |
 | **Billa** | Web Discovery (`billa.cz/letaky-billa/velky-letak-aktualni` + Kontent.ai CDN) | Newsletter Bridge + `inbox_flyers/` | Přímo na webu nabízí PDF leták v Kontent.ai SSR JSONu. |
 
+---
+
+## 6. Zjištění č. 5 – Uzavřené multipacky vs. množstevní slevy (Hotfix `v1.2.1`)
+
+### Co se projevilo v ostrých datech
+Uživatel si v živé aplikaci všiml chyby u balení nanuků (např. *Zmrzlina Minecraft multipack 4 × 75 ml* za `74,90 Kč`, *Cornetto multipack 6 × 90 ml* za `99,90 Kč` nebo *Solero multipack 6 × 50 ml* za `94,90 Kč`), které zobrazovaly štítek *„Při koupi 4/6 ks“*, objem jen jednoho nanuku (`75 ml` / `50 ml`) a 4× až 6× přemrštěnou jednotkovou cenu (`998,67` až `1 898,00 Kč/l`). Totéž postihlo i část balení kapsiček pro zvířata (`40 × 85 g`), nápojových multipacků (`4 × 2 l`) a rozsahové multipacky typu `6 × 45–55 ml` (*Míša multipack*).
+
+### Dvě příčiny a trvalé řešení
+1. **Vision AI (`flyer_parser.py`):** Model u uzavřené krabice `4 × 75 ml` nastavoval `price_is_per_single_piece = true` a `min_quantity = 4`, přestože šlo o cenu za celou krabici (1 ks balení). Přidali jsme do systémového promptu výslovné **Pravidlo 6** rozlišující uzavřený multipack od akce *„cena za 1 ks při koupi X ks“*.
+2. **Matematická pojistka a rozsahový regex (`normalizer.py`):**
+   - Funkce `_should_treat_price_as_single_piece()` nyní ověřuje, zda by cena za 1 kus nevyhnala jednotkovou cenu nad realistický strop kategorie a zda název neobsahuje indicie uzavřeného balení (`multipack`, `kapsičky`, `4pack` apod.) – přičemž skutečné množstevní slevy (*Mattoni 6 × 1,5 l za 14,90 Kč/ks*, *Capri-Sun 10 × 200 ml za 6,90 Kč/ks*) zůstávají plně zachovány.
+   - Regulární výraz `_MULTIPACK_RE` nově správně parsuje i rozsahové zápisy `6 x 45–55 ml` (výsledek `330 ml`, nikoliv jen `55 ml`).
+3. **Oprava stávajících dat za 0 Kč:** Všechny postižené historické i aktivní záznamy v SQLite databázi (přes 90 cenových událostí) byly jednorázově přepočítány bez nutnosti znovu volat Vision AI.
+
+

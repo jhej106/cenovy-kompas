@@ -463,7 +463,7 @@
       "package_unit": "ml",
       "base_unit": "l",
       "is_per_100g": false,
-      "min_quantity": 6,
+      "min_quantity": 1,
       "valid_from": "2026-12-23",
       "valid_to": "2026-12-30",
       "last_verified_at": "2026-12-25T08:53:39+00:00",
@@ -4725,6 +4725,53 @@
       "shrinkflation": null
     },
     {
+      "offer_id": "penny_national:prod_29145967c921:6329",
+      "product_id": "prod_29145967c921",
+      "canonical_name": "Zmrzlina Sandwich Classic Rios",
+      "brand": "Rios",
+      "category_slug": "frozen",
+      "subcategory_slug": "ice_cream",
+      "ean_primary": null,
+      "chain_id": "penny",
+      "price_zone_id": "penny_national",
+      "price_czk": 44.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 62.36,
+      "loyalty_unit_price_czk": null,
+      "package_size": 720.0,
+      "package_unit": "ml",
+      "base_unit": "l",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-21",
+      "valid_to": "2026-12-27",
+      "last_verified_at": "2026-12-25T22:44:52+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
       "offer_id": "penny_national:prod_088b969a6a63:6439",
       "product_id": "prod_088b969a6a63",
       "canonical_name": "Sirup Purissima",
@@ -6000,6 +6047,53 @@
       "brand": "Řezníkův talíř",
       "category_slug": "meat",
       "subcategory_slug": "sausages_ham",
+      "ean_primary": null,
+      "chain_id": "penny",
+      "price_zone_id": "penny_national",
+      "price_czk": 34.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 87.25,
+      "loyalty_unit_price_czk": null,
+      "package_size": 400.0,
+      "package_unit": "g",
+      "base_unit": "kg",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-21",
+      "valid_to": "2026-12-27",
+      "last_verified_at": "2026-12-25T22:44:52+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
+      "offer_id": "penny_national:prod_0faa9cb5fdea:6315",
+      "product_id": "prod_0faa9cb5fdea",
+      "canonical_name": "Nápoj Actimel",
+      "brand": "Actimel",
+      "category_slug": "dairy",
+      "subcategory_slug": "yogurt_desserts",
       "ean_primary": null,
       "chain_id": "penny",
       "price_zone_id": "penny_national",
@@ -14266,53 +14360,6 @@
       "shrinkflation": null
     },
     {
-      "offer_id": "penny_national:prod_0faa9cb5fdea:6315",
-      "product_id": "prod_0faa9cb5fdea",
-      "canonical_name": "Nápoj Actimel",
-      "brand": "Actimel",
-      "category_slug": "dairy",
-      "subcategory_slug": "yogurt_desserts",
-      "ean_primary": null,
-      "chain_id": "penny",
-      "price_zone_id": "penny_national",
-      "price_czk": 34.9,
-      "loyalty_price_czk": null,
-      "loyalty_only": false,
-      "unit_price_czk": 349.0,
-      "loyalty_unit_price_czk": null,
-      "package_size": 100.0,
-      "package_unit": "g",
-      "base_unit": "kg",
-      "is_per_100g": false,
-      "min_quantity": 4,
-      "valid_from": "2026-12-21",
-      "valid_to": "2026-12-27",
-      "last_verified_at": "2026-12-25T22:44:52+00:00",
-      "standard_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "loyalty_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "shrinkflation": null
-    },
-    {
       "offer_id": "penny_national:prod_a10c8b3a93c6:6411",
       "product_id": "prod_a10c8b3a93c6",
       "canonical_name": "Aperol",
@@ -15742,53 +15789,6 @@
       "base_unit": "kg",
       "is_per_100g": false,
       "min_quantity": 1,
-      "valid_from": "2026-12-21",
-      "valid_to": "2026-12-27",
-      "last_verified_at": "2026-12-25T22:44:52+00:00",
-      "standard_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "loyalty_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "shrinkflation": null
-    },
-    {
-      "offer_id": "penny_national:prod_29145967c921:6329",
-      "product_id": "prod_29145967c921",
-      "canonical_name": "Zmrzlina Sandwich Classic Rios",
-      "brand": "Rios",
-      "category_slug": "frozen",
-      "subcategory_slug": "ice_cream",
-      "ean_primary": null,
-      "chain_id": "penny",
-      "price_zone_id": "penny_national",
-      "price_czk": 44.9,
-      "loyalty_price_czk": null,
-      "loyalty_only": false,
-      "unit_price_czk": 498.89,
-      "loyalty_unit_price_czk": null,
-      "package_size": 90.0,
-      "package_unit": "ml",
-      "base_unit": "l",
-      "is_per_100g": false,
-      "min_quantity": 8,
       "valid_from": "2026-12-21",
       "valid_to": "2026-12-27",
       "last_verified_at": "2026-12-25T22:44:52+00:00",

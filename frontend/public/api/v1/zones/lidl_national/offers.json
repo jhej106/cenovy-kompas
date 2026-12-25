@@ -244,7 +244,7 @@
       "package_unit": "ml",
       "base_unit": "l",
       "is_per_100g": false,
-      "min_quantity": 6,
+      "min_quantity": 1,
       "valid_from": "2026-12-23",
       "valid_to": "2026-12-30",
       "last_verified_at": "2026-12-25T08:53:39+00:00",

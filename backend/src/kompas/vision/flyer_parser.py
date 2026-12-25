@@ -76,8 +76,8 @@ Vrať VÝHRADNĚ platný JSON objekt odpovídající tomuto schématu:
       "regular_promo_price_czk": "number nebo null (cena na pokladně bez věrnostní aplikace)",
       "loyalty_price_czk": "number nebo null (cena s věrnostní kartou/aplikací)",
       "is_per_100g": "boolean (true u uzenin, sýrů a masa s cenou za 100 g)",
-      "min_quantity": "integer (výchozí 1; např. 2 u 'při koupi 2 ks', 3 u '2+1')",
-      "price_is_per_single_piece": "boolean (true pokud cena u multipacku platí za 1 kus)",
+      "min_quantity": "integer (výchozí 1; > 1 jen u 'při koupi X ks', ne u krabice/multipacku)",
+      "price_is_per_single_piece": "boolean (výchozí false; true jen pro cenu za 1 ks v akci)",
       "deposit_excluded_note": "boolean (true pokud je uvedena záloha za lahev)",
       "confidence": "number (0.0 až 1.0)"
     }
@@ -90,6 +90,12 @@ ZÁVAZNÁ PRAVIDLA:
 3. Vratné zálohy za lahve ('+ záloha 3 Kč') nepřičítej k ceně a nastav deposit_excluded_note = true.
 4. U pultového prodeje ('100 g' / 'za 100 g') nastav is_per_100g = true a package_text = "100 g".
 5. Neextrahuj nepotravinové zboží (oblečení, nářadí, nábytek) – jen potraviny, nápoje a drogerii.
+6. MULTIPACK VS. MNOŽSTEVNÍ AKCE (KRITICKÉ): U uzavřeného balení více kusů (např. zmrzlina
+   multipack '4 x 75 ml' za 74,90 Kč, kapsičky '24 x 85 g' za 199 Kč, tuňák '3 x 65 g' za
+   74,90 Kč, Kofola '4 x 2 l' za 89,90 Kč) je cena ZA CELÉ BALENÍ: zapiš package_text =
+   "4 x 75 ml", price_is_per_single_piece = false a min_quantity = 1. Pole
+   price_is_per_single_piece = true nastav jen tehdy, když cenovka výslovně ukazuje cenu za
+   1 jednotlivý kus při koupi více kusů (např. '14,90 Kč za 1 ks při koupi 6 ks').
 """
 
 

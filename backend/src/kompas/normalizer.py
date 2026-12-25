@@ -101,9 +101,9 @@ _KNOWN_BRANDS: dict[str, str] = {
 }
 
 # Regulární výrazy pro české gramáže a multipacky:
-# Multipack: "6 x 1,5 l", "4×125 g", "10 x 20g", "3x80 g"
+# Multipack: "6 x 1,5 l", "4×125 g", "10 x 20g", "3x80 g", i rozsah "6 x 45–55 ml"
 _MULTIPACK_RE = re.compile(
-    r"(?P<count>\d{1,3})\s*[x×*]\s*(?P<amount>\d+(?:[.,]\d+)?)\s*"
+    r"(?P<count>\d{1,3})\s*[x×*]\s*(?:\d+(?:[.,]\d+)?\s*[-–—/]\s*)?(?P<amount>\d+(?:[.,]\d+)?)\s*"
     r"(?P<unit>kg|dkg|dag|g|ml|cl|dl|l|ks|kus[ůu]?)\b",
     flags=re.IGNORECASE,
 )
@@ -353,6 +353,75 @@ def build_deterministic_product_id(
     return f"prod_{digest}"
 
 
+_PACKAGED_MULTIPACK_HINTS: tuple[str, ...] = (
+    "multipack",
+    "duopack",
+    "triopack",
+    "4pack",
+    "6pack",
+    "8pack",
+    "10pack",
+    "12pack",
+    "kapsick",
+    "kapesnik",
+    "ubrousk",
+    "trio",
+)
+
+# Hranice (min_whole_unit_czk, max_single_unit_czk) pro rozlišení celého multipacku od ceny za 1 ks.
+# Pokud dělení celým multipackem dá realistickou cenu (>= min_whole) a cena za 1 ks by byla
+# nepřiměřeně vysoká (> max_single), jde matematicky o cenu za CELÉ balení (ne za 1 kus).
+_MULTIPACK_SANITY_THRESHOLDS: dict[tuple[str, BaseUnit], tuple[float, float]] = {
+    ("frozen", "l"): (35.0, 350.0),
+    ("frozen", "kg"): (35.0, 350.0),
+    ("beverages", "l"): (8.0, 38.0),
+    ("dairy", "kg"): (40.0, 180.0),
+    ("dairy", "l"): (20.0, 100.0),
+    ("meat", "kg"): (70.0, 250.0),
+    ("pantry", "kg"): (50.0, 180.0),
+    ("bakery", "kg"): (50.0, 200.0),
+    ("drugstore", "l"): (35.0, 120.0),
+    ("drugstore", "kg"): (35.0, 120.0),
+    ("drugstore", "ks"): (0.15, 0.90),
+    ("other", "kg"): (40.0, 250.0),
+}
+
+
+def _should_treat_price_as_single_piece(
+    item: RawFlyerItem,
+    pkg: NormalizedPackage,
+    price_czk: float,
+) -> bool:
+    """Ověří, zda cenovka u multipacku (`N × velikost`) platí za 1 ks, ne za celé balení."""
+    if not item.price_is_per_single_piece or pkg.multipack_count <= 1:
+        return False
+
+    unit_if_whole = price_czk / pkg.base_quantity
+    single_base_qty = pkg.base_quantity / pkg.multipack_count
+    unit_if_single = price_czk / single_base_qty
+
+    min_whole, max_single = _MULTIPACK_SANITY_THRESHOLDS.get(
+        (item.category_slug, pkg.base_unit), (15.0, 250.0)
+    )
+
+    # Pokud by cena za celé balení byla nesmyslně nízká (např. Mattoni 6x1,5 l za 14,90 Kč
+    # = 1,66 Kč/l nebo Capri-Sun 10x200 ml za 6,90 Kč = 3,45 Kč/l), jde o cenu za 1 kus!
+    if unit_if_whole < min_whole:
+        return True
+
+    # Výslovný uzavřený multipack v názvu (např. "Zmrzlina Minecraft multipack", "Kapsičky")
+    ascii_name = strip_diacritics(item.raw_name.lower())
+    if any(hint in ascii_name for hint in _PACKAGED_MULTIPACK_HINTS):
+        return False
+
+    # Pokud by cena za 1 kus vyhnala jednotkovou cenu nad realistický strop kategorie
+    # (např. 4x2 l Kofola za 89,90 Kč -> 44,95 Kč/l vs. 11,24 Kč/l), platí cena za celé balení.
+    if unit_if_single > max_single:
+        return False
+
+    return True
+
+
 def normalize_raw_flyer_item(
     item: RawFlyerItem,
     *,
@@ -364,7 +433,8 @@ def normalize_raw_flyer_item(
 
     Řeší všechny české chytáky:
     - položky dostupné výhradně s věrnostní aplikací (`regular_promo_price_czk is None`),
-    - multipacky, u kterých je cenovka v letáku uvedena za 1 kus (`price_is_per_single_piece`),
+    - multipacky v krabici (např. `4 x 75 ml` za 74,90 Kč = celých 300 ml, `min_quantity = 1`),
+    - množstevní akce za 1 ks (např. `6 x 1,5 l` za 14,90 Kč/lahev -> 1,5 l, `min_quantity = 6`),
     - pultový prodej uzenin/sýrů s cenou za 100 g -> automatický přepočet na 1 kg.
     """
     pkg = parse_czech_package(
@@ -372,18 +442,6 @@ def normalize_raw_flyer_item(
         raw_name=item.raw_name,
         is_per_100g=item.is_per_100g,
     )
-
-    # Pokud leták uvádí balení "6 x 1,5 l", ale cenovka platí za 1 lahev při koupi 6 ks,
-    # vztáhneme cenu k 1 lahvi a zvýšíme `min_quantity` alespoň na počet kusů v balíku.
-    effective_min_qty = item.min_quantity
-    if item.price_is_per_single_piece and pkg.multipack_count > 1:
-        single_base_qty = pkg.base_quantity / pkg.multipack_count
-        effective_pkg_size = pkg.single_piece_size
-        effective_base_qty = single_base_qty
-        effective_min_qty = max(item.min_quantity, pkg.multipack_count)
-    else:
-        effective_pkg_size = pkg.package_size
-        effective_base_qty = pkg.base_quantity
 
     reg_price = item.regular_promo_price_czk
     loy_price = item.loyalty_price_czk
@@ -404,6 +462,21 @@ def normalize_raw_flyer_item(
         raise ValueError(
             f"Položka '{item.raw_name}' nemá žádnou kladnou cenu (regular ani loyalty)."
         )
+
+    is_single_piece_promo = _should_treat_price_as_single_piece(item, pkg, price_czk)
+    effective_min_qty = item.min_quantity
+    if is_single_piece_promo:
+        single_base_qty = pkg.base_quantity / pkg.multipack_count
+        effective_pkg_size = pkg.single_piece_size
+        effective_base_qty = single_base_qty
+        effective_min_qty = max(item.min_quantity, pkg.multipack_count)
+    else:
+        effective_pkg_size = pkg.package_size
+        effective_base_qty = pkg.base_quantity
+        # Pokud Vision AI omylem zapsala počet kusů v krabici (`4 x 75 ml`) do `min_quantity=4`,
+        # vrátíme `min_quantity` zpět na 1 (zákazník kupuje 1 balení, ne 4 balení).
+        if pkg.multipack_count > 1 and effective_min_qty == pkg.multipack_count:
+            effective_min_qty = 1
 
     unit_price_czk = round(price_czk / effective_base_qty, 2)
     loyalty_unit_price_czk = (
