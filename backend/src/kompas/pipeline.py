@@ -105,6 +105,18 @@ def ingest_discovered_flyers(
                 message=str(exc),
             )
             break
+        except Exception as exc:
+            logger.warning(
+                "Zpracování letáku řetězce %s selhalo (%s) – pokračuji dalšími řetězci.",
+                chain_def.name,
+                exc,
+            )
+            notifier.send_alert(
+                severity="warning",
+                title=f"Chyba parsování letáku ({chain_def.name})",
+                message=str(exc),
+            )
+            continue
 
         for zone_id in group.target_zone_ids:
             if db.is_flyer_ingested(zone_id, parsed.flyer_sha256):

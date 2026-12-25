@@ -436,3 +436,52 @@ def test_newsletter_bridge_local_inbox_cleanup_and_210d_synthetic_demo(
             len(detect_shrinkflation_for_product(db, p.id)) for p in all_products
         )
         assert shrink_found >= 2
+
+
+def test_gemini_list_json_normalization_and_resilient_item_coercion() -> None:
+    """Ověří normalizaci kořenového JSON pole z Gemini a odolné parsování položek."""
+    from kompas.vision.ai_client import _parse_json_safely
+    from kompas.vision.flyer_parser import _extract_resilient_items
+
+    # 1. Prázdné pole ze stránky bez potravin -> prázdný seznam položek
+    assert _parse_json_safely("[]") == {"items": []}
+
+    # 2. Pole dvou stránek -> sloučí položky a zachová platnost
+    multi_page = json.dumps(
+        [
+            {
+                "page_validity_from": "2026-12-24",
+                "page_validity_to": "2026-12-30",
+                "items": [
+                    {
+                        "raw_name": "Máslo 250 g",
+                        "category_slug": "unknown_cat",
+                        "package_text": None,
+                        "regular_promo_price_czk": "42,90 Kč",
+                        "min_quantity": 0,
+                        "confidence": 0.9,
+                    }
+                ],
+            },
+            {
+                "items": [
+                    {
+                        "raw_name": "Mléko 1 l",
+                        "category_slug": "dairy",
+                        "package_text": "1 l",
+                        "regular_promo_price_czk": 14.9,
+                        "confidence": 0.95,
+                    }
+                ]
+            },
+        ]
+    )
+    normalized = _parse_json_safely(multi_page)
+    assert normalized["page_validity_from"] == "2026-12-24"
+    items = _extract_resilient_items(normalized)
+    assert len(items) == 2
+    assert items[0].category_slug == "other"
+    assert items[0].regular_promo_price_czk == 42.9
+    assert items[0].min_quantity == 1
+    assert items[0].package_text == "1 ks"
+

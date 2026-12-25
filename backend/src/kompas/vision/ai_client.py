@@ -43,9 +43,38 @@ def _parse_json_safely(raw_text: str) -> dict[str, Any]:
         parsed = json.loads(cleaned)
     except json.JSONDecodeError as exc:
         raise AIClientError(f"AI nevrátila platný JSON objekt: {exc}") from exc
-    if not isinstance(parsed, dict):
-        raise AIClientError("Kořenová struktura JSON odpovědi AI musí být objekt ({...}).")
-    return parsed
+
+    if isinstance(parsed, dict):
+        return parsed
+
+    # Gemini občas u dávky více stránek nebo prázdné stránky vrátí kořenové pole `[...]`.
+    # Bezpečně ho sjednocujeme do očekávaného slovníku, aby jedna stránka neshodila běh.
+    if isinstance(parsed, list):
+        if not parsed:
+            return {"items": []}
+        dict_elems = [el for el in parsed if isinstance(el, dict)]
+        if dict_elems and any("items" in el for el in dict_elems):
+            merged_items: list[Any] = []
+            valid_from: str | None = None
+            valid_to: str | None = None
+            for page_obj in dict_elems:
+                if not valid_from and isinstance(page_obj.get("page_validity_from"), str):
+                    valid_from = page_obj["page_validity_from"]
+                if not valid_to and isinstance(page_obj.get("page_validity_to"), str):
+                    valid_to = page_obj["page_validity_to"]
+                page_items = page_obj.get("items")
+                if isinstance(page_items, list):
+                    merged_items.extend(page_items)
+            return {
+                "page_validity_from": valid_from,
+                "page_validity_to": valid_to,
+                "items": merged_items,
+            }
+        if dict_elems and any("verdict" in el for el in dict_elems):
+            return {"verdicts": dict_elems}
+        return {"items": dict_elems}
+
+    raise AIClientError("Kořenová struktura JSON odpovědi AI musí být objekt ({...}) nebo pole.")
 
 
 class AIClient:
@@ -77,6 +106,7 @@ class AIClient:
         user_prompt: str,
         jpeg_images: list[bytes],
         model_override: str | None = None,
+        response_schema: dict[str, Any] | None = None,
     ) -> AIJSONResponse:
         """Odešle 1–2 komprimované JPEG stránky letáku a vrátí strukturovaný JSON."""
         model = model_override or self.settings.ai_model_vision
@@ -85,6 +115,7 @@ class AIClient:
             system_prompt=system_prompt,
             user_prompt=user_prompt,
             jpeg_images=jpeg_images,
+            response_schema=response_schema,
         )
 
     def generate_text_json(
@@ -93,6 +124,7 @@ class AIClient:
         system_prompt: str,
         user_prompt: str,
         model_override: str | None = None,
+        response_schema: dict[str, Any] | None = None,
     ) -> AIJSONResponse:
         """Odešle čistě textový dávkový dotaz (pro Fázi 4 – AI Rozhodčí) a vrátí JSON."""
         model = model_override or self.settings.ai_model_referee
@@ -101,6 +133,7 @@ class AIClient:
             system_prompt=system_prompt,
             user_prompt=user_prompt,
             jpeg_images=[],
+            response_schema=response_schema,
         )
 
     def _dispatch(
@@ -110,6 +143,7 @@ class AIClient:
         system_prompt: str,
         user_prompt: str,
         jpeg_images: list[bytes],
+        response_schema: dict[str, Any] | None = None,
     ) -> AIJSONResponse:
         api_key = self._ensure_api_key()
         provider = self.settings.ai_provider.lower()
@@ -123,6 +157,7 @@ class AIClient:
                     system_prompt=system_prompt,
                     user_prompt=user_prompt,
                     jpeg_images=jpeg_images,
+                    response_schema=response_schema,
                 )
             if provider in {"openai", "openai_compatible"}:
                 return self._call_openai_compatible(
@@ -147,6 +182,7 @@ class AIClient:
         system_prompt: str,
         user_prompt: str,
         jpeg_images: list[bytes],
+        response_schema: dict[str, Any] | None = None,
     ) -> AIJSONResponse:
         base = (
             self.settings.ai_base_url.rstrip("/")
@@ -166,13 +202,18 @@ class AIClient:
                 }
             )
 
+        generation_config: dict[str, Any] = {
+            "temperature": 0.1,
+            "maxOutputTokens": 8192,
+            "responseMimeType": "application/json",
+        }
+        if response_schema is not None:
+            generation_config["responseSchema"] = response_schema
+
         payload: dict[str, Any] = {
             "system_instruction": {"parts": [{"text": system_prompt}]},
             "contents": [{"role": "user", "parts": parts}],
-            "generationConfig": {
-                "temperature": 0.1,
-                "responseMimeType": "application/json",
-            },
+            "generationConfig": generation_config,
         }
 
         resp = client.post(

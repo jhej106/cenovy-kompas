@@ -2,12 +2,65 @@
 
 from __future__ import annotations
 
+import logging
 from dataclasses import dataclass
+from typing import Any
 
-from kompas.models import FlyerPageExtraction, RawFlyerItem
-from kompas.vision.ai_client import AIClient
+from pydantic import ValidationError
+
+from kompas.models import RawFlyerItem
+from kompas.vision.ai_client import AIClient, AIClientError
 from kompas.vision.budget_guard import BudgetGuard
 from kompas.vision.pdf_renderer import render_pdf_pages_ephemeral
+
+logger = logging.getLogger(__name__)
+
+_ALLOWED_CATEGORIES: frozenset[str] = frozenset(
+    {
+        "dairy",
+        "bakery",
+        "beverages",
+        "meat",
+        "produce",
+        "pantry",
+        "drugstore",
+        "frozen",
+        "other",
+    }
+)
+
+# Nativní Structured Outputs schéma pro Gemini API (vynutí kořenový JSON objekt)
+FLYER_GEMINI_RESPONSE_SCHEMA: dict[str, Any] = {
+    "type": "OBJECT",
+    "properties": {
+        "page_validity_from": {"type": "STRING", "nullable": True},
+        "page_validity_to": {"type": "STRING", "nullable": True},
+        "items": {
+            "type": "ARRAY",
+            "items": {
+                "type": "OBJECT",
+                "properties": {
+                    "raw_name": {"type": "STRING"},
+                    "brand": {"type": "STRING", "nullable": True},
+                    "category_slug": {
+                        "type": "STRING",
+                        "enum": sorted(_ALLOWED_CATEGORIES),
+                    },
+                    "package_text": {"type": "STRING"},
+                    "regular_promo_price_czk": {"type": "NUMBER", "nullable": True},
+                    "loyalty_price_czk": {"type": "NUMBER", "nullable": True},
+                    "is_per_100g": {"type": "BOOLEAN"},
+                    "min_quantity": {"type": "INTEGER"},
+                    "price_is_per_single_piece": {"type": "BOOLEAN"},
+                    "deposit_excluded_note": {"type": "BOOLEAN"},
+                    "confidence": {"type": "NUMBER"},
+                },
+                "required": ["raw_name", "category_slug", "package_text", "confidence"],
+            },
+        },
+    },
+    "required": ["items"],
+}
 
 FLYER_VISION_SYSTEM_PROMPT = """Jsi přesný extraktor objektivních tržních faktů z českých letáků.
 Vrať VÝHRADNĚ platný JSON objekt odpovídající tomuto schématu:
@@ -38,6 +91,65 @@ ZÁVAZNÁ PRAVIDLA:
 4. U pultového prodeje ('100 g' / 'za 100 g') nastav is_per_100g = true a package_text = "100 g".
 5. Neextrahuj nepotravinové zboží (oblečení, nářadí, nábytek) – jen potraviny, nápoje a drogerii.
 """
+
+
+def _coerce_optional_float(val: Any) -> float | None:
+    if val is None or isinstance(val, bool):
+        return None
+    if isinstance(val, (int, float)):
+        return float(val)
+    if isinstance(val, str):
+        cleaned = val.replace("Kč", "").replace(" ", "").replace(",", ".").strip()
+        if not cleaned:
+            return None
+        try:
+            return float(cleaned)
+        except ValueError:
+            return None
+    return None
+
+
+def _extract_resilient_items(raw_payload: dict[str, Any]) -> list[RawFlyerItem]:
+    """Bezpečně převede položky z AI odpovědi tak, aby jedna rozbitá položka neshodila leták."""
+    raw_items = raw_payload.get("items")
+    if not isinstance(raw_items, list):
+        return []
+
+    parsed_items: list[RawFlyerItem] = []
+    for entry in raw_items:
+        if not isinstance(entry, dict):
+            continue
+        cleaned = dict(entry)
+        raw_cat = str(cleaned.get("category_slug") or "other").strip().lower()
+        cleaned["category_slug"] = raw_cat if raw_cat in _ALLOWED_CATEGORIES else "other"
+
+        if not cleaned.get("package_text"):
+            cleaned["package_text"] = "100 g" if cleaned.get("is_per_100g") else "1 ks"
+
+        cleaned["regular_promo_price_czk"] = _coerce_optional_float(
+            cleaned.get("regular_promo_price_czk")
+        )
+        cleaned["loyalty_price_czk"] = _coerce_optional_float(
+            cleaned.get("loyalty_price_czk")
+        )
+
+        raw_mq = cleaned.get("min_quantity")
+        try:
+            mq_int = int(raw_mq) if raw_mq is not None else 1
+        except (TypeError, ValueError):
+            mq_int = 1
+        cleaned["min_quantity"] = max(1, mq_int)
+
+        raw_conf = _coerce_optional_float(cleaned.get("confidence"))
+        cleaned["confidence"] = (
+            max(0.0, min(1.0, raw_conf)) if raw_conf is not None else 0.8
+        )
+
+        try:
+            parsed_items.append(RawFlyerItem.model_validate(cleaned))
+        except ValidationError as exc:
+            logger.warning("Přeskakuji neplatnou položku z Vision AI: %s", exc)
+    return parsed_items
 
 
 @dataclass(frozen=True, slots=True)
@@ -104,11 +216,21 @@ class FlyerVisionParser:
                     "Extrahuj všechny čitelné potraviny, nápoje a drogerii do JSONu."
                 )
 
-                ai_resp = self.ai_client.generate_vision_json(
-                    system_prompt=FLYER_VISION_SYSTEM_PROMPT,
-                    user_prompt=user_prompt,
-                    jpeg_images=[p.jpeg_bytes for p in chunk],
-                )
+                try:
+                    ai_resp = self.ai_client.generate_vision_json(
+                        system_prompt=FLYER_VISION_SYSTEM_PROMPT,
+                        user_prompt=user_prompt,
+                        jpeg_images=[p.jpeg_bytes for p in chunk],
+                        response_schema=FLYER_GEMINI_RESPONSE_SCHEMA,
+                    )
+                except AIClientError as exc:
+                    logger.warning(
+                        "Vision AI dávka pro %s (strany %s) selhala: %s – přeskakuji dávku.",
+                        chain_name,
+                        page_nums,
+                        exc,
+                    )
+                    continue
 
                 call_cost = self.budget_guard.record_vision_call(
                     model_name=ai_resp.model_name,
@@ -118,13 +240,14 @@ class FlyerVisionParser:
                 )
                 total_cost_czk = round(total_cost_czk + call_cost, 6)
 
-                extraction = FlyerPageExtraction.model_validate(ai_resp.data)
-                if not detected_from and extraction.page_validity_from:
-                    detected_from = extraction.page_validity_from[:10]
-                if not detected_to and extraction.page_validity_to:
-                    detected_to = extraction.page_validity_to[:10]
+                raw_from = ai_resp.data.get("page_validity_from")
+                raw_to = ai_resp.data.get("page_validity_to")
+                if not detected_from and isinstance(raw_from, str) and len(raw_from) >= 10:
+                    detected_from = raw_from[:10]
+                if not detected_to and isinstance(raw_to, str) and len(raw_to) >= 10:
+                    detected_to = raw_to[:10]
 
-                all_items.extend(extraction.items)
+                all_items.extend(_extract_resilient_items(ai_resp.data))
 
             return ParsedFlyerResult(
                 flyer_sha256=render_batch.flyer_sha256,
