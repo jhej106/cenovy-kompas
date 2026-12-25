@@ -1821,8 +1821,27 @@
         "loyalty_only": false,
         "price_type": "flyer_promo",
         "valid_from": "2026-12-16",
-        "valid_to": "2026-12-21",
-        "last_verified_at": "2026-12-25T08:53:39+00:00"
+        "valid_to": "2026-12-20",
+        "last_verified_at": "2026-12-25T22:44:52+00:00"
+      },
+      {
+        "id": 6428,
+        "product_id": "ean_8594003840012",
+        "price_zone_id": "penny_national",
+        "flyer_id": 30,
+        "price_czk": 19.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 9.95,
+        "loyalty_unit_price_czk": null,
+        "package_size": 2000.0,
+        "package_unit": "ml",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-21",
+        "valid_to": "2026-12-26",
+        "last_verified_at": "2026-12-25T22:44:52+00:00"
       },
       {
         "id": 487,
@@ -1840,8 +1859,27 @@
         "loyalty_only": false,
         "price_type": "flyer_promo",
         "valid_from": "2026-12-23",
-        "valid_to": "2026-12-30",
-        "last_verified_at": "2026-12-25T08:53:39+00:00"
+        "valid_to": "2026-12-26",
+        "last_verified_at": "2026-12-25T22:44:52+00:00"
+      },
+      {
+        "id": 6872,
+        "product_id": "ean_8594003840012",
+        "price_zone_id": "penny_national",
+        "flyer_id": 31,
+        "price_czk": 17.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 17.9,
+        "loyalty_unit_price_czk": null,
+        "package_size": 1000.0,
+        "package_unit": "ml",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-27",
+        "valid_to": "2027-01-02",
+        "last_verified_at": "2026-12-25T22:44:52+00:00"
       }
     ],
     "kaufland_morava": [
@@ -2668,6 +2706,78 @@
   },
   "active_offers": [
     {
+      "offer_id": "penny_national:ean_8594003840012:6428",
+      "product_id": "ean_8594003840012",
+      "canonical_name": "Kofola Originál",
+      "brand": "Kofola",
+      "category_slug": "beverages",
+      "ean_primary": "8594003840012",
+      "chain_id": "penny",
+      "price_zone_id": "penny_national",
+      "price_czk": 19.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 9.95,
+      "loyalty_unit_price_czk": null,
+      "package_size": 2000.0,
+      "package_unit": "ml",
+      "base_unit": "l",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-21",
+      "valid_to": "2026-12-26",
+      "last_verified_at": "2026-12-25T22:44:52+00:00",
+      "standard_rating": {
+        "grade": "B",
+        "score": 75.7,
+        "label_cz": "Nadprůměrně výhodná cena oproti historii",
+        "is_yearly_low": true,
+        "history_mode": "combined",
+        "components": {
+          "median_score": 52.7,
+          "rarity_score": 100.0,
+          "percentile_score": 96.3,
+          "market_score": 77.7,
+          "median_180d_unit_price_czk": 12.2,
+          "regular_receipt_median_unit_price_czk": 19.7,
+          "promo_weeks_ratio_26w": 0.0385,
+          "min_365d_unit_price_czk": 9.95,
+          "other_chains_median_unit_price_czk": 11.7,
+          "sanity_cap_applied": false
+        },
+        "explanations": [
+          "Jednotková cena 9,95 Kč/l je o 18,4 % nižší než 180denní medián (12,20 Kč/l).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců.",
+          "Oproti evidované běžné regálové ceně z účtenek (19,70 Kč/l) je cena nižší o 49,5 %."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "B",
+        "score": 64.6,
+        "label_cz": "Nadprůměrně výhodná cena oproti historii",
+        "is_yearly_low": true,
+        "history_mode": "combined",
+        "components": {
+          "median_score": 31.9,
+          "rarity_score": 100.0,
+          "percentile_score": 96.3,
+          "market_score": 60.0,
+          "median_180d_unit_price_czk": 11.2,
+          "regular_receipt_median_unit_price_czk": 19.7,
+          "promo_weeks_ratio_26w": 0.0385,
+          "min_365d_unit_price_czk": 9.95,
+          "other_chains_median_unit_price_czk": 10.7,
+          "sanity_cap_applied": false
+        },
+        "explanations": [
+          "Jednotková cena 9,95 Kč/l je o 11,2 % nižší než 180denní medián (11,20 Kč/l).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců.",
+          "Oproti evidované běžné regálové ceně z účtenek (19,70 Kč/l) je cena nižší o 49,5 %."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
       "offer_id": "kaufland_morava:ean_8594003840012:529",
       "product_id": "ean_8594003840012",
       "canonical_name": "Kofola Originál",
@@ -2691,7 +2801,7 @@
       "last_verified_at": "2026-12-25T08:53:39+00:00",
       "standard_rating": {
         "grade": "C",
-        "score": 55.0,
+        "score": 54.8,
         "label_cz": "Často se opakující letáková cena",
         "is_yearly_low": true,
         "history_mode": "combined",
@@ -2699,12 +2809,12 @@
           "median_score": 12.0,
           "rarity_score": 100.0,
           "percentile_score": 97.5,
-          "market_score": 51.4,
+          "market_score": 49.2,
           "median_180d_unit_price_czk": 11.95,
           "regular_receipt_median_unit_price_czk": 19.45,
           "promo_weeks_ratio_26w": 0.0385,
           "min_365d_unit_price_czk": 11.45,
-          "other_chains_median_unit_price_czk": 11.82,
+          "other_chains_median_unit_price_czk": 11.7,
           "sanity_cap_applied": false
         },
         "explanations": [
@@ -2715,7 +2825,7 @@
       },
       "loyalty_rating": {
         "grade": "C",
-        "score": 55.6,
+        "score": 55.3,
         "label_cz": "Často se opakující letáková cena",
         "is_yearly_low": true,
         "history_mode": "combined",
@@ -2723,12 +2833,12 @@
           "median_score": 13.0,
           "rarity_score": 100.0,
           "percentile_score": 97.5,
-          "market_score": 52.0,
+          "market_score": 49.6,
           "median_180d_unit_price_czk": 10.95,
           "regular_receipt_median_unit_price_czk": 19.45,
           "promo_weeks_ratio_26w": 0.0385,
           "min_365d_unit_price_czk": 10.45,
-          "other_chains_median_unit_price_czk": 10.82,
+          "other_chains_median_unit_price_czk": 10.7,
           "sanity_cap_applied": false
         },
         "explanations": [
@@ -2763,7 +2873,7 @@
       "last_verified_at": "2026-12-25T22:35:06+00:00",
       "standard_rating": {
         "grade": "C",
-        "score": 59.3,
+        "score": 59.1,
         "label_cz": "Často se opakující letáková cena",
         "is_yearly_low": false,
         "history_mode": "combined",
@@ -2771,12 +2881,12 @@
           "median_score": 22.9,
           "rarity_score": 100.0,
           "percentile_score": 94.3,
-          "market_score": 51.4,
+          "market_score": 49.2,
           "median_180d_unit_price_czk": 12.45,
           "regular_receipt_median_unit_price_czk": 19.45,
           "promo_weeks_ratio_26w": 0.0385,
           "min_365d_unit_price_czk": 9.95,
-          "other_chains_median_unit_price_czk": 11.82,
+          "other_chains_median_unit_price_czk": 11.7,
           "sanity_cap_applied": false
         },
         "explanations": [
@@ -2787,7 +2897,7 @@
       },
       "loyalty_rating": {
         "grade": "B",
-        "score": 60.3,
+        "score": 60.0,
         "label_cz": "Nadprůměrně výhodná cena oproti historii",
         "is_yearly_low": false,
         "history_mode": "combined",
@@ -2795,12 +2905,12 @@
           "median_score": 25.0,
           "rarity_score": 100.0,
           "percentile_score": 94.3,
-          "market_score": 52.0,
+          "market_score": 49.6,
           "median_180d_unit_price_czk": 11.45,
           "regular_receipt_median_unit_price_czk": 19.45,
           "promo_weeks_ratio_26w": 0.0385,
           "min_365d_unit_price_czk": 9.95,
-          "other_chains_median_unit_price_czk": 10.82,
+          "other_chains_median_unit_price_czk": 10.7,
           "sanity_cap_applied": false
         },
         "explanations": [
@@ -2826,78 +2936,6 @@
       }
     },
     {
-      "offer_id": "penny_national:ean_8594003840012:487",
-      "product_id": "ean_8594003840012",
-      "canonical_name": "Kofola Originál",
-      "brand": "Kofola",
-      "category_slug": "beverages",
-      "ean_primary": "8594003840012",
-      "chain_id": "penny",
-      "price_zone_id": "penny_national",
-      "price_czk": 23.4,
-      "loyalty_price_czk": 21.4,
-      "loyalty_only": false,
-      "unit_price_czk": 11.7,
-      "loyalty_unit_price_czk": 10.7,
-      "package_size": 2000.0,
-      "package_unit": "ml",
-      "base_unit": "l",
-      "is_per_100g": false,
-      "min_quantity": 1,
-      "valid_from": "2026-12-23",
-      "valid_to": "2026-12-30",
-      "last_verified_at": "2026-12-25T08:53:39+00:00",
-      "standard_rating": {
-        "grade": "C",
-        "score": 54.3,
-        "label_cz": "Často se opakující letáková cena",
-        "is_yearly_low": true,
-        "history_mode": "combined",
-        "components": {
-          "median_score": 11.7,
-          "rarity_score": 100.0,
-          "percentile_score": 97.7,
-          "market_score": 44.4,
-          "median_180d_unit_price_czk": 12.2,
-          "regular_receipt_median_unit_price_czk": 19.7,
-          "promo_weeks_ratio_26w": 0.0385,
-          "min_365d_unit_price_czk": 11.7,
-          "other_chains_median_unit_price_czk": 11.7,
-          "sanity_cap_applied": false
-        },
-        "explanations": [
-          "Jednotková cena 11,70 Kč/l je o 4,1 % nižší než 180denní medián (12,20 Kč/l).",
-          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců.",
-          "Oproti evidované běžné regálové ceně z účtenek (19,70 Kč/l) je cena nižší o 40,6 %."
-        ]
-      },
-      "loyalty_rating": {
-        "grade": "C",
-        "score": 54.7,
-        "label_cz": "Často se opakující letáková cena",
-        "is_yearly_low": true,
-        "history_mode": "combined",
-        "components": {
-          "median_score": 12.8,
-          "rarity_score": 100.0,
-          "percentile_score": 97.7,
-          "market_score": 44.4,
-          "median_180d_unit_price_czk": 11.2,
-          "regular_receipt_median_unit_price_czk": 19.7,
-          "promo_weeks_ratio_26w": 0.0385,
-          "min_365d_unit_price_czk": 10.7,
-          "other_chains_median_unit_price_czk": 10.7,
-          "sanity_cap_applied": false
-        },
-        "explanations": [
-          "Jednotková cena 10,70 Kč/l je o 4,5 % nižší než 180denní medián (11,20 Kč/l).",
-          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců.",
-          "Oproti evidované běžné regálové ceně z účtenek (19,70 Kč/l) je cena nižší o 45,7 %."
-        ]
-      },
-      "shrinkflation": null
-    },
-    {
       "offer_id": "albert_hypermarket:ean_8594003840012:550",
       "product_id": "ean_8594003840012",
       "canonical_name": "Kofola Originál",
@@ -2921,7 +2959,7 @@
       "last_verified_at": "2026-12-25T08:53:39+00:00",
       "standard_rating": {
         "grade": "C",
-        "score": 58.1,
+        "score": 57.9,
         "label_cz": "Často se opakující letáková cena",
         "is_yearly_low": true,
         "history_mode": "combined",
@@ -2929,12 +2967,12 @@
           "median_score": 22.1,
           "rarity_score": 100.0,
           "percentile_score": 97.3,
-          "market_score": 37.1,
+          "market_score": 34.7,
           "median_180d_unit_price_czk": 12.95,
           "regular_receipt_median_unit_price_czk": 19.95,
           "promo_weeks_ratio_26w": 0.0385,
           "min_365d_unit_price_czk": 11.95,
-          "other_chains_median_unit_price_czk": 11.57,
+          "other_chains_median_unit_price_czk": 11.45,
           "sanity_cap_applied": false
         },
         "explanations": [
@@ -2945,7 +2983,7 @@
       },
       "loyalty_rating": {
         "grade": "C",
-        "score": 58.9,
+        "score": 58.6,
         "label_cz": "Často se opakující letáková cena",
         "is_yearly_low": true,
         "history_mode": "combined",
@@ -2953,12 +2991,12 @@
           "median_score": 23.9,
           "rarity_score": 100.0,
           "percentile_score": 97.3,
-          "market_score": 36.5,
+          "market_score": 33.8,
           "median_180d_unit_price_czk": 11.95,
           "regular_receipt_median_unit_price_czk": 19.95,
           "promo_weeks_ratio_26w": 0.0385,
           "min_365d_unit_price_czk": 10.95,
-          "other_chains_median_unit_price_czk": 10.57,
+          "other_chains_median_unit_price_czk": 10.45,
           "sanity_cap_applied": false
         },
         "explanations": [
@@ -2993,7 +3031,7 @@
       "last_verified_at": "2026-12-25T08:53:39+00:00",
       "standard_rating": {
         "grade": "C",
-        "score": 53.8,
+        "score": 53.6,
         "label_cz": "Často se opakující letáková cena",
         "is_yearly_low": true,
         "history_mode": "combined",
@@ -3001,12 +3039,12 @@
           "median_score": 11.5,
           "rarity_score": 100.0,
           "percentile_score": 97.2,
-          "market_score": 42.0,
+          "market_score": 39.7,
           "median_180d_unit_price_czk": 12.45,
           "regular_receipt_median_unit_price_czk": 19.95,
           "promo_weeks_ratio_26w": 0.0385,
           "min_365d_unit_price_czk": 11.95,
-          "other_chains_median_unit_price_czk": 11.82,
+          "other_chains_median_unit_price_czk": 11.7,
           "sanity_cap_applied": false
         },
         "explanations": [
@@ -3017,7 +3055,7 @@
       },
       "loyalty_rating": {
         "grade": "C",
-        "score": 54.2,
+        "score": 54.0,
         "label_cz": "Často se opakující letáková cena",
         "is_yearly_low": true,
         "history_mode": "combined",
@@ -3025,12 +3063,12 @@
           "median_score": 12.5,
           "rarity_score": 100.0,
           "percentile_score": 97.2,
-          "market_score": 41.8,
+          "market_score": 39.3,
           "median_180d_unit_price_czk": 11.45,
           "regular_receipt_median_unit_price_czk": 19.95,
           "promo_weeks_ratio_26w": 0.0385,
           "min_365d_unit_price_czk": 10.95,
-          "other_chains_median_unit_price_czk": 10.82,
+          "other_chains_median_unit_price_czk": 10.7,
           "sanity_cap_applied": false
         },
         "explanations": [
@@ -3078,7 +3116,7 @@
           "regular_receipt_median_unit_price_czk": 21.95,
           "promo_weeks_ratio_26w": 0.0385,
           "min_365d_unit_price_czk": 13.95,
-          "other_chains_median_unit_price_czk": 11.57,
+          "other_chains_median_unit_price_czk": 11.45,
           "sanity_cap_applied": false
         },
         "explanations": [
@@ -3102,7 +3140,7 @@
           "regular_receipt_median_unit_price_czk": 21.95,
           "promo_weeks_ratio_26w": 0.0385,
           "min_365d_unit_price_czk": 12.95,
-          "other_chains_median_unit_price_czk": 10.57,
+          "other_chains_median_unit_price_czk": 10.45,
           "sanity_cap_applied": false
         },
         "explanations": [

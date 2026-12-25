@@ -12,6 +12,27 @@
     "updated_at": "2026-12-25T21:18:50+00:00"
   },
   "history_by_zone": {
+    "penny_national": [
+      {
+        "id": 6408,
+        "product_id": "prod_bb6c7260264a",
+        "price_zone_id": "penny_national",
+        "flyer_id": 30,
+        "price_czk": 119.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 239.8,
+        "loyalty_unit_price_czk": null,
+        "package_size": 500.0,
+        "package_unit": "ml",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-21",
+        "valid_to": "2026-12-27",
+        "last_verified_at": "2026-12-25T22:44:52+00:00"
+      }
+    ],
     "albert_hypermarket": [
       {
         "id": 1267,
@@ -131,6 +152,53 @@
       }
     ]
   },
-  "active_offers": [],
+  "active_offers": [
+    {
+      "offer_id": "penny_national:prod_bb6c7260264a:6408",
+      "product_id": "prod_bb6c7260264a",
+      "canonical_name": "Božkov Tradiční",
+      "brand": "Božkov",
+      "category_slug": "beverages",
+      "ean_primary": null,
+      "chain_id": "penny",
+      "price_zone_id": "penny_national",
+      "price_czk": 119.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 239.8,
+      "loyalty_unit_price_czk": null,
+      "package_size": 500.0,
+      "package_unit": "ml",
+      "base_unit": "l",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-21",
+      "valid_to": "2026-12-27",
+      "last_verified_at": "2026-12-25T22:44:52+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    }
+  ],
   "shrinkflation_events": []
 }

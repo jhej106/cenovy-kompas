@@ -1,0 +1,39 @@
+{
+  "product": {
+    "id": "prod_08c287f0c11f",
+    "canonical_name": "Karlova Koruna Majonéza, tatarská omáčka",
+    "brand": "Karlova Koruna",
+    "category_slug": "pantry",
+    "ean_primary": null,
+    "current_package_size": 230.0,
+    "current_package_unit": "ml",
+    "base_unit": "l",
+    "created_at": "2026-12-25T22:49:08+00:00",
+    "updated_at": "2026-12-25T22:44:52+00:00"
+  },
+  "history_by_zone": {
+    "penny_national": [
+      {
+        "id": 6693,
+        "product_id": "prod_08c287f0c11f",
+        "price_zone_id": "penny_national",
+        "flyer_id": 31,
+        "price_czk": 21.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 95.22,
+        "loyalty_unit_price_czk": null,
+        "package_size": 230.0,
+        "package_unit": "ml",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-27",
+        "valid_to": "2027-01-02",
+        "last_verified_at": "2026-12-25T22:44:52+00:00"
+      }
+    ]
+  },
+  "active_offers": [],
+  "shrinkflation_events": []
+}

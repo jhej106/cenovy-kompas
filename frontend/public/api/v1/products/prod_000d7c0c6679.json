@@ -12,6 +12,27 @@
     "updated_at": "2026-12-25T21:18:50+00:00"
   },
   "history_by_zone": {
+    "penny_national": [
+      {
+        "id": 6292,
+        "product_id": "prod_000d7c0c6679",
+        "price_zone_id": "penny_national",
+        "flyer_id": 30,
+        "price_czk": 23.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 191.2,
+        "loyalty_unit_price_czk": null,
+        "package_size": 125.0,
+        "package_unit": "g",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-21",
+        "valid_to": "2026-12-27",
+        "last_verified_at": "2026-12-25T22:44:52+00:00"
+      }
+    ],
     "billa_standard": [
       {
         "id": 3892,
@@ -115,6 +136,52 @@
     ]
   },
   "active_offers": [
+    {
+      "offer_id": "penny_national:prod_000d7c0c6679:6292",
+      "product_id": "prod_000d7c0c6679",
+      "canonical_name": "Galbani Mozzarella",
+      "brand": "Galbani",
+      "category_slug": "dairy",
+      "ean_primary": null,
+      "chain_id": "penny",
+      "price_zone_id": "penny_national",
+      "price_czk": 23.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 191.2,
+      "loyalty_unit_price_czk": null,
+      "package_size": 125.0,
+      "package_unit": "g",
+      "base_unit": "kg",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-21",
+      "valid_to": "2026-12-27",
+      "last_verified_at": "2026-12-25T22:44:52+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    },
     {
       "offer_id": "billa_standard:prod_000d7c0c6679:3892",
       "product_id": "prod_000d7c0c6679",

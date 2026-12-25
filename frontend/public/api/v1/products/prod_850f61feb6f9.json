@@ -12,6 +12,27 @@
     "updated_at": "2026-12-25T21:55:31+00:00"
   },
   "history_by_zone": {
+    "penny_national": [
+      {
+        "id": 6263,
+        "product_id": "prod_850f61feb6f9",
+        "price_zone_id": "penny_national",
+        "flyer_id": 30,
+        "price_czk": 99.0,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 291.18,
+        "loyalty_unit_price_czk": null,
+        "package_size": 340.0,
+        "package_unit": "g",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-21",
+        "valid_to": "2026-12-27",
+        "last_verified_at": "2026-12-25T22:44:52+00:00"
+      }
+    ],
     "billa_standard": [
       {
         "id": 3941,
@@ -35,6 +56,52 @@
     ]
   },
   "active_offers": [
+    {
+      "offer_id": "penny_national:prod_850f61feb6f9:6263",
+      "product_id": "prod_850f61feb6f9",
+      "canonical_name": "Hamé Královská šunka",
+      "brand": "Hamé",
+      "category_slug": "meat",
+      "ean_primary": null,
+      "chain_id": "penny",
+      "price_zone_id": "penny_national",
+      "price_czk": 99.0,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 291.18,
+      "loyalty_unit_price_czk": null,
+      "package_size": 340.0,
+      "package_unit": "g",
+      "base_unit": "kg",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-21",
+      "valid_to": "2026-12-27",
+      "last_verified_at": "2026-12-25T22:44:52+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    },
     {
       "offer_id": "billa_standard:prod_850f61feb6f9:3941",
       "product_id": "prod_850f61feb6f9",

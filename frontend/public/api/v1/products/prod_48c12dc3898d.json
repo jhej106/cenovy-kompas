@@ -1,0 +1,105 @@
+{
+  "product": {
+    "id": "prod_48c12dc3898d",
+    "canonical_name": "Rybi filé Nowaco",
+    "brand": "Nowaco",
+    "category_slug": "frozen",
+    "ean_primary": null,
+    "current_package_size": 300.0,
+    "current_package_unit": "g",
+    "base_unit": "kg",
+    "created_at": "2026-12-25T22:46:54+00:00",
+    "updated_at": "2026-12-25T22:44:52+00:00"
+  },
+  "history_by_zone": {
+    "penny_national": [
+      {
+        "id": 6517,
+        "product_id": "prod_48c12dc3898d",
+        "price_zone_id": "penny_national",
+        "flyer_id": 30,
+        "price_czk": 49.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 166.33,
+        "loyalty_unit_price_czk": null,
+        "package_size": 300.0,
+        "package_unit": "g",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-21",
+        "valid_to": "2026-12-26",
+        "last_verified_at": "2026-12-25T22:44:52+00:00"
+      },
+      {
+        "id": 6623,
+        "product_id": "prod_48c12dc3898d",
+        "price_zone_id": "penny_national",
+        "flyer_id": 31,
+        "price_czk": 69.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 233.0,
+        "loyalty_unit_price_czk": null,
+        "package_size": 300.0,
+        "package_unit": "g",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-27",
+        "valid_to": "2027-01-02",
+        "last_verified_at": "2026-12-25T22:44:52+00:00"
+      }
+    ]
+  },
+  "active_offers": [
+    {
+      "offer_id": "penny_national:prod_48c12dc3898d:6517",
+      "product_id": "prod_48c12dc3898d",
+      "canonical_name": "Rybi filé Nowaco",
+      "brand": "Nowaco",
+      "category_slug": "frozen",
+      "ean_primary": null,
+      "chain_id": "penny",
+      "price_zone_id": "penny_national",
+      "price_czk": 49.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 166.33,
+      "loyalty_unit_price_czk": null,
+      "package_size": 300.0,
+      "package_unit": "g",
+      "base_unit": "kg",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-21",
+      "valid_to": "2026-12-26",
+      "last_verified_at": "2026-12-25T22:44:52+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    }
+  ],
+  "shrinkflation_events": []
+}

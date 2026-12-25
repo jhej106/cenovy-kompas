@@ -51,6 +51,27 @@
         "valid_to": "2026-12-31",
         "last_verified_at": "2026-12-25T22:35:06+00:00"
       }
+    ],
+    "penny_national": [
+      {
+        "id": 6540,
+        "product_id": "prod_eacc482460e2",
+        "price_zone_id": "penny_national",
+        "flyer_id": 31,
+        "price_czk": 4.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 39.2,
+        "loyalty_unit_price_czk": null,
+        "package_size": 125.0,
+        "package_unit": "g",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-27",
+        "valid_to": "2027-01-02",
+        "last_verified_at": "2026-12-25T22:44:52+00:00"
+      }
     ]
   },
   "active_offers": [],

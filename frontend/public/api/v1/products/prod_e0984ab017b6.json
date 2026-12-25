@@ -9,7 +9,7 @@
     "current_package_unit": "g",
     "base_unit": "kg",
     "created_at": "2026-12-25T22:40:14+00:00",
-    "updated_at": "2026-12-25T22:35:06+00:00"
+    "updated_at": "2026-12-25T22:44:52+00:00"
   },
   "history_by_zone": {
     "kaufland_praha": [
@@ -94,6 +94,27 @@
         "valid_from": "2026-12-21",
         "valid_to": "2026-12-27",
         "last_verified_at": "2026-12-25T22:35:06+00:00"
+      }
+    ],
+    "penny_national": [
+      {
+        "id": 6722,
+        "product_id": "prod_e0984ab017b6",
+        "price_zone_id": "penny_national",
+        "flyer_id": 31,
+        "price_czk": 29.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 271.82,
+        "loyalty_unit_price_czk": null,
+        "package_size": 110.0,
+        "package_unit": "g",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-27",
+        "valid_to": "2027-01-02",
+        "last_verified_at": "2026-12-25T22:44:52+00:00"
       }
     ]
   },

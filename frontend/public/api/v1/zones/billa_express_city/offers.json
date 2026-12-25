@@ -43,7 +43,7 @@
           "regular_receipt_median_unit_price_czk": 21.95,
           "promo_weeks_ratio_26w": 0.0385,
           "min_365d_unit_price_czk": 13.95,
-          "other_chains_median_unit_price_czk": 11.57,
+          "other_chains_median_unit_price_czk": 11.45,
           "sanity_cap_applied": false
         },
         "explanations": [
@@ -67,7 +67,7 @@
           "regular_receipt_median_unit_price_czk": 21.95,
           "promo_weeks_ratio_26w": 0.0385,
           "min_365d_unit_price_czk": 12.95,
-          "other_chains_median_unit_price_czk": 10.57,
+          "other_chains_median_unit_price_czk": 10.45,
           "sanity_cap_applied": false
         },
         "explanations": [

@@ -95,6 +95,27 @@
         "valid_to": "2026-12-27",
         "last_verified_at": "2026-12-25T22:35:06+00:00"
       }
+    ],
+    "penny_national": [
+      {
+        "id": 6231,
+        "product_id": "prod_5d33957a7248",
+        "price_zone_id": "penny_national",
+        "flyer_id": 30,
+        "price_czk": 11.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 119.0,
+        "loyalty_unit_price_czk": null,
+        "package_size": 100.0,
+        "package_unit": "g",
+        "is_per_100g": true,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-21",
+        "valid_to": "2026-12-27",
+        "last_verified_at": "2026-12-25T22:44:52+00:00"
+      }
     ]
   },
   "active_offers": [
@@ -258,6 +279,52 @@
       "valid_from": "2026-12-21",
       "valid_to": "2026-12-27",
       "last_verified_at": "2026-12-25T22:35:06+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
+      "offer_id": "penny_national:prod_5d33957a7248:6231",
+      "product_id": "prod_5d33957a7248",
+      "canonical_name": "Liči",
+      "brand": null,
+      "category_slug": "produce",
+      "ean_primary": null,
+      "chain_id": "penny",
+      "price_zone_id": "penny_national",
+      "price_czk": 11.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 119.0,
+      "loyalty_unit_price_czk": null,
+      "package_size": 100.0,
+      "package_unit": "g",
+      "base_unit": "kg",
+      "is_per_100g": true,
+      "min_quantity": 1,
+      "valid_from": "2026-12-21",
+      "valid_to": "2026-12-27",
+      "last_verified_at": "2026-12-25T22:44:52+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,

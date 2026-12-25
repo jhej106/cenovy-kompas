@@ -1,0 +1,58 @@
+{
+  "product": {
+    "id": "prod_0a6c736e758c",
+    "canonical_name": "Braník světlé výčepní",
+    "brand": "Braník",
+    "category_slug": "beverages",
+    "ean_primary": null,
+    "current_package_size": 500.0,
+    "current_package_unit": "ml",
+    "base_unit": "l",
+    "created_at": "2026-12-25T22:49:09+00:00",
+    "updated_at": "2026-12-25T22:44:52+00:00"
+  },
+  "history_by_zone": {
+    "penny_national": [
+      {
+        "id": 6745,
+        "product_id": "prod_0a6c736e758c",
+        "price_zone_id": "penny_national",
+        "flyer_id": 31,
+        "price_czk": 39.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 19.95,
+        "loyalty_unit_price_czk": null,
+        "package_size": 2000.0,
+        "package_unit": "ml",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-27",
+        "valid_to": "2027-01-02",
+        "last_verified_at": "2026-12-25T22:44:52+00:00"
+      },
+      {
+        "id": 6935,
+        "product_id": "prod_0a6c736e758c",
+        "price_zone_id": "penny_national",
+        "flyer_id": 31,
+        "price_czk": 9.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 19.8,
+        "loyalty_unit_price_czk": null,
+        "package_size": 500.0,
+        "package_unit": "ml",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-27",
+        "valid_to": "2027-01-02",
+        "last_verified_at": "2026-12-25T22:44:52+00:00"
+      }
+    ]
+  },
+  "active_offers": [],
+  "shrinkflation_events": []
+}

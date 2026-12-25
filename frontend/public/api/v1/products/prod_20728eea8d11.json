@@ -5,11 +5,11 @@
     "brand": "Carte d'Or",
     "category_slug": "frozen",
     "ean_primary": null,
-    "current_package_size": 1000.0,
+    "current_package_size": 1300.0,
     "current_package_unit": "ml",
     "base_unit": "l",
     "created_at": "2026-12-25T21:21:10+00:00",
-    "updated_at": "2026-12-25T21:18:50+00:00"
+    "updated_at": "2026-12-25T22:44:52+00:00"
   },
   "history_by_zone": {
     "albert_hypermarket": [
@@ -52,6 +52,27 @@
         "valid_from": "2026-12-23",
         "valid_to": "2027-01-03",
         "last_verified_at": "2026-12-25T21:55:31+00:00"
+      }
+    ],
+    "penny_national": [
+      {
+        "id": 6809,
+        "product_id": "prod_20728eea8d11",
+        "price_zone_id": "penny_national",
+        "flyer_id": 31,
+        "price_czk": 89.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 69.15,
+        "loyalty_unit_price_czk": null,
+        "package_size": 1300.0,
+        "package_unit": "ml",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-27",
+        "valid_to": "2027-01-02",
+        "last_verified_at": "2026-12-25T22:44:52+00:00"
       }
     ]
   },

@@ -746,7 +746,7 @@
       "last_verified_at": "2026-12-25T08:53:39+00:00",
       "standard_rating": {
         "grade": "C",
-        "score": 58.1,
+        "score": 57.9,
         "label_cz": "Často se opakující letáková cena",
         "is_yearly_low": true,
         "history_mode": "combined",
@@ -754,12 +754,12 @@
           "median_score": 22.1,
           "rarity_score": 100.0,
           "percentile_score": 97.3,
-          "market_score": 37.1,
+          "market_score": 34.7,
           "median_180d_unit_price_czk": 12.95,
           "regular_receipt_median_unit_price_czk": 19.95,
           "promo_weeks_ratio_26w": 0.0385,
           "min_365d_unit_price_czk": 11.95,
-          "other_chains_median_unit_price_czk": 11.57,
+          "other_chains_median_unit_price_czk": 11.45,
           "sanity_cap_applied": false
         },
         "explanations": [
@@ -770,7 +770,7 @@
       },
       "loyalty_rating": {
         "grade": "C",
-        "score": 58.9,
+        "score": 58.6,
         "label_cz": "Často se opakující letáková cena",
         "is_yearly_low": true,
         "history_mode": "combined",
@@ -778,12 +778,12 @@
           "median_score": 23.9,
           "rarity_score": 100.0,
           "percentile_score": 97.3,
-          "market_score": 36.5,
+          "market_score": 33.8,
           "median_180d_unit_price_czk": 11.95,
           "regular_receipt_median_unit_price_czk": 19.95,
           "promo_weeks_ratio_26w": 0.0385,
           "min_365d_unit_price_czk": 10.95,
-          "other_chains_median_unit_price_czk": 10.57,
+          "other_chains_median_unit_price_czk": 10.45,
           "sanity_cap_applied": false
         },
         "explanations": [
@@ -11557,8 +11557,8 @@
     {
       "offer_id": "albert_hypermarket:prod_83c099e5ead4:2209",
       "product_id": "prod_83c099e5ead4",
-      "canonical_name": "Dunajská klobása",
-      "brand": null,
+      "canonical_name": "Řezníkův talíř Dunajská klobása",
+      "brand": "Řezníkův talíř",
       "category_slug": "meat",
       "ean_primary": null,
       "chain_id": "albert",
@@ -28670,7 +28670,7 @@
       "offer_id": "albert_hypermarket:prod_2d846d8025bb:2382",
       "product_id": "prod_2d846d8025bb",
       "canonical_name": "Diplomático Reserva Exclusiva",
-      "brand": null,
+      "brand": "Diplomático",
       "category_slug": "beverages",
       "ean_primary": null,
       "chain_id": "albert",
