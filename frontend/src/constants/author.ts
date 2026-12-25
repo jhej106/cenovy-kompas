@@ -35,8 +35,7 @@ export const AUTHOR_PROFILE: AuthorProfile = {
   links: [
     {
       label: 'Moje stránka',
-      // TODO: Nahraďte svou skutečnou adresou webu
-      url: 'https://VASE_STRANKA.cz',
+      url: 'https://jhej106.github.io/',
     },
     {
       label: 'GitHub projektu',
