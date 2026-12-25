@@ -1,0 +1,65 @@
+{
+  "description": "Ukázkové ověřené běžné (neakční regálové) ceny z účtenek pro režim Kombinovaná historie",
+  "items": [
+    {
+      "price_zone_id": "albert_hypermarket",
+      "raw_name": "Madeta Jihočeské máslo",
+      "brand": "Madeta",
+      "category_slug": "dairy",
+      "package_text": "250 g",
+      "price_czk": 69.90,
+      "observed_date": "2026-10-14",
+      "ean": "8593807234501"
+    },
+    {
+      "price_zone_id": "billa_standard",
+      "raw_name": "Madeta Jihočeské máslo",
+      "brand": "Madeta",
+      "category_slug": "dairy",
+      "package_text": "250 g",
+      "price_czk": 71.90,
+      "observed_date": "2026-11-05",
+      "ean": "8593807234501"
+    },
+    {
+      "price_zone_id": "lidl_national",
+      "raw_name": "Pilsner Urquell světlý ležák",
+      "brand": "Pilsner Urquell",
+      "category_slug": "beverages",
+      "package_text": "500 ml",
+      "price_czk": 33.90,
+      "observed_date": "2026-11-12",
+      "ean": "8594404000015"
+    },
+    {
+      "price_zone_id": "kaufland_praha",
+      "raw_name": "Lavazza Qualità Oro zrnková káva",
+      "brand": "Lavazza",
+      "category_slug": "pantry",
+      "package_text": "1 kg",
+      "price_czk": 549.00,
+      "observed_date": "2026-10-22",
+      "ean": "8000070012660"
+    },
+    {
+      "price_zone_id": "penny_national",
+      "raw_name": "Tatra Trvanlivé mléko polotučné 1,5 %",
+      "brand": "Tatra",
+      "category_slug": "dairy",
+      "package_text": "1 l",
+      "price_czk": 26.90,
+      "observed_date": "2026-11-18",
+      "ean": "8594006841023"
+    },
+    {
+      "price_zone_id": "albert_hypermarket",
+      "raw_name": "Kostelecké uzeniny Pražská šunka nejvyšší jakosti",
+      "brand": "Kostelecké uzeniny",
+      "category_slug": "meat",
+      "package_text": "100 g",
+      "price_czk": 31.90,
+      "is_per_100g": true,
+      "observed_date": "2026-11-20"
+    }
+  ]
+}

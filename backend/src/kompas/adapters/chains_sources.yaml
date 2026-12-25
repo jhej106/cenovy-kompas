@@ -1,0 +1,114 @@
+# ==============================================================================
+# CENOVÝ KOMPAS – KONFIGURACE VEŘEJNÝCH ZDROJŮ LETÁKŮ PRO 5 ČESKÝCH ŘETĚZCŮ
+#
+# PROČ JSOU ADRESY TADY A NE NATVRDO V PYTHONU:
+# Když některý obchodník přejmenuje podstránku s letáky, stačí upravit 1 řádek
+# v tomto čitelném YAML souboru bez jakéhokoliv zásahu do zdrojového kódu.
+# ==============================================================================
+
+chains:
+  albert:
+    name: "Albert"
+    loyalty_program: "Můj Albert"
+    cycle_start_weekday: 2  # Středa (0=Pondělí ... 6=Neděle)
+    default_validity_days: 7
+    newsletter_domains:
+      - "albert.cz"
+      - "news.albert.cz"
+    skip_keywords:
+      - "katalog-hracek"
+      - "magazin"
+    zones:
+      albert_hypermarket:
+        discovery_url: "https://www.albert.cz/letaky/hypermarket"
+        pdf_url_regex: 'https?://[^\s"''<>]+albert[^\s"''<>]*hyper[^\s"''<>]*\.pdf'
+      albert_supermarket:
+        discovery_url: "https://www.albert.cz/letaky/supermarket"
+        pdf_url_regex: 'https?://[^\s"''<>]+albert[^\s"''<>]*super[^\s"''<>]*\.pdf'
+
+  lidl:
+    name: "Lidl"
+    loyalty_program: "Lidl Plus"
+    cycle_start_weekday: 0  # Pondělní a čtvrteční vlna
+    default_validity_days: 4
+    newsletter_domains:
+      - "lidl.cz"
+      - "news.lidl.cz"
+    # Přeskočení čistě nepotravinových sezónních katalogů šetří desítky % AI tokenů
+    skip_keywords:
+      - "parkside"
+      - "esmara"
+      - "crivit"
+      - "livergy"
+      - "silvercrest"
+      - "zahrad"
+      - "dilna"
+      - "moda"
+    zones:
+      lidl_national:
+        discovery_url: "https://www.lidl.cz/c/akcni-letak/s10008644"
+        pdf_url_regex: 'https?://[^\s"''<>]+lidl[^\s"''<>]*\.pdf'
+
+  kaufland:
+    name: "Kaufland"
+    loyalty_program: "Kaufland Card"
+    cycle_start_weekday: 2  # Středa–Úterý
+    default_validity_days: 7
+    newsletter_domains:
+      - "kaufland.cz"
+      - "newsletter.kaufland.cz"
+    skip_keywords:
+      - "recepty"
+      - "soutez"
+    zones:
+      kaufland_praha:
+        region_store_code: "CZ1100"
+        discovery_url: "https://prodejny.kaufland.cz/letak.html?store=CZ1100"
+        pdf_url_regex: 'https?://[^\s"''<>]+kaufland[^\s"''<>]*\.pdf'
+      kaufland_stredni_cechy:
+        region_store_code: "CZ2400"
+        discovery_url: "https://prodejny.kaufland.cz/letak.html?store=CZ2400"
+        pdf_url_regex: 'https?://[^\s"''<>]+kaufland[^\s"''<>]*\.pdf'
+      kaufland_morava:
+        region_store_code: "CZ6200"
+        discovery_url: "https://prodejny.kaufland.cz/letak.html?store=CZ6200"
+        pdf_url_regex: 'https?://[^\s"''<>]+kaufland[^\s"''<>]*\.pdf'
+      kaufland_zapad:
+        region_store_code: "CZ3200"
+        discovery_url: "https://prodejny.kaufland.cz/letak.html?store=CZ3200"
+        pdf_url_regex: 'https?://[^\s"''<>]+kaufland[^\s"''<>]*\.pdf'
+
+  penny:
+    name: "Penny"
+    loyalty_program: "PENNY karta"
+    cycle_start_weekday: 3  # Čtvrtek–Středa (+ víkendové akce)
+    default_validity_days: 7
+    newsletter_domains:
+      - "penny.cz"
+      - "news.penny.cz"
+    skip_keywords:
+      - "penny-zurn"
+      - "krizovk"
+    zones:
+      penny_national:
+        discovery_url: "https://www.penny.cz/nabidky/letaky"
+        pdf_url_regex: 'https?://[^\s"''<>]+penny[^\s"''<>]*\.pdf'
+
+  billa:
+    name: "Billa"
+    loyalty_program: "BILLA Klub"
+    cycle_start_weekday: 2  # Středa–Úterý
+    default_validity_days: 7
+    newsletter_domains:
+      - "billa.cz"
+      - "news.billa.cz"
+    skip_keywords:
+      - "gusto"
+      - "magazin"
+    zones:
+      billa_standard:
+        discovery_url: "https://www.billa.cz/akce-a-letaky"
+        pdf_url_regex: 'https?://[^\s"''<>]+billa[^\s"''<>]*\.pdf'
+      billa_express_city:
+        discovery_url: "https://www.billa.cz/akce-a-letaky/mestske-prodejny"
+        pdf_url_regex: 'https?://[^\s"''<>]+billa[^\s"''<>]*(?:express|city|mestske)[^\s"''<>]*\.pdf'

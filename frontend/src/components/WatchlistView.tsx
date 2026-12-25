@@ -1,0 +1,334 @@
+import { Bookmark, CheckCircle2, ChevronDown, ExternalLink, Trash2 } from 'lucide-react';
+import { useState } from 'react';
+import { CATEGORY_LABELS_CZ } from '../constants/categories';
+import type {
+  CatalogProduct,
+  ChainId,
+  ChainInfo,
+  OfferItem,
+  WatchlistEntry,
+} from '../types';
+import {
+  formatCzk,
+  formatPackageSize,
+  formatUnitCzk,
+  formatValidityUntil,
+  getEffectivePrice,
+  getEffectiveRating,
+  getEffectiveUnitPrice,
+} from '../utils/formatters';
+import { CategoryVisual } from './GroupedOfferCard';
+import { RatingBadge } from './RatingBadge';
+
+interface WatchlistViewProps {
+  watchlist: WatchlistEntry[];
+  catalogMap: Map<string, CatalogProduct>;
+  activeOffers: OfferItem[];
+  chainsMap: Map<ChainId, ChainInfo>;
+  loyaltyMode: boolean;
+  openFoodFactsEnabled: boolean;
+  onSelectProduct: (productId: string, preferredZoneId: string | null) => void;
+  onRemoveWatch: (productId: string) => void;
+  onUpdateTargetPrice: (productId: string, targetPriceCzk: number | null) => void;
+  onSwitchToOffers: () => void;
+}
+
+interface WatchlistRowProps {
+  entry: WatchlistEntry;
+  product: CatalogProduct | undefined;
+  matchingOffers: OfferItem[];
+  chainsMap: Map<ChainId, ChainInfo>;
+  loyaltyMode: boolean;
+  openFoodFactsEnabled: boolean;
+  onSelectProduct: (productId: string, preferredZoneId: string | null) => void;
+  onRemoveWatch: (productId: string) => void;
+  onUpdateTargetPrice: (productId: string, targetPriceCzk: number | null) => void;
+}
+
+function WatchlistRow({
+  entry,
+  product,
+  matchingOffers,
+  chainsMap,
+  loyaltyMode,
+  openFoodFactsEnabled,
+  onSelectProduct,
+  onRemoveWatch,
+  onUpdateTargetPrice,
+}: WatchlistRowProps) {
+  const [limitText, setLimitText] = useState<string>(
+    entry.target_price_czk !== null ? String(entry.target_price_czk) : ''
+  );
+  const [savedNotice, setSavedNotice] = useState(false);
+  const [storesOpen, setStoresOpen] = useState(false);
+
+  const sortedOffers = [...matchingOffers].sort(
+    (a, b) => getEffectivePrice(a, loyaltyMode) - getEffectivePrice(b, loyaltyMode)
+  );
+  const bestPerChain: OfferItem[] = [];
+  const seenChains = new Set<ChainId>();
+  for (const o of sortedOffers) {
+    if (!seenChains.has(o.chain_id)) {
+      seenChains.add(o.chain_id);
+      bestPerChain.push(o);
+    }
+  }
+
+  const bestOffer = sortedOffers[0] ?? null;
+  const bestChain = bestOffer ? chainsMap.get(bestOffer.chain_id) : undefined;
+  const bestPrice = bestOffer ? getEffectivePrice(bestOffer, loyaltyMode) : null;
+  const bestUnitPrice = bestOffer ? getEffectiveUnitPrice(bestOffer, loyaltyMode) : null;
+  const bestRating = bestOffer ? getEffectiveRating(bestOffer, loyaltyMode) : null;
+
+  const isBelowTarget =
+    bestPrice !== null &&
+    entry.target_price_czk !== null &&
+    bestPrice <= entry.target_price_czk;
+
+  const displayName =
+    product?.canonical_name ?? bestOffer?.canonical_name ?? entry.product_id;
+  const categorySlug = product?.category_slug ?? bestOffer?.category_slug ?? 'other';
+  const eanPrimary = product?.ean_primary ?? bestOffer?.ean_primary ?? null;
+  const baseUnit = product?.base_unit ?? bestOffer?.base_unit ?? 'kg';
+
+  const handleSaveTarget = (e: React.FormEvent) => {
+    e.preventDefault();
+    const trimmed = limitText.trim();
+    if (!trimmed) {
+      onUpdateTargetPrice(entry.product_id, null);
+    } else {
+      const parsed = parseFloat(trimmed.replace(',', '.'));
+      if (Number.isFinite(parsed) && parsed > 0) {
+        onUpdateTargetPrice(entry.product_id, parsed);
+      }
+    }
+    setSavedNotice(true);
+    window.setTimeout(() => setSavedNotice(false), 1600);
+  };
+
+  return (
+    <article
+      className={`rounded-2xl border p-4 shadow-sm transition ${
+        isBelowTarget
+          ? 'border-emerald-500 bg-emerald-50/40 dark:border-emerald-600 dark:bg-emerald-950/20'
+          : 'border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900'
+      }`}
+    >
+      <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
+        {/* Levá část: Produkt a aktuální akce */}
+        <div className="flex items-start gap-3">
+          <CategoryVisual
+            category={categorySlug}
+            ean={eanPrimary}
+            openFoodFactsEnabled={openFoodFactsEnabled}
+          />
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                {CATEGORY_LABELS_CZ[categorySlug]}
+                {product
+                  ? ` · ${formatPackageSize(
+                      product.current_package_size,
+                      product.current_package_unit
+                    )}`
+                  : ''}
+              </span>
+              {isBelowTarget && (
+                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-600 px-2 py-0.5 text-[11px] font-bold text-white">
+                  <CheckCircle2 className="h-3 w-3" />
+                  <span>Pod vaší cílovou cenou!</span>
+                </span>
+              )}
+              {bestRating && <RatingBadge rating={bestRating} compact />}
+            </div>
+
+            <button
+              type="button"
+              onClick={() =>
+                onSelectProduct(entry.product_id, bestOffer?.price_zone_id ?? null)
+              }
+              className="mt-1 inline-flex items-center gap-1.5 text-left text-sm font-bold text-slate-900 hover:text-teal-700 dark:text-white dark:hover:text-teal-400"
+            >
+              <span>{displayName}</span>
+              <ExternalLink className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+            </button>
+
+            {bestOffer && bestPrice !== null && bestUnitPrice !== null ? (
+              <div className="mt-2 space-y-1.5 text-xs">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="font-extrabold tabular-nums text-slate-900 dark:text-white">
+                    Nejlevněji: {formatCzk(bestPrice)} ({bestChain?.name ?? bestOffer.chain_id})
+                  </span>
+                  <span className="text-slate-500 dark:text-slate-400">
+                    · {formatUnitCzk(bestUnitPrice, baseUnit)} ·{' '}
+                    {formatValidityUntil(bestOffer.valid_to)}
+                  </span>
+                  {bestPerChain.length > 1 && (
+                    <button
+                      type="button"
+                      aria-expanded={storesOpen}
+                      onClick={() => setStoresOpen((prev) => !prev)}
+                      className="inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[11px] font-semibold text-teal-700 hover:bg-teal-50 dark:text-teal-400 dark:hover:bg-teal-950/50"
+                    >
+                      <span>Všechny obchody ({bestPerChain.length})</span>
+                      <ChevronDown
+                        className={`h-3 w-3 transition-transform duration-200 ${
+                          storesOpen ? 'rotate-180' : ''
+                        }`}
+                      />
+                    </button>
+                  )}
+                </div>
+
+                {storesOpen && bestPerChain.length > 1 && (
+                  <div className="flex flex-wrap gap-1.5 pt-1">
+                    {bestPerChain.map((offer) => {
+                      const chain = chainsMap.get(offer.chain_id);
+                      return (
+                        <button
+                          key={offer.offer_id}
+                          type="button"
+                          onClick={() =>
+                            onSelectProduct(entry.product_id, offer.price_zone_id)
+                          }
+                          className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] font-semibold tabular-nums text-slate-700 hover:border-teal-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+                        >
+                          <span
+                            className="flex h-3.5 w-3.5 items-center justify-center rounded-full text-[8px] font-bold text-white"
+                            style={{ backgroundColor: chain?.accent_color ?? '#475569' }}
+                          >
+                            {chain?.short_code ?? 'OB'}
+                          </span>
+                          <span>{chain?.name ?? offer.chain_id}:</span>
+                          <span className="font-bold">
+                            {formatCzk(getEffectivePrice(offer, loyaltyMode))}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+            ) : (
+              <p className="mt-1.5 text-xs text-slate-500 dark:text-slate-400">
+                Momentálně není v akčních letácích vašich vybraných prodejen. Kliknutím
+                zobrazíte historický graf.
+              </p>
+            )}
+          </div>
+        </div>
+
+        {/* Pravá část: Nastavení cílové ceny a odebrání */}
+        <div className="flex flex-wrap items-center gap-2 border-t border-slate-100 pt-3 md:border-t-0 md:pt-0 dark:border-slate-800">
+          <form onSubmit={handleSaveTarget} className="flex items-center gap-1.5">
+            <label
+              htmlFor={`watch-limit-${entry.product_id}`}
+              className="text-xs font-medium text-slate-600 dark:text-slate-300"
+            >
+              Cíl (Kč):
+            </label>
+            <input
+              id={`watch-limit-${entry.product_id}`}
+              type="text"
+              inputMode="decimal"
+              value={limitText}
+              onChange={(e) => setLimitText(e.target.value)}
+              placeholder="např. 39,90"
+              className="w-24 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold tabular-nums text-slate-900 focus:border-teal-600 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+            />
+            <button
+              type="submit"
+              className="rounded-lg bg-slate-800 px-2.5 py-1.5 text-xs font-semibold text-white hover:bg-slate-900 dark:bg-slate-200 dark:text-slate-900"
+            >
+              {savedNotice ? 'Uloženo' : 'Uložit'}
+            </button>
+          </form>
+
+          <button
+            type="button"
+            onClick={() => onRemoveWatch(entry.product_id)}
+            title="Odebrat z hlídacího seznamu"
+            aria-label="Odebrat z hlídacího seznamu"
+            className="rounded-lg border border-slate-200 p-1.5 text-slate-500 hover:border-rose-300 hover:bg-rose-50 hover:text-rose-700 dark:border-slate-700 dark:text-slate-400 dark:hover:border-rose-800 dark:hover:bg-rose-950/40 dark:hover:text-rose-300"
+          >
+            <Trash2 className="h-4 w-4" />
+          </button>
+        </div>
+      </div>
+    </article>
+  );
+}
+
+export function WatchlistView({
+  watchlist,
+  catalogMap,
+  activeOffers,
+  chainsMap,
+  loyaltyMode,
+  openFoodFactsEnabled,
+  onSelectProduct,
+  onRemoveWatch,
+  onUpdateTargetPrice,
+  onSwitchToOffers,
+}: WatchlistViewProps) {
+  if (watchlist.length === 0) {
+    return (
+      <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-14 text-center dark:border-slate-700 dark:bg-slate-900">
+        <Bookmark className="mb-3 h-8 w-8 text-teal-700 dark:text-teal-400" />
+        <h2 className="text-base font-bold text-slate-900 dark:text-white">
+          Váš hlídací seznam je zatím prázdný
+        </h2>
+        <p className="mt-1 max-w-md text-xs text-slate-500 dark:text-slate-400">
+          Klikněte na ikonu záložky u libovolné potraviny a nastavte si vlastní cílovou
+          cenu. Data zůstávají uložena pouze ve vašem prohlížeči.
+        </p>
+        <button
+          type="button"
+          onClick={onSwitchToOffers}
+          className="mt-4 rounded-xl bg-teal-700 px-4 py-2 text-xs font-bold text-white hover:bg-teal-800"
+        >
+          Procházet akční nabídky
+        </button>
+      </div>
+    );
+  }
+
+  const offersByProduct = new Map<string, OfferItem[]>();
+  for (const offer of activeOffers) {
+    const list = offersByProduct.get(offer.product_id);
+    if (list) {
+      list.push(offer);
+    } else {
+      offersByProduct.set(offer.product_id, [offer]);
+    }
+  }
+
+  return (
+    <section aria-label="Hlídací seznam produktů" className="space-y-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-slate-200 bg-white px-4 py-3 text-xs text-slate-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">
+        <span>
+          Sledujete <strong className="text-slate-900 dark:text-white">{watchlist.length}</strong>{' '}
+          položek. Ceny se porovnávají s aktivními letáky vašich vybraných prodejen (režim
+          věrnostních karet: <strong>{loyaltyMode ? 'ZAPNUTO' : 'VYPNUTO'}</strong>).
+        </span>
+      </div>
+
+      <div className="space-y-3">
+        {watchlist.map((entry) => (
+          <WatchlistRow
+            key={entry.product_id}
+            entry={entry}
+            product={catalogMap.get(entry.product_id)}
+            matchingOffers={offersByProduct.get(entry.product_id) ?? []}
+            chainsMap={chainsMap}
+            loyaltyMode={loyaltyMode}
+            openFoodFactsEnabled={openFoodFactsEnabled}
+            onSelectProduct={onSelectProduct}
+            onRemoveWatch={onRemoveWatch}
+            onUpdateTargetPrice={onUpdateTargetPrice}
+          />
+        ))}
+      </div>
+    </section>
+  );
+}

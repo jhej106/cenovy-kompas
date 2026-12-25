@@ -1,0 +1,410 @@
+"""Základní třída letákových adaptérů: RobotsGuard, PoliteRateLimiter, ETag a SHA-256.
+
+PROČ KAŽDÝ SÍŤOVÝ DOTAZ PROCHÁZÍ TÍMTO MODULEM:
+1. Právní slušnost (`RobotsGuard`): Před stažením jakékoliv stránky zkontrolujeme
+   `/robots.txt`. Pokud web automatický přístup zakazuje, adaptér cestu okamžitě
+   a tiše přeskočí (žádné obcházení, žádné maskování).
+2. Šetrnost k serverům (`PoliteRateLimiter` + `ETag`): Mezi dotazy na stejnou doménu
+   čekáme min. 3 sekundy + náhodný rozptyl a posíláme hlavičku `If-None-Match`.
+   Když se leták nezměnil, server odpoví `304 Not Modified` bez stahování souboru.
+3. Úspora AI rozpočtu (`SHA-256` deduplikace): Pokud už v tabulce `ingested_flyers`
+   leží stejný otisk souboru, Vision AI se vůbec nevolá (0 Kč).
+"""
+
+from __future__ import annotations
+
+import logging
+import random
+import re
+import time
+from collections.abc import Callable
+from dataclasses import dataclass
+from datetime import date, timedelta
+from pathlib import Path
+from typing import Any
+from urllib.parse import urljoin, urlparse
+from urllib.robotparser import RobotFileParser
+
+import httpx
+import yaml
+
+from kompas.config import (
+    DEFAULT_USER_AGENT,
+    POLITE_JITTER_SECONDS,
+    POLITE_MIN_DELAY_SECONDS,
+)
+from kompas.db import KompasDB
+from kompas.models import SourceChannel
+from kompas.normalizer import strip_diacritics
+from kompas.vision.pdf_renderer import compute_sha256
+
+logger = logging.getLogger(__name__)
+
+SOURCES_YAML_PATH = Path(__file__).resolve().parent / "chains_sources.yaml"
+_GENERIC_PDF_LINK_RE = re.compile(r'https?://[^\s"\'<>]+\.pdf(?:\?[^\s"\'<>]*)?', re.I)
+_HREF_PDF_RE = re.compile(r'href=["\']([^"\']+\.pdf(?:\?[^"\']*)?)["\']', re.I)
+
+
+def load_chains_sources_config(yaml_path: Path | None = None) -> dict[str, Any]:
+    """Načte YAML konfiguraci URL vzorů a pravidel pro všech 5 řetězců."""
+    target = yaml_path or SOURCES_YAML_PATH
+    data = yaml.safe_load(target.read_text(encoding="utf-8"))
+    if not isinstance(data, dict) or "chains" not in data:
+        raise ValueError(f"Neplatná struktura konfiguračního souboru {target}.")
+    return data["chains"]
+
+
+class PoliteRateLimiter:
+    """Zajišťuje šetrnou pauzu mezi HTTP požadavky na stejnou doménu."""
+
+    def __init__(
+        self,
+        *,
+        min_delay_seconds: float = POLITE_MIN_DELAY_SECONDS,
+        jitter_seconds: float = POLITE_JITTER_SECONDS,
+        sleep_fn: Callable[[float], None] = time.sleep,
+        clock_fn: Callable[[], float] = time.monotonic,
+    ) -> None:
+        self.min_delay_seconds = max(0.0, min_delay_seconds)
+        self.jitter_seconds = max(0.0, jitter_seconds)
+        self._sleep_fn = sleep_fn
+        self._clock_fn = clock_fn
+        self._last_request_by_host: dict[str, float] = {}
+
+    def wait_for_url(self, url: str) -> float:
+        """Počká potřebnou dobu před dotazem na daný host a vrátí délku pauzy v sekundách."""
+        host = urlparse(url).netloc.lower()
+        now = self._clock_fn()
+        slept = 0.0
+        if host in self._last_request_by_host:
+            elapsed = now - self._last_request_by_host[host]
+            target_delay = self.min_delay_seconds + (
+                random.uniform(0.0, self.jitter_seconds)
+                if self.jitter_seconds > 0
+                else 0.0
+            )
+            if elapsed < target_delay:
+                slept = target_delay - elapsed
+                self._sleep_fn(slept)
+        self._last_request_by_host[host] = self._clock_fn()
+        return slept
+
+
+class RobotsGuard:
+    """Ověřuje a kešuje pravidla `/robots.txt` pro každou cílovou doménu."""
+
+    def __init__(
+        self,
+        *,
+        user_agent: str = DEFAULT_USER_AGENT,
+        transport: httpx.BaseTransport | None = None,
+        timeout_seconds: float = 15.0,
+    ) -> None:
+        self.user_agent = user_agent
+        self._transport = transport
+        self._timeout = timeout_seconds
+        self._parsers_by_origin: dict[str, RobotFileParser | None] = {}
+        self._blocked_origins: set[str] = set()
+
+    def is_allowed(self, url: str) -> bool:
+        """Vrátí True pouze pokud `robots.txt` danou cestu pro našeho bota nezakazuje."""
+        parsed = urlparse(url)
+        if parsed.scheme not in {"http", "https"} or not parsed.netloc:
+            return False
+
+        origin = f"{parsed.scheme}://{parsed.netloc}"
+        if origin in self._blocked_origins:
+            return False
+
+        if origin not in self._parsers_by_origin:
+            self._load_robots_for_origin(origin)
+
+        if origin in self._blocked_origins:
+            return False
+
+        rp = self._parsers_by_origin.get(origin)
+        if rp is None:
+            # Podle RFC 9309 neexistující robots.txt (HTTP 404) znamená povolený přístup
+            return True
+        return rp.can_fetch(self.user_agent, url)
+
+    def _load_robots_for_origin(self, origin: str) -> None:
+        robots_url = f"{origin}/robots.txt"
+        try:
+            with httpx.Client(
+                transport=self._transport,
+                timeout=self._timeout,
+                headers={"User-Agent": self.user_agent},
+                follow_redirects=True,
+            ) as client:
+                resp = client.get(robots_url)
+        except httpx.HTTPError as exc:
+            logger.warning("Nelze načíst %s (%s) – doménu preventivně přeskakuji.", robots_url, exc)
+            self._blocked_origins.add(origin)
+            return
+
+        if resp.status_code in {401, 403}:
+            self._blocked_origins.add(origin)
+            return
+        if resp.status_code == 404 or resp.status_code >= 500:
+            self._parsers_by_origin[origin] = None
+            return
+
+        rp = RobotFileParser()
+        rp.parse(resp.text.splitlines())
+        self._parsers_by_origin[origin] = rp
+
+
+@dataclass(frozen=True, slots=True)
+class DiscoveredFlyer:
+    """Nově objevený PDF leták držený pouze v paměti RAM (Zero-Retention)."""
+
+    chain_id: str
+    price_zone_id: str
+    source_channel: SourceChannel
+    valid_from: str
+    valid_to: str
+    pdf_bytes: bytes
+    flyer_sha256: str
+    source_url: str | None = None
+    etag: str | None = None
+    title: str | None = None
+
+
+class BaseFlyerAdapter:
+    """Společný základ pro všech 5 českých obchodních řetězců."""
+
+    chain_id: str = ""
+
+    def __init__(
+        self,
+        *,
+        sources_config: dict[str, Any] | None = None,
+        user_agent: str = DEFAULT_USER_AGENT,
+        rate_limiter: PoliteRateLimiter | None = None,
+        robots_guard: RobotsGuard | None = None,
+        transport: httpx.BaseTransport | None = None,
+        timeout_seconds: float = 25.0,
+    ) -> None:
+        if not self.chain_id:
+            raise ValueError("Potomek BaseFlyerAdapter musí definovat `chain_id`.")
+        all_cfg = sources_config or load_chains_sources_config()
+        if self.chain_id not in all_cfg:
+            raise KeyError(f"Řetězec '{self.chain_id}' chybí v chains_sources.yaml.")
+
+        self.chain_config: dict[str, Any] = all_cfg[self.chain_id]
+        self.user_agent = user_agent
+        self._transport = transport
+        self._timeout = timeout_seconds
+        self.rate_limiter = rate_limiter or PoliteRateLimiter()
+        self.robots_guard = robots_guard or RobotsGuard(
+            user_agent=user_agent, transport=transport
+        )
+        self._etag_cache: dict[str, str] = {}
+        self._last_modified_cache: dict[str, str] = {}
+
+    @property
+    def chain_name(self) -> str:
+        return str(self.chain_config.get("name", self.chain_id.capitalize()))
+
+    @property
+    def loyalty_program_name(self) -> str:
+        return str(self.chain_config.get("loyalty_program", ""))
+
+    def compute_default_validity(self, as_of: date | None = None) -> tuple[str, str]:
+        """Vypočítá typické období platnosti aktuálního letáku podle cyklu řetězce."""
+        today = as_of or date.today()
+        start_weekday = int(self.chain_config.get("cycle_start_weekday", 2))
+        validity_days = int(self.chain_config.get("default_validity_days", 7))
+
+        days_since_start = (today.weekday() - start_weekday) % 7
+        valid_from = today - timedelta(days=days_since_start)
+        valid_to = valid_from + timedelta(days=max(1, validity_days - 1))
+        return valid_from.isoformat(), valid_to.isoformat()
+
+    def should_skip_catalog_url(self, url_or_title: str) -> bool:
+        """Vrátí True, pokud odkaz patří nepotravinovému katalogu (např. zahradní nábytek)."""
+        ascii_low = strip_diacritics(url_or_title.lower())
+        skip_keywords: list[str] = self.chain_config.get("skip_keywords") or []
+        return any(strip_diacritics(kw.lower()) in ascii_low for kw in skip_keywords)
+
+    def extract_pdf_links(
+        self,
+        html_or_text: str,
+        *,
+        base_url: str,
+        zone_pdf_regex: str | None = None,
+    ) -> list[str]:
+        """Najde v HTML stránce odkazy na PDF letáky a odfiltruje nepotravinové katalogy."""
+        candidates: list[str] = []
+        if zone_pdf_regex:
+            for match in re.findall(zone_pdf_regex, html_or_text, flags=re.IGNORECASE):
+                candidates.append(str(match))
+
+        for rel_or_abs in _HREF_PDF_RE.findall(html_or_text):
+            candidates.append(urljoin(base_url, rel_or_abs))
+
+        for abs_link in _GENERIC_PDF_LINK_RE.findall(html_or_text):
+            candidates.append(abs_link)
+
+        unique_filtered: list[str] = []
+        seen: set[str] = set()
+        for url in candidates:
+            clean_url = url.strip()
+            if clean_url in seen or self.should_skip_catalog_url(clean_url):
+                continue
+            seen.add(clean_url)
+            unique_filtered.append(clean_url)
+        return unique_filtered
+
+    def _get_latest_db_etag(self, db: KompasDB, price_zone_id: str) -> str | None:
+        row = db.connection.execute(
+            """
+            SELECT source_etag FROM ingested_flyers
+            WHERE price_zone_id = ? AND source_etag IS NOT NULL
+            ORDER BY id DESC LIMIT 1
+            """,
+            (price_zone_id,),
+        ).fetchone()
+        return str(row["source_etag"]) if row is not None else None
+
+    def discover_new_flyers(
+        self,
+        db: KompasDB,
+        *,
+        as_of: date | None = None,
+    ) -> list[DiscoveredFlyer]:
+        """Projde všechny cenové zóny řetězce a vrátí jen skutečně nové PDF letáky."""
+        discovered: list[DiscoveredFlyer] = []
+        zones_cfg: dict[str, Any] = self.chain_config.get("zones") or {}
+        default_from, default_to = self.compute_default_validity(as_of=as_of)
+
+        with httpx.Client(
+            transport=self._transport,
+            timeout=self._timeout,
+            headers={"User-Agent": self.user_agent},
+            follow_redirects=True,
+        ) as client:
+            for zone_id, z_cfg in zones_cfg.items():
+                discovery_url = str(z_cfg.get("discovery_url", "")).strip()
+                if not discovery_url:
+                    continue
+
+                if not self.robots_guard.is_allowed(discovery_url):
+                    logger.info(
+                        "[%s/%s] Přeskakuji %s – zakázáno v robots.txt.",
+                        self.chain_id,
+                        zone_id,
+                        discovery_url,
+                    )
+                    continue
+
+                self.rate_limiter.wait_for_url(discovery_url)
+                cond_headers: dict[str, str] = {}
+                cached_etag = self._etag_cache.get(
+                    discovery_url
+                ) or self._get_latest_db_etag(db, zone_id)
+                if cached_etag:
+                    cond_headers["If-None-Match"] = cached_etag
+                if discovery_url in self._last_modified_cache:
+                    cond_headers["If-Modified-Since"] = self._last_modified_cache[
+                        discovery_url
+                    ]
+
+                try:
+                    resp = client.get(discovery_url, headers=cond_headers)
+                except httpx.HTTPError as exc:
+                    logger.warning(
+                        "[%s/%s] Síťová chyba při kontrole %s: %s",
+                        self.chain_id,
+                        zone_id,
+                        discovery_url,
+                        exc,
+                    )
+                    continue
+
+                if resp.status_code == 304:
+                    logger.info(
+                        "[%s/%s] 304 Not Modified – žádný nový leták (0 tokenů).",
+                        self.chain_id,
+                        zone_id,
+                    )
+                    continue
+
+                if resp.status_code >= 400:
+                    logger.warning(
+                        "[%s/%s] Server vrátil HTTP %s pro %s – přeskakuji.",
+                        self.chain_id,
+                        zone_id,
+                        resp.status_code,
+                        discovery_url,
+                    )
+                    continue
+
+                if "ETag" in resp.headers:
+                    self._etag_cache[discovery_url] = resp.headers["ETag"]
+                if "Last-Modified" in resp.headers:
+                    self._last_modified_cache[discovery_url] = resp.headers[
+                        "Last-Modified"
+                    ]
+
+                pdf_links = self.extract_pdf_links(
+                    resp.text,
+                    base_url=discovery_url,
+                    zone_pdf_regex=z_cfg.get("pdf_url_regex"),
+                )
+
+                for pdf_url in pdf_links:
+                    if not self.robots_guard.is_allowed(pdf_url):
+                        logger.info(
+                            "[%s/%s] PDF %s zakázáno v robots.txt – přeskakuji.",
+                            self.chain_id,
+                            zone_id,
+                            pdf_url,
+                        )
+                        continue
+
+                    self.rate_limiter.wait_for_url(pdf_url)
+                    try:
+                        pdf_resp = client.get(pdf_url)
+                    except httpx.HTTPError as exc:
+                        logger.warning(
+                            "[%s/%s] Nelze stáhnout PDF %s: %s",
+                            self.chain_id,
+                            zone_id,
+                            pdf_url,
+                            exc,
+                        )
+                        continue
+
+                    if pdf_resp.status_code >= 400 or not pdf_resp.content.startswith(
+                        b"%PDF-"
+                    ):
+                        continue
+
+                    pdf_hash = compute_sha256(pdf_resp.content)
+                    if db.is_flyer_ingested(zone_id, pdf_hash):
+                        logger.info(
+                            "[%s/%s] Leták %s už je v DB (SHA-256 shoda) – 0 AI tokenů.",
+                            self.chain_id,
+                            zone_id,
+                            pdf_hash[:12],
+                        )
+                        continue
+
+                    etag_val = pdf_resp.headers.get("ETag") or resp.headers.get("ETag")
+                    discovered.append(
+                        DiscoveredFlyer(
+                            chain_id=self.chain_id,
+                            price_zone_id=zone_id,
+                            source_channel="web_discovery",
+                            valid_from=default_from,
+                            valid_to=default_to,
+                            pdf_bytes=pdf_resp.content,
+                            flyer_sha256=pdf_hash,
+                            source_url=pdf_url,
+                            etag=etag_val,
+                        )
+                    )
+
+        return discovered

@@ -1,0 +1,95 @@
+name: Kontrola letáků 2× denně (Vision AI + 5fázový Quality Gate)
+
+on:
+  schedule:
+    # Běží 2× denně v 04:30 a 14:30 UTC (05:30/06:30 a 15:30/16:30 českého času)
+    - cron: "30 4,14 * * *"
+  workflow_dispatch:
+    inputs:
+      force_demo_mode:
+        description: "Vynutit bezplatné přegenerování 210denních Demo dat (0 tokenů)"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+  issues: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "flyer-pipeline-twice-daily"
+  cancel-in-progress: false
+
+jobs:
+  check-and-ingest:
+    name: Kontrola 5 řetězců -> Vision AI -> Quality Gate
+    runs-on: ubuntu-latest
+    outputs:
+      data_updated: ${{ steps.commit_changes.outputs.updated }}
+    steps:
+      - name: Stažení repozitáře
+        uses: actions/checkout@v4
+
+      - name: Nastavení Pythonu 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+          cache-dependency-path: "backend/pyproject.toml"
+
+      - name: Instalace backendu Cenového Kompasu
+        run: python -m pip install --upgrade pip && python -m pip install -e "./backend[dev]"
+
+      - name: Spuštění pipeline (kontrola letáků, finanční brzda a 5fázový Quality Gate)
+        env:
+          # Tajné klíče načítané bezpečně z trezoru GitHub Secrets (nikdy nejsou v kódu ani v logu)
+          AI_API_KEY: ${{ secrets.AI_API_KEY }}
+          AI_PROVIDER: ${{ secrets.AI_PROVIDER || 'gemini' }}
+          AI_MODEL_VISION: ${{ secrets.AI_MODEL_VISION || 'gemini-3.1-flash-lite' }}
+          AI_MODEL_REFEREE: ${{ secrets.AI_MODEL_REFEREE || 'gemini-3.1-flash-lite' }}
+          NEWSLETTER_IMAP_HOST: ${{ secrets.NEWSLETTER_IMAP_HOST }}
+          NEWSLETTER_IMAP_USER: ${{ secrets.NEWSLETTER_IMAP_USER }}
+          NEWSLETTER_IMAP_PASS: ${{ secrets.NEWSLETTER_IMAP_PASS }}
+          ALERT_WEBHOOK_URL: ${{ secrets.ALERT_WEBHOOK_URL }}
+          FORCE_DEMO_INPUT: ${{ inputs.force_demo_mode || false }}
+        run: |
+          if [[ "${FORCE_DEMO_INPUT}" == "true" ]]; then
+            python -m kompas run-pipeline --demo --force-export
+          else
+            python -m kompas run-pipeline
+          fi
+          python -m kompas stats
+
+      - name: Ověření změn a bezpečnostní Legal Lint před uložením
+        id: commit_changes
+        run: |
+          # Pokud nevyšel žádný nový leták, složka api/v1 se nezměnila -> čistý konec bez commitu
+          if [[ -z "$(git status --porcelain -- frontend/public/api/v1)" ]]; then
+            echo "Žádný nový leták nevyšel – ceníky jsou aktuální (0 změn, žádný commit)."
+            echo "updated=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          echo "Detekována nová schválená data – spouštím kontrolní Legal Lint..."
+          python -m pytest backend/tests/test_legal_compliance.py -q
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add frontend/public/api/v1 data/kompas.sqlite3
+
+          if git diff --cached --quiet; then
+            echo "updated=false" >> "$GITHUB_OUTPUT"
+          else
+            TODAY_UTC="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            git commit -m "chore(data): automatická aktualizace ceníků letáků (${TODAY_UTC})"
+            git push
+            echo "updated=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  deploy-updated-pages:
+    name: Publikace aktualizovaných ceníků na GitHub Pages
+    needs: check-and-ingest
+    if: needs.check-and-ingest.outputs.data_updated == 'true'
+    uses: ./.github/workflows/deploy-pages.yml

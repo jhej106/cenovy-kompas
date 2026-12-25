@@ -1,0 +1,48 @@
+name: "Oprava chybně přečtené ceny / Notice & Takedown"
+description: "Nahlášení nepřesně rozpoznané ceny, gramáže nebo právní podnět k odstranění záznamu."
+title: "[DATA / NOTICE] "
+labels: ["data-correction"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Tento formulář slouží jak spotřebitelům pro opravu strojově přečteného údaje, tak zástupcům obchodních řetězců či výrobců v rámci postupu **Notice & Takedown** (viz `LEGAL_AND_DISCLAIMER.md`).
+        **Upozornění:** Do příloh prosím **nenahrávejte** autorsky chráněné PDF letáky ani fotografie z letáků – postačí prostý textový popis.
+  - type: dropdown
+    id: request_type
+    attributes:
+      label: "Typ podnětu"
+      options:
+        - "Oprava chybně přečtené ceny, gramáže nebo podmínky věrnostní karty"
+        - "Chybné sloučení dvou odlišných výrobků do jedné karty"
+        - "Právní podnět / Notice & Takedown (žádost o stažení záznamu nebo úpravu adaptéru)"
+    validations:
+      required: true
+  - type: dropdown
+    id: chain
+    attributes:
+      label: "Dotčený obchodní řetězec"
+      options:
+        - "Albert"
+        - "Lidl"
+        - "Kaufland"
+        - "Penny"
+        - "Billa"
+        - "Více řetězců / Obecný dotaz"
+    validations:
+      required: true
+  - type: input
+    id: product_name
+    attributes:
+      label: "Název produktu nebo ID záznamu"
+      placeholder: "Např. Jihočeské máslo 250 g (zóna albert_hypermarket)"
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: "Popis chyby nebo požadované nápravy"
+      description: "Uveďte, jaký údaj aplikace zobrazuje a jaká je skutečnost (případně požadovaný zásah)."
+      placeholder: "Např. Uvedená cena 19,90 Kč platí za 100 g pultového prodeje, nikoliv za celé balení."
+    validations:
+      required: true

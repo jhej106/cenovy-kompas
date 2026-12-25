@@ -1,0 +1,153 @@
+{
+  "product": {
+    "id": "ean_8594002001995",
+    "canonical_name": "Božkov Vaječný likér tradiční",
+    "brand": null,
+    "category_slug": "beverages",
+    "ean_primary": "8594002001995",
+    "current_package_size": 500.0,
+    "current_package_unit": "ml",
+    "base_unit": "l",
+    "created_at": "2026-12-25T08:37:47+00:00",
+    "updated_at": "2026-12-25T08:37:47+00:00"
+  },
+  "history_by_zone": {
+    "albert_hypermarket": [
+      {
+        "id": 1210,
+        "product_id": "ean_8594002001995",
+        "price_zone_id": "albert_hypermarket",
+        "flyer_id": 1,
+        "price_czk": 119.9,
+        "loyalty_price_czk": 109.9,
+        "unit_price_czk": 239.8,
+        "loyalty_unit_price_czk": 219.8,
+        "package_size": 500.0,
+        "package_unit": "ml",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-23",
+        "valid_to": "2026-12-30",
+        "last_verified_at": "2026-12-25T08:53:39+00:00"
+      }
+    ],
+    "lidl_national": [
+      {
+        "id": 1211,
+        "product_id": "ean_8594002001995",
+        "price_zone_id": "lidl_national",
+        "flyer_id": 3,
+        "price_czk": 118.9,
+        "loyalty_price_czk": 108.9,
+        "unit_price_czk": 237.8,
+        "loyalty_unit_price_czk": 217.8,
+        "package_size": 500.0,
+        "package_unit": "ml",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-23",
+        "valid_to": "2026-12-30",
+        "last_verified_at": "2026-12-25T08:53:39+00:00"
+      }
+    ]
+  },
+  "active_offers": [
+    {
+      "offer_id": "lidl_national:ean_8594002001995:1211",
+      "product_id": "ean_8594002001995",
+      "canonical_name": "Božkov Vaječný likér tradiční",
+      "brand": null,
+      "category_slug": "beverages",
+      "ean_primary": "8594002001995",
+      "chain_id": "lidl",
+      "price_zone_id": "lidl_national",
+      "price_czk": 118.9,
+      "loyalty_price_czk": 108.9,
+      "loyalty_only": false,
+      "unit_price_czk": 237.8,
+      "loyalty_unit_price_czk": 217.8,
+      "package_size": 500.0,
+      "package_unit": "ml",
+      "base_unit": "l",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-23",
+      "valid_to": "2026-12-30",
+      "last_verified_at": "2026-12-25T08:53:39+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
+      "offer_id": "albert_hypermarket:ean_8594002001995:1210",
+      "product_id": "ean_8594002001995",
+      "canonical_name": "Božkov Vaječný likér tradiční",
+      "brand": null,
+      "category_slug": "beverages",
+      "ean_primary": "8594002001995",
+      "chain_id": "albert",
+      "price_zone_id": "albert_hypermarket",
+      "price_czk": 119.9,
+      "loyalty_price_czk": 109.9,
+      "loyalty_only": false,
+      "unit_price_czk": 239.8,
+      "loyalty_unit_price_czk": 219.8,
+      "package_size": 500.0,
+      "package_unit": "ml",
+      "base_unit": "l",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-23",
+      "valid_to": "2026-12-30",
+      "last_verified_at": "2026-12-25T08:53:39+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    }
+  ],
+  "shrinkflation_events": []
+}

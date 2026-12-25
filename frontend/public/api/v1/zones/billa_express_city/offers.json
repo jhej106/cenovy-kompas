@@ -1,0 +1,548 @@
+{
+  "price_zone_id": "billa_express_city",
+  "chain_id": "billa",
+  "zone_name": "Billa Express & Městský formát",
+  "format_type": "express",
+  "as_of_date": "2026-12-25",
+  "offers_count": 10,
+  "offers": [
+    {
+      "offer_id": "billa_express_city:ean_8594003840012:578",
+      "product_id": "ean_8594003840012",
+      "canonical_name": "Kofola Originál",
+      "brand": "Kofola",
+      "category_slug": "beverages",
+      "ean_primary": "8594003840012",
+      "chain_id": "billa",
+      "price_zone_id": "billa_express_city",
+      "price_czk": 27.9,
+      "loyalty_price_czk": 25.9,
+      "loyalty_only": false,
+      "unit_price_czk": 13.95,
+      "loyalty_unit_price_czk": 12.95,
+      "package_size": 2000.0,
+      "package_unit": "ml",
+      "base_unit": "l",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-23",
+      "valid_to": "2026-12-30",
+      "last_verified_at": "2026-12-25T08:53:39+00:00",
+      "standard_rating": {
+        "grade": "C",
+        "score": 53.2,
+        "label_cz": "Často se opakující letáková cena",
+        "is_yearly_low": true,
+        "history_mode": "combined",
+        "components": {
+          "median_score": 19.1,
+          "rarity_score": 100.0,
+          "percentile_score": 98.1,
+          "market_score": 0.0,
+          "median_180d_unit_price_czk": 14.95,
+          "regular_receipt_median_unit_price_czk": 21.95,
+          "promo_weeks_ratio_26w": 0.0385,
+          "min_365d_unit_price_czk": 13.95,
+          "other_chains_median_unit_price_czk": 11.57,
+          "sanity_cap_applied": false
+        },
+        "explanations": [
+          "Jednotková cena 13,95 Kč/l je o 6,7 % nižší než 180denní medián (14,95 Kč/l).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců.",
+          "Oproti evidované běžné regálové ceně z účtenek (21,95 Kč/l) je cena nižší o 36,4 %."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "C",
+        "score": 53.8,
+        "label_cz": "Často se opakující letáková cena",
+        "is_yearly_low": true,
+        "history_mode": "combined",
+        "components": {
+          "median_score": 20.5,
+          "rarity_score": 100.0,
+          "percentile_score": 98.1,
+          "market_score": 0.0,
+          "median_180d_unit_price_czk": 13.95,
+          "regular_receipt_median_unit_price_czk": 21.95,
+          "promo_weeks_ratio_26w": 0.0385,
+          "min_365d_unit_price_czk": 12.95,
+          "other_chains_median_unit_price_czk": 10.57,
+          "sanity_cap_applied": false
+        },
+        "explanations": [
+          "Jednotková cena 12,95 Kč/l je o 7,2 % nižší než 180denní medián (13,95 Kč/l).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců.",
+          "Oproti evidované běžné regálové ceně z účtenek (21,95 Kč/l) je cena nižší o 41,0 %."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
+      "offer_id": "billa_express_city:ean_8594001750412:698",
+      "product_id": "ean_8594001750412",
+      "canonical_name": "Penam Chléb Šumava krájený",
+      "brand": "Penam",
+      "category_slug": "bakery",
+      "ean_primary": "8594001750412",
+      "chain_id": "billa",
+      "price_zone_id": "billa_express_city",
+      "price_czk": 26.9,
+      "loyalty_price_czk": 23.9,
+      "loyalty_only": false,
+      "unit_price_czk": 53.8,
+      "loyalty_unit_price_czk": 47.8,
+      "package_size": 500.0,
+      "package_unit": "g",
+      "base_unit": "kg",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-23",
+      "valid_to": "2026-12-30",
+      "last_verified_at": "2026-12-25T08:53:39+00:00",
+      "standard_rating": {
+        "grade": "D",
+        "score": 32.5,
+        "label_cz": "Běžná nebo vyšší cena oproti 6měsíčnímu mediánu",
+        "is_yearly_low": true,
+        "history_mode": "combined",
+        "components": {
+          "median_score": 10.2,
+          "rarity_score": 50.6,
+          "percentile_score": 69.2,
+          "market_score": 13.9,
+          "median_180d_unit_price_czk": 55.8,
+          "regular_receipt_median_unit_price_czk": 73.8,
+          "promo_weeks_ratio_26w": 0.3077,
+          "min_365d_unit_price_czk": 53.8,
+          "other_chains_median_unit_price_czk": 47.3,
+          "sanity_cap_applied": false
+        },
+        "explanations": [
+          "Jednotková cena 53,80 Kč/kg je o 3,6 % nižší než 180denní medián (55,80 Kč/kg).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 8 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců.",
+          "Oproti evidované běžné regálové ceně z účtenek (73,80 Kč/kg) je cena nižší o 27,1 %."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "C",
+        "score": 55.3,
+        "label_cz": "Často se opakující letáková cena",
+        "is_yearly_low": true,
+        "history_mode": "combined",
+        "components": {
+          "median_score": 22.1,
+          "rarity_score": 100.0,
+          "percentile_score": 97.2,
+          "market_score": 9.5,
+          "median_180d_unit_price_czk": 51.8,
+          "regular_receipt_median_unit_price_czk": 73.8,
+          "promo_weeks_ratio_26w": 0.0385,
+          "min_365d_unit_price_czk": 47.8,
+          "other_chains_median_unit_price_czk": 41.3,
+          "sanity_cap_applied": false
+        },
+        "explanations": [
+          "Jednotková cena 47,80 Kč/kg je o 7,7 % nižší než 180denní medián (51,80 Kč/kg).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců.",
+          "Oproti evidované běžné regálové ceně z účtenek (73,80 Kč/kg) je cena nižší o 35,2 %."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
+      "offer_id": "billa_express_city:ean_8594004480019:817",
+      "product_id": "ean_8594004480019",
+      "canonical_name": "Bohemia Chips Solené",
+      "brand": "Bohemia",
+      "category_slug": "pantry",
+      "ean_primary": "8594004480019",
+      "chain_id": "billa",
+      "price_zone_id": "billa_express_city",
+      "price_czk": 38.9,
+      "loyalty_price_czk": 35.9,
+      "loyalty_only": false,
+      "unit_price_czk": 277.86,
+      "loyalty_unit_price_czk": 256.43,
+      "package_size": 140.0,
+      "package_unit": "g",
+      "base_unit": "kg",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-23",
+      "valid_to": "2026-12-30",
+      "last_verified_at": "2026-12-25T08:53:39+00:00",
+      "standard_rating": {
+        "grade": "D",
+        "score": 3.8,
+        "label_cz": "Běžná nebo vyšší cena oproti 6měsíčnímu mediánu",
+        "is_yearly_low": false,
+        "history_mode": "combined",
+        "components": {
+          "median_score": 0.0,
+          "rarity_score": 0.0,
+          "percentile_score": 2.8,
+          "market_score": 32.4,
+          "median_180d_unit_price_czk": 256.43,
+          "regular_receipt_median_unit_price_czk": 363.57,
+          "promo_weeks_ratio_26w": 0.5769,
+          "min_365d_unit_price_czk": 227.86,
+          "other_chains_median_unit_price_czk": 263.57,
+          "sanity_cap_applied": false
+        },
+        "explanations": [
+          "Jednotková cena 277,86 Kč/kg je o 8,4 % vyšší než 180denní medián (256,43 Kč/kg).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 15 z 26 týdnů.",
+          "Oproti evidované běžné regálové ceně z účtenek (363,57 Kč/kg) je cena nižší o 23,6 %."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "D",
+        "score": 3.7,
+        "label_cz": "Běžná nebo vyšší cena oproti 6měsíčnímu mediánu",
+        "is_yearly_low": false,
+        "history_mode": "combined",
+        "components": {
+          "median_score": 0.0,
+          "rarity_score": 0.0,
+          "percentile_score": 2.8,
+          "market_score": 31.3,
+          "median_180d_unit_price_czk": 242.14,
+          "regular_receipt_median_unit_price_czk": 363.57,
+          "promo_weeks_ratio_26w": 0.5769,
+          "min_365d_unit_price_czk": 213.57,
+          "other_chains_median_unit_price_czk": 242.14,
+          "sanity_cap_applied": false
+        },
+        "explanations": [
+          "Jednotková cena 256,43 Kč/kg je o 5,9 % vyšší než 180denní medián (242,14 Kč/kg).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 15 z 26 týdnů.",
+          "Oproti evidované běžné regálové ceně z účtenek (363,57 Kč/kg) je cena nižší o 29,5 %."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
+      "offer_id": "billa_express_city:ean_8006540893111:1238",
+      "product_id": "ean_8006540893111",
+      "canonical_name": "Ariel Prací gel Mountain Spring",
+      "brand": "Ariel",
+      "category_slug": "drugstore",
+      "ean_primary": "8006540893111",
+      "chain_id": "billa",
+      "price_zone_id": "billa_express_city",
+      "price_czk": 303.0,
+      "loyalty_price_czk": 301.0,
+      "loyalty_only": false,
+      "unit_price_czk": 5.05,
+      "loyalty_unit_price_czk": 5.02,
+      "package_size": 60.0,
+      "package_unit": "ks",
+      "base_unit": "ks",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-23",
+      "valid_to": "2026-12-30",
+      "last_verified_at": "2026-12-25T08:37:47+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
+      "offer_id": "billa_express_city:ean_8594006841023:1237",
+      "product_id": "ean_8594006841023",
+      "canonical_name": "Tatra Trvanlivé mléko polotučné 1,5 %",
+      "brand": "Tatra",
+      "category_slug": "dairy",
+      "ean_primary": "8594006841023",
+      "chain_id": "billa",
+      "price_zone_id": "billa_express_city",
+      "price_czk": 18.9,
+      "loyalty_price_czk": 16.9,
+      "loyalty_only": false,
+      "unit_price_czk": 18.9,
+      "loyalty_unit_price_czk": 16.9,
+      "package_size": 1000.0,
+      "package_unit": "ml",
+      "base_unit": "l",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-23",
+      "valid_to": "2026-12-30",
+      "last_verified_at": "2026-12-25T08:37:47+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
+      "offer_id": "billa_express_city:ean_8594404000015:1235",
+      "product_id": "ean_8594404000015",
+      "canonical_name": "Pilsner Urquell světlý ležák",
+      "brand": "Pilsner Urquell",
+      "category_slug": "beverages",
+      "ean_primary": "8594404000015",
+      "chain_id": "billa",
+      "price_zone_id": "billa_express_city",
+      "price_czk": 26.9,
+      "loyalty_price_czk": 24.9,
+      "loyalty_only": false,
+      "unit_price_czk": 53.8,
+      "loyalty_unit_price_czk": 49.8,
+      "package_size": 500.0,
+      "package_unit": "ml",
+      "base_unit": "l",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-23",
+      "valid_to": "2026-12-30",
+      "last_verified_at": "2026-12-25T08:37:47+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
+      "offer_id": "billa_express_city:ean_8594017420118:1236",
+      "product_id": "ean_8594017420118",
+      "canonical_name": "Vodňanské kuře prsní řízky chlazené",
+      "brand": "Vodňanské kuře",
+      "category_slug": "meat",
+      "ean_primary": "8594017420118",
+      "chain_id": "billa",
+      "price_zone_id": "billa_express_city",
+      "price_czk": 133.9,
+      "loyalty_price_czk": 131.9,
+      "loyalty_only": false,
+      "unit_price_czk": 133.9,
+      "loyalty_unit_price_czk": 131.9,
+      "package_size": 1000.0,
+      "package_unit": "g",
+      "base_unit": "kg",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-23",
+      "valid_to": "2026-12-30",
+      "last_verified_at": "2026-12-25T08:37:47+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
+      "offer_id": "billa_express_city:ean_8593807234501:1233",
+      "product_id": "ean_8593807234501",
+      "canonical_name": "Madeta Jihočeské máslo",
+      "brand": "Madeta",
+      "category_slug": "dairy",
+      "ean_primary": "8593807234501",
+      "chain_id": "billa",
+      "price_zone_id": "billa_express_city",
+      "price_czk": 46.9,
+      "loyalty_price_czk": 44.9,
+      "loyalty_only": false,
+      "unit_price_czk": 187.6,
+      "loyalty_unit_price_czk": 179.6,
+      "package_size": 250.0,
+      "package_unit": "g",
+      "base_unit": "kg",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-23",
+      "valid_to": "2026-12-30",
+      "last_verified_at": "2026-12-25T08:37:47+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
+      "offer_id": "billa_express_city:ean_8594002690144:1239",
+      "product_id": "ean_8594002690144",
+      "canonical_name": "Nowaco Filety z aljašské tresky mražené",
+      "brand": "Nowaco",
+      "category_slug": "frozen",
+      "ean_primary": "8594002690144",
+      "chain_id": "billa",
+      "price_zone_id": "billa_express_city",
+      "price_czk": 93.9,
+      "loyalty_price_czk": 91.9,
+      "loyalty_only": false,
+      "unit_price_czk": 234.75,
+      "loyalty_unit_price_czk": 229.75,
+      "package_size": 400.0,
+      "package_unit": "g",
+      "base_unit": "kg",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-23",
+      "valid_to": "2026-12-30",
+      "last_verified_at": "2026-12-25T08:37:47+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
+      "offer_id": "billa_express_city:ean_8000070012660:1234",
+      "product_id": "ean_8000070012660",
+      "canonical_name": "Lavazza Qualità Oro zrnková káva",
+      "brand": "Lavazza",
+      "category_slug": "pantry",
+      "ean_primary": "8000070012660",
+      "chain_id": "billa",
+      "price_zone_id": "billa_express_city",
+      "price_czk": 323.0,
+      "loyalty_price_czk": 321.0,
+      "loyalty_only": false,
+      "unit_price_czk": 323.0,
+      "loyalty_unit_price_czk": 321.0,
+      "package_size": 1000.0,
+      "package_unit": "g",
+      "base_unit": "kg",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-23",
+      "valid_to": "2026-12-30",
+      "last_verified_at": "2026-12-25T08:37:47+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    }
+  ]
+}

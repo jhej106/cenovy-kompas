@@ -1,0 +1,71 @@
+name: Nasazení PWA na GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "frontend/**"
+      - ".github/workflows/deploy-pages.yml"
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "github-pages-deploy"
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    name: Sestavení a publikace PWA na GitHub Pages
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Stažení nejnovější verze repozitáře
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+
+      - name: Nastavení Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+          cache-dependency-path: "frontend/package-lock.json"
+
+      - name: Určení správné základní cesty (VITE_BASE_PATH) pro GitHub Pages
+        id: base_path
+        run: |
+          REPO_NAME="${GITHUB_REPOSITORY#*/}"
+          OWNER_LOWER="$(echo "${GITHUB_REPOSITORY_OWNER}" | tr '[:upper:]' '[:lower:]')"
+          REPO_LOWER="$(echo "${REPO_NAME}" | tr '[:upper:]' '[:lower:]')"
+          if [[ "${REPO_LOWER}" == "${OWNER_LOWER}.github.io" ]]; then
+            echo "vite_base=/" >> "$GITHUB_OUTPUT"
+          else
+            echo "vite_base=/${REPO_NAME}/" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Instalace a sestavení Vite PWA
+        working-directory: frontend
+        env:
+          VITE_BASE_PATH: ${{ steps.base_path.outputs.vite_base }}
+        run: |
+          npm ci
+          npm run build
+
+      - name: Konfigurace GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Nahrání sestavené složky frontend/dist
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: frontend/dist
+
+      - name: Publikace na GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

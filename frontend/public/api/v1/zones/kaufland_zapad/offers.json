@@ -1,0 +1,528 @@
+{
+  "price_zone_id": "kaufland_zapad",
+  "chain_id": "kaufland",
+  "zone_name": "Kaufland – Západní a Jižní Čechy",
+  "format_type": "hypermarket",
+  "as_of_date": "2026-12-25",
+  "offers_count": 9,
+  "offers": [
+    {
+      "offer_id": "kaufland_zapad:ean_8000070012660:1227",
+      "product_id": "ean_8000070012660",
+      "canonical_name": "Lavazza Qualità Oro zrnková káva",
+      "brand": "Lavazza",
+      "category_slug": "pantry",
+      "ean_primary": "8000070012660",
+      "chain_id": "kaufland",
+      "price_zone_id": "kaufland_zapad",
+      "price_czk": 319.0,
+      "loyalty_price_czk": 317.0,
+      "loyalty_only": false,
+      "unit_price_czk": 319.0,
+      "loyalty_unit_price_czk": 317.0,
+      "package_size": 1000.0,
+      "package_unit": "g",
+      "base_unit": "kg",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-23",
+      "valid_to": "2026-12-30",
+      "last_verified_at": "2026-12-25T08:37:47+00:00",
+      "standard_rating": {
+        "grade": "A",
+        "score": 82.5,
+        "label_cz": "Historicky mimořádně výhodná cena",
+        "is_yearly_low": true,
+        "history_mode": "combined",
+        "components": {
+          "median_score": 78.1,
+          "rarity_score": 100.0,
+          "percentile_score": 89.3,
+          "market_score": 44.8,
+          "median_180d_unit_price_czk": 439.0,
+          "regular_receipt_median_unit_price_czk": 549.0,
+          "promo_weeks_ratio_26w": 0.0385,
+          "min_365d_unit_price_czk": 319.0,
+          "other_chains_median_unit_price_czk": 319.5,
+          "sanity_cap_applied": false
+        },
+        "explanations": [
+          "Jednotková cena 319,00 Kč/kg je o 27,3 % nižší než 180denní medián (439,00 Kč/kg).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců.",
+          "Oproti evidované běžné regálové ceně z účtenek (549,00 Kč/kg) je cena nižší o 41,9 %."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "A",
+        "score": 81.3,
+        "label_cz": "Historicky mimořádně výhodná cena",
+        "is_yearly_low": false,
+        "history_mode": "combined",
+        "components": {
+          "median_score": 78.5,
+          "rarity_score": 100.0,
+          "percentile_score": 89.3,
+          "market_score": 31.5,
+          "median_180d_unit_price_czk": 437.0,
+          "regular_receipt_median_unit_price_czk": 549.0,
+          "promo_weeks_ratio_26w": 0.0385,
+          "min_365d_unit_price_czk": 299.0,
+          "other_chains_median_unit_price_czk": 299.5,
+          "sanity_cap_applied": false
+        },
+        "explanations": [
+          "Jednotková cena 317,00 Kč/kg je o 27,5 % nižší než 180denní medián (437,00 Kč/kg).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů.",
+          "Oproti evidované běžné regálové ceně z účtenek (549,00 Kč/kg) je cena nižší o 42,3 %."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
+      "offer_id": "kaufland_zapad:prod_ba62d540c759:1103",
+      "product_id": "prod_ba62d540c759",
+      "canonical_name": "Madeta Jihočeský Eidam 30 % pultový",
+      "brand": "Madeta",
+      "category_slug": "dairy",
+      "ean_primary": null,
+      "chain_id": "kaufland",
+      "price_zone_id": "kaufland_zapad",
+      "price_czk": 14.9,
+      "loyalty_price_czk": 13.9,
+      "loyalty_only": false,
+      "unit_price_czk": 149.0,
+      "loyalty_unit_price_czk": 139.0,
+      "package_size": 100.0,
+      "package_unit": "g",
+      "base_unit": "kg",
+      "is_per_100g": true,
+      "min_quantity": 1,
+      "valid_from": "2026-12-23",
+      "valid_to": "2026-12-30",
+      "last_verified_at": "2026-12-25T08:53:39+00:00",
+      "standard_rating": {
+        "grade": "B",
+        "score": 76.7,
+        "label_cz": "Nadprůměrně výhodná cena oproti historii",
+        "is_yearly_low": true,
+        "history_mode": "combined",
+        "components": {
+          "median_score": 60.5,
+          "rarity_score": 100.0,
+          "percentile_score": 96.8,
+          "market_score": 51.7,
+          "median_180d_unit_price_czk": 189.0,
+          "regular_receipt_median_unit_price_czk": 259.0,
+          "promo_weeks_ratio_26w": 0.0385,
+          "min_365d_unit_price_czk": 149.0,
+          "other_chains_median_unit_price_czk": 154.0,
+          "sanity_cap_applied": false
+        },
+        "explanations": [
+          "Jednotková cena 149,00 Kč/kg je o 21,2 % nižší než 180denní medián (189,00 Kč/kg).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců.",
+          "Oproti evidované běžné regálové ceně z účtenek (259,00 Kč/kg) je cena nižší o 42,5 %."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "B",
+        "score": 72.4,
+        "label_cz": "Nadprůměrně výhodná cena oproti historii",
+        "is_yearly_low": true,
+        "history_mode": "combined",
+        "components": {
+          "median_score": 50.7,
+          "rarity_score": 100.0,
+          "percentile_score": 96.8,
+          "market_score": 52.2,
+          "median_180d_unit_price_czk": 169.0,
+          "regular_receipt_median_unit_price_czk": 259.0,
+          "promo_weeks_ratio_26w": 0.0385,
+          "min_365d_unit_price_czk": 139.0,
+          "other_chains_median_unit_price_czk": 144.0,
+          "sanity_cap_applied": false
+        },
+        "explanations": [
+          "Jednotková cena 139,00 Kč/kg je o 17,8 % nižší než 180denní medián (169,00 Kč/kg).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců.",
+          "Oproti evidované běžné regálové ceně z účtenek (259,00 Kč/kg) je cena nižší o 46,3 %."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
+      "offer_id": "kaufland_zapad:ean_8594404000015:1228",
+      "product_id": "ean_8594404000015",
+      "canonical_name": "Pilsner Urquell světlý ležák",
+      "brand": "Pilsner Urquell",
+      "category_slug": "beverages",
+      "ean_primary": "8594404000015",
+      "chain_id": "kaufland",
+      "price_zone_id": "kaufland_zapad",
+      "price_czk": 22.9,
+      "loyalty_price_czk": 20.9,
+      "loyalty_only": false,
+      "unit_price_czk": 45.8,
+      "loyalty_unit_price_czk": 41.8,
+      "package_size": 500.0,
+      "package_unit": "ml",
+      "base_unit": "l",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-23",
+      "valid_to": "2026-12-30",
+      "last_verified_at": "2026-12-25T08:37:47+00:00",
+      "standard_rating": {
+        "grade": "B",
+        "score": 74.1,
+        "label_cz": "Nadprůměrně výhodná cena oproti historii",
+        "is_yearly_low": true,
+        "history_mode": "combined",
+        "components": {
+          "median_score": 59.3,
+          "rarity_score": 100.0,
+          "percentile_score": 91.2,
+          "market_score": 42.0,
+          "median_180d_unit_price_czk": 57.8,
+          "regular_receipt_median_unit_price_czk": 67.8,
+          "promo_weeks_ratio_26w": 0.0385,
+          "min_365d_unit_price_czk": 45.8,
+          "other_chains_median_unit_price_czk": 45.3,
+          "sanity_cap_applied": false
+        },
+        "explanations": [
+          "Jednotková cena 45,80 Kč/l je o 20,8 % nižší než 180denní medián (57,80 Kč/l).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců.",
+          "Oproti evidované běžné regálové ceně z účtenek (67,80 Kč/l) je cena nižší o 32,4 %."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "B",
+        "score": 78.0,
+        "label_cz": "Nadprůměrně výhodná cena oproti historii",
+        "is_yearly_low": true,
+        "history_mode": "combined",
+        "components": {
+          "median_score": 63.7,
+          "rarity_score": 100.0,
+          "percentile_score": 95.6,
+          "market_score": 52.1,
+          "median_180d_unit_price_czk": 53.8,
+          "regular_receipt_median_unit_price_czk": 67.8,
+          "promo_weeks_ratio_26w": 0.0385,
+          "min_365d_unit_price_czk": 41.8,
+          "other_chains_median_unit_price_czk": 43.3,
+          "sanity_cap_applied": false
+        },
+        "explanations": [
+          "Jednotková cena 41,80 Kč/l je o 22,3 % nižší než 180denní medián (53,80 Kč/l).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců.",
+          "Oproti evidované běžné regálové ceně z účtenek (67,80 Kč/l) je cena nižší o 38,3 %."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
+      "offer_id": "kaufland_zapad:ean_8001090784551:894",
+      "product_id": "ean_8001090784551",
+      "canonical_name": "Jar Platinum kapsle do myčky Lemon",
+      "brand": "Jar",
+      "category_slug": "drugstore",
+      "ean_primary": "8001090784551",
+      "chain_id": "kaufland",
+      "price_zone_id": "kaufland_zapad",
+      "price_czk": 289.0,
+      "loyalty_price_czk": 259.0,
+      "loyalty_only": false,
+      "unit_price_czk": 6.57,
+      "loyalty_unit_price_czk": 5.89,
+      "package_size": 44.0,
+      "package_unit": "ks",
+      "base_unit": "ks",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-23",
+      "valid_to": "2026-12-30",
+      "last_verified_at": "2026-12-25T08:53:39+00:00",
+      "standard_rating": {
+        "grade": "D",
+        "score": 4.8,
+        "label_cz": "Běžná nebo vyšší cena oproti 6měsíčnímu mediánu",
+        "is_yearly_low": false,
+        "history_mode": "combined",
+        "components": {
+          "median_score": 0.0,
+          "rarity_score": 0.0,
+          "percentile_score": 1.9,
+          "market_score": 44.4,
+          "median_180d_unit_price_czk": 5.89,
+          "regular_receipt_median_unit_price_czk": 9.75,
+          "promo_weeks_ratio_26w": 0.8462,
+          "min_365d_unit_price_czk": 5.66,
+          "other_chains_median_unit_price_czk": 6.57,
+          "sanity_cap_applied": false
+        },
+        "explanations": [
+          "Jednotková cena 6,57 Kč/ks je o 11,5 % vyšší než 180denní medián (5,89 Kč/ks).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 22 z 26 týdnů.",
+          "Oproti evidované běžné regálové ceně z účtenek (9,75 Kč/ks) je cena nižší o 32,6 %."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "D",
+        "score": 9.3,
+        "label_cz": "Běžná nebo vyšší cena oproti 6měsíčnímu mediánu",
+        "is_yearly_low": false,
+        "history_mode": "combined",
+        "components": {
+          "median_score": 0.0,
+          "rarity_score": 0.0,
+          "percentile_score": 24.3,
+          "market_score": 44.4,
+          "median_180d_unit_price_czk": 5.84,
+          "regular_receipt_median_unit_price_czk": 9.75,
+          "promo_weeks_ratio_26w": 0.7692,
+          "min_365d_unit_price_czk": 5.61,
+          "other_chains_median_unit_price_czk": 5.89,
+          "sanity_cap_applied": false
+        },
+        "explanations": [
+          "Jednotková cena 5,89 Kč/ks je o 0,9 % vyšší než 180denní medián (5,84 Kč/ks).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 20 z 26 týdnů.",
+          "Oproti evidované běžné regálové ceně z účtenek (9,75 Kč/ks) je cena nižší o 39,6 %."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
+      "offer_id": "kaufland_zapad:ean_8006540893111:1231",
+      "product_id": "ean_8006540893111",
+      "canonical_name": "Ariel Prací gel Mountain Spring",
+      "brand": "Ariel",
+      "category_slug": "drugstore",
+      "ean_primary": "8006540893111",
+      "chain_id": "kaufland",
+      "price_zone_id": "kaufland_zapad",
+      "price_czk": 299.0,
+      "loyalty_price_czk": 297.0,
+      "loyalty_only": false,
+      "unit_price_czk": 4.98,
+      "loyalty_unit_price_czk": 4.95,
+      "package_size": 60.0,
+      "package_unit": "ks",
+      "base_unit": "ks",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-23",
+      "valid_to": "2026-12-30",
+      "last_verified_at": "2026-12-25T08:37:47+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
+      "offer_id": "kaufland_zapad:ean_8594006841023:1230",
+      "product_id": "ean_8594006841023",
+      "canonical_name": "Tatra Trvanlivé mléko polotučné 1,5 %",
+      "brand": "Tatra",
+      "category_slug": "dairy",
+      "ean_primary": "8594006841023",
+      "chain_id": "kaufland",
+      "price_zone_id": "kaufland_zapad",
+      "price_czk": 14.9,
+      "loyalty_price_czk": 12.9,
+      "loyalty_only": false,
+      "unit_price_czk": 14.9,
+      "loyalty_unit_price_czk": 12.9,
+      "package_size": 1000.0,
+      "package_unit": "ml",
+      "base_unit": "l",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-23",
+      "valid_to": "2026-12-30",
+      "last_verified_at": "2026-12-25T08:37:47+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
+      "offer_id": "kaufland_zapad:ean_8594017420118:1229",
+      "product_id": "ean_8594017420118",
+      "canonical_name": "Vodňanské kuře prsní řízky chlazené",
+      "brand": "Vodňanské kuře",
+      "category_slug": "meat",
+      "ean_primary": "8594017420118",
+      "chain_id": "kaufland",
+      "price_zone_id": "kaufland_zapad",
+      "price_czk": 129.9,
+      "loyalty_price_czk": 127.9,
+      "loyalty_only": false,
+      "unit_price_czk": 129.9,
+      "loyalty_unit_price_czk": 127.9,
+      "package_size": 1000.0,
+      "package_unit": "g",
+      "base_unit": "kg",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-23",
+      "valid_to": "2026-12-30",
+      "last_verified_at": "2026-12-25T08:37:47+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
+      "offer_id": "kaufland_zapad:ean_8593807234501:1226",
+      "product_id": "ean_8593807234501",
+      "canonical_name": "Madeta Jihočeské máslo",
+      "brand": "Madeta",
+      "category_slug": "dairy",
+      "ean_primary": "8593807234501",
+      "chain_id": "kaufland",
+      "price_zone_id": "kaufland_zapad",
+      "price_czk": 42.9,
+      "loyalty_price_czk": 40.9,
+      "loyalty_only": false,
+      "unit_price_czk": 171.6,
+      "loyalty_unit_price_czk": 163.6,
+      "package_size": 250.0,
+      "package_unit": "g",
+      "base_unit": "kg",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-23",
+      "valid_to": "2026-12-30",
+      "last_verified_at": "2026-12-25T08:37:47+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
+      "offer_id": "kaufland_zapad:ean_8594002690144:1232",
+      "product_id": "ean_8594002690144",
+      "canonical_name": "Nowaco Filety z aljašské tresky mražené",
+      "brand": "Nowaco",
+      "category_slug": "frozen",
+      "ean_primary": "8594002690144",
+      "chain_id": "kaufland",
+      "price_zone_id": "kaufland_zapad",
+      "price_czk": 89.9,
+      "loyalty_price_czk": 87.9,
+      "loyalty_only": false,
+      "unit_price_czk": 224.75,
+      "loyalty_unit_price_czk": 219.75,
+      "package_size": 400.0,
+      "package_unit": "g",
+      "base_unit": "kg",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-23",
+      "valid_to": "2026-12-30",
+      "last_verified_at": "2026-12-25T08:37:47+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    }
+  ]
+}

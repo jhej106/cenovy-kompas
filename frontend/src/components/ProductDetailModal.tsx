@@ -1,0 +1,406 @@
+import {
+  BarChart3,
+  Bookmark,
+  ChevronDown,
+  Loader2,
+  Store,
+  X,
+} from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
+import { CATEGORY_LABELS_CZ } from '../constants/categories';
+import type {
+  ChainId,
+  ChainInfo,
+  PriceZoneInfo,
+  ProductDetailPayload,
+  WatchlistEntry,
+} from '../types';
+import {
+  fetchApiJson,
+  formatCzk,
+  formatUnitCzk,
+  getEffectivePrice,
+  getEffectiveRating,
+  getEffectiveUnitPrice,
+} from '../utils/formatters';
+import { CrossStoreCompare } from './CrossStoreCompare';
+import { PriceStepChart } from './PriceStepChart';
+import { RatingBadge } from './RatingBadge';
+import { RatingBreakdownPanel } from './RatingBreakdownPanel';
+import { ShrinkflationNotice } from './ShrinkflationNotice';
+
+interface ProductDetailModalProps {
+  productId: string | null;
+  preferredZoneId: string | null;
+  onClose: () => void;
+  chainsMap: Map<ChainId, ChainInfo>;
+  zonesMap: Map<string, PriceZoneInfo>;
+  activeZoneIds: string[];
+  loyaltyMode: boolean;
+  darkMode: boolean;
+  asOfDate: string;
+  watchEntry: WatchlistEntry | undefined;
+  onToggleWatch: (productId: string, suggestedTarget: number | null) => void;
+  onUpdateTargetPrice: (productId: string, targetPriceCzk: number | null) => void;
+  onOpenMethodology: () => void;
+}
+
+export function ProductDetailModal({
+  productId,
+  preferredZoneId,
+  onClose,
+  chainsMap,
+  zonesMap,
+  activeZoneIds,
+  loyaltyMode,
+  darkMode,
+  asOfDate,
+  watchEntry,
+  onToggleWatch,
+  onUpdateTargetPrice,
+  onOpenMethodology,
+}: ProductDetailModalProps) {
+  const [detail, setDetail] = useState<ProductDetailPayload | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [chartZoneId, setChartZoneId] = useState<string>('');
+  const [targetInput, setTargetInput] = useState<string>('');
+
+  // Výbalné sekce jsou ve výchozím stavu sbalené, aby uživatel nebyl zahlcen čísly
+  const [isBreakdownOpen, setIsBreakdownOpen] = useState(false);
+  const [isStoresOpen, setIsStoresOpen] = useState(false);
+
+  useEffect(() => {
+    if (!productId) {
+      setDetail(null);
+      return;
+    }
+    let cancelled = false;
+    setLoading(true);
+    setError(null);
+    setIsBreakdownOpen(false);
+    setIsStoresOpen(false);
+
+    fetchApiJson<ProductDetailPayload>(`products/${productId}.json`)
+      .then((payload) => {
+        if (cancelled) return;
+        setDetail(payload);
+        const zonesWithHist = Object.keys(payload.history_by_zone);
+        const chosenZone =
+          preferredZoneId && zonesWithHist.includes(preferredZoneId)
+            ? preferredZoneId
+            : (zonesWithHist[0] ?? '');
+        setChartZoneId(chosenZone);
+      })
+      .catch((err: unknown) => {
+        if (!cancelled) {
+          setError(err instanceof Error ? err.message : 'Nelze načíst detail produktu.');
+        }
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [preferredZoneId, productId]);
+
+  useEffect(() => {
+    setTargetInput(
+      watchEntry?.target_price_czk ? String(watchEntry.target_price_czk) : ''
+    );
+  }, [watchEntry]);
+
+  const cheapestOffer = useMemo(() => {
+    if (!detail || detail.active_offers.length === 0) return null;
+    const sorted = [...detail.active_offers].sort(
+      (a, b) => getEffectiveUnitPrice(a, loyaltyMode) - getEffectiveUnitPrice(b, loyaltyMode)
+    );
+    return sorted[0];
+  }, [detail, loyaltyMode]);
+
+  const highlightedOffer = useMemo(() => {
+    if (!detail || detail.active_offers.length === 0) return null;
+    const matchByZone = detail.active_offers.find(
+      (o) => o.price_zone_id === chartZoneId
+    );
+    return matchByZone ?? cheapestOffer;
+  }, [chartZoneId, cheapestOffer, detail]);
+
+  if (!productId) return null;
+
+  const activeRating = highlightedOffer
+    ? getEffectiveRating(highlightedOffer, loyaltyMode)
+    : null;
+
+  const uniqueChainsCount = detail
+    ? new Set(detail.active_offers.map((o) => o.chain_id)).size
+    : 0;
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/65 p-3 backdrop-blur-sm"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="product-detail-title"
+    >
+      <div className="flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl dark:border-slate-800 dark:bg-slate-900">
+        {/* Záhlaví detailu */}
+        <div className="flex items-start justify-between gap-4 border-b border-slate-200 px-5 py-4 dark:border-slate-800">
+          <div>
+            {detail && (
+              <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                {CATEGORY_LABELS_CZ[detail.product.category_slug]}
+                {detail.product.brand ? ` · ${detail.product.brand}` : ''}
+                {detail.product.ean_primary ? ` · EAN ${detail.product.ean_primary}` : ''}
+              </p>
+            )}
+            <h2
+              id="product-detail-title"
+              className="text-lg font-bold text-slate-900 dark:text-white"
+            >
+              {detail?.product.canonical_name ?? 'Načítám detail produktu…'}
+            </h2>
+          </div>
+
+          <button
+            id="btn-close-product-detail"
+            type="button"
+            onClick={onClose}
+            aria-label="Zavřít detail produktu"
+            className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800"
+          >
+            <X className="h-5 w-5" />
+          </button>
+        </div>
+
+        {/* Tělo modálu */}
+        <div className="flex-1 space-y-4 overflow-y-auto p-5">
+          {loading && (
+            <div className="flex items-center justify-center py-14 text-sm text-slate-500">
+              <Loader2 className="mr-2 h-5 w-5 animate-spin text-teal-700" />
+              <span>Načítám 210denní historii cen a graf…</span>
+            </div>
+          )}
+
+          {error && (
+            <div className="rounded-xl border border-rose-200 bg-rose-50 p-4 text-xs text-rose-900 dark:border-rose-900 dark:bg-rose-950/40 dark:text-rose-200">
+              {error}
+            </div>
+          )}
+
+          {detail && !loading && (
+            <>
+              {/* Stručný přehled nejlepší ceny + Hlídání cílové ceny (Watchlist) */}
+              <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3.5 dark:border-slate-800 dark:bg-slate-800/50">
+                <div className="flex flex-wrap items-center gap-3">
+                  {highlightedOffer && (
+                    <div className="flex items-baseline gap-2 pr-2">
+                      <span className="text-lg font-extrabold tabular-nums text-slate-900 dark:text-white">
+                        {formatCzk(getEffectivePrice(highlightedOffer, loyaltyMode))}
+                      </span>
+                      <span className="text-xs font-semibold tabular-nums text-slate-500 dark:text-slate-400">
+                        ({formatUnitCzk(
+                          getEffectiveUnitPrice(highlightedOffer, loyaltyMode),
+                          detail.product.base_unit
+                        )})
+                      </span>
+                    </div>
+                  )}
+
+                  <button
+                    type="button"
+                    onClick={() =>
+                      onToggleWatch(
+                        detail.product.id,
+                        highlightedOffer
+                          ? getEffectivePrice(highlightedOffer, loyaltyMode)
+                          : null
+                      )
+                    }
+                    className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition ${
+                      watchEntry
+                        ? 'bg-teal-700 text-white'
+                        : 'border border-slate-300 bg-white text-slate-700 hover:border-teal-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200'
+                    }`}
+                  >
+                    <Bookmark
+                      className={`h-3.5 w-3.5 ${watchEntry ? 'fill-current' : ''}`}
+                    />
+                    <span>
+                      {watchEntry ? 'Sledováno ve Watchlistu' : 'Hlídat tento produkt'}
+                    </span>
+                  </button>
+                </div>
+
+                <form
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    const parsed = parseFloat(targetInput.replace(',', '.'));
+                    onUpdateTargetPrice(
+                      detail.product.id,
+                      Number.isFinite(parsed) && parsed > 0 ? parsed : null
+                    );
+                  }}
+                  className="flex items-center gap-2 text-xs"
+                >
+                  <label
+                    htmlFor="input-target-price"
+                    className="font-medium text-slate-600 dark:text-slate-300"
+                  >
+                    Cílová cena (Kč):
+                  </label>
+                  <input
+                    id="input-target-price"
+                    type="text"
+                    inputMode="decimal"
+                    value={targetInput}
+                    onChange={(e) => setTargetInput(e.target.value)}
+                    placeholder={
+                      highlightedOffer
+                        ? formatCzk(getEffectivePrice(highlightedOffer, loyaltyMode))
+                        : 'např. 39,90'
+                    }
+                    className="w-24 rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs font-semibold tabular-nums text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+                  />
+                  <button
+                    type="submit"
+                    className="rounded-lg bg-slate-800 px-3 py-1 text-xs font-semibold text-white hover:bg-slate-900 dark:bg-slate-200 dark:text-slate-900"
+                  >
+                    Uložit limit
+                  </button>
+                </form>
+              </div>
+
+              {/* Případné upozornění na změnu velikosti balení */}
+              <ShrinkflationNotice events={detail.shrinkflation_events} />
+
+              {/* Schůdkový graf Apache ECharts */}
+              <div>
+                <h3 className="mb-2 text-sm font-bold text-slate-900 dark:text-white">
+                  Vývoj ceny v čase (schůdkový graf letáků a účtenek)
+                </h3>
+                <PriceStepChart
+                  historyByZone={detail.history_by_zone}
+                  selectedZoneId={chartZoneId}
+                  onSelectZoneId={setChartZoneId}
+                  zonesMap={zonesMap}
+                  baseUnit={detail.product.base_unit}
+                  loyaltyMode={loyaltyMode}
+                  median180dUnitPrice={
+                    activeRating?.components?.median_180d_unit_price_czk ?? null
+                  }
+                  shrinkflationEvents={detail.shrinkflation_events}
+                  darkMode={darkMode}
+                  asOfDate={asOfDate}
+                />
+              </div>
+
+              {/* 1. VÝBALNÝ ROZKLIK: Matematický rozbor 4 složek ratingu */}
+              {activeRating && (
+                <div className="overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900/70">
+                  <button
+                    id="btn-toggle-rating-breakdown"
+                    type="button"
+                    aria-expanded={isBreakdownOpen}
+                    onClick={() => setIsBreakdownOpen((prev) => !prev)}
+                    className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition hover:bg-slate-50 dark:hover:bg-slate-800/60"
+                  >
+                    <div className="flex min-w-0 items-center gap-2.5">
+                      <BarChart3 className="h-4 w-4 shrink-0 text-teal-700 dark:text-teal-400" />
+                      <div className="min-w-0">
+                        <span className="block text-sm font-bold text-slate-900 dark:text-white">
+                          Matematický rozbor hodnocení
+                        </span>
+                        <span className="block truncate text-xs text-slate-500 dark:text-slate-400">
+                          {zonesMap.get(highlightedOffer?.price_zone_id ?? '')
+                            ?.zone_name ?? chartZoneId}{' '}
+                          · {activeRating.label_cz}
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="flex shrink-0 items-center gap-2.5">
+                      <RatingBadge rating={activeRating} compact />
+                      <ChevronDown
+                        className={`h-4 w-4 text-slate-400 transition-transform duration-200 ${
+                          isBreakdownOpen ? 'rotate-180' : ''
+                        }`}
+                      />
+                    </div>
+                  </button>
+
+                  {isBreakdownOpen && (
+                    <div className="border-t border-slate-200 p-4 dark:border-slate-800">
+                      <RatingBreakdownPanel
+                        rating={activeRating}
+                        baseUnit={detail.product.base_unit}
+                        onOpenMethodology={onOpenMethodology}
+                      />
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {/* 2. VÝBALNÝ ROZKLIK: Srovnání cen ve všech obchodech a cenových zónách */}
+              <div className="overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900/70">
+                <button
+                  id="btn-toggle-all-stores"
+                  type="button"
+                  aria-expanded={isStoresOpen}
+                  onClick={() => setIsStoresOpen((prev) => !prev)}
+                  className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition hover:bg-slate-50 dark:hover:bg-slate-800/60"
+                >
+                  <div className="flex min-w-0 items-center gap-2.5">
+                    <Store className="h-4 w-4 shrink-0 text-teal-700 dark:text-teal-400" />
+                    <div className="min-w-0">
+                      <span className="block text-sm font-bold text-slate-900 dark:text-white">
+                        Porovnání cen ve všech obchodech
+                      </span>
+                      <span className="block truncate text-xs text-slate-500 dark:text-slate-400">
+                        {detail.active_offers.length > 0
+                          ? `Dostupné v ${uniqueChainsCount} řetězcích (${detail.active_offers.length} cenových zónách)`
+                          : 'Žádná aktivní letáková nabídka'}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="flex shrink-0 items-center gap-2.5">
+                    {cheapestOffer && (
+                      <span className="rounded-lg bg-emerald-50 px-2.5 py-1 text-xs font-bold tabular-nums text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">
+                        od {formatCzk(getEffectivePrice(cheapestOffer, loyaltyMode))}
+                      </span>
+                    )}
+                    <ChevronDown
+                      className={`h-4 w-4 text-slate-400 transition-transform duration-200 ${
+                        isStoresOpen ? 'rotate-180' : ''
+                      }`}
+                    />
+                  </div>
+                </button>
+
+                {isStoresOpen && (
+                  <div className="space-y-2 border-t border-slate-200 p-4 dark:border-slate-800">
+                    <p className="text-xs text-slate-500 dark:text-slate-400">
+                      Kliknutím na libovolný řádek přepnete zobrazenou cenovou zónu v
+                      grafu výše.
+                    </p>
+                    <CrossStoreCompare
+                      offers={detail.active_offers}
+                      chainsMap={chainsMap}
+                      zonesMap={zonesMap}
+                      activeZoneIds={activeZoneIds}
+                      loyaltyMode={loyaltyMode}
+                      onSelectZoneForChart={setChartZoneId}
+                    />
+                  </div>
+                )}
+              </div>
+            </>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}

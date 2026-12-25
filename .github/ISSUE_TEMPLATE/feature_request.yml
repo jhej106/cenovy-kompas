@@ -1,0 +1,32 @@
+name: "Návrh vylepšení nebo nové pobočky (Feature Request)"
+description: "Chybí vám v seznamu vaše pobočka nebo máte nápad na zpřehlednění aplikace?"
+title: "[FEATURE] "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: category
+    attributes:
+      label: "Typ návrhu"
+      options:
+        - "Doplnění nové pobočky (Albert / Lidl / Kaufland / Penny / Billa)"
+        - "Vylepšení grafů nebo uživatelského rozhraní"
+        - "Vylepšení parseru českých gramáží / sloučení produktů"
+        - "Rozšíření návodu pro začátečníky"
+        - "Jiné vylepšení"
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: "Popis návrhu"
+      description: "Pokud navrhujete novou pobočku, uveďte řetězec, město, ulici, PSČ a formát (např. Albert Supermarket)."
+      placeholder: "Např. Prosím o doplnění pobočky Billa v Hradci Králové, ulice Dukelská třída 1713/7, PSČ 500 02 (zóna billa_standard)."
+    validations:
+      required: true
+  - type: checkboxes
+    id: legal_ack
+    attributes:
+      label: "Soulad se zásadami projektu"
+      options:
+        - label: "Návrh zachovává nekomerční povahu projektu, nulový sběr osobních dat a pravidlo Zero-Retention."
+          required: true

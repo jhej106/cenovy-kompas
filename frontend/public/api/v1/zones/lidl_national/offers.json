@@ -1,0 +1,560 @@
+{
+  "price_zone_id": "lidl_national",
+  "chain_id": "lidl",
+  "zone_name": "Lidl ČR (celostátní zóna)",
+  "format_type": "discount",
+  "as_of_date": "2026-12-25",
+  "offers_count": 8,
+  "offers": [
+    {
+      "offer_id": "lidl_national:ean_8594006841023:318",
+      "product_id": "ean_8594006841023",
+      "canonical_name": "Tatra Trvanlivé mléko polotučné 1,5 %",
+      "brand": "Tatra",
+      "category_slug": "dairy",
+      "ean_primary": "8594006841023",
+      "chain_id": "lidl",
+      "price_zone_id": "lidl_national",
+      "price_czk": 13.9,
+      "loyalty_price_czk": 12.9,
+      "loyalty_only": false,
+      "unit_price_czk": 13.9,
+      "loyalty_unit_price_czk": 12.9,
+      "package_size": 1000.0,
+      "package_unit": "ml",
+      "base_unit": "l",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-23",
+      "valid_to": "2026-12-30",
+      "last_verified_at": "2026-12-25T08:53:39+00:00",
+      "standard_rating": {
+        "grade": "A",
+        "score": 84.6,
+        "label_cz": "Historicky mimořádně výhodná cena",
+        "is_yearly_low": true,
+        "history_mode": "combined",
+        "components": {
+          "median_score": 75.6,
+          "rarity_score": 100.0,
+          "percentile_score": 96.4,
+          "market_score": 62.8,
+          "median_180d_unit_price_czk": 18.9,
+          "regular_receipt_median_unit_price_czk": 25.9,
+          "promo_weeks_ratio_26w": 0.0385,
+          "min_365d_unit_price_czk": 13.9,
+          "other_chains_median_unit_price_czk": 15.15,
+          "sanity_cap_applied": false
+        },
+        "explanations": [
+          "Jednotková cena 13,90 Kč/l je o 26,5 % nižší než 180denní medián (18,90 Kč/l).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců.",
+          "Oproti evidované běžné regálové ceně z účtenek (25,90 Kč/l) je cena nižší o 46,3 %."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "A",
+        "score": 81.1,
+        "label_cz": "Historicky mimořádně výhodná cena",
+        "is_yearly_low": true,
+        "history_mode": "combined",
+        "components": {
+          "median_score": 67.6,
+          "rarity_score": 100.0,
+          "percentile_score": 96.4,
+          "market_score": 64.1,
+          "median_180d_unit_price_czk": 16.9,
+          "regular_receipt_median_unit_price_czk": 25.9,
+          "promo_weeks_ratio_26w": 0.0385,
+          "min_365d_unit_price_czk": 12.9,
+          "other_chains_median_unit_price_czk": 14.15,
+          "sanity_cap_applied": false
+        },
+        "explanations": [
+          "Jednotková cena 12,90 Kč/l je o 23,7 % nižší než 180denní medián (16,90 Kč/l).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců.",
+          "Oproti evidované běžné regálové ceně z účtenek (25,90 Kč/l) je cena nižší o 50,2 %."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
+      "offer_id": "lidl_national:ean_7622210100917:1182",
+      "product_id": "ean_7622210100917",
+      "canonical_name": "Milka Alpská mléčná čokoláda",
+      "brand": "Milka",
+      "category_slug": "pantry",
+      "ean_primary": "7622210100917",
+      "chain_id": "lidl",
+      "price_zone_id": "lidl_national",
+      "price_czk": 20.9,
+      "loyalty_price_czk": 20.9,
+      "loyalty_only": true,
+      "unit_price_czk": 209.0,
+      "loyalty_unit_price_czk": 209.0,
+      "package_size": 100.0,
+      "package_unit": "g",
+      "base_unit": "kg",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-23",
+      "valid_to": "2026-12-30",
+      "last_verified_at": "2026-12-25T08:53:39+00:00",
+      "standard_rating": {
+        "grade": "B",
+        "score": 78.6,
+        "label_cz": "Nadprůměrně výhodná cena oproti historii",
+        "is_yearly_low": true,
+        "history_mode": "combined",
+        "components": {
+          "median_score": 63.7,
+          "rarity_score": 100.0,
+          "percentile_score": 96.1,
+          "market_score": 57.0,
+          "median_180d_unit_price_czk": 269.0,
+          "regular_receipt_median_unit_price_czk": 439.0,
+          "promo_weeks_ratio_26w": 0.0385,
+          "min_365d_unit_price_czk": 209.0,
+          "other_chains_median_unit_price_czk": 221.5,
+          "sanity_cap_applied": false
+        },
+        "explanations": [
+          "Jednotková cena 209,00 Kč/kg je o 22,3 % nižší než 180denní medián (269,00 Kč/kg).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců.",
+          "Oproti evidované běžné regálové ceně z účtenek (439,00 Kč/kg) je cena nižší o 52,4 %."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "B",
+        "score": 78.6,
+        "label_cz": "Nadprůměrně výhodná cena oproti historii",
+        "is_yearly_low": true,
+        "history_mode": "combined",
+        "components": {
+          "median_score": 63.7,
+          "rarity_score": 100.0,
+          "percentile_score": 96.1,
+          "market_score": 57.0,
+          "median_180d_unit_price_czk": 269.0,
+          "regular_receipt_median_unit_price_czk": 439.0,
+          "promo_weeks_ratio_26w": 0.0385,
+          "min_365d_unit_price_czk": 209.0,
+          "other_chains_median_unit_price_czk": 221.5,
+          "sanity_cap_applied": false
+        },
+        "explanations": [
+          "Jednotková cena 209,00 Kč/kg je o 22,3 % nižší než 180denní medián (269,00 Kč/kg).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců.",
+          "Oproti evidované běžné regálové ceně z účtenek (439,00 Kč/kg) je cena nižší o 52,4 %."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
+      "offer_id": "lidl_national:ean_8593807234501:44",
+      "product_id": "ean_8593807234501",
+      "canonical_name": "Madeta Jihočeské máslo",
+      "brand": "Madeta",
+      "category_slug": "dairy",
+      "ean_primary": "8593807234501",
+      "chain_id": "lidl",
+      "price_zone_id": "lidl_national",
+      "price_czk": 41.9,
+      "loyalty_price_czk": 38.9,
+      "loyalty_only": false,
+      "unit_price_czk": 167.6,
+      "loyalty_unit_price_czk": 155.6,
+      "package_size": 250.0,
+      "package_unit": "g",
+      "base_unit": "kg",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-23",
+      "valid_to": "2026-12-30",
+      "last_verified_at": "2026-12-25T08:53:39+00:00",
+      "standard_rating": {
+        "grade": "B",
+        "score": 77.8,
+        "label_cz": "Nadprůměrně výhodná cena oproti historii",
+        "is_yearly_low": true,
+        "history_mode": "combined",
+        "components": {
+          "median_score": 63.6,
+          "rarity_score": 100.0,
+          "percentile_score": 96.1,
+          "market_score": 49.6,
+          "median_180d_unit_price_czk": 215.6,
+          "regular_receipt_median_unit_price_czk": 275.6,
+          "promo_weeks_ratio_26w": 0.0385,
+          "min_365d_unit_price_czk": 167.6,
+          "other_chains_median_unit_price_czk": 171.6,
+          "sanity_cap_applied": false
+        },
+        "explanations": [
+          "Jednotková cena 167,60 Kč/kg je o 22,3 % nižší než 180denní medián (215,60 Kč/kg).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců.",
+          "Oproti evidované běžné regálové ceně z účtenek (275,60 Kč/kg) je cena nižší o 39,2 %."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "A",
+        "score": 81.4,
+        "label_cz": "Historicky mimořádně výhodná cena",
+        "is_yearly_low": true,
+        "history_mode": "combined",
+        "components": {
+          "median_score": 71.6,
+          "rarity_score": 100.0,
+          "percentile_score": 96.1,
+          "market_score": 50.0,
+          "median_180d_unit_price_czk": 207.6,
+          "regular_receipt_median_unit_price_czk": 275.6,
+          "promo_weeks_ratio_26w": 0.0385,
+          "min_365d_unit_price_czk": 155.6,
+          "other_chains_median_unit_price_czk": 159.6,
+          "sanity_cap_applied": false
+        },
+        "explanations": [
+          "Jednotková cena 155,60 Kč/kg je o 25,0 % nižší než 180denní medián (207,60 Kč/kg).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců.",
+          "Oproti evidované běžné regálové ceně z účtenek (275,60 Kč/kg) je cena nižší o 43,5 %."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
+      "offer_id": "lidl_national:ean_8594000620112:1167",
+      "product_id": "ean_8594000620112",
+      "canonical_name": "Mattoni přírodní jemně perlivá",
+      "brand": "Mattoni",
+      "category_slug": "beverages",
+      "ean_primary": "8594000620112",
+      "chain_id": "lidl",
+      "price_zone_id": "lidl_national",
+      "price_czk": 70.4,
+      "loyalty_price_czk": 64.4,
+      "loyalty_only": false,
+      "unit_price_czk": 7.82,
+      "loyalty_unit_price_czk": 7.16,
+      "package_size": 9000.0,
+      "package_unit": "ml",
+      "base_unit": "l",
+      "is_per_100g": false,
+      "min_quantity": 6,
+      "valid_from": "2026-12-23",
+      "valid_to": "2026-12-30",
+      "last_verified_at": "2026-12-25T08:53:39+00:00",
+      "standard_rating": {
+        "grade": "B",
+        "score": 75.3,
+        "label_cz": "Nadprůměrně výhodná cena oproti historii",
+        "is_yearly_low": true,
+        "history_mode": "combined",
+        "components": {
+          "median_score": 58.2,
+          "rarity_score": 100.0,
+          "percentile_score": 97.2,
+          "market_score": 46.7,
+          "median_180d_unit_price_czk": 9.82,
+          "regular_receipt_median_unit_price_czk": 13.16,
+          "promo_weeks_ratio_26w": 0.0385,
+          "min_365d_unit_price_czk": 7.82,
+          "other_chains_median_unit_price_czk": 7.9,
+          "sanity_cap_applied": false
+        },
+        "explanations": [
+          "Jednotková cena 7,82 Kč/l je o 20,4 % nižší než 180denní medián (9,82 Kč/l).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců.",
+          "Oproti evidované běžné regálové ceně z účtenek (13,16 Kč/l) je cena nižší o 40,6 %."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "A",
+        "score": 81.8,
+        "label_cz": "Historicky mimořádně výhodná cena",
+        "is_yearly_low": true,
+        "history_mode": "combined",
+        "components": {
+          "median_score": 72.6,
+          "rarity_score": 100.0,
+          "percentile_score": 97.2,
+          "market_score": 46.9,
+          "median_180d_unit_price_czk": 9.6,
+          "regular_receipt_median_unit_price_czk": 13.16,
+          "promo_weeks_ratio_26w": 0.0385,
+          "min_365d_unit_price_czk": 7.16,
+          "other_chains_median_unit_price_czk": 7.24,
+          "sanity_cap_applied": false
+        },
+        "explanations": [
+          "Jednotková cena 7,16 Kč/l je o 25,4 % nižší než 180denní medián (9,60 Kč/l).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců.",
+          "Oproti evidované běžné regálové ceně z účtenek (13,16 Kč/l) je cena nižší o 45,6 %."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
+      "offer_id": "lidl_national:ean_8594404000015:173",
+      "product_id": "ean_8594404000015",
+      "canonical_name": "Pilsner Urquell světlý ležák",
+      "brand": "Pilsner Urquell",
+      "category_slug": "beverages",
+      "ean_primary": "8594404000015",
+      "chain_id": "lidl",
+      "price_zone_id": "lidl_national",
+      "price_czk": 21.9,
+      "loyalty_price_czk": 20.9,
+      "loyalty_only": false,
+      "unit_price_czk": 43.8,
+      "loyalty_unit_price_czk": 41.8,
+      "package_size": 500.0,
+      "package_unit": "ml",
+      "base_unit": "l",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-23",
+      "valid_to": "2026-12-30",
+      "last_verified_at": "2026-12-25T08:53:39+00:00",
+      "standard_rating": {
+        "grade": "B",
+        "score": 73.3,
+        "label_cz": "Nadprůměrně výhodná cena oproti historii",
+        "is_yearly_low": true,
+        "history_mode": "combined",
+        "components": {
+          "median_score": 53.1,
+          "rarity_score": 100.0,
+          "percentile_score": 96.2,
+          "market_score": 51.8,
+          "median_180d_unit_price_czk": 53.8,
+          "regular_receipt_median_unit_price_czk": 65.8,
+          "promo_weeks_ratio_26w": 0.0385,
+          "min_365d_unit_price_czk": 43.8,
+          "other_chains_median_unit_price_czk": 45.3,
+          "sanity_cap_applied": false
+        },
+        "explanations": [
+          "Jednotková cena 43,80 Kč/l je o 18,6 % nižší než 180denní medián (53,80 Kč/l).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců.",
+          "Oproti evidované běžné regálové ceně z účtenek (65,80 Kč/l) je cena nižší o 33,4 %."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "B",
+        "score": 70.1,
+        "label_cz": "Nadprůměrně výhodná cena oproti historii",
+        "is_yearly_low": true,
+        "history_mode": "combined",
+        "components": {
+          "median_score": 45.9,
+          "rarity_score": 100.0,
+          "percentile_score": 96.2,
+          "market_score": 52.1,
+          "median_180d_unit_price_czk": 49.8,
+          "regular_receipt_median_unit_price_czk": 65.8,
+          "promo_weeks_ratio_26w": 0.0385,
+          "min_365d_unit_price_czk": 41.8,
+          "other_chains_median_unit_price_czk": 43.3,
+          "sanity_cap_applied": false
+        },
+        "explanations": [
+          "Jednotková cena 41,80 Kč/l je o 16,1 % nižší než 180denní medián (49,80 Kč/l).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců.",
+          "Oproti evidované běžné regálové ceně z účtenek (65,80 Kč/l) je cena nižší o 36,5 %."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
+      "offer_id": "lidl_national:ean_8594003840012:463",
+      "product_id": "ean_8594003840012",
+      "canonical_name": "Kofola Originál",
+      "brand": "Kofola",
+      "category_slug": "beverages",
+      "ean_primary": "8594003840012",
+      "chain_id": "lidl",
+      "price_zone_id": "lidl_national",
+      "price_czk": 22.9,
+      "loyalty_price_czk": 20.9,
+      "loyalty_only": false,
+      "unit_price_czk": 11.45,
+      "loyalty_unit_price_czk": 10.45,
+      "package_size": 2000.0,
+      "package_unit": "ml",
+      "base_unit": "l",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-23",
+      "valid_to": "2026-12-30",
+      "last_verified_at": "2026-12-25T08:53:39+00:00",
+      "standard_rating": {
+        "grade": "B",
+        "score": 60.0,
+        "label_cz": "Nadprůměrně výhodná cena oproti historii",
+        "is_yearly_low": true,
+        "history_mode": "combined",
+        "components": {
+          "median_score": 22.9,
+          "rarity_score": 100.0,
+          "percentile_score": 97.5,
+          "market_score": 51.4,
+          "median_180d_unit_price_czk": 12.45,
+          "regular_receipt_median_unit_price_czk": 19.45,
+          "promo_weeks_ratio_26w": 0.0385,
+          "min_365d_unit_price_czk": 11.45,
+          "other_chains_median_unit_price_czk": 11.82,
+          "sanity_cap_applied": false
+        },
+        "explanations": [
+          "Jednotková cena 11,45 Kč/l je o 8,0 % nižší než 180denní medián (12,45 Kč/l).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců.",
+          "Oproti evidované běžné regálové ceně z účtenek (19,45 Kč/l) je cena nižší o 41,1 %."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "B",
+        "score": 60.9,
+        "label_cz": "Nadprůměrně výhodná cena oproti historii",
+        "is_yearly_low": true,
+        "history_mode": "combined",
+        "components": {
+          "median_score": 25.0,
+          "rarity_score": 100.0,
+          "percentile_score": 97.5,
+          "market_score": 52.0,
+          "median_180d_unit_price_czk": 11.45,
+          "regular_receipt_median_unit_price_czk": 19.45,
+          "promo_weeks_ratio_26w": 0.0385,
+          "min_365d_unit_price_czk": 10.45,
+          "other_chains_median_unit_price_czk": 10.82,
+          "sanity_cap_applied": false
+        },
+        "explanations": [
+          "Jednotková cena 10,45 Kč/l je o 8,7 % nižší než 180denní medián (11,45 Kč/l).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců.",
+          "Oproti evidované běžné regálové ceně z účtenek (19,45 Kč/l) je cena nižší o 46,3 %."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
+      "offer_id": "lidl_national:prod_20c8ba2d1c56:718",
+      "product_id": "prod_20c8ba2d1c56",
+      "canonical_name": "Banány čerstvé volné",
+      "brand": null,
+      "category_slug": "produce",
+      "ean_primary": null,
+      "chain_id": "lidl",
+      "price_zone_id": "lidl_national",
+      "price_czk": 24.9,
+      "loyalty_price_czk": 21.9,
+      "loyalty_only": false,
+      "unit_price_czk": 24.9,
+      "loyalty_unit_price_czk": 21.9,
+      "package_size": 1000.0,
+      "package_unit": "g",
+      "base_unit": "kg",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-23",
+      "valid_to": "2026-12-30",
+      "last_verified_at": "2026-12-25T08:53:39+00:00",
+      "standard_rating": {
+        "grade": "C",
+        "score": 40.4,
+        "label_cz": "Často se opakující letáková cena",
+        "is_yearly_low": false,
+        "history_mode": "combined",
+        "components": {
+          "median_score": 11.0,
+          "rarity_score": 60.7,
+          "percentile_score": 74.8,
+          "market_score": 53.0,
+          "median_180d_unit_price_czk": 25.9,
+          "regular_receipt_median_unit_price_czk": 38.9,
+          "promo_weeks_ratio_26w": 0.2692,
+          "min_365d_unit_price_czk": 23.9,
+          "other_chains_median_unit_price_czk": 25.9,
+          "sanity_cap_applied": false
+        },
+        "explanations": [
+          "Jednotková cena 24,90 Kč/kg je o 3,9 % nižší než 180denní medián (25,90 Kč/kg).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 7 z 26 týdnů.",
+          "Oproti evidované běžné regálové ceně z účtenek (38,90 Kč/kg) je cena nižší o 36,0 %."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "C",
+        "score": 46.3,
+        "label_cz": "Často se opakující letáková cena",
+        "is_yearly_low": true,
+        "history_mode": "combined",
+        "components": {
+          "median_score": 23.9,
+          "rarity_score": 60.7,
+          "percentile_score": 74.8,
+          "market_score": 54.1,
+          "median_180d_unit_price_czk": 23.9,
+          "regular_receipt_median_unit_price_czk": 38.9,
+          "promo_weeks_ratio_26w": 0.2692,
+          "min_365d_unit_price_czk": 21.9,
+          "other_chains_median_unit_price_czk": 22.9,
+          "sanity_cap_applied": false
+        },
+        "explanations": [
+          "Jednotková cena 21,90 Kč/kg je o 8,4 % nižší než 180denní medián (23,90 Kč/kg).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 7 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců.",
+          "Oproti evidované běžné regálové ceně z účtenek (38,90 Kč/kg) je cena nižší o 43,7 %."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
+      "offer_id": "lidl_national:ean_8594002001995:1211",
+      "product_id": "ean_8594002001995",
+      "canonical_name": "Božkov Vaječný likér tradiční",
+      "brand": null,
+      "category_slug": "beverages",
+      "ean_primary": "8594002001995",
+      "chain_id": "lidl",
+      "price_zone_id": "lidl_national",
+      "price_czk": 118.9,
+      "loyalty_price_czk": 108.9,
+      "loyalty_only": false,
+      "unit_price_czk": 237.8,
+      "loyalty_unit_price_czk": 217.8,
+      "package_size": 500.0,
+      "package_unit": "ml",
+      "base_unit": "l",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-23",
+      "valid_to": "2026-12-30",
+      "last_verified_at": "2026-12-25T08:53:39+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    }
+  ]
+}

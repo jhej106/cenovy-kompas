@@ -1,0 +1,222 @@
+"""Anti-křehký příjem oficiálních letáků přes vyhrazenou IMAP e-mailovou schránku.
+
+PROČ JE NEWSLETTER BRIDGE NEJSPOLEHLIVĚJŠÍ ZÁLOHOU PROTI BLOKOVÁNÍ WEBŮ:
+Weby obchodních řetězců občas mění strukturu HTML nebo přes Cloudflare blokují
+datacentrové IP adresy GitHub Actions. Ty samé řetězce ale každému přihlášenému
+odběrateli dobrovolně posílají e-mail s odkazem na nový leták (nebo přímo PDF
+přílohu) v okamžiku vydání. Čtení vlastní e-mailové schránky přes protokol IMAP
+je 100% imunní vůči změnám šablon webu i blokaci IP adres.
+"""
+
+from __future__ import annotations
+
+import email
+import imaplib
+import logging
+import re
+from collections.abc import Callable
+from datetime import date, timedelta
+from email.message import Message
+from email.utils import parseaddr
+from typing import Any, Protocol
+
+import httpx
+
+from kompas.adapters.base import (
+    DiscoveredFlyer,
+    PoliteRateLimiter,
+    RobotsGuard,
+    load_chains_sources_config,
+)
+from kompas.config import RuntimeSettings
+from kompas.db import KompasDB
+from kompas.vision.pdf_renderer import compute_sha256
+
+logger = logging.getLogger(__name__)
+_EMAIL_PDF_URL_RE = re.compile(r'https?://[^\s"\'<>]+\.pdf(?:\?[^\s"\'<>]*)?', re.I)
+
+
+class IMAPConnectionProtocol(Protocol):
+    """Minimální rozhraní IMAP klienta umožňující snadné mockování v unit testech."""
+
+    def login(self, user: str, password: str) -> tuple[str, list[Any]]: ...
+    def select(self, mailbox: str = "INBOX") -> tuple[str, list[Any]]: ...
+    def search(self, charset: str | None, *criteria: str) -> tuple[str, list[bytes]]: ...
+    def fetch(self, message_set: str, message_parts: str) -> tuple[str, list[Any]]: ...
+    def store(self, message_set: str, command: str, flags: str) -> tuple[str, list[Any]]: ...
+    def logout(self) -> tuple[str, list[Any]]: ...
+
+
+class NewsletterEmailBridge:
+    """Čte nepřečtené letákové newslettery 5 českých řetězců z dedikované schránky."""
+
+    def __init__(
+        self,
+        settings: RuntimeSettings,
+        *,
+        sources_config: dict[str, Any] | None = None,
+        imap_factory: Callable[[str, int], IMAPConnectionProtocol] | None = None,
+        robots_guard: RobotsGuard | None = None,
+        rate_limiter: PoliteRateLimiter | None = None,
+        http_transport: httpx.BaseTransport | None = None,
+    ) -> None:
+        self.settings = settings
+        self.sources_config = sources_config or load_chains_sources_config()
+        self._imap_factory = imap_factory or (
+            lambda host, port: imaplib.IMAP4_SSL(host=host, port=port)
+        )
+        self._http_transport = http_transport
+        self.robots_guard = robots_guard or RobotsGuard(
+            user_agent=settings.http_user_agent, transport=http_transport
+        )
+        self.rate_limiter = rate_limiter or PoliteRateLimiter()
+
+    def _match_chain_by_sender(self, from_header: str) -> tuple[str, str] | None:
+        """Podle domény odesílatele vrátí `(chain_id, výchozí_price_zone_id)`."""
+        _, addr = parseaddr(from_header)
+        if "@" not in addr:
+            return None
+        sender_domain = addr.split("@", 1)[1].lower().strip()
+
+        for chain_id, cfg in self.sources_config.items():
+            allowed_domains: list[str] = cfg.get("newsletter_domains") or []
+            for dom in allowed_domains:
+                clean_dom = dom.lower().strip()
+                if sender_domain == clean_dom or sender_domain.endswith(f".{clean_dom}"):
+                    zones: dict[str, Any] = cfg.get("zones") or {}
+                    first_zone = next(iter(zones.keys()), "")
+                    if first_zone:
+                        return chain_id, first_zone
+        return None
+
+    def _extract_pdfs_from_message(
+        self,
+        msg: Message,
+        *,
+        http_client: httpx.Client,
+    ) -> list[tuple[bytes, str | None]]:
+        """Vrátí seznam `(pdf_bytes, source_url)` z příloh nebo PDF odkazů v těle e-mailu."""
+        found: list[tuple[bytes, str | None]] = []
+        body_texts: list[str] = []
+
+        for part in msg.walk():
+            content_type = part.get_content_type().lower()
+            filename = (part.get_filename() or "").lower()
+
+            if content_type == "application/pdf" or filename.endswith(".pdf"):
+                payload = part.get_payload(decode=True)
+                if isinstance(payload, bytes) and payload.startswith(b"%PDF-"):
+                    found.append((payload, None))
+            elif content_type in {"text/plain", "text/html"}:
+                raw_bytes = part.get_payload(decode=True)
+                if isinstance(raw_bytes, bytes):
+                    charset = part.get_content_charset() or "utf-8"
+                    body_texts.append(raw_bytes.decode(charset, errors="replace"))
+
+        if found:
+            return found
+
+        # Pokud PDF nebylo přímo v příloze, zkontrolujeme odkazy na veřejné PDF
+        combined_body = "\n".join(body_texts)
+        seen_urls: set[str] = set()
+        for pdf_url in _EMAIL_PDF_URL_RE.findall(combined_body):
+            if pdf_url in seen_urls:
+                continue
+            seen_urls.add(pdf_url)
+            if not self.robots_guard.is_allowed(pdf_url):
+                continue
+            self.rate_limiter.wait_for_url(pdf_url)
+            try:
+                resp = http_client.get(pdf_url)
+            except httpx.HTTPError:
+                continue
+            if resp.status_code < 400 and resp.content.startswith(b"%PDF-"):
+                found.append((resp.content, pdf_url))
+
+        return found
+
+    def poll_unread_flyers(
+        self,
+        db: KompasDB,
+        *,
+        as_of: date | None = None,
+    ) -> list[DiscoveredFlyer]:
+        """Zkontroluje nepřečtené e-maily a vrátí nově objevené PDF letáky v RAM."""
+        if not self.settings.has_newsletter_imap:
+            return []
+
+        today = as_of or date.today()
+        valid_from = today.isoformat()
+        valid_to = (today + timedelta(days=6)).isoformat()
+        discovered: list[DiscoveredFlyer] = []
+
+        conn = self._imap_factory(
+            self.settings.newsletter_imap_host,
+            self.settings.newsletter_imap_port,
+        )
+        try:
+            conn.login(
+                self.settings.newsletter_imap_user,
+                self.settings.newsletter_imap_pass,
+            )
+            conn.select("INBOX")
+            status, msg_nums = conn.search(None, "UNSEEN")
+            if status != "OK" or not msg_nums or not msg_nums[0]:
+                return []
+
+            uid_list = [u.decode("ascii") for u in msg_nums[0].split() if u]
+            with httpx.Client(
+                transport=self._http_transport,
+                timeout=25.0,
+                headers={"User-Agent": self.settings.http_user_agent},
+                follow_redirects=True,
+            ) as http_client:
+                for uid in uid_list:
+                    f_status, msg_data = conn.fetch(uid, "(RFC822)")
+                    if f_status != "OK" or not msg_data:
+                        continue
+                    raw_email: bytes | None = None
+                    for item in msg_data:
+                        if isinstance(item, tuple) and len(item) >= 2 and isinstance(
+                            item[1], bytes
+                        ):
+                            raw_email = item[1]
+                            break
+                    if not raw_email:
+                        continue
+
+                    parsed_msg = email.message_from_bytes(raw_email)
+                    matched = self._match_chain_by_sender(parsed_msg.get("From", ""))
+                    if matched is None:
+                        continue
+
+                    chain_id, default_zone_id = matched
+                    extracted_pdfs = self._extract_pdfs_from_message(
+                        parsed_msg, http_client=http_client
+                    )
+                    for pdf_bytes, src_url in extracted_pdfs:
+                        sha = compute_sha256(pdf_bytes)
+                        if not db.is_flyer_ingested(default_zone_id, sha):
+                            discovered.append(
+                                DiscoveredFlyer(
+                                    chain_id=chain_id,
+                                    price_zone_id=default_zone_id,
+                                    source_channel="newsletter_bridge",
+                                    valid_from=valid_from,
+                                    valid_to=valid_to,
+                                    pdf_bytes=pdf_bytes,
+                                    flyer_sha256=sha,
+                                    source_url=src_url,
+                                    title=parsed_msg.get("Subject"),
+                                )
+                            )
+
+                    # Označíme newsletter jako přečtený, aby se příště nezpracovával znovu
+                    conn.store(uid, "+FLAGS", r"(\Seen)")
+        finally:
+            try:
+                conn.logout()
+            except Exception:
+                pass
+
+        return discovered

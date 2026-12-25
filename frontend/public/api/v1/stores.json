@@ -1,0 +1,521 @@
+{
+  "chains": [
+    {
+      "id": "albert",
+      "name": "Albert",
+      "short_code": "AL",
+      "accent_color": "#0ea5e9",
+      "loyalty_program_name": "Můj Albert"
+    },
+    {
+      "id": "lidl",
+      "name": "Lidl",
+      "short_code": "LI",
+      "accent_color": "#6366f1",
+      "loyalty_program_name": "Lidl Plus"
+    },
+    {
+      "id": "kaufland",
+      "name": "Kaufland",
+      "short_code": "KA",
+      "accent_color": "#e11d48",
+      "loyalty_program_name": "Kaufland Card"
+    },
+    {
+      "id": "penny",
+      "name": "Penny",
+      "short_code": "PE",
+      "accent_color": "#f59e0b",
+      "loyalty_program_name": "PENNY karta"
+    },
+    {
+      "id": "billa",
+      "name": "Billa",
+      "short_code": "BI",
+      "accent_color": "#10b981",
+      "loyalty_program_name": "BILLA Klub"
+    }
+  ],
+  "price_zones": [
+    {
+      "id": "albert_hypermarket",
+      "chain_id": "albert",
+      "zone_name": "Albert Hypermarket (celá ČR)",
+      "format_type": "hypermarket"
+    },
+    {
+      "id": "albert_supermarket",
+      "chain_id": "albert",
+      "zone_name": "Albert Supermarket (celá ČR)",
+      "format_type": "supermarket"
+    },
+    {
+      "id": "lidl_national",
+      "chain_id": "lidl",
+      "zone_name": "Lidl ČR (celostátní zóna)",
+      "format_type": "discount"
+    },
+    {
+      "id": "kaufland_praha",
+      "chain_id": "kaufland",
+      "zone_name": "Kaufland – Praha",
+      "format_type": "hypermarket"
+    },
+    {
+      "id": "kaufland_stredni_cechy",
+      "chain_id": "kaufland",
+      "zone_name": "Kaufland – Střední a Severní Čechy",
+      "format_type": "hypermarket"
+    },
+    {
+      "id": "kaufland_morava",
+      "chain_id": "kaufland",
+      "zone_name": "Kaufland – Morava a Slezsko",
+      "format_type": "hypermarket"
+    },
+    {
+      "id": "kaufland_zapad",
+      "chain_id": "kaufland",
+      "zone_name": "Kaufland – Západní a Jižní Čechy",
+      "format_type": "hypermarket"
+    },
+    {
+      "id": "penny_national",
+      "chain_id": "penny",
+      "zone_name": "Penny Market ČR (celostátní zóna)",
+      "format_type": "discount"
+    },
+    {
+      "id": "billa_standard",
+      "chain_id": "billa",
+      "zone_name": "Billa Standardní prodejny",
+      "format_type": "supermarket"
+    },
+    {
+      "id": "billa_express_city",
+      "chain_id": "billa",
+      "zone_name": "Billa Express & Městský formát",
+      "format_type": "express"
+    }
+  ],
+  "branches": [
+    {
+      "id": "al_pha_chodov",
+      "chain_id": "albert",
+      "price_zone_id": "albert_hypermarket",
+      "name": "Albert Hypermarket Praha Chodov",
+      "street": "Roztylská 2321/19",
+      "city": "Praha",
+      "postal_code": "148 00",
+      "lat": 50.0321,
+      "lon": 14.491
+    },
+    {
+      "id": "al_pha_flora",
+      "chain_id": "albert",
+      "price_zone_id": "albert_supermarket",
+      "name": "Albert Supermarket Praha Flora",
+      "street": "Vinohradská 2828/151",
+      "city": "Praha",
+      "postal_code": "130 00",
+      "lat": 50.0779,
+      "lon": 14.4614
+    },
+    {
+      "id": "al_brn_videnska",
+      "chain_id": "albert",
+      "price_zone_id": "albert_hypermarket",
+      "name": "Albert Hypermarket Brno Vídeňská",
+      "street": "Vídeňská 100/119",
+      "city": "Brno",
+      "postal_code": "619 00",
+      "lat": 49.1552,
+      "lon": 16.5973
+    },
+    {
+      "id": "al_ova_karolina",
+      "chain_id": "albert",
+      "price_zone_id": "albert_hypermarket",
+      "name": "Albert Hypermarket Ostrava Nová Karolina",
+      "street": "Jantarová 3344/4",
+      "city": "Ostrava",
+      "postal_code": "702 00",
+      "lat": 49.8306,
+      "lon": 18.2847
+    },
+    {
+      "id": "al_plz_americka",
+      "chain_id": "albert",
+      "price_zone_id": "albert_supermarket",
+      "name": "Albert Supermarket Plzeň Americká",
+      "street": "Americká 2407/47",
+      "city": "Plzeň",
+      "postal_code": "301 00",
+      "lat": 49.7426,
+      "lon": 13.3812
+    },
+    {
+      "id": "al_olo_velkomoravska",
+      "chain_id": "albert",
+      "price_zone_id": "albert_hypermarket",
+      "name": "Albert Hypermarket Olomouc Velkomoravská",
+      "street": "Velkomoravská 479/19",
+      "city": "Olomouc",
+      "postal_code": "779 00",
+      "lat": 49.5861,
+      "lon": 17.2462
+    },
+    {
+      "id": "al_lib_ceske_mladeze",
+      "chain_id": "albert",
+      "price_zone_id": "albert_hypermarket",
+      "name": "Albert Hypermarket Liberec Nisa",
+      "street": "České mládeže 456",
+      "city": "Liberec",
+      "postal_code": "460 06",
+      "lat": 50.7427,
+      "lon": 15.0493
+    },
+    {
+      "id": "al_cb_prazska",
+      "chain_id": "albert",
+      "price_zone_id": "albert_hypermarket",
+      "name": "Albert Hypermarket České Budějovice IGY",
+      "street": "Pražská tř. 1247/24",
+      "city": "České Budějovice",
+      "postal_code": "370 04",
+      "lat": 48.983,
+      "lon": 14.4776
+    },
+    {
+      "id": "li_pha_tupolevova",
+      "chain_id": "lidl",
+      "price_zone_id": "lidl_national",
+      "name": "Lidl Praha Letňany",
+      "street": "Tupolevova 773",
+      "city": "Praha",
+      "postal_code": "199 00",
+      "lat": 50.1363,
+      "lon": 14.5048
+    },
+    {
+      "id": "li_brn_trnita",
+      "chain_id": "lidl",
+      "price_zone_id": "lidl_national",
+      "name": "Lidl Brno Trnitá",
+      "street": "Trnitá 491/5",
+      "city": "Brno",
+      "postal_code": "602 00",
+      "lat": 49.1886,
+      "lon": 16.6152
+    },
+    {
+      "id": "li_ova_poruba",
+      "chain_id": "lidl",
+      "price_zone_id": "lidl_national",
+      "name": "Lidl Ostrava Poruba",
+      "street": "17. listopadu 6233/2a",
+      "city": "Ostrava",
+      "postal_code": "708 00",
+      "lat": 49.8321,
+      "lon": 18.1645
+    },
+    {
+      "id": "li_plz_folmavska",
+      "chain_id": "lidl",
+      "price_zone_id": "lidl_national",
+      "name": "Lidl Plzeň Borská pole",
+      "street": "Folmavská 2837/9",
+      "city": "Plzeň",
+      "postal_code": "301 00",
+      "lat": 49.7289,
+      "lon": 13.3381
+    },
+    {
+      "id": "li_olo_lazecka",
+      "chain_id": "lidl",
+      "price_zone_id": "lidl_national",
+      "name": "Lidl Olomouc Lazecká",
+      "street": "Lazecká 568/70a",
+      "city": "Olomouc",
+      "postal_code": "779 00",
+      "lat": 49.6054,
+      "lon": 17.2439
+    },
+    {
+      "id": "li_lib_rochlicka",
+      "chain_id": "lidl",
+      "price_zone_id": "lidl_national",
+      "name": "Lidl Liberec Rochlice",
+      "street": "Rochlická 1291",
+      "city": "Liberec",
+      "postal_code": "460 06",
+      "lat": 50.7521,
+      "lon": 15.0642
+    },
+    {
+      "id": "li_cb_nemcove",
+      "chain_id": "lidl",
+      "price_zone_id": "lidl_national",
+      "name": "Lidl České Budějovice B. Němcové",
+      "street": "B. Němcové 2135/60",
+      "city": "České Budějovice",
+      "postal_code": "370 01",
+      "lat": 48.9589,
+      "lon": 14.4697
+    },
+    {
+      "id": "ka_pha_michle",
+      "chain_id": "kaufland",
+      "price_zone_id": "kaufland_praha",
+      "name": "Kaufland Praha Michle",
+      "street": "U Plynárny 1432/64",
+      "city": "Praha",
+      "postal_code": "140 00",
+      "lat": 50.0568,
+      "lon": 14.4632
+    },
+    {
+      "id": "ka_lib_ruzodol",
+      "chain_id": "kaufland",
+      "price_zone_id": "kaufland_stredni_cechy",
+      "name": "Kaufland Liberec Růžodol",
+      "street": "České mládeže 1096",
+      "city": "Liberec",
+      "postal_code": "460 06",
+      "lat": 50.7745,
+      "lon": 15.0258
+    },
+    {
+      "id": "ka_brn_slatina",
+      "chain_id": "kaufland",
+      "price_zone_id": "kaufland_morava",
+      "name": "Kaufland Brno Slatina",
+      "street": "Řípská 1363/26",
+      "city": "Brno",
+      "postal_code": "627 00",
+      "lat": 49.1795,
+      "lon": 16.6801
+    },
+    {
+      "id": "ka_ova_zabreh",
+      "chain_id": "kaufland",
+      "price_zone_id": "kaufland_morava",
+      "name": "Kaufland Ostrava Zábřeh",
+      "street": "Výškovická 3086/42",
+      "city": "Ostrava",
+      "postal_code": "700 30",
+      "lat": 49.7972,
+      "lon": 18.2356
+    },
+    {
+      "id": "ka_olo_stursova",
+      "chain_id": "kaufland",
+      "price_zone_id": "kaufland_morava",
+      "name": "Kaufland Olomouc Štursova",
+      "street": "Štursova 1022/5",
+      "city": "Olomouc",
+      "postal_code": "779 00",
+      "lat": 49.6078,
+      "lon": 17.2561
+    },
+    {
+      "id": "ka_plz_lochotin",
+      "chain_id": "kaufland",
+      "price_zone_id": "kaufland_zapad",
+      "name": "Kaufland Plzeň Lochotín",
+      "street": "Studentská 2573/21",
+      "city": "Plzeň",
+      "postal_code": "323 00",
+      "lat": 49.7694,
+      "lon": 13.3688
+    },
+    {
+      "id": "ka_cb_na_sadkach",
+      "chain_id": "kaufland",
+      "price_zone_id": "kaufland_zapad",
+      "name": "Kaufland České Budějovice Na Sádkách",
+      "street": "Na Sádkách 1444",
+      "city": "České Budějovice",
+      "postal_code": "370 05",
+      "lat": 48.9791,
+      "lon": 14.4539
+    },
+    {
+      "id": "pe_pha_stodulky",
+      "chain_id": "penny",
+      "price_zone_id": "penny_national",
+      "name": "Penny Praha Stodůlky",
+      "street": "Jeremiášova 2599/1a",
+      "city": "Praha",
+      "postal_code": "155 00",
+      "lat": 50.0472,
+      "lon": 14.3161
+    },
+    {
+      "id": "pe_brn_cimburkova",
+      "chain_id": "penny",
+      "price_zone_id": "penny_national",
+      "name": "Penny Brno Královo Pole",
+      "street": "Cimburkova 593/4",
+      "city": "Brno",
+      "postal_code": "612 00",
+      "lat": 49.2185,
+      "lon": 16.5979
+    },
+    {
+      "id": "pe_ova_hrabuvka",
+      "chain_id": "penny",
+      "price_zone_id": "penny_national",
+      "name": "Penny Ostrava Hrabůvka",
+      "street": "Dr. Martínka 1590/6",
+      "city": "Ostrava",
+      "postal_code": "700 30",
+      "lat": 49.7849,
+      "lon": 18.2584
+    },
+    {
+      "id": "pe_plz_gerska",
+      "chain_id": "penny",
+      "price_zone_id": "penny_national",
+      "name": "Penny Plzeň Bolevec",
+      "street": "Gerská 2031/23",
+      "city": "Plzeň",
+      "postal_code": "323 00",
+      "lat": 49.7782,
+      "lon": 13.3601
+    },
+    {
+      "id": "pe_olo_tovarni",
+      "chain_id": "penny",
+      "price_zone_id": "penny_national",
+      "name": "Penny Olomouc Hodolany",
+      "street": "Tovární 1200/42b",
+      "city": "Olomouc",
+      "postal_code": "779 00",
+      "lat": 49.5891,
+      "lon": 17.274
+    },
+    {
+      "id": "pe_lib_zitavska",
+      "chain_id": "penny",
+      "price_zone_id": "penny_national",
+      "name": "Penny Liberec Žitavská",
+      "street": "Žitavská 253",
+      "city": "Liberec",
+      "postal_code": "460 01",
+      "lat": 50.7712,
+      "lon": 15.0398
+    },
+    {
+      "id": "pe_cb_horakove",
+      "chain_id": "penny",
+      "price_zone_id": "penny_national",
+      "name": "Penny České Budějovice Máj",
+      "street": "Milady Horákové 1495",
+      "city": "České Budějovice",
+      "postal_code": "370 05",
+      "lat": 48.9838,
+      "lon": 14.4357
+    },
+    {
+      "id": "bi_pha_prosek",
+      "chain_id": "billa",
+      "price_zone_id": "billa_standard",
+      "name": "Billa Praha Prosek",
+      "street": "Vysočanská 382/20",
+      "city": "Praha",
+      "postal_code": "190 00",
+      "lat": 50.1189,
+      "lon": 14.4967
+    },
+    {
+      "id": "bi_pha_hlavni_nadrazi",
+      "chain_id": "billa",
+      "price_zone_id": "billa_express_city",
+      "name": "Billa Express Praha Hlavní nádraží",
+      "street": "Wilsonova 300/8",
+      "city": "Praha",
+      "postal_code": "120 00",
+      "lat": 50.0831,
+      "lon": 14.4353
+    },
+    {
+      "id": "bi_brn_nadrazni",
+      "chain_id": "billa",
+      "price_zone_id": "billa_express_city",
+      "name": "Billa Express Brno Hlavní nádraží",
+      "street": "Nádražní 418/1",
+      "city": "Brno",
+      "postal_code": "602 00",
+      "lat": 49.1908,
+      "lon": 16.6128
+    },
+    {
+      "id": "bi_ova_bohuminska",
+      "chain_id": "billa",
+      "price_zone_id": "billa_standard",
+      "name": "Billa Ostrava Slezská",
+      "street": "Bohumínská 1876/2",
+      "city": "Ostrava",
+      "postal_code": "710 00",
+      "lat": 49.8412,
+      "lon": 18.2994
+    },
+    {
+      "id": "bi_plz_francouzska",
+      "chain_id": "billa",
+      "price_zone_id": "billa_standard",
+      "name": "Billa Plzeň Slovany",
+      "street": "Francouzská tř. 2080/6",
+      "city": "Plzeň",
+      "postal_code": "326 00",
+      "lat": 49.7295,
+      "lon": 13.4038
+    },
+    {
+      "id": "bi_olo_8_kvetna",
+      "chain_id": "billa",
+      "price_zone_id": "billa_standard",
+      "name": "Billa Olomouc Centrum",
+      "street": "8. května 465/24",
+      "city": "Olomouc",
+      "postal_code": "779 00",
+      "lat": 49.5955,
+      "lon": 17.2512
+    },
+    {
+      "id": "bi_lib_palachova",
+      "chain_id": "billa",
+      "price_zone_id": "billa_standard",
+      "name": "Billa Liberec Plaza",
+      "street": "Palachova 1404/2",
+      "city": "Liberec",
+      "postal_code": "460 01",
+      "lat": 50.7697,
+      "lon": 15.0569
+    },
+    {
+      "id": "bi_cb_lannova",
+      "chain_id": "billa",
+      "price_zone_id": "billa_standard",
+      "name": "Billa České Budějovice Lannova",
+      "street": "Lannova tř. 205/16",
+      "city": "České Budějovice",
+      "postal_code": "370 01",
+      "lat": 48.9746,
+      "lon": 14.4819
+    },
+    {
+      "id": "bi_hk_dukelska",
+      "chain_id": "billa",
+      "price_zone_id": "billa_standard",
+      "name": "Billa Hradec Králové Atrium",
+      "street": "Dukelská tř. 1713/7",
+      "city": "Hradec Králové",
+      "postal_code": "500 02",
+      "lat": 50.2116,
+      "lon": 15.8192
+    }
+  ]
+}

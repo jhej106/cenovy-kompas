@@ -1,0 +1,590 @@
+"""Český normalizátor gramáží, jednotkových cen a párování produktů napříč řetězci.
+
+PROČ JE TENTO MODUL SRDCEM DATOVÉ KVALITY:
+Každý z 5 českých řetězců zapisuje totéž zboží jinak:
+- Albert: "Madeta Jihočeské máslo 250g SUPER CENA"
+- Billa:  "Jihočeské máslo 250 g"
+- Kaufland u nápojů: "6 x 1,5 l" (někdy s cenou za celý balík, jindy za 1 lahev)
+- Pultové uzeniny a sýry: malá poznámka "cena za 100 g"
+
+Tento modul převede všechny české zápisy na jednotnou základní míru (`Kč/kg`, `Kč/l`,
+`Kč/ks`), očistí názvy od reklamního šumu a spojí totožné výrobky pod jedno `product_id`,
+aniž by omylem sloučil konkurenční značky (např. Madeta vs. Olma).
+"""
+
+from __future__ import annotations
+
+import hashlib
+import re
+import unicodedata
+from difflib import SequenceMatcher
+
+from kompas.config import FUZZY_MATCH_THRESHOLD
+from kompas.db import KompasDB, utc_now_iso
+from kompas.models import (
+    BaseUnit,
+    MatchMethod,
+    NormalizedOffer,
+    NormalizedPackage,
+    PackageUnit,
+    PriceType,
+    ProductRecord,
+    RawFlyerItem,
+)
+
+# Reklamní výrazy z letáků, které nepatří do kanonického názvu výrobku
+_PROMO_NOISE_PATTERNS: tuple[re.Pattern[str], ...] = tuple(
+    re.compile(pattern, flags=re.IGNORECASE)
+    for pattern in (
+        r"\bsuper\s+cena\b",
+        r"\bhit\s+t[ýy]dne\b",
+        r"\bv[ýy]hodn[ée]\s+balen[íi]\b",
+        r"\bmega\s+balen[íi]\b",
+        r"\bskv[ěe]l[áa]\s+cena\b",
+        r"\bcenov[ýy]\s+trh[áa]k\b",
+        r"\btop\s+cena\b",
+        r"\bn[áa][šs]\s+tip\b",
+        r"\bakčn[íi]\s+cena\b",
+        r"\bakce\b",
+        r"\bnovinka\b",
+        r"\bxxl\b",
+    )
+)
+
+# Časté české a středoevropské značky pro rozpoznání značky přímo z textu názvu,
+# pokud ji Vision AI neoddělila do samostatného pole `brand`.
+_KNOWN_BRANDS: dict[str, str] = {
+    "madeta": "Madeta",
+    "olma": "Olma",
+    "tatra": "Tatra",
+    "kunin": "Mlékárna Kunín",
+    "mlekarna kunin": "Mlékárna Kunín",
+    "meggle": "Meggle",
+    "president": "Président",
+    "kiri": "Kiri",
+    "lučina": "Lučina",
+    "lucina": "Lučina",
+    "choceňská mlékárna": "Choceňská mlékárna",
+    "chocenska mlekarna": "Choceňská mlékárna",
+    "kostelecké uzeniny": "Kostelecké uzeniny",
+    "kostelecke uzeniny": "Kostelecké uzeniny",
+    "vodňanské kuře": "Vodňanské kuře",
+    "vodnanske kure": "Vodňanské kuře",
+    "mattoni": "Mattoni",
+    "magnesia": "Magnesia",
+    "poděbradka": "Poděbradka",
+    "podebradka": "Poděbradka",
+    "kofola": "Kofola",
+    "pilsner urquell": "Pilsner Urquell",
+    "radegast": "Radegast",
+    "gambrinus": "Gambrinus",
+    "velkopopovický kozel": "Velkopopovický Kozel",
+    "kozel": "Velkopopovický Kozel",
+    "bohemia": "Bohemia",
+    "penam": "Penam",
+    "vitana": "Vitana",
+    "hamé": "Hamé",
+    "hame": "Hamé",
+    "bonduelle": "Bonduelle",
+    "nowaco": "Nowaco",
+    "jacobs": "Jacobs",
+    "tchibo": "Tchibo",
+    "jihlavanka": "Jihlavanka",
+    "lavazza": "Lavazza",
+    "milka": "Milka",
+    "orion": "Orion",
+    "opavia": "Opavia",
+    "jar": "Jar",
+    "ariel": "Ariel",
+    "persil": "Persil",
+    "savo": "Savo",
+}
+
+# Regulární výrazy pro české gramáže a multipacky:
+# Multipack: "6 x 1,5 l", "4×125 g", "10 x 20g", "3x80 g"
+_MULTIPACK_RE = re.compile(
+    r"(?P<count>\d{1,3})\s*[x×*]\s*(?P<amount>\d+(?:[.,]\d+)?)\s*"
+    r"(?P<unit>kg|dkg|dag|g|ml|cl|dl|l|ks|kus[ůu]?)\b",
+    flags=re.IGNORECASE,
+)
+
+# Jednoduchá jednotka: "250 g", "250g", "0,5 kg", "1.5 l", "100 pracích dávek", "30 ks"
+_SINGLE_PACKAGE_RE = re.compile(
+    r"(?P<amount>\d+(?:[.,]\d+)?)\s*"
+    r"(?P<unit>kg|dkg|dag|g|ml|cl|dl|l|"
+    r"prac[íi]ch\s+d[áa]vek|d[áa]vek|d[áa]vky|kapsl[íi]|tablet[y]?|rol[íie]|vajec|ks|kus[ůuy]?)\b",
+    flags=re.IGNORECASE,
+)
+
+# Detekce pultového prodeje "za 100 g" / "/ 100 g" přímo v textu
+_PER_100G_TEXT_RE = re.compile(
+    r"(?:\bza\s+100\s*g\b|/\s*100\s*g\b|\bcena\s+za\s+100\s*g\b)",
+    flags=re.IGNORECASE,
+)
+
+# Vzor pro odstranění gramáže z názvu produktu (nikdy nemaže procenta tuku jako "1,5 %")
+_EMBEDDED_PACKAGE_IN_NAME_RE = re.compile(
+    r"\b(?:\d{1,3}\s*[x×*]\s*)?\d+(?:[.,]\d+)?\s*"
+    r"(?:kg|dkg|dag|g|ml|cl|dl|l|prac[íi]ch\s+d[áa]vek|d[áa]vek|kapsl[íi]|tablet[y]?|ks|kus[ůuy]?)\b",
+    flags=re.IGNORECASE,
+)
+
+
+def strip_diacritics(text: str) -> str:
+    """Odstraní českou diakritiku (např. 'Jihočeské máslo' -> 'Jihoceske maslo')."""
+    decomposed = unicodedata.normalize("NFKD", text)
+    return "".join(ch for ch in decomposed if not unicodedata.combining(ch))
+
+
+def normalize_ean(ean: str | None) -> str | None:
+    """Očistí čárový kód EAN; přijímá platné číselné kódy délky 8 až 14 znaků."""
+    if not ean:
+        return None
+    digits = re.sub(r"\D+", "", ean.strip())
+    if 8 <= len(digits) <= 14:
+        return digits
+    return None
+
+
+def _convert_unit_to_standard(
+    amount: float, raw_unit: str
+) -> tuple[float, PackageUnit, BaseUnit, float]:
+    """Převede libovolnou českou jednotku na (package_size, package_unit, base_unit, base_qty)."""
+    u = strip_diacritics(raw_unit.lower().strip())
+
+    # Hmotnost -> ukládáme v gramech ('g'), základní jednotka 'kg'
+    if u == "kg":
+        grams = amount * 1000.0
+        return grams, "g", "kg", grams / 1000.0
+    if u in {"dkg", "dag"}:
+        grams = amount * 10.0
+        return grams, "g", "kg", grams / 1000.0
+    if u == "g":
+        return amount, "g", "kg", amount / 1000.0
+
+    # Objem -> ukládáme v mililitrech ('ml'), základní jednotka 'l'
+    if u == "l":
+        ml = amount * 1000.0
+        return ml, "ml", "l", ml / 1000.0
+    if u == "dl":
+        ml = amount * 100.0
+        return ml, "ml", "l", ml / 1000.0
+    if u == "cl":
+        ml = amount * 10.0
+        return ml, "ml", "l", ml / 1000.0
+    if u == "ml":
+        return amount, "ml", "l", amount / 1000.0
+
+    # Kusové zboží, prací dávky, kapsle, tablety, vejce -> 'ks'
+    return amount, "ks", "ks", amount
+
+
+def parse_czech_package(
+    package_text: str | None,
+    *,
+    raw_name: str = "",
+    is_per_100g: bool = False,
+) -> NormalizedPackage:
+    """Rozparsuje český zápis velikosti balení včetně multipacků a pultového prodeje za 100 g.
+
+    Příklady:
+    - `parse_czech_package("250 g")` -> 250 g (0.25 kg)
+    - `parse_czech_package("6 x 1,5 l")` -> 9000 ml (9.0 l, multipack_count=6)
+    - `parse_czech_package("100 g", is_per_100g=True)` -> 100 g (0.1 kg, is_per_100g=True)
+    - `parse_czech_package("100 pracích dávek")` -> 100 ks (100.0 ks)
+    """
+    combined_source = f"{package_text or ''} {raw_name}".strip()
+    detected_per_100g = is_per_100g or bool(_PER_100G_TEXT_RE.search(combined_source))
+
+    if detected_per_100g:
+        return NormalizedPackage(
+            package_size=100.0,
+            package_unit="g",
+            base_unit="kg",
+            base_quantity=0.1,
+            multipack_count=1,
+            single_piece_size=100.0,
+            is_per_100g=True,
+        )
+
+    for candidate in (package_text or "", raw_name):
+        if not candidate.strip():
+            continue
+
+        mp_match = _MULTIPACK_RE.search(candidate)
+        if mp_match:
+            count = int(mp_match.group("count"))
+            single_raw = float(mp_match.group("amount").replace(",", "."))
+            raw_unit = mp_match.group("unit")
+            if count >= 1 and single_raw > 0:
+                single_size, pkg_unit, base_unit, single_base_qty = (
+                    _convert_unit_to_standard(single_raw, raw_unit)
+                )
+                return NormalizedPackage(
+                    package_size=round(single_size * count, 4),
+                    package_unit=pkg_unit,
+                    base_unit=base_unit,
+                    base_quantity=round(single_base_qty * count, 6),
+                    multipack_count=count,
+                    single_piece_size=round(single_size, 4),
+                    is_per_100g=False,
+                )
+
+        sg_match = _SINGLE_PACKAGE_RE.search(candidate)
+        if sg_match:
+            amount_raw = float(sg_match.group("amount").replace(",", "."))
+            raw_unit = sg_match.group("unit")
+            if amount_raw > 0:
+                pkg_size, pkg_unit, base_unit, base_qty = _convert_unit_to_standard(
+                    amount_raw, raw_unit
+                )
+                return NormalizedPackage(
+                    package_size=round(pkg_size, 4),
+                    package_unit=pkg_unit,
+                    base_unit=base_unit,
+                    base_quantity=round(base_qty, 6),
+                    multipack_count=1,
+                    single_piece_size=round(pkg_size, 4),
+                    is_per_100g=False,
+                )
+
+    # Bezpečná výchozí hodnota pro kusové zboží bez uvedené gramáže (např. "Avokádo")
+    return NormalizedPackage(
+        package_size=1.0,
+        package_unit="ks",
+        base_unit="ks",
+        base_quantity=1.0,
+        multipack_count=1,
+        single_piece_size=1.0,
+        is_per_100g=False,
+    )
+
+
+def infer_or_clean_brand(raw_name: str, explicit_brand: str | None) -> str | None:
+    """Vyčistí zadanou značku, případně ji rozpozná ze začátku názvu výrobku."""
+    if explicit_brand and explicit_brand.strip():
+        cleaned = explicit_brand.strip()
+        key = strip_diacritics(cleaned.lower())
+        return _KNOWN_BRANDS.get(key, cleaned)
+
+    lowered_ascii = strip_diacritics(raw_name.lower())
+    # Seřadíme od nejdelších víceslovných značek (např. "Kostelecké uzeniny")
+    for brand_key in sorted(_KNOWN_BRANDS.keys(), key=len, reverse=True):
+        ascii_key = strip_diacritics(brand_key)
+        if re.search(rf"\b{re.escape(ascii_key)}\b", lowered_ascii):
+            return _KNOWN_BRANDS[brand_key]
+    return None
+
+
+def clean_canonical_name(raw_name: str, brand: str | None = None) -> str:
+    """Odstraní z názvu produktu reklamní slogany, gramáže a duplicitní mezery.
+
+    Zachovává důležité rozlišovací znaky jako obsah tuku ('82 %', '1,5 %') nebo druh.
+    Pokud je značka známá a na začátku názvu chybí, sjednotí čitelný název.
+    """
+    cleaned = raw_name.strip()
+    for pattern in _PROMO_NOISE_PATTERNS:
+        cleaned = pattern.sub(" ", cleaned)
+
+    cleaned = _PER_100G_TEXT_RE.sub(" ", cleaned)
+    cleaned = _EMBEDDED_PACKAGE_IN_NAME_RE.sub(" ", cleaned)
+    cleaned = re.sub(r"[,;/\-–—]+\s*$", "", cleaned)
+    cleaned = re.sub(r"\s+", " ", cleaned).strip(" -–—,;/")
+
+    if not cleaned:
+        cleaned = raw_name.strip()
+
+    if brand:
+        brand_ascii = strip_diacritics(brand.lower())
+        cleaned_ascii = strip_diacritics(cleaned.lower())
+        if brand_ascii not in cleaned_ascii:
+            cleaned = f"{brand} {cleaned}".strip()
+
+    return cleaned
+
+
+def normalize_key_for_alias(text: str) -> str:
+    """Vytvoří stabilní malý ASCII klíč pro tabulku `product_aliases`."""
+    ascii_text = strip_diacritics(text.lower())
+    tokens = re.findall(r"[a-z0-9%]+", ascii_text)
+    return " ".join(tokens)
+
+
+def _extract_comparison_tokens(name: str, brand: str | None = None) -> list[str]:
+    """Rozloží název na seřazené ASCII tokeny (volitelně bez tokenů značky)."""
+    cleaned = clean_canonical_name(name, brand=None)
+    ascii_text = strip_diacritics(cleaned.lower())
+    tokens = re.findall(r"[a-z0-9%]+", ascii_text)
+    if brand:
+        brand_tokens = set(
+            re.findall(r"[a-z0-9%]+", strip_diacritics(brand.lower()))
+        )
+        tokens = [t for t in tokens if t not in brand_tokens]
+    return sorted(tokens)
+
+
+def token_sort_similarity(tokens_a: list[str], tokens_b: list[str]) -> float:
+    """Spočítá podobnost (0.0 až 1.0) dvou sad seřazených slov bez ohledu na slovosled."""
+    if not tokens_a or not tokens_b:
+        return 0.0
+    joined_a = " ".join(sorted(tokens_a))
+    joined_b = " ".join(sorted(tokens_b))
+    if joined_a == joined_b:
+        return 1.0
+    return SequenceMatcher(None, joined_a, joined_b).ratio()
+
+
+def build_deterministic_product_id(
+    *,
+    canonical_name: str,
+    brand: str | None,
+    category_slug: str,
+    base_unit: BaseUnit,
+    ean_primary: str | None = None,
+) -> str:
+    """Vytvoří deterministické ID produktu z EANu nebo hashe kanonického názvu."""
+    clean_ean = normalize_ean(ean_primary)
+    if clean_ean:
+        return f"ean_{clean_ean}"
+    core_tokens = _extract_comparison_tokens(canonical_name, brand=brand)
+    brand_norm = normalize_key_for_alias(brand or "")
+    fingerprint = f"{category_slug}|{base_unit}|{brand_norm}|{' '.join(core_tokens)}"
+    digest = hashlib.sha256(fingerprint.encode("utf-8")).hexdigest()[:12]
+    return f"prod_{digest}"
+
+
+def normalize_raw_flyer_item(
+    item: RawFlyerItem,
+    *,
+    valid_from: str,
+    valid_to: str | None,
+    price_type: PriceType = "flyer_promo",
+) -> NormalizedOffer:
+    """Převede surovou položku z Vision AI na znormalizovanou nabídku s jednotkovou cenou.
+
+    Řeší všechny české chytáky:
+    - položky dostupné výhradně s věrnostní aplikací (`regular_promo_price_czk is None`),
+    - multipacky, u kterých je cenovka v letáku uvedena za 1 kus (`price_is_per_single_piece`),
+    - pultový prodej uzenin/sýrů s cenou za 100 g -> automatický přepočet na 1 kg.
+    """
+    pkg = parse_czech_package(
+        item.package_text,
+        raw_name=item.raw_name,
+        is_per_100g=item.is_per_100g,
+    )
+
+    # Pokud leták uvádí balení "6 x 1,5 l", ale cenovka platí za 1 lahev při koupi 6 ks,
+    # vztáhneme cenu k 1 lahvi a zvýšíme `min_quantity` alespoň na počet kusů v balíku.
+    effective_min_qty = item.min_quantity
+    if item.price_is_per_single_piece and pkg.multipack_count > 1:
+        single_base_qty = pkg.base_quantity / pkg.multipack_count
+        effective_pkg_size = pkg.single_piece_size
+        effective_base_qty = single_base_qty
+        effective_min_qty = max(item.min_quantity, pkg.multipack_count)
+    else:
+        effective_pkg_size = pkg.package_size
+        effective_base_qty = pkg.base_quantity
+
+    reg_price = item.regular_promo_price_czk
+    loy_price = item.loyalty_price_czk
+
+    if reg_price is not None and reg_price > 0:
+        price_czk = round(float(reg_price), 2)
+        loyalty_only = False
+        clean_loyalty = (
+            round(float(loy_price), 2)
+            if loy_price is not None and loy_price > 0
+            else None
+        )
+    elif loy_price is not None and loy_price > 0:
+        price_czk = round(float(loy_price), 2)
+        clean_loyalty = price_czk
+        loyalty_only = True
+    else:
+        raise ValueError(
+            f"Položka '{item.raw_name}' nemá žádnou kladnou cenu (regular ani loyalty)."
+        )
+
+    unit_price_czk = round(price_czk / effective_base_qty, 2)
+    loyalty_unit_price_czk = (
+        round(clean_loyalty / effective_base_qty, 2)
+        if clean_loyalty is not None
+        else None
+    )
+
+    brand = infer_or_clean_brand(item.raw_name, item.brand)
+    canonical_name = clean_canonical_name(item.raw_name, brand=brand)
+    raw_alias_key = normalize_key_for_alias(f"{item.raw_name} {item.package_text}")
+
+    return NormalizedOffer(
+        raw_name=item.raw_name.strip(),
+        raw_name_normalized=raw_alias_key,
+        canonical_name=canonical_name,
+        brand=brand,
+        category_slug=item.category_slug,
+        ean_primary=normalize_ean(item.ean),
+        price_czk=price_czk,
+        loyalty_price_czk=clean_loyalty,
+        loyalty_only=loyalty_only,
+        unit_price_czk=unit_price_czk,
+        loyalty_unit_price_czk=loyalty_unit_price_czk,
+        package_size=effective_pkg_size,
+        package_unit=pkg.package_unit,
+        base_unit=pkg.base_unit,
+        is_per_100g=pkg.is_per_100g,
+        min_quantity=effective_min_qty,
+        price_type=price_type,
+        valid_from=valid_from[:10],
+        valid_to=valid_to[:10] if valid_to else None,
+        confidence=item.confidence,
+    )
+
+
+def resolve_or_create_product(
+    db: KompasDB,
+    offer: NormalizedOffer,
+    *,
+    chain_id: str,
+    fuzzy_threshold: float = FUZZY_MATCH_THRESHOLD,
+) -> tuple[ProductRecord, MatchMethod]:
+    """Najde existující produkt v SQLite nebo vytvoří nový podle 3úrovňové priority.
+
+    Priorita 1 (`ean`): Shoda primárního EAN kódu.
+    Priorita 2 (`exact`): Přesná shoda normalizovaného názvu v `product_aliases`.
+    Priorita 3 (`fuzzy`): Token-sort podobnost >= 0.88 ve stejné kategorii a základní
+        jednotce při nekonfliktní značce (např. 'Madeta Jihočeské máslo 250g' v Albertu
+        a 'Jihočeské máslo 250 g' v Bille se spojí do jednoho produktu, ale 'Olma'
+        se nikdy nespojí s 'Madeta').
+    """
+    now_ts = utc_now_iso()
+
+    # --- PRIORITA 1: EAN ---
+    if offer.ean_primary:
+        by_ean = db.get_product_by_ean(offer.ean_primary)
+        if by_ean is not None:
+            db.upsert_alias(
+                chain_id=chain_id,
+                raw_name_normalized=offer.raw_name_normalized,
+                product_id=by_ean.id,
+                match_method="ean",
+                confidence=1.0,
+            )
+            return by_ean, "ean"
+
+    # --- PRIORITA 2: PŘESNÝ ALIAS ---
+    alias_prod_id = db.find_alias_product_id(chain_id, offer.raw_name_normalized)
+    if alias_prod_id is not None:
+        by_alias = db.get_product_by_id(alias_prod_id)
+        if by_alias is not None:
+            return by_alias, "exact"
+
+    # --- PRIORITA 3: TOKEN-SORT FUZZY PÁROVÁNÍ VE STEJNÉ KATEGORII ---
+    offer_brand_norm = normalize_key_for_alias(offer.brand or "")
+    offer_full_tokens = _extract_comparison_tokens(offer.canonical_name, brand=None)
+    offer_core_tokens = _extract_comparison_tokens(
+        offer.canonical_name, brand=offer.brand
+    )
+
+    best_match: ProductRecord | None = None
+    best_score: float = 0.0
+
+    candidates = db.list_products_by_category(offer.category_slug)
+    for candidate in candidates:
+        # Nikdy neslučujeme nekompatibilní základní jednotky (např. kg vs. l)
+        if candidate.base_unit != offer.base_unit:
+            continue
+
+        cand_brand_norm = normalize_key_for_alias(candidate.brand or "")
+        # Pokud oba záznamy uvádějí odlišnou značku (např. Madeta vs. Olma), nesmí se sloučit
+        if offer_brand_norm and cand_brand_norm and offer_brand_norm != cand_brand_norm:
+            continue
+
+        cand_full_tokens = _extract_comparison_tokens(
+            candidate.canonical_name, brand=None
+        )
+        cand_core_tokens = _extract_comparison_tokens(
+            candidate.canonical_name, brand=candidate.brand
+        )
+
+        if offer_brand_norm and offer_brand_norm == cand_brand_norm:
+            score = token_sort_similarity(offer_core_tokens, cand_core_tokens)
+        else:
+            score = token_sort_similarity(offer_full_tokens, cand_full_tokens)
+            # Pokud v jednom letáku značka chyběla, ale samotný specifický název výrobku
+            # má alespoň 2 slova (např. "Jihočeské máslo"), porovnáme i čisté jádro názvu.
+            if min(len(offer_core_tokens), len(cand_core_tokens)) >= 2:
+                core_score = token_sort_similarity(offer_core_tokens, cand_core_tokens)
+                score = max(score, core_score)
+
+        if score >= fuzzy_threshold and score > best_score:
+            best_score = score
+            best_match = candidate
+
+    if best_match is not None:
+        # Pokud nově přišel EAN nebo značka, obohatíme existující produkt
+        if (offer.ean_primary and not best_match.ean_primary) or (
+            offer.brand and not best_match.brand
+        ):
+            enriched = best_match.model_copy(
+                update={
+                    "brand": best_match.brand or offer.brand,
+                    "ean_primary": best_match.ean_primary or offer.ean_primary,
+                    "canonical_name": clean_canonical_name(
+                        best_match.canonical_name,
+                        brand=best_match.brand or offer.brand,
+                    ),
+                    "updated_at": now_ts,
+                }
+            )
+            db.upsert_product(enriched)
+            best_match = enriched
+
+        db.upsert_alias(
+            chain_id=chain_id,
+            raw_name_normalized=offer.raw_name_normalized,
+            product_id=best_match.id,
+            match_method="fuzzy",
+            confidence=round(best_score, 4),
+        )
+        return best_match, "fuzzy"
+
+    # --- VYTVOŘENÍ NOVÉHO PRODUKTU ---
+    new_product_id = build_deterministic_product_id(
+        canonical_name=offer.canonical_name,
+        brand=offer.brand,
+        category_slug=offer.category_slug,
+        base_unit=offer.base_unit,
+        ean_primary=offer.ean_primary,
+    )
+    existing_by_det_id = db.get_product_by_id(new_product_id)
+    if existing_by_det_id is not None:
+        db.upsert_alias(
+            chain_id=chain_id,
+            raw_name_normalized=offer.raw_name_normalized,
+            product_id=existing_by_det_id.id,
+            match_method="exact",
+            confidence=1.0,
+        )
+        return existing_by_det_id, "exact"
+
+    new_product = ProductRecord(
+        id=new_product_id,
+        canonical_name=offer.canonical_name,
+        brand=offer.brand,
+        category_slug=offer.category_slug,
+        ean_primary=offer.ean_primary,
+        current_package_size=offer.package_size,
+        current_package_unit=offer.package_unit,
+        base_unit=offer.base_unit,
+        created_at=now_ts,
+        updated_at=now_ts,
+    )
+    db.upsert_product(new_product)
+    db.upsert_alias(
+        chain_id=chain_id,
+        raw_name_normalized=offer.raw_name_normalized,
+        product_id=new_product.id,
+        match_method="exact",
+        confidence=1.0,
+    )
+    return new_product, "exact"

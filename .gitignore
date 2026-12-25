@@ -1,0 +1,65 @@
+# ==============================================================================
+# CENOVÝ KOMPAS – BEZPEČNOSTNÍ A PRÁVNÍ FILTR (.gitignore)
+# Co je uvedeno v tomto souboru, Git NIKDY nenahraje na veřejný GitHub.
+# ==============================================================================
+
+# 1. TAJNÉ KLÍČE A LOKÁLNÍ NASTAVENÍ (ochrana vaší peněženky a soukromí)
+.env
+.env.*
+!.env.example
+backend/.env
+backend/.env.*
+!backend/.env.example
+
+# 2. PRÁVNÍ OCHRANA "ZERO-RETENTION" (zákaz nahrání cizích PDF letáků a fotek)
+*.pdf
+*.PDF
+inbox_flyers/*
+!inbox_flyers/README.md
+*.flyer_page.jpg
+*.flyer_page.jpeg
+*.flyer_page.png
+*.flyer_page.webp
+
+# 3. DOČASNÝ STAGING PŘI PUBLIKACI API (Quality Gate Fáze 5)
+frontend/public/api/.staging/
+frontend/public/api/.backup/
+
+# 4. PYTHON VIRTUÁLNÍ PROSTŘEDÍ A MEZIPAMĚŤ
+.venv/
+venv/
+backend/.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+*.egg-info/
+backend/build/
+backend/dist/
+
+# 5. DATABÁZOVÉ ŽURNÁLY SQLITE (dočasné soubory režimu WAL)
+*.db-wal
+*.db-shm
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3-wal
+*.sqlite3-shm
+
+# 6. FRONTEND (NODE.JS, VITE, PWA BUILD)
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/dev-dist/
+*.tsbuildinfo
+
+# 7. OPERAČNÍ SYSTÉMY A EDITORY
+.DS_Store
+Thumbs.db
+.idea/
+*.swp
+*.swo
+*~

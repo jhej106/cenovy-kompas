@@ -1,0 +1,372 @@
+import { LineChart, ScatterChart, type LineSeriesOption, type ScatterSeriesOption } from 'echarts/charts';
+import {
+  GridComponent,
+  LegendComponent,
+  MarkLineComponent,
+  TooltipComponent,
+  type GridComponentOption,
+  type LegendComponentOption,
+  type MarkLineComponentOption,
+  type TooltipComponentOption,
+} from 'echarts/components';
+import * as echarts from 'echarts/core';
+import { CanvasRenderer } from 'echarts/renderers';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import type {
+  BaseUnit,
+  PriceHistoryEvent,
+  PriceZoneInfo,
+  ShrinkflationEvent,
+} from '../types';
+import { formatCzk, formatDateShortCz, formatUnitCzk } from '../utils/formatters';
+
+// Registrujeme pouze skutečně používané moduly ECharts (ušetří přes 800 kB v mobilní PWA)
+echarts.use([
+  LineChart,
+  ScatterChart,
+  GridComponent,
+  TooltipComponent,
+  LegendComponent,
+  MarkLineComponent,
+  CanvasRenderer,
+]);
+
+type StepChartOption = echarts.ComposeOption<
+  | LineSeriesOption
+  | ScatterSeriesOption
+  | GridComponentOption
+  | TooltipComponentOption
+  | LegendComponentOption
+  | MarkLineComponentOption
+>;
+
+type PeriodKey = '1M' | '3M' | '6M' | '1R' | 'ALL';
+type YAxisMode = 'unit' | 'package';
+
+const PERIOD_DAYS: Record<Exclude<PeriodKey, 'ALL'>, number> = {
+  '1M': 31,
+  '3M': 92,
+  '6M': 183,
+  '1R': 365,
+};
+
+interface PriceStepChartProps {
+  historyByZone: Record<string, PriceHistoryEvent[]>;
+  selectedZoneId: string;
+  onSelectZoneId: (zoneId: string) => void;
+  zonesMap: Map<string, PriceZoneInfo>;
+  baseUnit: BaseUnit;
+  loyaltyMode: boolean;
+  median180dUnitPrice: number | null;
+  shrinkflationEvents: ShrinkflationEvent[];
+  darkMode: boolean;
+  asOfDate: string;
+}
+
+export function PriceStepChart({
+  historyByZone,
+  selectedZoneId,
+  onSelectZoneId,
+  zonesMap,
+  baseUnit,
+  loyaltyMode,
+  median180dUnitPrice,
+  shrinkflationEvents,
+  darkMode,
+  asOfDate,
+}: PriceStepChartProps) {
+  const chartContainerRef = useRef<HTMLDivElement | null>(null);
+  const chartInstanceRef = useRef<echarts.ECharts | null>(null);
+
+  const [period, setPeriod] = useState<PeriodKey>('6M');
+  const [yAxisMode, setYAxisMode] = useState<YAxisMode>('unit');
+
+  const availableZones = useMemo(
+    () => Object.keys(historyByZone).filter((z) => (historyByZone[z]?.length ?? 0) > 0),
+    [historyByZone]
+  );
+
+  const activeZone = availableZones.includes(selectedZoneId)
+    ? selectedZoneId
+    : (availableZones[0] ?? selectedZoneId);
+
+  const filteredData = useMemo(() => {
+    const rawEvents = historyByZone[activeZone] ?? [];
+    const anchor = new Date(`${asOfDate.slice(0, 10)}T12:00:00Z`);
+    const cutoffMs =
+      period === 'ALL'
+        ? 0
+        : anchor.getTime() - PERIOD_DAYS[period] * 24 * 60 * 60 * 1000;
+
+    const stepPoints: [string, number][] = [];
+    const receiptPoints: [string, number][] = [];
+
+    const sorted = [...rawEvents].sort((a, b) =>
+      a.valid_from.localeCompare(b.valid_from)
+    );
+
+    for (const ev of sorted) {
+      const endIso = (ev.valid_to ?? asOfDate).slice(0, 10);
+      const endMs = new Date(`${endIso}T12:00:00Z`).getTime();
+      if (period !== 'ALL' && endMs < cutoffMs) {
+        continue;
+      }
+
+      const val =
+        yAxisMode === 'unit'
+          ? loyaltyMode && ev.loyalty_unit_price_czk !== null
+            ? ev.loyalty_unit_price_czk
+            : ev.unit_price_czk
+          : loyaltyMode && ev.loyalty_price_czk !== null
+            ? ev.loyalty_price_czk
+            : ev.price_czk;
+
+      const startIso = ev.valid_from.slice(0, 10);
+      if (ev.price_type === 'flyer_promo') {
+        stepPoints.push([startIso, val]);
+        if (endIso !== startIso) {
+          stepPoints.push([endIso, val]);
+        }
+      } else {
+        receiptPoints.push([startIso, val]);
+      }
+    }
+
+    return { stepPoints, receiptPoints };
+  }, [activeZone, asOfDate, historyByZone, loyaltyMode, period, yAxisMode]);
+
+  const zoneShrinkEvents = useMemo(
+    () => shrinkflationEvents.filter((s) => s.price_zone_id === activeZone),
+    [activeZone, shrinkflationEvents]
+  );
+
+  useEffect(() => {
+    const el = chartContainerRef.current;
+    if (!el) return;
+
+    const chart = echarts.init(el);
+    chartInstanceRef.current = chart;
+
+    const observer = new ResizeObserver(() => {
+      chart.resize();
+    });
+    observer.observe(el);
+
+    return () => {
+      observer.disconnect();
+      chart.dispose();
+      chartInstanceRef.current = null;
+    };
+  }, []);
+
+  useEffect(() => {
+    const chart = chartInstanceRef.current;
+    if (!chart) return;
+
+    const textColor = darkMode ? '#cbd5e1' : '#475569';
+    const gridColor = darkMode ? '#1e293b' : '#f1f5f9';
+    const primaryLineColor = darkMode ? '#2dd4bf' : '#0f766e';
+    const medianColor = darkMode ? '#94a3b8' : '#64748b';
+    const receiptColor = '#d97706';
+
+    const markLineData: Record<string, unknown>[] = [];
+    if (yAxisMode === 'unit' && median180dUnitPrice && median180dUnitPrice > 0) {
+      markLineData.push({
+        yAxis: median180dUnitPrice,
+        name: '180d medián',
+        lineStyle: { color: medianColor, type: 'dashed', width: 1.5 },
+        label: {
+          formatter: `180d medián: ${formatUnitCzk(median180dUnitPrice, baseUnit)}`,
+          color: textColor,
+          fontSize: 11,
+        },
+      });
+    }
+
+    for (const sh of zoneShrinkEvents) {
+      markLineData.push({
+        xAxis: sh.new_valid_from,
+        name: 'Změna balení',
+        lineStyle: { color: '#b45309', type: 'dotted', width: 1.5 },
+        label: {
+          formatter: `${sh.old_package_size} -> ${sh.new_package_size} ${sh.package_unit}`,
+          color: darkMode ? '#fcd34d' : '#92400e',
+          fontSize: 10,
+        },
+      });
+    }
+
+    const unitSuffix = yAxisMode === 'unit' ? `Kč/${baseUnit}` : 'Kč';
+
+    const option: StepChartOption = {
+      animationDuration: 250,
+      grid: { left: 54, right: 20, top: 34, bottom: 36 },
+      tooltip: {
+        trigger: 'axis',
+        backgroundColor: darkMode ? '#0f172a' : '#ffffff',
+        borderColor: darkMode ? '#334155' : '#cbd5e1',
+        textStyle: { color: darkMode ? '#f8fafc' : '#0f172a', fontSize: 12 },
+        formatter: (params: unknown) => {
+          const items = Array.isArray(params) ? params : [params];
+          if (items.length === 0) return '';
+          const first = items[0] as { axisValue?: string };
+          const dateLabel = first.axisValue ? formatDateShortCz(String(first.axisValue)) : '';
+          const lines = items.map((entry) => {
+            const e = entry as {
+              seriesName?: string;
+              data?: [string, number];
+              color?: string;
+            };
+            const val = Array.isArray(e.data) ? e.data[1] : 0;
+            const formatted =
+              yAxisMode === 'unit' ? formatUnitCzk(val, baseUnit) : formatCzk(val);
+            return `<div><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${e.color};margin-right:6px;"></span>${e.seriesName}: <strong>${formatted}</strong></div>`;
+          });
+          return `<div style="font-weight:700;margin-bottom:4px;">${dateLabel}</div>${lines.join('')}`;
+        },
+      },
+      legend: {
+        top: 0,
+        right: 0,
+        textStyle: { color: textColor, fontSize: 11 },
+      },
+      xAxis: {
+        type: 'time',
+        axisLabel: {
+          color: textColor,
+          fontSize: 11,
+          formatter: '{d}. {M}.',
+        },
+        axisLine: { lineStyle: { color: gridColor } },
+        splitLine: { show: false },
+      },
+      yAxis: {
+        type: 'value',
+        scale: true,
+        axisLabel: {
+          color: textColor,
+          fontSize: 11,
+          formatter: (val: number) => `${Math.round(val)} ${unitSuffix}`,
+        },
+        splitLine: { lineStyle: { color: gridColor } },
+      },
+      series: [
+        {
+          name: loyaltyMode ? 'Letáková cena (s kartou)' : 'Letáková cena',
+          type: 'line',
+          step: 'end',
+          showSymbol: true,
+          symbolSize: 6,
+          lineStyle: { width: 2.5, color: primaryLineColor },
+          itemStyle: { color: primaryLineColor },
+          areaStyle: {
+            color: darkMode ? 'rgba(45, 212, 191, 0.08)' : 'rgba(15, 118, 110, 0.08)',
+          },
+          data: filteredData.stepPoints,
+          markLine:
+            markLineData.length > 0
+              ? {
+                  silent: true,
+                  symbol: 'none',
+                  data: markLineData as never,
+                }
+              : undefined,
+        },
+        ...(filteredData.receiptPoints.length > 0
+          ? [
+              {
+                name: 'Běžná regálová cena (účtenky)',
+                type: 'scatter' as const,
+                symbol: 'diamond',
+                symbolSize: 10,
+                itemStyle: { color: receiptColor },
+                data: filteredData.receiptPoints,
+              },
+            ]
+          : []),
+      ],
+    };
+
+    chart.setOption(option, { notMerge: true });
+  }, [
+    baseUnit,
+    darkMode,
+    filteredData,
+    loyaltyMode,
+    median180dUnitPrice,
+    yAxisMode,
+    zoneShrinkEvents,
+  ]);
+
+  return (
+    <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900/70">
+      {/* Ovládací lišta grafu: Zóna + Osa Y + Období */}
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          {availableZones.length > 1 && (
+            <select
+              value={activeZone}
+              onChange={(e) => onSelectZoneId(e.target.value)}
+              aria-label="Cenová zóna v grafu"
+              className="rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+            >
+              {availableZones.map((zId) => (
+                <option key={zId} value={zId}>
+                  {zonesMap.get(zId)?.zone_name ?? zId}
+                </option>
+              ))}
+            </select>
+          )}
+
+          <div className="inline-flex rounded-lg border border-slate-200 bg-slate-100 p-0.5 dark:border-slate-700 dark:bg-slate-800">
+            <button
+              type="button"
+              onClick={() => setYAxisMode('unit')}
+              className={`rounded-md px-2.5 py-1 text-xs font-semibold transition ${
+                yAxisMode === 'unit'
+                  ? 'bg-white text-slate-900 shadow-sm dark:bg-slate-700 dark:text-white'
+                  : 'text-slate-600 dark:text-slate-400'
+              }`}
+            >
+              Jednotková (Kč/{baseUnit})
+            </button>
+            <button
+              type="button"
+              onClick={() => setYAxisMode('package')}
+              className={`rounded-md px-2.5 py-1 text-xs font-semibold transition ${
+                yAxisMode === 'package'
+                  ? 'bg-white text-slate-900 shadow-sm dark:bg-slate-700 dark:text-white'
+                  : 'text-slate-600 dark:text-slate-400'
+              }`}
+            >
+              Za balení (Kč)
+            </button>
+          </div>
+        </div>
+
+        <div className="inline-flex rounded-lg border border-slate-200 bg-slate-100 p-0.5 dark:border-slate-700 dark:bg-slate-800">
+          {(['1M', '3M', '6M', '1R', 'ALL'] as PeriodKey[]).map((key) => (
+            <button
+              key={key}
+              type="button"
+              onClick={() => setPeriod(key)}
+              className={`rounded-md px-2 py-1 text-xs font-semibold transition ${
+                period === key
+                  ? 'bg-teal-700 text-white'
+                  : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
+              }`}
+            >
+              {key === 'ALL' ? 'Vše' : key}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div
+        ref={chartContainerRef}
+        className="h-64 w-full"
+        aria-label="Schůdkový graf historie cen produktu"
+      />
+    </div>
+  );
+}

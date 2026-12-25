@@ -1,0 +1,68 @@
+name: CI – Kontrola kvality, testy a Legal Lint
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  backend-and-legal-audit:
+    name: Backend (Python 3.12, Ruff, Pytest & Legal Lint)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Stažení repozitáře
+        uses: actions/checkout@v4
+
+      - name: Ověření pravidla Zero-Retention (žádné PDF v commitu)
+        run: |
+          PDF_FILES="$(git ls-files '*.pdf' '*.PDF')"
+          if [[ -n "$PDF_FILES" ]]; then
+            echo "CHYBA: V repozitáři nesmí být uloženy žádné PDF letáky:"
+            echo "$PDF_FILES"
+            exit 1
+          fi
+
+      - name: Nastavení Pythonu 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+          cache-dependency-path: "backend/pyproject.toml"
+
+      - name: Instalace backendu a vývojových nástrojů
+        run: python -m pip install --upgrade pip && python -m pip install -e "./backend[dev]"
+
+      - name: Kontrola stylu a čistoty kódu (Ruff)
+        run: python -m ruff check backend
+
+      - name: Spuštění všech unit testů, Quality Gate a Legal Lintu
+        run: python -m pytest backend/tests -v
+
+  frontend-build:
+    name: Frontend PWA (Node 20, TypeScript strict & Vite build)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - name: Stažení repozitáře
+        uses: actions/checkout@v4
+
+      - name: Nastavení Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+          cache-dependency-path: "frontend/package-lock.json"
+
+      - name: Instalace závislostí frontendu
+        run: npm ci
+
+      - name: Přísná typová kontrola TypeScriptu
+        run: npx tsc --noEmit
+
+      - name: Zkušební sestavení produkční PWA
+        run: npm run build

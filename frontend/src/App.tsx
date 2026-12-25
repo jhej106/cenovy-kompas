@@ -1,0 +1,574 @@
+import Fuse from 'fuse.js';
+import { AlertCircle, Loader2 } from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
+import { BranchSelectorModal } from './components/BranchSelectorModal';
+import { EmptyState } from './components/EmptyState';
+import { FilterSortBar } from './components/FilterSortBar';
+import { GroupedOfferCard } from './components/GroupedOfferCard';
+import { Header } from './components/Header';
+import {
+  LegalMethodologyModal,
+  type LegalModalTab,
+} from './components/LegalMethodologyModal';
+import { ProductDetailModal } from './components/ProductDetailModal';
+import { SingleOfferCard } from './components/SingleOfferCard';
+import { WatchlistView } from './components/WatchlistView';
+import { useGrouping } from './hooks/useGrouping';
+import { useLoyaltyMode } from './hooks/useLoyaltyMode';
+import { usePreferences } from './hooks/usePreferences';
+import { useSelectedBranches } from './hooks/useSelectedBranches';
+import { useWatchlist } from './hooks/useWatchlist';
+import type {
+  ApiMeta,
+  CatalogProduct,
+  CategorySlug,
+  ChainId,
+  ChainInfo,
+  OfferItem,
+  PriceZoneInfo,
+  SortMode,
+  StoresPayload,
+  ZoneOffersPayload,
+} from './types';
+import {
+  compareOffers,
+  fetchApiJson,
+  getEffectivePrice,
+  getEffectiveRating,
+  groupOffersByProduct,
+  normalizeCzechSearch,
+} from './utils/formatters';
+
+interface CatalogPayload {
+  products: CatalogProduct[];
+}
+
+interface SearchableOffer {
+  offer: OfferItem;
+  normName: string;
+  normBrand: string;
+}
+
+export function App() {
+  const [meta, setMeta] = useState<ApiMeta | null>(null);
+  const [stores, setStores] = useState<StoresPayload | null>(null);
+  const [catalogProducts, setCatalogProducts] = useState<CatalogProduct[]>([]);
+  const [zonePayloads, setZonePayloads] = useState<Record<string, ZoneOffersPayload>>(
+    {}
+  );
+  const [initialLoading, setInitialLoading] = useState(true);
+  const [zonesLoading, setZonesLoading] = useState(false);
+  const [fatalError, setFatalError] = useState<string | null>(null);
+
+  // Navigace a modální okna
+  const [activeTab, setActiveTab] = useState<'offers' | 'watchlist'>('offers');
+  const [branchModalOpen, setBranchModalOpen] = useState(false);
+  const [legalModalOpen, setLegalModalOpen] = useState(false);
+  const [legalModalTab, setLegalModalTab] = useState<LegalModalTab>('methodology');
+  const [detailTarget, setDetailTarget] = useState<{
+    productId: string;
+    preferredZoneId: string | null;
+  } | null>(null);
+
+  // Filtry a řazení
+  const [searchQuery, setSearchQuery] = useState('');
+  const [sortMode, setSortMode] = useState<SortMode>('rating_desc');
+  const [selectedChainFilter, setSelectedChainFilter] = useState<ChainId | 'all'>('all');
+  const [selectedCategory, setSelectedCategory] = useState<CategorySlug | 'all'>('all');
+  const [onlyGradesAB, setOnlyGradesAB] = useState(false);
+  const [onlyYearlyLows, setOnlyYearlyLows] = useState(false);
+  const [onlyShrinkflation, setOnlyShrinkflation] = useState(false);
+  const [onlySinglePieceNoMin, setOnlySinglePieceNoMin] = useState(false);
+
+  // Stav uložený lokálně v prohlížeči uživatele (žádné cookies ani účty)
+  const {
+    selectedBranchIds,
+    activeZoneIds,
+    activeChainIds,
+    toggleBranch,
+    toggleWholeChain,
+    selectAllBranches,
+  } = useSelectedBranches(stores?.branches ?? []);
+
+  const { loyaltyMode, toggleLoyaltyMode } = useLoyaltyMode();
+  const { groupingEnabled, toggleGrouping } = useGrouping(activeZoneIds.length);
+  const { watchlist, watchlistMap, isWatched, toggleWatch, updateTargetPrice } =
+    useWatchlist();
+  const {
+    darkMode,
+    toggleDarkMode,
+    openFoodFactsEnabled,
+    setOpenFoodFactsEnabled,
+    exportUserBackupJson,
+    importUserBackupJson,
+    wipeAllLocalData,
+  } = usePreferences();
+
+  // 1. Načtení základních metadat, seznamu 5 řetězců/poboček a katalogu produktů
+  useEffect(() => {
+    let cancelled = false;
+    setInitialLoading(true);
+    setFatalError(null);
+
+    Promise.all([
+      fetchApiJson<ApiMeta>('meta.json'),
+      fetchApiJson<StoresPayload>('stores.json'),
+      fetchApiJson<CatalogPayload>('products_catalog.json'),
+    ])
+      .then(([metaData, storesData, catalogData]) => {
+        if (cancelled) return;
+        setMeta(metaData);
+        setStores(storesData);
+        setCatalogProducts(catalogData.products ?? []);
+      })
+      .catch((err: unknown) => {
+        if (!cancelled) {
+          setFatalError(
+            err instanceof Error
+              ? err.message
+              : 'Nepodařilo se načíst základní datové soubory aplikace.'
+          );
+        }
+      })
+      .finally(() => {
+        if (!cancelled) setInitialLoading(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  // 2. Stahování ceníků VÝHRADNĚ pro unikátní cenové zóny vybraných poboček
+  useEffect(() => {
+    const missingZones = activeZoneIds.filter((zoneId) => !(zoneId in zonePayloads));
+    if (missingZones.length === 0) return;
+
+    let cancelled = false;
+    setZonesLoading(true);
+
+    Promise.all(
+      missingZones.map((zoneId) =>
+        fetchApiJson<ZoneOffersPayload>(`zones/${zoneId}/offers.json`)
+      )
+    )
+      .then((results) => {
+        if (cancelled) return;
+        setZonePayloads((prev) => {
+          const next = { ...prev };
+          for (const payload of results) {
+            next[payload.price_zone_id] = payload;
+          }
+          return next;
+        });
+      })
+      .catch((err: unknown) => {
+        if (!cancelled) {
+          setFatalError(
+            err instanceof Error
+              ? err.message
+              : 'Nepodařilo se načíst nabídky vybrané cenové zóny.'
+          );
+        }
+      })
+      .finally(() => {
+        if (!cancelled) setZonesLoading(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [activeZoneIds, zonePayloads]);
+
+  // Rychlé vyhledávací mapy
+  const chainsMap = useMemo(() => {
+    const map = new Map<ChainId, ChainInfo>();
+    for (const c of stores?.chains ?? []) map.set(c.id, c);
+    return map;
+  }, [stores]);
+
+  const zonesMap = useMemo(() => {
+    const map = new Map<string, PriceZoneInfo>();
+    for (const z of stores?.price_zones ?? []) map.set(z.id, z);
+    return map;
+  }, [stores]);
+
+  const catalogMap = useMemo(() => {
+    const map = new Map<string, CatalogProduct>();
+    for (const p of catalogProducts) map.set(p.id, p);
+    return map;
+  }, [catalogProducts]);
+
+  const availableChains = useMemo(() => {
+    const activeSet = new Set(activeChainIds);
+    return (stores?.chains ?? []).filter((c) => activeSet.has(c.id));
+  }, [activeChainIds, stores]);
+
+  // Všechny aktivní nabídky z vybraných cenových zón
+  const activeOffers = useMemo(() => {
+    const list: OfferItem[] = [];
+    for (const zoneId of activeZoneIds) {
+      const payload = zonePayloads[zoneId];
+      if (payload) {
+        list.push(...payload.offers);
+      }
+    }
+    return list;
+  }, [activeZoneIds, zonePayloads]);
+
+  // Počet položek ve Watchlistu, které jsou aktuálně na nebo pod cílovou cenou
+  const watchlistHitsCount = useMemo(() => {
+    if (watchlist.length === 0 || activeOffers.length === 0) return 0;
+    let hits = 0;
+    for (const entry of watchlist) {
+      if (entry.target_price_czk === null) continue;
+      const hit = activeOffers.some(
+        (o) =>
+          o.product_id === entry.product_id &&
+          getEffectivePrice(o, loyaltyMode) <= (entry.target_price_czk ?? 0)
+      );
+      if (hit) hits += 1;
+    }
+    return hits;
+  }, [activeOffers, loyaltyMode, watchlist]);
+
+  // Fuzzy vyhledávání bez diakritiky s tolerancí překlepů (Fuse.js)
+  const searchableIndex = useMemo(() => {
+    const items: SearchableOffer[] = activeOffers.map((offer) => ({
+      offer,
+      normName: normalizeCzechSearch(offer.canonical_name),
+      normBrand: normalizeCzechSearch(offer.brand ?? ''),
+    }));
+    const fuse = new Fuse(items, {
+      keys: [
+        { name: 'normName', weight: 0.75 },
+        { name: 'normBrand', weight: 0.25 },
+      ],
+      threshold: 0.32,
+      ignoreLocation: true,
+      minMatchCharLength: 2,
+    });
+    return { items, fuse };
+  }, [activeOffers]);
+
+  const filteredOffers = useMemo(() => {
+    const normQ = normalizeCzechSearch(searchQuery);
+    let candidateOffers: OfferItem[] = activeOffers;
+
+    if (normQ.length > 0) {
+      const matchedIds = new Set<string>();
+      const ordered: OfferItem[] = [];
+
+      // 1. Přesná podřetězcová shoda bez diakritiky
+      for (const item of searchableIndex.items) {
+        if (item.normName.includes(normQ) || item.normBrand.includes(normQ)) {
+          matchedIds.add(item.offer.offer_id);
+          ordered.push(item.offer);
+        }
+      }
+
+      // 2. Fuzzy shoda s tolerancí překlepů
+      if (normQ.length >= 2) {
+        for (const res of searchableIndex.fuse.search(normQ)) {
+          if (!matchedIds.has(res.item.offer.offer_id)) {
+            matchedIds.add(res.item.offer.offer_id);
+            ordered.push(res.item.offer);
+          }
+        }
+      }
+      candidateOffers = ordered;
+    }
+
+    return candidateOffers.filter((offer) => {
+      if (selectedChainFilter !== 'all' && offer.chain_id !== selectedChainFilter) {
+        return false;
+      }
+      if (selectedCategory !== 'all' && offer.category_slug !== selectedCategory) {
+        return false;
+      }
+      const rating = getEffectiveRating(offer, loyaltyMode);
+      if (onlyGradesAB && rating.grade !== 'A' && rating.grade !== 'B') {
+        return false;
+      }
+      if (onlyYearlyLows && !rating.is_yearly_low) {
+        return false;
+      }
+      if (onlyShrinkflation && offer.shrinkflation === null) {
+        return false;
+      }
+      if (onlySinglePieceNoMin && offer.min_quantity > 1) {
+        return false;
+      }
+      return true;
+    });
+  }, [
+    activeOffers,
+    loyaltyMode,
+    onlyGradesAB,
+    onlyShrinkflation,
+    onlySinglePieceNoMin,
+    onlyYearlyLows,
+    searchQuery,
+    searchableIndex,
+    selectedCategory,
+    selectedChainFilter,
+  ]);
+
+  const groupedOffers = useMemo(() => {
+    if (!groupingEnabled) return [];
+    return groupOffersByProduct(filteredOffers, loyaltyMode, sortMode);
+  }, [filteredOffers, groupingEnabled, loyaltyMode, sortMode]);
+
+  const sortedSingleOffers = useMemo(() => {
+    if (groupingEnabled) return [];
+    return [...filteredOffers].sort((a, b) =>
+      compareOffers(a, b, sortMode, loyaltyMode)
+    );
+  }, [filteredOffers, groupingEnabled, loyaltyMode, sortMode]);
+
+  const resetAllFilters = () => {
+    setSearchQuery('');
+    setSelectedChainFilter('all');
+    setSelectedCategory('all');
+    setOnlyGradesAB(false);
+    setOnlyYearlyLows(false);
+    setOnlyShrinkflation(false);
+    setOnlySinglePieceNoMin(false);
+  };
+
+  const openLegalModal = (tab: LegalModalTab) => {
+    setLegalModalTab(tab);
+    setLegalModalOpen(true);
+  };
+
+  const totalDisplayed = groupingEnabled
+    ? groupedOffers.length
+    : sortedSingleOffers.length;
+
+  return (
+    <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+      <Header
+        meta={meta}
+        activeTab={activeTab}
+        onTabChange={setActiveTab}
+        selectedBranchesCount={selectedBranchIds.length}
+        activeChainsCount={activeChainIds.length}
+        watchlistCount={watchlist.length}
+        watchlistHitsCount={watchlistHitsCount}
+        darkMode={darkMode}
+        onToggleDarkMode={toggleDarkMode}
+        onOpenBranchModal={() => setBranchModalOpen(true)}
+        onOpenLegalModal={openLegalModal}
+      />
+
+      <main className="mx-auto w-full max-w-6xl flex-1 space-y-4 px-4 py-5">
+        {fatalError && (
+          <div className="flex items-start gap-2.5 rounded-2xl border border-rose-200 bg-rose-50 p-4 text-xs text-rose-900 dark:border-rose-900/60 dark:bg-rose-950/40 dark:text-rose-200">
+            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+            <div>
+              <p className="font-bold">Chyba při načítání dat</p>
+              <p className="mt-0.5">{fatalError}</p>
+            </div>
+          </div>
+        )}
+
+        {initialLoading ? (
+          <div className="flex items-center justify-center py-20 text-sm text-slate-500">
+            <Loader2 className="mr-2 h-5 w-5 animate-spin text-teal-700" />
+            <span>Načítám ceníky a pobočky 5 českých řetězců…</span>
+          </div>
+        ) : activeTab === 'watchlist' ? (
+          <WatchlistView
+            watchlist={watchlist}
+            catalogMap={catalogMap}
+            activeOffers={activeOffers}
+            chainsMap={chainsMap}
+            loyaltyMode={loyaltyMode}
+            openFoodFactsEnabled={openFoodFactsEnabled}
+            onSelectProduct={(productId, preferredZoneId) =>
+              setDetailTarget({ productId, preferredZoneId })
+            }
+            onRemoveWatch={(productId) => toggleWatch(productId, null)}
+            onUpdateTargetPrice={updateTargetPrice}
+            onSwitchToOffers={() => setActiveTab('offers')}
+          />
+        ) : (
+          <>
+            <FilterSortBar
+              searchQuery={searchQuery}
+              onSearchChange={setSearchQuery}
+              sortMode={sortMode}
+              onSortChange={setSortMode}
+              loyaltyMode={loyaltyMode}
+              onToggleLoyalty={toggleLoyaltyMode}
+              groupingEnabled={groupingEnabled}
+              onToggleGrouping={toggleGrouping}
+              availableChains={availableChains}
+              selectedChainFilter={selectedChainFilter}
+              onSelectChainFilter={setSelectedChainFilter}
+              selectedCategory={selectedCategory}
+              onSelectCategory={setSelectedCategory}
+              onlyGradesAB={onlyGradesAB}
+              onToggleOnlyGradesAB={() => setOnlyGradesAB((v) => !v)}
+              onlyYearlyLows={onlyYearlyLows}
+              onToggleOnlyYearlyLows={() => setOnlyYearlyLows((v) => !v)}
+              onlyShrinkflation={onlyShrinkflation}
+              onToggleOnlyShrinkflation={() => setOnlyShrinkflation((v) => !v)}
+              onlySinglePieceNoMin={onlySinglePieceNoMin}
+              onToggleOnlySinglePieceNoMin={() => setOnlySinglePieceNoMin((v) => !v)}
+              totalResultsCount={totalDisplayed}
+            />
+
+            {zonesLoading && (
+              <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+                <Loader2 className="h-3.5 w-3.5 animate-spin text-teal-700" />
+                <span>Aktualizuji nabídky pro zvolené cenové zóny…</span>
+              </div>
+            )}
+
+            {totalDisplayed === 0 && !zonesLoading ? (
+              <EmptyState
+                noBranchesSelected={selectedBranchIds.length === 0}
+                onResetFilters={resetAllFilters}
+                onOpenBranches={() => setBranchModalOpen(true)}
+              />
+            ) : groupingEnabled ? (
+              <section
+                aria-label="Seskupené akční nabídky"
+                className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
+              >
+                {groupedOffers.map((group) => (
+                  <GroupedOfferCard
+                    key={group.product_id}
+                    group={group}
+                    chainsMap={chainsMap}
+                    loyaltyMode={loyaltyMode}
+                    openFoodFactsEnabled={openFoodFactsEnabled}
+                    isWatched={isWatched(group.product_id)}
+                    onToggleWatch={(prodId, suggested) =>
+                      toggleWatch(prodId, suggested)
+                    }
+                    onSelectProduct={(productId, preferredZoneId) =>
+                      setDetailTarget({ productId, preferredZoneId })
+                    }
+                  />
+                ))}
+              </section>
+            ) : (
+              <section
+                aria-label="Jednotlivé akční nabídky"
+                className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
+              >
+                {sortedSingleOffers.map((offer) => (
+                  <SingleOfferCard
+                    key={offer.offer_id}
+                    offer={offer}
+                    chain={chainsMap.get(offer.chain_id)}
+                    zone={zonesMap.get(offer.price_zone_id)}
+                    loyaltyMode={loyaltyMode}
+                    openFoodFactsEnabled={openFoodFactsEnabled}
+                    isWatched={isWatched(offer.product_id)}
+                    onToggleWatch={(prodId, suggested) =>
+                      toggleWatch(prodId, suggested)
+                    }
+                    onSelectProduct={(productId, preferredZoneId) =>
+                      setDetailTarget({ productId, preferredZoneId })
+                    }
+                  />
+                ))}
+              </section>
+            )}
+          </>
+        )}
+      </main>
+
+      {/* Patička s právními informacemi a otevřenou metodikou */}
+      <footer className="mt-10 border-t border-slate-200 bg-white px-4 py-6 text-xs text-slate-500 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400">
+        <div className="mx-auto flex max-w-6xl flex-col justify-between gap-3 sm:flex-row sm:items-center">
+          <p>
+            <strong>Cenový Kompas</strong> · Nezávislý nekomerční open-source projekt
+            (MIT). Údaje jsou informativní – rozhodující je vždy platná cenovka přímo na
+            prodejně.
+          </p>
+          <div className="flex flex-wrap items-center gap-4 font-semibold text-slate-600 dark:text-slate-300">
+            <button
+              type="button"
+              onClick={() => openLegalModal('methodology')}
+              className="hover:text-teal-700 hover:underline dark:hover:text-teal-400"
+            >
+              Metodika ratingu
+            </button>
+            <button
+              type="button"
+              onClick={() => openLegalModal('legal')}
+              className="hover:text-teal-700 hover:underline dark:hover:text-teal-400"
+            >
+              Právní výhrada &amp; Notice-Takedown
+            </button>
+            <button
+              type="button"
+              onClick={() => openLegalModal('privacy')}
+              className="hover:text-teal-700 hover:underline dark:hover:text-teal-400"
+            >
+              Soukromí &amp; Nastavení
+            </button>
+          </div>
+        </div>
+        <div className="mx-auto mt-3 flex max-w-6xl justify-end">
+          <span className="text-[10px] tracking-wide text-slate-400/75 dark:text-slate-600">
+            by jhej106
+          </span>
+        </div>
+      </footer>
+
+      {/* Modální okna */}
+      <BranchSelectorModal
+        isOpen={branchModalOpen}
+        onClose={() => setBranchModalOpen(false)}
+        chains={stores?.chains ?? []}
+        zones={stores?.price_zones ?? []}
+        branches={stores?.branches ?? []}
+        selectedBranchIds={selectedBranchIds}
+        activeZoneIds={activeZoneIds}
+        onToggleBranch={toggleBranch}
+        onToggleWholeChain={toggleWholeChain}
+        onSelectAll={selectAllBranches}
+      />
+
+      <ProductDetailModal
+        productId={detailTarget?.productId ?? null}
+        preferredZoneId={detailTarget?.preferredZoneId ?? null}
+        onClose={() => setDetailTarget(null)}
+        chainsMap={chainsMap}
+        zonesMap={zonesMap}
+        activeZoneIds={activeZoneIds}
+        loyaltyMode={loyaltyMode}
+        darkMode={darkMode}
+        asOfDate={meta?.as_of_date ?? new Date().toISOString().slice(0, 10)}
+        watchEntry={
+          detailTarget ? watchlistMap.get(detailTarget.productId) : undefined
+        }
+        onToggleWatch={toggleWatch}
+        onUpdateTargetPrice={updateTargetPrice}
+        onOpenMethodology={() => {
+          setDetailTarget(null);
+          openLegalModal('methodology');
+        }}
+      />
+
+      <LegalMethodologyModal
+        isOpen={legalModalOpen}
+        initialTab={legalModalTab}
+        onClose={() => setLegalModalOpen(false)}
+        meta={meta}
+        darkMode={darkMode}
+        onToggleDarkMode={toggleDarkMode}
+        openFoodFactsEnabled={openFoodFactsEnabled}
+        onSetOpenFoodFactsEnabled={setOpenFoodFactsEnabled}
+        onExportBackup={exportUserBackupJson}
+        onImportBackup={importUserBackupJson}
+        onWipeAllData={wipeAllLocalData}
+      />
+    </div>
+  );
+}

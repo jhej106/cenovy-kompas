@@ -1,0 +1,438 @@
+"""Testy Fáze 3: Zero-Retention PDF, Vision AI parser, finanční brzda a adaptéry 5 řetězců."""
+
+from __future__ import annotations
+
+import json
+from datetime import date
+from email.message import EmailMessage
+from pathlib import Path
+from typing import Any
+
+import httpx
+import pymupdf as fitz
+import pytest
+
+from kompas.adapters import (
+    LidlFlyerAdapter,
+    PoliteRateLimiter,
+    RobotsGuard,
+    build_all_web_adapters,
+    group_flyers_by_sha256,
+)
+from kompas.adapters.base import DiscoveredFlyer
+from kompas.adapters.community_receipts import import_receipts_directory
+from kompas.adapters.local_inbox import LocalInboxAdapter
+from kompas.adapters.newsletter_bridge import NewsletterEmailBridge
+from kompas.adapters.synthetic_cz import SyntheticCZAdapter
+from kompas.config import RuntimeSettings, get_settings
+from kompas.db import KompasDB
+from kompas.shrinkflation import detect_shrinkflation_for_product
+from kompas.vision.ai_client import AIClient
+from kompas.vision.budget_guard import (
+    BudgetExceededError,
+    BudgetGuard,
+    RunPageLimitExceededError,
+)
+from kompas.vision.flyer_parser import FlyerVisionParser
+from kompas.vision.pdf_renderer import compute_sha256, render_pdf_pages_ephemeral
+
+
+def _build_synthetic_pdf_bytes(page_texts: list[str]) -> bytes:
+    """Vytvoří malý testovací PDF dokument v paměti pomocí PyMuPDF."""
+    doc = fitz.open()
+    try:
+        for text in page_texts:
+            page = doc.new_page(width=1400, height=2000)
+            page.insert_text((72, 120), text, fontsize=18)
+        return doc.tobytes()
+    finally:
+        doc.close()
+
+
+def _test_settings(tmp_path: Path, **overrides: Any) -> RuntimeSettings:
+    base = get_settings(sqlite_path=tmp_path / "phase3.sqlite3")
+    merged = {
+        "sqlite_path": base.sqlite_path,
+        "ai_provider": "gemini",
+        "ai_api_key": "test-secret-key-not-real",
+        "ai_model_vision": "gemini-2.5-flash",
+        "ai_model_referee": "gemini-2.5-flash-lite",
+        "ai_base_url": "",
+        "max_monthly_estimated_czk": 80.0,
+        "max_pages_per_run": 180,
+        "max_referee_items_per_run": 60,
+        "newsletter_imap_host": "",
+        "newsletter_imap_port": 993,
+        "newsletter_imap_user": "",
+        "newsletter_imap_pass": "",
+        "alert_webhook_url": "",
+        "http_user_agent": base.http_user_agent,
+    }
+    merged.update(overrides)
+    return RuntimeSettings(**merged)
+
+
+def test_zero_retention_pdf_renderer_resizes_skips_non_food_and_deletes_files() -> None:
+    """Ověří zmenšení na <=1150 px, přeskočení módy/nábytku a 100% smazání souborů."""
+    pdf_bytes = _build_synthetic_pdf_bytes(
+        [
+            "Madeta Jihoceske maslo 250 g za 44,90 Kc",
+            "Damska moda a zahradni nabytek kolekce podzim",
+        ]
+    )
+
+    captured_dir: Path | None = None
+    captured_img: Path | None = None
+
+    with render_pdf_pages_ephemeral(pdf_bytes) as batch:
+        captured_dir = batch.temp_dir_path
+        assert batch.total_pdf_pages == 2
+        assert batch.skipped_page_numbers == [2]
+        assert len(batch.rendered_pages) == 1
+
+        page1 = batch.rendered_pages[0]
+        captured_img = page1.temp_image_path
+        assert captured_img.is_file()
+        assert max(page1.width_px, page1.height_px) <= 1150
+        assert page1.jpeg_bytes.startswith(b"\xff\xd8")
+        # Zdrojové PDF už musí být smazané ještě uvnitř bloku `with`
+        assert not (captured_dir / "source_ephemeral.pdf").exists()
+
+    # Po opuštění bloku `with` nesmí na disku zůstat vůbec nic
+    assert captured_dir is not None and not captured_dir.exists()
+    assert captured_img is not None and not captured_img.exists()
+
+    # I při vyhození chyby uvnitř zpracování musí blok `finally` vše smazat
+    err_dir: Path | None = None
+    with pytest.raises(RuntimeError, match="simulovana chyba"):
+        with render_pdf_pages_ephemeral(pdf_bytes) as err_batch:
+            err_dir = err_batch.temp_dir_path
+            assert err_dir.exists()
+            raise RuntimeError("simulovana chyba")
+    assert err_dir is not None and not err_dir.exists()
+
+
+def test_flyer_vision_parser_and_budget_guard_hard_stop(tmp_path: Path) -> None:
+    """Ověří parsování letáku přes mockované Gemini API a zastavení při stropu v Kč."""
+    settings = _test_settings(tmp_path, max_monthly_estimated_czk=5.0)
+    pdf_bytes = _build_synthetic_pdf_bytes(
+        ["Jihoceske maslo 250 g 42,90 Kc, s aplikaci 39,90 Kc"]
+    )
+
+    seen_urls: list[str] = []
+    seen_headers: list[dict[str, str]] = []
+
+    def mock_gemini_handler(request: httpx.Request) -> httpx.Response:
+        seen_urls.append(str(request.url))
+        seen_headers.append(dict(request.headers))
+        mock_payload = {
+            "candidates": [
+                {
+                    "content": {
+                        "parts": [
+                            {
+                                "text": json.dumps(
+                                    {
+                                        "page_validity_from": "2026-12-24",
+                                        "page_validity_to": "2026-12-30",
+                                        "items": [
+                                            {
+                                                "raw_name": "Madeta Jihočeské máslo",
+                                                "brand": "Madeta",
+                                                "category_slug": "dairy",
+                                                "package_text": "250 g",
+                                                "regular_promo_price_czk": 42.90,
+                                                "loyalty_price_czk": 39.90,
+                                                "is_per_100g": False,
+                                                "min_quantity": 1,
+                                                "price_is_per_single_piece": False,
+                                                "deposit_excluded_note": False,
+                                                "confidence": 0.95,
+                                            }
+                                        ],
+                                    }
+                                )
+                            }
+                        ]
+                    }
+                }
+            ],
+            "usageMetadata": {
+                "promptTokenCount": 1200,
+                "candidatesTokenCount": 250,
+            },
+        }
+        return httpx.Response(200, json=mock_payload)
+
+    transport = httpx.MockTransport(mock_gemini_handler)
+
+    with KompasDB(settings.sqlite_path) as db:
+        db.initialize()
+        guard = BudgetGuard(
+            db=db,
+            max_monthly_czk=settings.max_monthly_estimated_czk,
+            max_pages_per_run=2,
+        )
+        client = AIClient(settings, transport=transport)
+        parser = FlyerVisionParser(ai_client=client, budget_guard=guard)
+
+        result = parser.parse_pdf_bytes(
+            pdf_bytes,
+            chain_name="Albert",
+            loyalty_program_name="Můj Albert",
+            fallback_valid_from="2026-12-24",
+            fallback_valid_to="2026-12-30",
+        )
+        assert len(result.items) == 1
+        assert result.items[0].regular_promo_price_czk == 42.90
+        assert result.total_estimated_cost_czk > 0
+        # API klíč nesmí nikdy uniknout do URL adresy, musí být v x-goog-api-key
+        assert "test-secret-key" not in seen_urls[0]
+        assert seen_headers[0].get("x-goog-api-key") == "test-secret-key-not-real"
+
+        # Test limitu stránek na jeden běh (max_pages_per_run=2, už máme 1, přidáme 2 -> STOP)
+        two_page_pdf = _build_synthetic_pdf_bytes(
+            ["Mleko 1 l 16,90 Kc", "Chleb 500 g 24,90 Kc"]
+        )
+        with pytest.raises(RunPageLimitExceededError):
+            parser.parse_pdf_bytes(
+                two_page_pdf,
+                chain_name="Lidl",
+                loyalty_program_name="Lidl Plus",
+                fallback_valid_from="2026-12-24",
+                fallback_valid_to="2026-12-27",
+            )
+
+        # Nasimulujeme vyčerpání měsíčního limitu 5,00 Kč -> další volání vyhodí BudgetExceededError
+        db.record_ai_usage(
+            stage="vision_flyer",
+            model_name="gemini-2.5-flash",
+            input_tokens=500_000,
+            output_tokens=200_000,
+            estimated_cost_czk=5.10,
+        )
+        guard_fresh_run = BudgetGuard(db=db, max_monthly_czk=5.0, max_pages_per_run=180)
+        parser_capped = FlyerVisionParser(ai_client=client, budget_guard=guard_fresh_run)
+
+        calls_before = len(seen_urls)
+        with pytest.raises(BudgetExceededError):
+            parser_capped.parse_pdf_bytes(
+                pdf_bytes,
+                chain_name="Penny",
+                loyalty_program_name="PENNY karta",
+                fallback_valid_from="2026-12-24",
+                fallback_valid_to="2026-12-30",
+            )
+        # Žádný síťový dotaz se po dosažení finančního stropu nesměl odeslat!
+        assert len(seen_urls) == calls_before
+
+
+def test_robots_guard_etag_304_lidl_filter_and_kaufland_hash_dedup(
+    tmp_path: Path,
+) -> None:
+    """Ověří respektování robots.txt, ETag 304, filtr nepotravin a SHA-256 deduplikaci."""
+    sample_pdf = _build_synthetic_pdf_bytes(["Potraviny Lidl 250 g 39,90 Kc"])
+    etag_counter = {"calls": 0}
+
+    def mock_web_handler(request: httpx.Request) -> httpx.Response:
+        url = str(request.url)
+        if url.endswith("/robots.txt"):
+            return httpx.Response(
+                200,
+                text="User-agent: *\nDisallow: /zakazano/\nAllow: /\n",
+            )
+        if "/zakazano/" in url:
+            raise AssertionError("Adaptér nikdy nesmí přistoupit na cestu zakázanou v robots.txt!")
+        if "lidl.cz/c/akcni-letak" in url:
+            etag_counter["calls"] += 1
+            if request.headers.get("If-None-Match") == '"lidl-v1"':
+                return httpx.Response(304)
+            html = """
+            <html><body>
+              <a href="https://www.lidl.cz/letak/parkside-dilna.pdf">Nářadí</a>
+              <a href="https://www.lidl.cz/zakazano/interni.pdf">Zakázáno</a>
+              <a href="https://www.lidl.cz/letak/potraviny-ctvrtek.pdf">Potraviny</a>
+            </body></html>
+            """
+            return httpx.Response(200, text=html, headers={"ETag": '"lidl-v1"'})
+        if url.endswith("potraviny-ctvrtek.pdf"):
+            return httpx.Response(200, content=sample_pdf, headers={"ETag": '"pdf-1"'})
+        return httpx.Response(404)
+
+    transport = httpx.MockTransport(mock_web_handler)
+    fast_limiter = PoliteRateLimiter(
+        min_delay_seconds=0.0, jitter_seconds=0.0, sleep_fn=lambda _: None
+    )
+    robots = RobotsGuard(transport=transport)
+
+    with KompasDB(tmp_path / "adapters.sqlite3") as db:
+        db.initialize()
+        adapters = build_all_web_adapters(
+            rate_limiter=fast_limiter,
+            robots_guard=robots,
+            transport=transport,
+        )
+        assert len(adapters) == 5
+
+        lidl = LidlFlyerAdapter(
+            rate_limiter=fast_limiter,
+            robots_guard=robots,
+            transport=transport,
+        )
+        found_1 = lidl.discover_new_flyers(db, as_of=date(2026, 12, 25))
+        assert len(found_1) == 1
+        assert found_1[0].source_url == "https://www.lidl.cz/letak/potraviny-ctvrtek.pdf"
+        assert found_1[0].valid_from == "2026-12-24"
+        assert found_1[0].valid_to == "2026-12-27"
+
+        # Druhá kontrola o pár hodin později -> ETag "lidl-v1" vrátí HTTP 304 -> 0 letáků
+        found_2 = lidl.discover_new_flyers(db, as_of=date(2026, 12, 25))
+        assert found_2 == []
+
+    # Kaufland SHA-256 deduplikace: 3 regiony mají shodné PDF, 1 region odlišné -> jen 2 skupiny
+    shared_bytes = b"%PDF-1.4-kaufland-national"
+    shared_sha = compute_sha256(shared_bytes)
+    morava_bytes = b"%PDF-1.4-kaufland-morava-special"
+    morava_sha = compute_sha256(morava_bytes)
+
+    regional_flyers = [
+        DiscoveredFlyer(
+            "kaufland",
+            "kaufland_praha",
+            "web_discovery",
+            "2026-12-24",
+            "2026-12-30",
+            shared_bytes,
+            shared_sha,
+        ),
+        DiscoveredFlyer(
+            "kaufland",
+            "kaufland_stredni_cechy",
+            "web_discovery",
+            "2026-12-24",
+            "2026-12-30",
+            shared_bytes,
+            shared_sha,
+        ),
+        DiscoveredFlyer(
+            "kaufland",
+            "kaufland_zapad",
+            "web_discovery",
+            "2026-12-24",
+            "2026-12-30",
+            shared_bytes,
+            shared_sha,
+        ),
+        DiscoveredFlyer(
+            "kaufland",
+            "kaufland_morava",
+            "web_discovery",
+            "2026-12-24",
+            "2026-12-30",
+            morava_bytes,
+            morava_sha,
+        ),
+    ]
+    groups = group_flyers_by_sha256(regional_flyers)
+    assert len(groups) == 2
+    assert groups[0].target_zone_ids == [
+        "kaufland_praha",
+        "kaufland_stredni_cechy",
+        "kaufland_zapad",
+    ]
+    assert groups[1].target_zone_ids == ["kaufland_morava"]
+
+
+def test_newsletter_bridge_local_inbox_cleanup_and_210d_synthetic_demo(
+    tmp_path: Path,
+) -> None:
+    """Ověří IMAP Newsletter Bridge, smazání PDF z inbox_flyers/ a 210denní Demo mód."""
+    sample_pdf = _build_synthetic_pdf_bytes(["Albert letak 250 g 44,90 Kc"])
+
+    # 1. Mock IMAP zpráva od Albertu s PDF přílohou
+    msg = EmailMessage()
+    msg["From"] = "Albert Letáky <novinky@news.albert.cz>"
+    msg["To"] = "moje-letaky@example.cz"
+    msg["Subject"] = "Nový akční leták Albert"
+    msg.set_content("Dobrý den, v příloze posíláme nový leták.")
+    msg.add_attachment(
+        sample_pdf,
+        maintype="application",
+        subtype="pdf",
+        filename="albert_letak.pdf",
+    )
+    raw_rfc822 = msg.as_bytes()
+
+    class FakeIMAP:
+        def __init__(self) -> None:
+            self.seen_marked: list[str] = []
+
+        def login(self, user: str, password: str) -> tuple[str, list[Any]]:
+            return "OK", []
+
+        def select(self, mailbox: str = "INBOX") -> tuple[str, list[Any]]:
+            return "OK", [b"1"]
+
+        def search(self, charset: str | None, *criteria: str) -> tuple[str, list[bytes]]:
+            return "OK", [b"42"]
+
+        def fetch(self, message_set: str, message_parts: str) -> tuple[str, list[Any]]:
+            return "OK", [(b"42 (RFC822)", raw_rfc822)]
+
+        def store(self, message_set: str, command: str, flags: str) -> tuple[str, list[Any]]:
+            self.seen_marked.append(message_set)
+            return "OK", []
+
+        def logout(self) -> tuple[str, list[Any]]:
+            return "BYE", []
+
+    fake_imap = FakeIMAP()
+    imap_settings = _test_settings(
+        tmp_path,
+        newsletter_imap_host="imap.example.cz",
+        newsletter_imap_user="letaky@example.cz",
+        newsletter_imap_pass="app-password",
+    )
+
+    with KompasDB(imap_settings.sqlite_path) as db:
+        db.initialize()
+
+        bridge = NewsletterEmailBridge(
+            imap_settings,
+            imap_factory=lambda _h, _p: fake_imap,
+        )
+        mail_flyers = bridge.poll_unread_flyers(db, as_of=date(2026, 12, 25))
+        assert len(mail_flyers) == 1
+        assert mail_flyers[0].chain_id == "albert"
+        assert mail_flyers[0].source_channel == "newsletter_bridge"
+        assert fake_imap.seen_marked == ["42"]
+
+        # 2. LocalInboxAdapter: po načtení PDF do paměti musí soubor na disku okamžitě zmizet
+        temp_inbox = tmp_path / "inbox_flyers"
+        temp_inbox.mkdir()
+        dropped_pdf = temp_inbox / "billa_standard_2026-12-24_2026-12-30.pdf"
+        dropped_pdf.write_bytes(sample_pdf)
+
+        inbox_adapter = LocalInboxAdapter(inbox_dir=temp_inbox)
+        inbox_flyers = inbox_adapter.consume_inbox_flyers(db)
+        assert len(inbox_flyers) == 1
+        assert inbox_flyers[0].price_zone_id == "billa_standard"
+        assert not dropped_pdf.exists()
+
+        # 3. Ukázkové účtenky + 210denní syntetický Demo generátor pro všech 5 řetězců
+        receipts_count = import_receipts_directory(db)
+        assert receipts_count >= 6
+
+        demo_stats = SyntheticCZAdapter(history_days=210).populate_demo_database(
+            db, as_of=date(2026, 12, 25)
+        )
+        assert demo_stats["flyers_recorded"] == 10
+        assert demo_stats["products_count"] >= 18
+        assert demo_stats["price_events_written"] >= 200
+
+        # Ověříme, že v Demo datech funguje detekce shrinkflace (Studentská pečeť 200g -> 170g)
+        all_products = db.list_all_products()
+        shrink_found = sum(
+            len(detect_shrinkflation_for_product(db, p.id)) for p in all_products
+        )
+        assert shrink_found >= 2

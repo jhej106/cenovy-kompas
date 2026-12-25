@@ -1,0 +1,39 @@
+name: "Hlášení technické chyby (Bug Report)"
+description: "Nefunguje graf, filtr, přepočet gramáže nebo běh skriptu? Dejte nám vědět."
+title: "[BUG] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Děkujeme za nahlášení chyby! Prosím **nevkládejte** do hlášení svůj `AI_API_KEY` ani stažené `.pdf` soubory letáků.
+  - type: dropdown
+    id: area
+    attributes:
+      label: "Kde se chyba projevuje?"
+      options:
+        - "Webová / mobilní aplikace (Frontend PWA)"
+        - "Čtení letáků a přepočet gramáží (Backend / Vision AI)"
+        - "Quality Gate / Výpočet ratingu A–D"
+        - "Automatizace GitHub Actions"
+        - "Dokumentace / Návod pro začátečníky"
+    validations:
+      required: true
+  - type: textarea
+    id: what_happened
+    attributes:
+      label: "Co se stalo a co jste očekávali?"
+      description: "Popište prosím lidsky, na co jste klikli nebo jaký příkaz jste spustili."
+      placeholder: "Např. Při přepnutí grafu na Jednotkovou cenu u balení 6 x 1,5 l se zobrazila cena za 1 lahev místo 1 litru..."
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: "Chybová hláška z terminálu nebo prohlížeče (volitelné)"
+      render: shell
+  - type: input
+    id: environment
+    attributes:
+      label: "Zařízení a systém (volitelné)"
+      placeholder: "Např. Android 15 Chrome / Windows 11 Python 3.12"
