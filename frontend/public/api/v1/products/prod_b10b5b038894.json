@@ -50,6 +50,44 @@
         "valid_from": "2026-12-23",
         "valid_to": "2026-12-29",
         "last_verified_at": "2026-12-25T21:18:50+00:00"
+      },
+      {
+        "id": 3707,
+        "product_id": "prod_b10b5b038894",
+        "price_zone_id": "albert_hypermarket",
+        "flyer_id": 21,
+        "price_czk": 33.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 339.0,
+        "loyalty_unit_price_czk": null,
+        "package_size": 100.0,
+        "package_unit": "g",
+        "is_per_100g": true,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-23",
+        "valid_to": "2026-12-29",
+        "last_verified_at": "2026-12-25T21:55:31+00:00"
+      },
+      {
+        "id": 3708,
+        "product_id": "prod_b10b5b038894",
+        "price_zone_id": "albert_hypermarket",
+        "flyer_id": 21,
+        "price_czk": 25.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 259.0,
+        "loyalty_unit_price_czk": null,
+        "package_size": 100.0,
+        "package_unit": "g",
+        "is_per_100g": true,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-23",
+        "valid_to": "2026-12-29",
+        "last_verified_at": "2026-12-25T21:55:31+00:00"
       }
     ],
     "albert_supermarket": [
@@ -90,12 +128,50 @@
         "valid_from": "2026-12-23",
         "valid_to": "2026-12-29",
         "last_verified_at": "2026-12-25T21:18:50+00:00"
+      },
+      {
+        "id": 3763,
+        "product_id": "prod_b10b5b038894",
+        "price_zone_id": "albert_supermarket",
+        "flyer_id": 22,
+        "price_czk": 33.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 339.0,
+        "loyalty_unit_price_czk": null,
+        "package_size": 100.0,
+        "package_unit": "g",
+        "is_per_100g": true,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-23",
+        "valid_to": "2026-12-29",
+        "last_verified_at": "2026-12-25T21:55:31+00:00"
+      },
+      {
+        "id": 3764,
+        "product_id": "prod_b10b5b038894",
+        "price_zone_id": "albert_supermarket",
+        "flyer_id": 22,
+        "price_czk": 25.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 259.0,
+        "loyalty_unit_price_czk": null,
+        "package_size": 100.0,
+        "package_unit": "g",
+        "is_per_100g": true,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-23",
+        "valid_to": "2026-12-29",
+        "last_verified_at": "2026-12-25T21:55:31+00:00"
       }
     ]
   },
   "active_offers": [
     {
-      "offer_id": "albert_hypermarket:prod_b10b5b038894:2879",
+      "offer_id": "albert_hypermarket:prod_b10b5b038894:3708",
       "product_id": "prod_b10b5b038894",
       "canonical_name": "Antipasti",
       "brand": null,
@@ -111,37 +187,61 @@
       "package_size": 100.0,
       "package_unit": "g",
       "base_unit": "kg",
-      "is_per_100g": false,
+      "is_per_100g": true,
       "min_quantity": 1,
       "valid_from": "2026-12-23",
       "valid_to": "2026-12-29",
-      "last_verified_at": "2026-12-25T21:18:50+00:00",
+      "last_verified_at": "2026-12-25T21:55:31+00:00",
       "standard_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
+        "grade": "B",
+        "score": 72.6,
+        "label_cz": "Nadprůměrně výhodná cena oproti historii",
+        "is_yearly_low": true,
         "history_mode": "flyer_only",
-        "components": null,
+        "components": {
+          "median_score": 67.4,
+          "rarity_score": 100.0,
+          "percentile_score": 50.0,
+          "market_score": null,
+          "median_180d_unit_price_czk": 339.0,
+          "regular_receipt_median_unit_price_czk": null,
+          "promo_weeks_ratio_26w": 0.0385,
+          "min_365d_unit_price_czk": 259.0,
+          "other_chains_median_unit_price_czk": null,
+          "sanity_cap_applied": false
+        },
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Jednotková cena 259,00 Kč/kg je o 23,6 % nižší než 180denní medián (339,00 Kč/kg).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců."
         ]
       },
       "loyalty_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
+        "grade": "B",
+        "score": 72.6,
+        "label_cz": "Nadprůměrně výhodná cena oproti historii",
+        "is_yearly_low": true,
         "history_mode": "flyer_only",
-        "components": null,
+        "components": {
+          "median_score": 67.4,
+          "rarity_score": 100.0,
+          "percentile_score": 50.0,
+          "market_score": null,
+          "median_180d_unit_price_czk": 339.0,
+          "regular_receipt_median_unit_price_czk": null,
+          "promo_weeks_ratio_26w": 0.0385,
+          "min_365d_unit_price_czk": 259.0,
+          "other_chains_median_unit_price_czk": null,
+          "sanity_cap_applied": false
+        },
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Jednotková cena 259,00 Kč/kg je o 23,6 % nižší než 180denní medián (339,00 Kč/kg).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců."
         ]
       },
       "shrinkflation": null
     },
     {
-      "offer_id": "albert_supermarket:prod_b10b5b038894:3012",
+      "offer_id": "albert_supermarket:prod_b10b5b038894:3764",
       "product_id": "prod_b10b5b038894",
       "canonical_name": "Antipasti",
       "brand": null,
@@ -157,31 +257,55 @@
       "package_size": 100.0,
       "package_unit": "g",
       "base_unit": "kg",
-      "is_per_100g": false,
+      "is_per_100g": true,
       "min_quantity": 1,
       "valid_from": "2026-12-23",
       "valid_to": "2026-12-29",
-      "last_verified_at": "2026-12-25T21:18:50+00:00",
+      "last_verified_at": "2026-12-25T21:55:31+00:00",
       "standard_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
+        "grade": "B",
+        "score": 72.6,
+        "label_cz": "Nadprůměrně výhodná cena oproti historii",
+        "is_yearly_low": true,
         "history_mode": "flyer_only",
-        "components": null,
+        "components": {
+          "median_score": 67.4,
+          "rarity_score": 100.0,
+          "percentile_score": 50.0,
+          "market_score": null,
+          "median_180d_unit_price_czk": 339.0,
+          "regular_receipt_median_unit_price_czk": null,
+          "promo_weeks_ratio_26w": 0.0385,
+          "min_365d_unit_price_czk": 259.0,
+          "other_chains_median_unit_price_czk": null,
+          "sanity_cap_applied": false
+        },
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Jednotková cena 259,00 Kč/kg je o 23,6 % nižší než 180denní medián (339,00 Kč/kg).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců."
         ]
       },
       "loyalty_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
+        "grade": "B",
+        "score": 72.6,
+        "label_cz": "Nadprůměrně výhodná cena oproti historii",
+        "is_yearly_low": true,
         "history_mode": "flyer_only",
-        "components": null,
+        "components": {
+          "median_score": 67.4,
+          "rarity_score": 100.0,
+          "percentile_score": 50.0,
+          "market_score": null,
+          "median_180d_unit_price_czk": 339.0,
+          "regular_receipt_median_unit_price_czk": null,
+          "promo_weeks_ratio_26w": 0.0385,
+          "min_365d_unit_price_czk": 259.0,
+          "other_chains_median_unit_price_czk": null,
+          "sanity_cap_applied": false
+        },
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Jednotková cena 259,00 Kč/kg je o 23,6 % nižší než 180denní medián (339,00 Kč/kg).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců."
         ]
       },
       "shrinkflation": null

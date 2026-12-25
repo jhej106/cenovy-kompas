@@ -33,6 +33,25 @@
         "last_verified_at": "2026-12-25T21:18:50+00:00"
       },
       {
+        "id": 3675,
+        "product_id": "prod_0dfd5b331d0e",
+        "price_zone_id": "albert_hypermarket",
+        "flyer_id": 21,
+        "price_czk": 19.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 199.0,
+        "loyalty_unit_price_czk": null,
+        "package_size": 100.0,
+        "package_unit": "g",
+        "is_per_100g": true,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-23",
+        "valid_to": "2026-12-29",
+        "last_verified_at": "2026-12-25T21:55:31+00:00"
+      },
+      {
         "id": 1390,
         "product_id": "prod_0dfd5b331d0e",
         "price_zone_id": "albert_hypermarket",
@@ -73,6 +92,25 @@
         "last_verified_at": "2026-12-25T21:18:50+00:00"
       },
       {
+        "id": 3731,
+        "product_id": "prod_0dfd5b331d0e",
+        "price_zone_id": "albert_supermarket",
+        "flyer_id": 22,
+        "price_czk": 19.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 199.0,
+        "loyalty_unit_price_czk": null,
+        "package_size": 100.0,
+        "package_unit": "g",
+        "is_per_100g": true,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-23",
+        "valid_to": "2026-12-29",
+        "last_verified_at": "2026-12-25T21:55:31+00:00"
+      },
+      {
         "id": 1822,
         "product_id": "prod_0dfd5b331d0e",
         "price_zone_id": "albert_supermarket",
@@ -91,11 +129,32 @@
         "valid_to": "2027-01-03",
         "last_verified_at": "2026-12-25T21:18:50+00:00"
       }
+    ],
+    "billa_standard": [
+      {
+        "id": 3865,
+        "product_id": "prod_0dfd5b331d0e",
+        "price_zone_id": "billa_standard",
+        "flyer_id": 23,
+        "price_czk": 23.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 239.0,
+        "loyalty_unit_price_czk": null,
+        "package_size": 100.0,
+        "package_unit": "g",
+        "is_per_100g": true,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-23",
+        "valid_to": "2026-12-29",
+        "last_verified_at": "2026-12-25T21:55:31+00:00"
+      }
     ]
   },
   "active_offers": [
     {
-      "offer_id": "albert_hypermarket:prod_0dfd5b331d0e:2210",
+      "offer_id": "albert_hypermarket:prod_0dfd5b331d0e:3675",
       "product_id": "prod_0dfd5b331d0e",
       "canonical_name": "Česká chuť Kladenská pečeně",
       "brand": "Česká chuť",
@@ -111,11 +170,11 @@
       "package_size": 100.0,
       "package_unit": "g",
       "base_unit": "kg",
-      "is_per_100g": false,
+      "is_per_100g": true,
       "min_quantity": 1,
       "valid_from": "2026-12-23",
       "valid_to": "2026-12-29",
-      "last_verified_at": "2026-12-25T21:18:50+00:00",
+      "last_verified_at": "2026-12-25T21:55:31+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -124,7 +183,7 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "loyalty_rating": {
@@ -135,13 +194,13 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "shrinkflation": null
     },
     {
-      "offer_id": "albert_supermarket:prod_0dfd5b331d0e:2550",
+      "offer_id": "albert_supermarket:prod_0dfd5b331d0e:3731",
       "product_id": "prod_0dfd5b331d0e",
       "canonical_name": "Česká chuť Kladenská pečeně",
       "brand": "Česká chuť",
@@ -157,11 +216,57 @@
       "package_size": 100.0,
       "package_unit": "g",
       "base_unit": "kg",
-      "is_per_100g": false,
+      "is_per_100g": true,
       "min_quantity": 1,
       "valid_from": "2026-12-23",
       "valid_to": "2026-12-29",
-      "last_verified_at": "2026-12-25T21:18:50+00:00",
+      "last_verified_at": "2026-12-25T21:55:31+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
+      "offer_id": "billa_standard:prod_0dfd5b331d0e:3865",
+      "product_id": "prod_0dfd5b331d0e",
+      "canonical_name": "Česká chuť Kladenská pečeně",
+      "brand": "Česká chuť",
+      "category_slug": "meat",
+      "ean_primary": null,
+      "chain_id": "billa",
+      "price_zone_id": "billa_standard",
+      "price_czk": 23.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 239.0,
+      "loyalty_unit_price_czk": null,
+      "package_size": 100.0,
+      "package_unit": "g",
+      "base_unit": "kg",
+      "is_per_100g": true,
+      "min_quantity": 1,
+      "valid_from": "2026-12-23",
+      "valid_to": "2026-12-29",
+      "last_verified_at": "2026-12-25T21:55:31+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,

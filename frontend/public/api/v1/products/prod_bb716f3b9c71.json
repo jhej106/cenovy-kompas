@@ -12,6 +12,27 @@
     "updated_at": "2026-12-25T21:18:50+00:00"
   },
   "history_by_zone": {
+    "billa_standard": [
+      {
+        "id": 4000,
+        "product_id": "prod_bb716f3b9c71",
+        "price_zone_id": "billa_standard",
+        "flyer_id": 23,
+        "price_czk": 11.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 23.8,
+        "loyalty_unit_price_czk": null,
+        "package_size": 500.0,
+        "package_unit": "ml",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-23",
+        "valid_to": "2026-12-29",
+        "last_verified_at": "2026-12-25T21:55:31+00:00"
+      }
+    ],
     "albert_hypermarket": [
       {
         "id": 3199,
@@ -55,6 +76,53 @@
       }
     ]
   },
-  "active_offers": [],
+  "active_offers": [
+    {
+      "offer_id": "billa_standard:prod_bb716f3b9c71:4000",
+      "product_id": "prod_bb716f3b9c71",
+      "canonical_name": "Svijany Svijanský Máz",
+      "brand": "Svijany",
+      "category_slug": "beverages",
+      "ean_primary": null,
+      "chain_id": "billa",
+      "price_zone_id": "billa_standard",
+      "price_czk": 11.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 23.8,
+      "loyalty_unit_price_czk": null,
+      "package_size": 500.0,
+      "package_unit": "ml",
+      "base_unit": "l",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-23",
+      "valid_to": "2026-12-29",
+      "last_verified_at": "2026-12-25T21:55:31+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    }
+  ],
   "shrinkflation_events": []
 }

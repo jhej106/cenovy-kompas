@@ -14,6 +14,25 @@
   "history_by_zone": {
     "albert_hypermarket": [
       {
+        "id": 3065,
+        "product_id": "prod_bdb6bb7dc678",
+        "price_zone_id": "albert_hypermarket",
+        "flyer_id": 19,
+        "price_czk": 89.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 119.87,
+        "loyalty_unit_price_czk": null,
+        "package_size": 750.0,
+        "package_unit": "ml",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-23",
+        "valid_to": "2027-01-03",
+        "last_verified_at": "2026-12-25T21:55:31+00:00"
+      },
+      {
         "id": 1313,
         "product_id": "prod_bdb6bb7dc678",
         "price_zone_id": "albert_hypermarket",
@@ -26,25 +45,6 @@
         "package_unit": "ml",
         "is_per_100g": false,
         "min_quantity": 2,
-        "loyalty_only": false,
-        "price_type": "flyer_promo",
-        "valid_from": "2026-12-27",
-        "valid_to": "2027-01-03",
-        "last_verified_at": "2026-12-25T21:18:50+00:00"
-      },
-      {
-        "id": 3065,
-        "product_id": "prod_bdb6bb7dc678",
-        "price_zone_id": "albert_hypermarket",
-        "flyer_id": 17,
-        "price_czk": 89.9,
-        "loyalty_price_czk": null,
-        "unit_price_czk": 119.87,
-        "loyalty_unit_price_czk": null,
-        "package_size": 750.0,
-        "package_unit": "ml",
-        "is_per_100g": false,
-        "min_quantity": 1,
         "loyalty_only": false,
         "price_type": "flyer_promo",
         "valid_from": "2026-12-27",
@@ -73,6 +73,25 @@
     ],
     "albert_supermarket": [
       {
+        "id": 3248,
+        "product_id": "prod_bdb6bb7dc678",
+        "price_zone_id": "albert_supermarket",
+        "flyer_id": 20,
+        "price_czk": 89.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 119.87,
+        "loyalty_unit_price_czk": null,
+        "package_size": 750.0,
+        "package_unit": "ml",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-23",
+        "valid_to": "2027-01-03",
+        "last_verified_at": "2026-12-25T21:55:31+00:00"
+      },
+      {
         "id": 1745,
         "product_id": "prod_bdb6bb7dc678",
         "price_zone_id": "albert_supermarket",
@@ -85,25 +104,6 @@
         "package_unit": "ml",
         "is_per_100g": false,
         "min_quantity": 2,
-        "loyalty_only": false,
-        "price_type": "flyer_promo",
-        "valid_from": "2026-12-27",
-        "valid_to": "2027-01-03",
-        "last_verified_at": "2026-12-25T21:18:50+00:00"
-      },
-      {
-        "id": 3248,
-        "product_id": "prod_bdb6bb7dc678",
-        "price_zone_id": "albert_supermarket",
-        "flyer_id": 18,
-        "price_czk": 89.9,
-        "loyalty_price_czk": null,
-        "unit_price_czk": 119.87,
-        "loyalty_unit_price_czk": null,
-        "package_size": 750.0,
-        "package_unit": "ml",
-        "is_per_100g": false,
-        "min_quantity": 1,
         "loyalty_only": false,
         "price_type": "flyer_promo",
         "valid_from": "2026-12-27",
@@ -131,6 +131,99 @@
       }
     ]
   },
-  "active_offers": [],
+  "active_offers": [
+    {
+      "offer_id": "albert_hypermarket:prod_bdb6bb7dc678:3065",
+      "product_id": "prod_bdb6bb7dc678",
+      "canonical_name": "Mionetto Prosecco DOC Frizzante",
+      "brand": "Mionetto",
+      "category_slug": "beverages",
+      "ean_primary": null,
+      "chain_id": "albert",
+      "price_zone_id": "albert_hypermarket",
+      "price_czk": 89.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 119.87,
+      "loyalty_unit_price_czk": null,
+      "package_size": 750.0,
+      "package_unit": "ml",
+      "base_unit": "l",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-23",
+      "valid_to": "2027-01-03",
+      "last_verified_at": "2026-12-25T21:55:31+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
+      "offer_id": "albert_supermarket:prod_bdb6bb7dc678:3248",
+      "product_id": "prod_bdb6bb7dc678",
+      "canonical_name": "Mionetto Prosecco DOC Frizzante",
+      "brand": "Mionetto",
+      "category_slug": "beverages",
+      "ean_primary": null,
+      "chain_id": "albert",
+      "price_zone_id": "albert_supermarket",
+      "price_czk": 89.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 119.87,
+      "loyalty_unit_price_czk": null,
+      "package_size": 750.0,
+      "package_unit": "ml",
+      "base_unit": "l",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-23",
+      "valid_to": "2027-01-03",
+      "last_verified_at": "2026-12-25T21:55:31+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    }
+  ],
   "shrinkflation_events": []
 }

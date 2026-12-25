@@ -1,0 +1,86 @@
+{
+  "product": {
+    "id": "prod_a33fa0c95ee2",
+    "canonical_name": "Exotic Food Sladká čili omáčka",
+    "brand": "Exotic Food",
+    "category_slug": "pantry",
+    "ean_primary": null,
+    "current_package_size": 725.0,
+    "current_package_unit": "ml",
+    "base_unit": "l",
+    "created_at": "2026-12-25T22:00:56+00:00",
+    "updated_at": "2026-12-25T21:55:31+00:00"
+  },
+  "history_by_zone": {
+    "billa_standard": [
+      {
+        "id": 3802,
+        "product_id": "prod_a33fa0c95ee2",
+        "price_zone_id": "billa_standard",
+        "flyer_id": 23,
+        "price_czk": 84.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 117.1,
+        "loyalty_unit_price_czk": null,
+        "package_size": 725.0,
+        "package_unit": "ml",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-23",
+        "valid_to": "2026-12-29",
+        "last_verified_at": "2026-12-25T21:55:31+00:00"
+      }
+    ]
+  },
+  "active_offers": [
+    {
+      "offer_id": "billa_standard:prod_a33fa0c95ee2:3802",
+      "product_id": "prod_a33fa0c95ee2",
+      "canonical_name": "Exotic Food Sladká čili omáčka",
+      "brand": "Exotic Food",
+      "category_slug": "pantry",
+      "ean_primary": null,
+      "chain_id": "billa",
+      "price_zone_id": "billa_standard",
+      "price_czk": 84.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 117.1,
+      "loyalty_unit_price_czk": null,
+      "package_size": 725.0,
+      "package_unit": "ml",
+      "base_unit": "l",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-23",
+      "valid_to": "2026-12-29",
+      "last_verified_at": "2026-12-25T21:55:31+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    }
+  ],
+  "shrinkflation_events": []
+}

@@ -9,7 +9,7 @@
     "current_package_unit": "ml",
     "base_unit": "l",
     "created_at": "2026-12-25T21:23:06+00:00",
-    "updated_at": "2026-12-25T21:18:50+00:00"
+    "updated_at": "2026-12-25T21:55:31+00:00"
   },
   "history_by_zone": {
     "albert_hypermarket": [
@@ -31,6 +31,25 @@
         "valid_from": "2026-12-23",
         "valid_to": "2026-12-29",
         "last_verified_at": "2026-12-25T21:18:50+00:00"
+      },
+      {
+        "id": 3517,
+        "product_id": "prod_6e9b3efa2637",
+        "price_zone_id": "albert_hypermarket",
+        "flyer_id": 19,
+        "price_czk": 79.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 106.53,
+        "loyalty_unit_price_czk": null,
+        "package_size": 750.0,
+        "package_unit": "ml",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-23",
+        "valid_to": "2026-12-29",
+        "last_verified_at": "2026-12-25T21:55:31+00:00"
       }
     ],
     "albert_supermarket": [
@@ -52,12 +71,31 @@
         "valid_from": "2026-12-23",
         "valid_to": "2026-12-29",
         "last_verified_at": "2026-12-25T21:18:50+00:00"
+      },
+      {
+        "id": 3639,
+        "product_id": "prod_6e9b3efa2637",
+        "price_zone_id": "albert_supermarket",
+        "flyer_id": 20,
+        "price_czk": 79.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 106.53,
+        "loyalty_unit_price_czk": null,
+        "package_size": 750.0,
+        "package_unit": "ml",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-23",
+        "valid_to": "2026-12-29",
+        "last_verified_at": "2026-12-25T21:55:31+00:00"
       }
     ]
   },
   "active_offers": [
     {
-      "offer_id": "albert_hypermarket:prod_6e9b3efa2637:2334",
+      "offer_id": "albert_hypermarket:prod_6e9b3efa2637:3517",
       "product_id": "prod_6e9b3efa2637",
       "canonical_name": "Château Valtice",
       "brand": "Château Valtice",
@@ -65,10 +103,10 @@
       "ean_primary": null,
       "chain_id": "albert",
       "price_zone_id": "albert_hypermarket",
-      "price_czk": 159.0,
+      "price_czk": 79.9,
       "loyalty_price_czk": null,
       "loyalty_only": false,
-      "unit_price_czk": 212.0,
+      "unit_price_czk": 106.53,
       "loyalty_unit_price_czk": null,
       "package_size": 750.0,
       "package_unit": "ml",
@@ -77,7 +115,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-23",
       "valid_to": "2026-12-29",
-      "last_verified_at": "2026-12-25T21:18:50+00:00",
+      "last_verified_at": "2026-12-25T21:55:31+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -86,7 +124,7 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "loyalty_rating": {
@@ -97,13 +135,13 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "shrinkflation": null
     },
     {
-      "offer_id": "albert_supermarket:prod_6e9b3efa2637:2673",
+      "offer_id": "albert_supermarket:prod_6e9b3efa2637:3639",
       "product_id": "prod_6e9b3efa2637",
       "canonical_name": "Château Valtice",
       "brand": "Château Valtice",
@@ -111,10 +149,10 @@
       "ean_primary": null,
       "chain_id": "albert",
       "price_zone_id": "albert_supermarket",
-      "price_czk": 159.0,
+      "price_czk": 79.9,
       "loyalty_price_czk": null,
       "loyalty_only": false,
-      "unit_price_czk": 212.0,
+      "unit_price_czk": 106.53,
       "loyalty_unit_price_czk": null,
       "package_size": 750.0,
       "package_unit": "ml",
@@ -123,7 +161,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-23",
       "valid_to": "2026-12-29",
-      "last_verified_at": "2026-12-25T21:18:50+00:00",
+      "last_verified_at": "2026-12-25T21:55:31+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -132,7 +170,7 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "loyalty_rating": {
@@ -143,7 +181,7 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "shrinkflation": null

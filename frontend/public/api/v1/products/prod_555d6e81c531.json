@@ -36,7 +36,7 @@
         "id": 3060,
         "product_id": "prod_555d6e81c531",
         "price_zone_id": "albert_hypermarket",
-        "flyer_id": 17,
+        "flyer_id": 19,
         "price_czk": 259.0,
         "loyalty_price_czk": null,
         "unit_price_czk": 370.0,
@@ -47,9 +47,9 @@
         "min_quantity": 1,
         "loyalty_only": false,
         "price_type": "flyer_promo",
-        "valid_from": "2026-12-27",
+        "valid_from": "2026-12-23",
         "valid_to": "2027-01-03",
-        "last_verified_at": "2026-12-25T21:18:50+00:00"
+        "last_verified_at": "2026-12-25T21:55:31+00:00"
       }
     ],
     "albert_supermarket": [
@@ -76,7 +76,7 @@
         "id": 3243,
         "product_id": "prod_555d6e81c531",
         "price_zone_id": "albert_supermarket",
-        "flyer_id": 18,
+        "flyer_id": 20,
         "price_czk": 259.0,
         "loyalty_price_czk": null,
         "unit_price_czk": 370.0,
@@ -87,9 +87,9 @@
         "min_quantity": 1,
         "loyalty_only": false,
         "price_type": "flyer_promo",
-        "valid_from": "2026-12-27",
+        "valid_from": "2026-12-23",
         "valid_to": "2027-01-03",
-        "last_verified_at": "2026-12-25T21:18:50+00:00"
+        "last_verified_at": "2026-12-25T21:55:31+00:00"
       }
     ]
   },
@@ -124,7 +124,7 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "loyalty_rating": {
@@ -135,7 +135,7 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "shrinkflation": null
@@ -170,7 +170,7 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "loyalty_rating": {
@@ -181,7 +181,7 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "shrinkflation": null

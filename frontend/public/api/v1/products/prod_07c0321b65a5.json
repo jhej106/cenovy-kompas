@@ -17,7 +17,7 @@
         "id": 2821,
         "product_id": "prod_07c0321b65a5",
         "price_zone_id": "albert_hypermarket",
-        "flyer_id": 15,
+        "flyer_id": 19,
         "price_czk": 29.9,
         "loyalty_price_czk": null,
         "unit_price_czk": 398.67,
@@ -30,13 +30,13 @@
         "price_type": "flyer_promo",
         "valid_from": "2026-12-23",
         "valid_to": "2026-12-29",
-        "last_verified_at": "2026-12-25T21:18:50+00:00"
+        "last_verified_at": "2026-12-25T21:55:31+00:00"
       },
       {
         "id": 2846,
         "product_id": "prod_07c0321b65a5",
         "price_zone_id": "albert_hypermarket",
-        "flyer_id": 15,
+        "flyer_id": 21,
         "price_czk": 24.9,
         "loyalty_price_czk": null,
         "unit_price_czk": 249.0,
@@ -49,7 +49,7 @@
         "price_type": "flyer_promo",
         "valid_from": "2026-12-23",
         "valid_to": "2026-12-29",
-        "last_verified_at": "2026-12-25T21:18:50+00:00"
+        "last_verified_at": "2026-12-25T21:55:31+00:00"
       }
     ],
     "albert_supermarket": [
@@ -57,7 +57,7 @@
         "id": 2954,
         "product_id": "prod_07c0321b65a5",
         "price_zone_id": "albert_supermarket",
-        "flyer_id": 16,
+        "flyer_id": 20,
         "price_czk": 29.9,
         "loyalty_price_czk": null,
         "unit_price_czk": 398.67,
@@ -70,13 +70,13 @@
         "price_type": "flyer_promo",
         "valid_from": "2026-12-23",
         "valid_to": "2026-12-29",
-        "last_verified_at": "2026-12-25T21:18:50+00:00"
+        "last_verified_at": "2026-12-25T21:55:31+00:00"
       },
       {
         "id": 2979,
         "product_id": "prod_07c0321b65a5",
         "price_zone_id": "albert_supermarket",
-        "flyer_id": 16,
+        "flyer_id": 22,
         "price_czk": 24.9,
         "loyalty_price_czk": null,
         "unit_price_czk": 249.0,
@@ -89,7 +89,7 @@
         "price_type": "flyer_promo",
         "valid_from": "2026-12-23",
         "valid_to": "2026-12-29",
-        "last_verified_at": "2026-12-25T21:18:50+00:00"
+        "last_verified_at": "2026-12-25T21:55:31+00:00"
       }
     ]
   },
@@ -115,7 +115,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-23",
       "valid_to": "2026-12-29",
-      "last_verified_at": "2026-12-25T21:18:50+00:00",
+      "last_verified_at": "2026-12-25T21:55:31+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -161,7 +161,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-23",
       "valid_to": "2026-12-29",
-      "last_verified_at": "2026-12-25T21:18:50+00:00",
+      "last_verified_at": "2026-12-25T21:55:31+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,

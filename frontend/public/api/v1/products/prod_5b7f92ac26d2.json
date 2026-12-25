@@ -14,6 +14,25 @@
   "history_by_zone": {
     "albert_hypermarket": [
       {
+        "id": 1371,
+        "product_id": "prod_5b7f92ac26d2",
+        "price_zone_id": "albert_hypermarket",
+        "flyer_id": 21,
+        "price_czk": 59.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 665.56,
+        "loyalty_unit_price_czk": null,
+        "package_size": 90.0,
+        "package_unit": "g",
+        "is_per_100g": false,
+        "min_quantity": 2,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-23",
+        "valid_to": "2027-01-03",
+        "last_verified_at": "2026-12-25T21:55:31+00:00"
+      },
+      {
         "id": 2783,
         "product_id": "prod_5b7f92ac26d2",
         "price_zone_id": "albert_hypermarket",
@@ -31,12 +50,14 @@
         "valid_from": "2026-12-23",
         "valid_to": "2027-01-03",
         "last_verified_at": "2026-12-25T21:18:50+00:00"
-      },
+      }
+    ],
+    "albert_supermarket": [
       {
-        "id": 1371,
+        "id": 1803,
         "product_id": "prod_5b7f92ac26d2",
-        "price_zone_id": "albert_hypermarket",
-        "flyer_id": 11,
+        "price_zone_id": "albert_supermarket",
+        "flyer_id": 22,
         "price_czk": 59.9,
         "loyalty_price_czk": null,
         "unit_price_czk": 665.56,
@@ -47,12 +68,10 @@
         "min_quantity": 2,
         "loyalty_only": false,
         "price_type": "flyer_promo",
-        "valid_from": "2026-12-27",
+        "valid_from": "2026-12-23",
         "valid_to": "2027-01-03",
-        "last_verified_at": "2026-12-25T21:18:50+00:00"
-      }
-    ],
-    "albert_supermarket": [
+        "last_verified_at": "2026-12-25T21:55:31+00:00"
+      },
       {
         "id": 2916,
         "product_id": "prod_5b7f92ac26d2",
@@ -69,25 +88,6 @@
         "loyalty_only": false,
         "price_type": "flyer_promo",
         "valid_from": "2026-12-23",
-        "valid_to": "2027-01-03",
-        "last_verified_at": "2026-12-25T21:18:50+00:00"
-      },
-      {
-        "id": 1803,
-        "product_id": "prod_5b7f92ac26d2",
-        "price_zone_id": "albert_supermarket",
-        "flyer_id": 12,
-        "price_czk": 59.9,
-        "loyalty_price_czk": null,
-        "unit_price_czk": 665.56,
-        "loyalty_unit_price_czk": null,
-        "package_size": 90.0,
-        "package_unit": "g",
-        "is_per_100g": false,
-        "min_quantity": 2,
-        "loyalty_only": false,
-        "price_type": "flyer_promo",
-        "valid_from": "2026-12-27",
         "valid_to": "2027-01-03",
         "last_verified_at": "2026-12-25T21:18:50+00:00"
       }
@@ -124,7 +124,7 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "loyalty_rating": {
@@ -135,7 +135,7 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "shrinkflation": null
@@ -170,7 +170,7 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "loyalty_rating": {
@@ -181,7 +181,7 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "shrinkflation": null

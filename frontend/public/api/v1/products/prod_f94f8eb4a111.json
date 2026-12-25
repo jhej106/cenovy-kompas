@@ -14,6 +14,25 @@
   "history_by_zone": {
     "albert_hypermarket": [
       {
+        "id": 3500,
+        "product_id": "prod_f94f8eb4a111",
+        "price_zone_id": "albert_hypermarket",
+        "flyer_id": 19,
+        "price_czk": 29.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 29.9,
+        "loyalty_unit_price_czk": null,
+        "package_size": 1000.0,
+        "package_unit": "ml",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-23",
+        "valid_to": "2026-12-29",
+        "last_verified_at": "2026-12-25T21:55:31+00:00"
+      },
+      {
         "id": 3176,
         "product_id": "prod_f94f8eb4a111",
         "price_zone_id": "albert_hypermarket",
@@ -35,6 +54,25 @@
     ],
     "albert_supermarket": [
       {
+        "id": 3623,
+        "product_id": "prod_f94f8eb4a111",
+        "price_zone_id": "albert_supermarket",
+        "flyer_id": 20,
+        "price_czk": 29.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 29.9,
+        "loyalty_unit_price_czk": null,
+        "package_size": 1000.0,
+        "package_unit": "ml",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-23",
+        "valid_to": "2026-12-29",
+        "last_verified_at": "2026-12-25T21:55:31+00:00"
+      },
+      {
         "id": 3358,
         "product_id": "prod_f94f8eb4a111",
         "price_zone_id": "albert_supermarket",
@@ -55,6 +93,99 @@
       }
     ]
   },
-  "active_offers": [],
+  "active_offers": [
+    {
+      "offer_id": "albert_hypermarket:prod_f94f8eb4a111:3500",
+      "product_id": "prod_f94f8eb4a111",
+      "canonical_name": "Cappy Pulpy",
+      "brand": "Cappy",
+      "category_slug": "beverages",
+      "ean_primary": null,
+      "chain_id": "albert",
+      "price_zone_id": "albert_hypermarket",
+      "price_czk": 29.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 29.9,
+      "loyalty_unit_price_czk": null,
+      "package_size": 1000.0,
+      "package_unit": "ml",
+      "base_unit": "l",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-23",
+      "valid_to": "2026-12-29",
+      "last_verified_at": "2026-12-25T21:55:31+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
+      "offer_id": "albert_supermarket:prod_f94f8eb4a111:3623",
+      "product_id": "prod_f94f8eb4a111",
+      "canonical_name": "Cappy Pulpy",
+      "brand": "Cappy",
+      "category_slug": "beverages",
+      "ean_primary": null,
+      "chain_id": "albert",
+      "price_zone_id": "albert_supermarket",
+      "price_czk": 29.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 29.9,
+      "loyalty_unit_price_czk": null,
+      "package_size": 1000.0,
+      "package_unit": "ml",
+      "base_unit": "l",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-23",
+      "valid_to": "2026-12-29",
+      "last_verified_at": "2026-12-25T21:55:31+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    }
+  ],
   "shrinkflation_events": []
 }
