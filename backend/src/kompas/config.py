@@ -110,7 +110,7 @@ SHRINKFLATION_MIN_UNIT_PRICE_RETENTION: float = 0.99  # jednotková cena >= 99 %
 POLITE_MIN_DELAY_SECONDS: float = 3.0
 POLITE_JITTER_SECONDS: float = 1.2
 DEFAULT_USER_AGENT: str = (
-    "CenovyKompasBot/1.0 (+https://github.com/example/cenovy-kompas; "
+    "CenovyKompasBot/1.0 (+https://github.com/jhej106/cenovy-kompas; "
     "non-commercial open-source)"
 )
 

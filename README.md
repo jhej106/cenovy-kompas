@@ -2,6 +2,8 @@
 
 **Otevřená, nekomerční webová a mobilní aplikace (PWA) pro objektivní sledování vývoje cen potravin v 5 největších českých řetězcích (Albert, Lidl, Kaufland, Penny, Billa).**
 
+**Živá aplikace (mobil i PC, instalovatelná PWA):** https://jhej106.github.io/cenovy-kompas/
+
 > **Upozornění:** Cenový Kompas je nezávislý komunitní a vzdělávací open-source projekt. Není spojen se žádným obchodním řetězcem ani jím není sponzorován. Veškeré uváděné ceny mají výhradně informativní charakter – závazná je vždy cenovka přímo na prodejně. Podrobnosti najdete v dokumentu [LEGAL_AND_DISCLAIMER.md](./LEGAL_AND_DISCLAIMER.md).
 
 ---
@@ -59,6 +61,7 @@ Při běžném prohlížení akčních letáků vidí zákazník aktuální ceno
 
 ---
 
-## Licence
+## Licence a autor
 
 Zdrojový kód projektu je šířen pod otevřenou licencí [MIT](./LICENSE).
+Projekt tvořím ve volném čase jako student Smíchovské střední (**jhej106**). Aplikace je a zůstane kompletně zdarma a bez reklam – pokud vám pomáhá a chcete přispět na provoz AI tokenů nebo další vývoj, budu moc vděčný za jakoukoliv dobrovolnou podporu přes [Liberapay](https://liberapay.com/jhej106).

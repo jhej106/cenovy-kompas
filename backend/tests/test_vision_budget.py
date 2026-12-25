@@ -243,7 +243,7 @@ def test_robots_guard_etag_304_lidl_filter_and_kaufland_hash_dedup(
             )
         if "/zakazano/" in url:
             raise AssertionError("Adaptér nikdy nesmí přistoupit na cestu zakázanou v robots.txt!")
-        if "lidl.cz/c/akcni-letak" in url:
+        if "lidl.cz/c/akcni-letak" in url or "endpoints.leaflets.schwarz/v4/overview" in url:
             etag_counter["calls"] += 1
             if request.headers.get("If-None-Match") == '"lidl-v1"':
                 return httpx.Response(304)
@@ -605,3 +605,141 @@ def test_alert_only_newsletter_and_json_escaped_pdf_discovery(tmp_path: Path) ->
     ):
         params = inspect.signature(adapter_cls.discover_new_flyers).parameters
         assert "bypass_etag" in params, f"{adapter_cls.__name__} postrádá parametr bypass_etag"
+
+
+def test_schwarz_overview_kaufland_tiles_penny_flippingbook_and_s3_robots(tmp_path: Path) -> None:
+    """Ověří Lidl Schwarz v4/overview, Kaufland m-flyer-tile, Penny FlippingBook a S3 RFC 9309."""
+    fast_limiter = PoliteRateLimiter(
+        min_delay_seconds=0.0, jitter_seconds=0.0, sleep_fn=lambda _: None
+    )
+    sample_pdf = _build_synthetic_pdf_bytes(["Maslo 250 g 39,90 Kc"])
+
+    # 1. RobotsGuard: S3 XML AccessDenied pro chybějící robots.txt -> povoleno (RFC 9309),
+    #    ale skutečný HTML 403 WAF -> zablokováno
+    def robots_handler(request: httpx.Request) -> httpx.Response:
+        if "assets.leaflets.schwarz" in str(request.url):
+            return httpx.Response(
+                403,
+                text=(
+                    '<?xml version="1.0" encoding="UTF-8"?>'
+                    "<Error><Code>AccessDenied</Code><Resource>/robots.txt</Resource></Error>"
+                ),
+            )
+        return httpx.Response(403, text="<html><body>Forbidden by WAF</body></html>")
+
+    rg = RobotsGuard(transport=httpx.MockTransport(robots_handler))
+    assert rg.is_allowed("https://assets.leaflets.schwarz/leaflets/pdfs/abc/Kaufland.pdf") is True
+    assert rg.is_allowed("https://blocked-waf.example/letaky") is False
+
+    # 2. Lidl Schwarz v4/overview JSON: zachová potravinový leták, vyřadí spotřební a >21d brožury
+    lidl_json = json.dumps(
+        {
+            "categories": [
+                {
+                    "subcategories": [
+                        {
+                            "name": "Akční letáky",
+                            "flyers": [
+                                {
+                                    "name": "Akční leták OD PONDĚLÍ",
+                                    "title": "28. 12. 2026 - 3. 1. 2027",
+                                    "offerStartDate": "2026-12-28",
+                                    "offerEndDate": "2027-01-03",
+                                    "pdfUrl": "https://object.storage.eu01.onstackit.cloud/food.pdf",
+                                },
+                                {
+                                    "name": "Spotřební zboží",
+                                    "title": "28. 12. 2026 - 3. 1. 2027",
+                                    "offerStartDate": "2026-12-28",
+                                    "offerEndDate": "2027-01-03",
+                                    "pdfUrl": "https://object.storage.eu01.onstackit.cloud/nf.pdf",
+                                },
+                                {
+                                    "name": "Dlouhodobá brožura",
+                                    "title": "Celý podzim",
+                                    "offerStartDate": "2026-09-07",
+                                    "offerEndDate": "2027-01-31",
+                                    "pdfUrl": "https://object.storage.eu01.onstackit.cloud/long.pdf",
+                                },
+                            ],
+                        }
+                    ]
+                }
+            ]
+        }
+    )
+    lidl = LidlFlyerAdapter(rate_limiter=fast_limiter)
+    lidl_entries = lidl.extract_schwarz_overview_entries(
+        lidl_json,
+        default_from="2026-12-25",
+        default_to="2026-12-31",
+        as_of=date(2026, 12, 25),
+    )
+    assert lidl_entries == [
+        ("https://object.storage.eu01.onstackit.cloud/food.pdf", "2026-12-28", "2027-01-03")
+    ]
+
+    # 3. Kaufland m-flyer-tile: zachová KDZ potraviny, zahodí aktualni-nf / Hyper1
+    kaufland_html = """
+    <div class="m-flyer-tile" data-parameter="aktualni" data-subcategory="KDZ"
+         data-offer-start-date="2026-12-21"
+         data-download-url="https://assets.leaflets.schwarz/leaflets/pdfs/1/Kaufland-21-12-2026-27-12-2026-00.pdf"></div>
+    <div class="m-flyer-tile" data-parameter="aktualni-nf" data-subcategory="Hyper1"
+         data-offer-start-date="2026-12-21"
+         data-download-url="https://assets.leaflets.schwarz/leaflets/pdfs/2/Kaufland-21-12-2026-27-12-2026-00.pdf"></div>
+    """
+    from kompas.adapters.kaufland import KauflandFlyerAdapter
+
+    kaufland = KauflandFlyerAdapter(rate_limiter=fast_limiter)
+    kf_entries = kaufland.extract_kaufland_tile_entries(
+        kaufland_html,
+        default_from="2026-12-25",
+        default_to="2026-12-31",
+        as_of=date(2026, 12, 25),
+    )
+    assert kf_entries == [
+        (
+            "https://assets.leaflets.schwarz/leaflets/pdfs/1/Kaufland-21-12-2026-27-12-2026-00.pdf",
+            "2026-12-21",
+            "2026-12-27",
+        )
+    ]
+
+    # 4. Penny: vyřadí URL-kódovanou Zprávu o udržitelnosti a přeloží FlippingBook na PDF
+    def penny_http(request: httpx.Request) -> httpx.Response:
+        u = str(request.url)
+        if u.endswith("/robots.txt"):
+            return httpx.Response(404)
+        if u == "https://www.penny.cz/nabidky/letaky":
+            return httpx.Response(
+                200,
+                text=(
+                    '<a href="https://assets-eu-01.kc-usercontent.com/x/'
+                    'Zpra%CC%81va%20o%20udrz%CC%8Citelnosti%202023.pdf">ESG</a>'
+                    '<a href="https://files.rewe.co.at/PennyIntLeaflet/CZ/27_12_2026_silvestr/">L</a>'
+                ),
+            )
+        if u == "https://files.rewe.co.at/PennyIntLeaflet/CZ/27_12_2026_silvestr/":
+            return httpx.Response(200, text="<html><head><title>27_12_2026</title></head></html>")
+        if u.endswith("/files/assets/common/downloads/27_12_2026.pdf"):
+            return httpx.Response(200, content=sample_pdf)
+        return httpx.Response(404)
+
+    penny_transport = httpx.MockTransport(penny_http)
+    from kompas.adapters.penny import PennyFlyerAdapter
+
+    penny = PennyFlyerAdapter(
+        rate_limiter=fast_limiter,
+        robots_guard=RobotsGuard(transport=penny_transport),
+        transport=penny_transport,
+    )
+    with KompasDB(tmp_path / "penny_test.sqlite3") as db:
+        db.initialize()
+        flyers = penny.discover_new_flyers(db, as_of=date(2026, 12, 25))
+        assert len(flyers) == 1
+        assert flyers[0].source_url == (
+            "https://files.rewe.co.at/PennyIntLeaflet/CZ/27_12_2026_silvestr/"
+            "files/assets/common/downloads/27_12_2026.pdf"
+        )
+        assert flyers[0].valid_from == "2026-12-27"
+

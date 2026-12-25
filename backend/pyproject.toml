@@ -9,7 +9,8 @@ description = "Nekomerční open-source engine pro Vision AI čtení českých l
 requires-python = ">=3.12"
 license = "MIT"
 authors = [
-    { name = "Cenový Kompas Contributors" }
+    { name = "jhej106" },
+    { name = "Cenový Kompas Contributors" },
 ]
 dependencies = [
     "pydantic>=2.7.0",
@@ -27,6 +28,12 @@ dev = [
 
 [project.scripts]
 kompas = "kompas.cli:main"
+
+[project.urls]
+Homepage = "https://jhej106.github.io/cenovy-kompas/"
+Repository = "https://github.com/jhej106/cenovy-kompas"
+Issues = "https://github.com/jhej106/cenovy-kompas/issues"
+Funding = "https://liberapay.com/jhej106"
 
 [tool.setuptools.packages.find]
 where = ["src"]

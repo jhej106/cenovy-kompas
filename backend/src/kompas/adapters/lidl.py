@@ -39,7 +39,14 @@ class LidlFlyerAdapter(BaseFlyerAdapter):
         today = as_of or date.today()
         refined: list[DiscoveredFlyer] = []
 
+        default_from, default_to = self.compute_default_validity(as_of=as_of)
+
         for flyer in raw_flyers:
+            # Pokud už přesná data dodalo oficiální Schwarz API, nepřepisujeme je heuristikou
+            if (flyer.valid_from, flyer.valid_to) != (default_from, default_to):
+                refined.append(flyer)
+                continue
+
             url_low = (flyer.source_url or "").lower()
             if "ctvrtek" in url_low or "čtvrtek" in url_low:
                 days_since_thu = (today.weekday() - 3) % 7

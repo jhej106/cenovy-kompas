@@ -52,12 +52,29 @@ Při čtení reálného PDF letáku v prvním živém běhu (`run #51839924110`)
 
 ---
 
-## 4. Aktuální matice získávání letáků pro všech 5 českých řetězců
+## 4. Zjištění č. 4 – Hloubková diagnostika po 1. a 2. živém běhu (Lidl, Kaufland, Penny)
+
+Po prvních dvou živých bězích (`run #51849244393` a `run #51853480548`) už běžely 100% živě **Albert** a **Billa** (1 616 nabídek, 14,90 Kč/měsíc), ale zbylé 3 řetězce odhalily další 3 zajímavé detaily z praxe:
+
+1. **Lidl (`endpoints.leaflets.schwarz/v4/overview?client_locale=lidl/cs-CZ`):**
+   - Hlavní HTML stránka `lidl.cz/c/akcni-letak/s10008644` načítá karty letáků až klientským JavaScriptem, ale její oficiální veřejné CORS-open JSON API `endpoints.leaflets.schwarz/v4/overview?client_locale=lidl/cs-CZ` (`robots.txt` povoleno) přímo vrací všechny aktuální i budoucí letáky včetně `pdfUrl` a přesných dat `offerStartDate` / `offerEndDate`.
+   - Do `BaseFlyerAdapter.extract_schwarz_overview_entries` jsme přidali filtrování *Spotřebního zboží* i dlouhodobých brožur delších než 21 dní (např. sezónní katalogy), aby se zbytečně nepálily AI tokeny.
+2. **Kaufland (`prodejny.kaufland.cz/letak.html`) a chování S3 bucketů u `/robots.txt` (RFC 9309):**
+   - Stránka `prodejny.kaufland.cz/letak.html` vrací přímé odkazy `data-download-url="https://assets.leaflets.schwarz/.../Kaufland-....pdf"` přímo v HTML dlaždicích `m-flyer-tile` (potravinové letáky mají `data-subcategory="KDZ"` / `data-parameter="vikend"`, spotřební mají `aktualni-nf` / `Hyper1`).
+   - Proč je původní běh přeskočil? Objektová úložiště typu S3/STACKIT (`assets.leaflets.schwarz`, `object.storage.eu01.onstackit.cloud`) při neexistujícím souboru `/robots.txt` vrací S3 XML chybu `<Code>AccessDenied</Code>` se statusem `403` místo `404`. Podle standardu **RFC 9309 §2.3.1.3** znamená nedostupný `/robots.txt` (4xx) povolený přístup – upravili jsme proto `RobotsGuard`, aby rozlišil S3 XML chybějící soubor od skutečného webového `401/403` bloku (který dál 100% respektuje).
+3. **Penny (`files.rewe.co.at/PennyIntLeaflet/CZ/.../` – FlippingBook HTML5):**
+   - Na `penny.cz/nabidky/letaky` byl jediný přímý `.pdf` odkaz v patičce URL-kódovaná *`Zpra%CC%81va%20o%20udrz%CC%8Citelnosti%202023.pdf`* (kterou náš Circuit Breaker správně zablokoval, protože měla jen 3 položky). Samotné akční letáky odkazují na oficiální HTML5 FlippingBook prohlížeč skupiny REWE `https://files.rewe.co.at/PennyIntLeaflet/CZ/<slug>/` (`robots.txt` povoleno).
+   - Každý takový prohlížeč má v tagu `<title>` přesný název (např. `27_12_2026`) a oficiální stažitelné PDF leží na `files/assets/common/downloads/<title>.pdf`. Přidali jsme `resolve_flippingbook_pdf_urls` a URL-dekódování (`unquote`) do filtru `should_skip_catalog_url`.
+
+---
+
+## 5. Aktuální matice získávání letáků pro všech 5 českých řetězců
 
 | Řetězec | Primární automatická cesta | Záložní cesta | Specifika v roce 2026 |
 | :--- | :--- | :--- | :--- |
 | **Albert** | Web Discovery (`albert.cz/aktualni-letaky`) + Newsletter Bridge | Ruční PDF přes `inbox_flyers/` | Hypermarket i Supermarket na jedné stránce; newsletter je dostupný. |
-| **Lidl** | Web Discovery + Schwarz Leaflet manifest (`endpoints.leaflets.schwarz`) | Newsletter Bridge + `inbox_flyers/` | Nutné filtrovat *Spotřební zboží* (Parkside, Esmara…) kvůli úspoře tokenů. |
-| **Kaufland** | Web Discovery (`prodejny.kaufland.cz/letak.html`) + Schwarz manifest + SHA-256 deduplikace | Newsletter Alert Trigger („Nový leták!“ odkaz -> 1-hop web) + `inbox_flyers/` | Newsletter posílá jen upozornění bez PDF přílohy; náš most jej využívá jako trigger a následuje odkaz. |
-| **Penny** | Web Discovery (`penny.cz/nabidky/letaky` + Kontent.ai CDN) | Ruční PDF přes `inbox_flyers/` | **Nemá e-mailový newsletter**; akční týden začíná nově ve středu. |
-| **Billa** | Web Discovery (`billa.cz/letaky-billa/velky-letak-aktualni` + Kontent.ai CDN) | Newsletter Bridge + `inbox_flyers/` | Přímo na webu nabízí tlačítko *Stáhnout PDF* pro Velký i Malý leták. |
+| **Lidl** | Veřejné Schwarz v4/overview JSON (`endpoints.leaflets.schwarz/v4/overview?client_locale=lidl/cs-CZ`) | Newsletter Bridge + `inbox_flyers/` | Přímé `pdfUrl` i data platnosti; filtruje *Spotřební zboží* a brožury > 21 dní. |
+| **Kaufland** | Web Discovery (`prodejny.kaufland.cz/letak.html`, potravinové `m-flyer-tile` + SHA-256 deduplikace) | Newsletter Alert Trigger („Nový leták!“ -> 1-hop web) + `inbox_flyers/` | Přeskakuje spotřební `aktualni-nf` / `Hyper1`; S3 CDN PDF řešeno dle RFC 9309. |
+| **Penny** | Web Discovery (`penny.cz/nabidky/letaky` -> REWE FlippingBook `files.rewe.co.at/.../downloads/<title>.pdf`) | Ruční PDF přes `inbox_flyers/` | **Nemá e-mailový newsletter**; akční týden začíná ve středu; odfiltrována *Zpráva o udržitelnosti*. |
+| **Billa** | Web Discovery (`billa.cz/letaky-billa/velky-letak-aktualni` + Kontent.ai CDN) | Newsletter Bridge + `inbox_flyers/` | Přímo na webu nabízí PDF leták v Kontent.ai SSR JSONu. |
+

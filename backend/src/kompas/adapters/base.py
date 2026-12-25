@@ -13,6 +13,7 @@ PROČ KAŽDÝ SÍŤOVÝ DOTAZ PROCHÁZÍ TÍMTO MODULEM:
 
 from __future__ import annotations
 
+import json
 import logging
 import random
 import re
@@ -22,7 +23,7 @@ from dataclasses import dataclass
 from datetime import date, timedelta
 from pathlib import Path
 from typing import Any
-from urllib.parse import urljoin, urlparse
+from urllib.parse import unquote, urljoin, urlparse
 from urllib.robotparser import RobotFileParser
 
 import httpx
@@ -144,6 +145,23 @@ class RobotsGuard:
             return
 
         if resp.status_code in {401, 403}:
+            # S3/object-storage CDN buckety (např. assets.leaflets.schwarz, onstackit.cloud)
+            # vrací při neexistujícím /robots.txt XML chybu AccessDenied/NoSuchKey (403).
+            # Podle RFC 9309 §2.3.1.3 znamená nedostupný robots.txt povolený přístup;
+            # skutečný webový 401/403 (WAF/autentizace) ale nadále striktně blokujeme.
+            body_head = resp.text[:400]
+            is_s3_missing_robots = (
+                resp.status_code == 403
+                and "<Error>" in body_head
+                and (
+                    "<Code>AccessDenied</Code>" in body_head
+                    or "<Code>NoSuchKey</Code>" in body_head
+                )
+                and "robots.txt" in body_head
+            )
+            if is_s3_missing_robots:
+                self._parsers_by_origin[origin] = None
+                return
             self._blocked_origins.add(origin)
             return
         if resp.status_code == 404 or resp.status_code >= 500:
@@ -224,7 +242,8 @@ class BaseFlyerAdapter:
 
     def should_skip_catalog_url(self, url_or_title: str) -> bool:
         """Vrátí True, pokud odkaz patří nepotravinovému katalogu (např. zahradní nábytek)."""
-        ascii_low = strip_diacritics(url_or_title.lower())
+        decoded = unquote(url_or_title)
+        ascii_low = strip_diacritics(decoded.lower())
         skip_keywords: list[str] = self.chain_config.get("skip_keywords") or []
         return any(strip_diacritics(kw.lower()) in ascii_low for kw in skip_keywords)
 
@@ -338,6 +357,190 @@ class BaseFlyerAdapter:
                 break
         return found
 
+    def extract_schwarz_overview_entries(
+        self,
+        json_text: str,
+        *,
+        default_from: str,
+        default_to: str,
+        as_of: date | None = None,
+        max_flyers: int = 2,
+    ) -> list[tuple[str, str, str]]:
+        """Vybere aktuální/budoucí potravinové PDF letáky ze Schwarz v4/overview JSONu (Lidl)."""
+        try:
+            payload = json.loads(json_text)
+        except ValueError:
+            return []
+        if not isinstance(payload, dict):
+            return []
+
+        today = as_of or date.today()
+        entries: list[tuple[str, str, str]] = []
+        seen_urls: set[str] = set()
+
+        for cat in payload.get("categories") or []:
+            if not isinstance(cat, dict):
+                continue
+            for sub in cat.get("subcategories") or []:
+                if not isinstance(sub, dict):
+                    continue
+                sub_name = str(sub.get("name") or "")
+                for flyer in sub.get("flyers") or []:
+                    if not isinstance(flyer, dict):
+                        continue
+                    pdf_url = flyer.get("pdfUrl") or flyer.get("hiResPdfUrl")
+                    if not isinstance(pdf_url, str) or not pdf_url.startswith("http"):
+                        continue
+                    if pdf_url in seen_urls:
+                        continue
+
+                    label = " ".join(
+                        str(flyer.get(k) or "") for k in ("name", "title")
+                    ) + f" {sub_name}"
+                    if self.should_skip_catalog_url(label) or self.should_skip_catalog_url(pdf_url):
+                        continue
+
+                    raw_from = str(flyer.get("offerStartDate") or flyer.get("startDate") or "")[:10]
+                    raw_to = str(flyer.get("offerEndDate") or flyer.get("endDate") or "")[:10]
+                    v_from = raw_from if len(raw_from) == 10 else default_from
+                    v_to = raw_to if len(raw_to) == 10 else default_to
+
+                    # Přeskočíme dlouhodobé sezónní brožury (> 21 dní) i již skončené letáky
+                    try:
+                        d_from = date.fromisoformat(v_from)
+                        d_to = date.fromisoformat(v_to)
+                        if (d_to - d_from).days > 21 or d_to < today:
+                            continue
+                    except ValueError:
+                        pass
+
+                    seen_urls.add(pdf_url)
+                    entries.append((pdf_url, v_from, v_to))
+                    if len(entries) >= max_flyers:
+                        return entries
+        return entries
+
+    def extract_kaufland_tile_entries(
+        self,
+        html_text: str,
+        *,
+        default_from: str,
+        default_to: str,
+        as_of: date | None = None,
+        max_flyers: int = 2,
+    ) -> list[tuple[str, str, str]]:
+        """Vybere jen potravinové letáky z HTML dlaždic `m-flyer-tile` (Kaufland)."""
+        today = as_of or date.today()
+        normalized = html_text.replace(r"\/", "/")
+        tile_re = re.compile(r'<div\b[^>]*class="[^"]*m-flyer-tile[^"]*"[^>]*>', re.I)
+        attr_re = re.compile(r'([a-z0-9-]+)="([^"]*)"', re.I)
+        date_span_re = re.compile(r"(\d{2})-(\d{2})-(\d{4})-(\d{2})-(\d{2})-(\d{4})")
+
+        entries: list[tuple[str, str, str]] = []
+        seen_urls: set[str] = set()
+        for match in tile_re.finditer(normalized):
+            attrs = {k.lower(): v for k, v in attr_re.findall(match.group(0))}
+            pdf_url = attrs.get("data-download-url", "").strip()
+            if not pdf_url.startswith("http") or not pdf_url.lower().endswith(".pdf"):
+                continue
+            if pdf_url in seen_urls:
+                continue
+
+            param = attrs.get("data-parameter", "").lower()
+            subcat = attrs.get("data-subcategory", "").lower()
+            # Přeskočíme nepotravinové katalogy (`aktualni-nf`, `Hyper1`) kvůli úspoře AI tokenů
+            if param.endswith("-nf") or subcat == "hyper1":
+                continue
+            if self.should_skip_catalog_url(pdf_url):
+                continue
+
+            v_from = attrs.get("data-offer-start-date", "").strip()[:10] or default_from
+            v_to = default_to
+            dm = date_span_re.search(pdf_url)
+            if dm:
+                d1, m1, y1, d2, m2, y2 = dm.groups()
+                v_from = f"{y1}-{m1}-{d1}"
+                v_to = f"{y2}-{m2}-{d2}"
+            try:
+                if date.fromisoformat(v_to) < today:
+                    continue
+            except ValueError:
+                pass
+
+            seen_urls.add(pdf_url)
+            entries.append((pdf_url, v_from, v_to))
+            if len(entries) >= max_flyers:
+                break
+        return entries
+
+    def resolve_flippingbook_pdf_urls(
+        self,
+        html_text: str,
+        *,
+        client: httpx.Client,
+        flippingbook_url_regex: str | None,
+        default_from: str,
+        default_to: str,
+        as_of: date | None = None,
+        max_flyers: int = 2,
+    ) -> list[tuple[str, str, str]]:
+        """Převede odkazy na FlippingBook prohlížeč (Penny / REWE) na přímé PDF URL."""
+        if not flippingbook_url_regex:
+            return []
+
+        today = as_of or date.today()
+        normalized = html_text.replace(r"\/", "/")
+        viewer_urls: list[str] = []
+        for match in re.findall(flippingbook_url_regex, normalized, flags=re.I):
+            u = str(match).strip().rstrip("\\\"'")
+            if not u.endswith("/"):
+                u += "/"
+            if u not in viewer_urls and not self.should_skip_catalog_url(u):
+                viewer_urls.append(u)
+
+        title_re = re.compile(r"<title>([^<]+)</title>", re.I)
+        dmy_re = re.compile(r"(\d{2})_(\d{2})_(\d{4})")
+        entries: list[tuple[str, str, str]] = []
+
+        for viewer_url in viewer_urls[: max_flyers + 2]:
+            if not self.robots_guard.is_allowed(viewer_url):
+                continue
+            self.rate_limiter.wait_for_url(viewer_url)
+            try:
+                v_resp = client.get(viewer_url)
+            except httpx.HTTPError:
+                continue
+            if v_resp.status_code >= 400:
+                continue
+            tm = title_re.search(v_resp.text)
+            if not tm:
+                continue
+            title_stem = tm.group(1).strip()
+            if not title_stem or "/" in title_stem:
+                continue
+
+            v_from, v_to = default_from, default_to
+            dm = dmy_re.search(title_stem)
+            if dm:
+                dd, mm, yyyy = dm.groups()
+                try:
+                    start_d = date(int(yyyy), int(mm), int(dd))
+                    end_d = start_d + timedelta(
+                        days=max(1, int(self.chain_config.get("default_validity_days", 7)) - 1)
+                    )
+                    # Přeskočíme už neaktuální staré letáky (úspora AI tokenů)
+                    if end_d < today - timedelta(days=1):
+                        continue
+                    v_from, v_to = start_d.isoformat(), end_d.isoformat()
+                except ValueError:
+                    pass
+
+            pdf_url = f"{viewer_url}files/assets/common/downloads/{title_stem}.pdf"
+            entries.append((pdf_url, v_from, v_to))
+            if len(entries) >= max_flyers:
+                break
+        return entries
+
     def _get_latest_db_etag(self, db: KompasDB, price_zone_id: str) -> str | None:
         row = db.connection.execute(
             """
@@ -431,27 +634,70 @@ class BaseFlyerAdapter:
                         "Last-Modified"
                     ]
 
-                # 1. Přímé PDF odkazy na stránce (včetně JSON SSR URL)
-                candidate_entries: list[tuple[str, str, str]] = [
-                    (url, default_from, default_to)
-                    for url in self.extract_pdf_links(
+                source_format = str(z_cfg.get("source_format", "")).strip().lower()
+                max_flyers = int(z_cfg.get("max_flyers", 4))
+                candidate_entries: list[tuple[str, str, str]] = []
+
+                if source_format == "schwarz_overview":
+                    # Lidl: oficiální veřejné Schwarz v4/overview JSON API
+                    candidate_entries.extend(
+                        self.extract_schwarz_overview_entries(
+                            resp.text,
+                            default_from=default_from,
+                            default_to=default_to,
+                            as_of=as_of,
+                            max_flyers=max_flyers,
+                        )
+                    )
+                elif source_format == "kaufland_tiles":
+                    # Kaufland: potravinové dlaždice `m-flyer-tile` (bez spotřebních -nf katalogů)
+                    candidate_entries.extend(
+                        self.extract_kaufland_tile_entries(
+                            resp.text,
+                            default_from=default_from,
+                            default_to=default_to,
+                            as_of=as_of,
+                            max_flyers=max_flyers,
+                        )
+                    )
+
+                # Fallback / standardní přímé PDF odkazy na stránce (Albert, Billa, JSON SSR)
+                if not candidate_entries:
+                    candidate_entries.extend(
+                        (url, default_from, default_to)
+                        for url in self.extract_pdf_links(
+                            resp.text,
+                            base_url=discovery_url,
+                            zone_pdf_regex=z_cfg.get("pdf_url_regex"),
+                        )[:max_flyers]
+                    )
+
+                # FlippingBook prohlížeč (Penny / REWE -> files/assets/common/downloads/<title>.pdf)
+                if z_cfg.get("flippingbook_url_regex"):
+                    candidate_entries.extend(
+                        self.resolve_flippingbook_pdf_urls(
+                            resp.text,
+                            client=client,
+                            flippingbook_url_regex=z_cfg.get("flippingbook_url_regex"),
+                            default_from=default_from,
+                            default_to=default_to,
+                            as_of=as_of,
+                            max_flyers=max_flyers,
+                        )
+                    )
+
+                # Veřejný Schwarz prohlížeč letáků podle slugu (záloha)
+                if not candidate_entries and z_cfg.get("schwarz_slug_regex"):
+                    for pdf_url, v_from, v_to in self.resolve_schwarz_pdf_urls(
                         resp.text,
-                        base_url=discovery_url,
-                        zone_pdf_regex=z_cfg.get("pdf_url_regex"),
-                    )
-                ]
+                        client=client,
+                        schwarz_slug_regex=z_cfg.get("schwarz_slug_regex"),
+                    ):
+                        candidate_entries.append(
+                            (pdf_url, v_from or default_from, v_to or default_to)
+                        )
 
-                # 2. Veřejný Schwarz prohlížeč letáků (Lidl / Kaufland)
-                for pdf_url, v_from, v_to in self.resolve_schwarz_pdf_urls(
-                    resp.text,
-                    client=client,
-                    schwarz_slug_regex=z_cfg.get("schwarz_slug_regex"),
-                ):
-                    candidate_entries.append(
-                        (pdf_url, v_from or default_from, v_to or default_to)
-                    )
-
-                # 3. 1-hop následování podstránek letáku (pokud na přehledu nebyl přímý PDF)
+                # 1-hop následování podstránek letáku (pokud na přehledu nebyl přímý PDF)
                 if not candidate_entries:
                     subpages = self._extract_subpage_links(
                         resp.text,
