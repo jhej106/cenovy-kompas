@@ -141,7 +141,7 @@ class NewsletterEmailBridge:
         *,
         as_of: date | None = None,
     ) -> list[DiscoveredFlyer]:
-        """Zkontroluje nepřečtené e-maily a vrátí nově objevené PDF letáky v RAM."""
+        """Zkontroluje nepřečtené e-maily (INBOX i Hromadné/newsletters) a vrátí PDF v RAM."""
         if not self.settings.has_newsletter_imap:
             return []
 
@@ -149,54 +149,74 @@ class NewsletterEmailBridge:
         valid_from = today.isoformat()
         valid_to = (today + timedelta(days=6)).isoformat()
         discovered: list[DiscoveredFlyer] = []
+        seen_shas: set[tuple[str, str]] = set()
 
-        conn = self._imap_factory(
-            self.settings.newsletter_imap_host,
-            self.settings.newsletter_imap_port,
-        )
+        try:
+            conn = self._imap_factory(
+                self.settings.newsletter_imap_host,
+                self.settings.newsletter_imap_port,
+            )
+        except Exception as exc:
+            logger.warning("Nepodařilo se připojit k IMAP serveru: %s", exc)
+            return []
+
         try:
             conn.login(
                 self.settings.newsletter_imap_user,
                 self.settings.newsletter_imap_pass,
             )
-            conn.select("INBOX")
-            status, msg_nums = conn.search(None, "UNSEEN")
-            if status != "OK" or not msg_nums or not msg_nums[0]:
-                return []
 
-            uid_list = [u.decode("ascii") for u in msg_nums[0].split() if u]
+            # Prohledáváme INBOX i složku `newsletters` (Seznam.cz „Hromadné“), kam padají letáky
             with httpx.Client(
                 transport=self._http_transport,
                 timeout=25.0,
                 headers={"User-Agent": self.settings.http_user_agent},
                 follow_redirects=True,
             ) as http_client:
-                for uid in uid_list:
-                    f_status, msg_data = conn.fetch(uid, "(RFC822)")
-                    if f_status != "OK" or not msg_data:
+                for mailbox in ("INBOX", "newsletters"):
+                    try:
+                        sel_status, _ = conn.select(mailbox)
+                    except Exception:
                         continue
-                    raw_email: bytes | None = None
-                    for item in msg_data:
-                        if isinstance(item, tuple) and len(item) >= 2 and isinstance(
-                            item[1], bytes
-                        ):
-                            raw_email = item[1]
-                            break
-                    if not raw_email:
+                    if sel_status != "OK":
                         continue
 
-                    parsed_msg = email.message_from_bytes(raw_email)
-                    matched = self._match_chain_by_sender(parsed_msg.get("From", ""))
-                    if matched is None:
+                    status, msg_nums = conn.search(None, "UNSEEN")
+                    if status != "OK" or not msg_nums or not msg_nums[0]:
                         continue
 
-                    chain_id, default_zone_id = matched
-                    extracted_pdfs = self._extract_pdfs_from_message(
-                        parsed_msg, http_client=http_client
-                    )
-                    for pdf_bytes, src_url in extracted_pdfs:
-                        sha = compute_sha256(pdf_bytes)
-                        if not db.is_flyer_ingested(default_zone_id, sha):
+                    uid_list = [u.decode("ascii") for u in msg_nums[0].split() if u]
+                    for uid in uid_list:
+                        f_status, msg_data = conn.fetch(uid, "(RFC822)")
+                        if f_status != "OK" or not msg_data:
+                            continue
+                        raw_email: bytes | None = None
+                        for item in msg_data:
+                            if (
+                                isinstance(item, tuple)
+                                and len(item) >= 2
+                                and isinstance(item[1], bytes)
+                            ):
+                                raw_email = item[1]
+                                break
+                        if not raw_email:
+                            continue
+
+                        parsed_msg = email.message_from_bytes(raw_email)
+                        matched = self._match_chain_by_sender(parsed_msg.get("From", ""))
+                        if matched is None:
+                            continue
+
+                        chain_id, default_zone_id = matched
+                        extracted_pdfs = self._extract_pdfs_from_message(
+                            parsed_msg, http_client=http_client
+                        )
+                        for pdf_bytes, src_url in extracted_pdfs:
+                            sha = compute_sha256(pdf_bytes)
+                            key = (default_zone_id, sha)
+                            if key in seen_shas or db.is_flyer_ingested(default_zone_id, sha):
+                                continue
+                            seen_shas.add(key)
                             discovered.append(
                                 DiscoveredFlyer(
                                     chain_id=chain_id,
@@ -211,8 +231,10 @@ class NewsletterEmailBridge:
                                 )
                             )
 
-                    # Označíme newsletter jako přečtený, aby se příště nezpracovával znovu
-                    conn.store(uid, "+FLAGS", r"(\Seen)")
+                        # Označíme newsletter jako přečtený, aby se příště nezpracovával znovu
+                        conn.store(uid, "+FLAGS", r"(\Seen)")
+        except Exception as exc:
+            logger.warning("IMAP čtení letákové schránky selhalo: %s", exc)
         finally:
             try:
                 conn.logout()

@@ -371,7 +371,9 @@ def test_newsletter_bridge_local_inbox_cleanup_and_210d_synthetic_demo(
             return "OK", []
 
         def select(self, mailbox: str = "INBOX") -> tuple[str, list[Any]]:
-            return "OK", [b"1"]
+            if mailbox == "INBOX":
+                return "OK", [b"1"]
+            return "NO", []
 
         def search(self, charset: str | None, *criteria: str) -> tuple[str, list[bytes]]:
             return "OK", [b"42"]
