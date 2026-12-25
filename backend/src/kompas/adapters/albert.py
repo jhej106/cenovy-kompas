@@ -18,8 +18,9 @@ class AlbertFlyerAdapter(BaseFlyerAdapter):
         db: KompasDB,
         *,
         as_of: date | None = None,
+        bypass_etag: bool = False,
     ) -> list[DiscoveredFlyer]:
-        raw_flyers = super().discover_new_flyers(db, as_of=as_of)
+        raw_flyers = super().discover_new_flyers(db, as_of=as_of, bypass_etag=bypass_etag)
         refined: list[DiscoveredFlyer] = []
         today = as_of or date.today()
 

@@ -585,4 +585,23 @@ def test_alert_only_newsletter_and_json_escaped_pdf_discovery(tmp_path: Path) ->
         assert found[0].chain_id == "kaufland"
         assert found[0].source_url == "https://cdn.leaflets.schwarz/cz_kw52_food.pdf"
 
+    # Všech 5 řetězcových adaptérů musí přijímat `bypass_etag` (trigger po alert e-mailu)
+    import inspect
 
+    from kompas.adapters import (
+        AlbertFlyerAdapter,
+        BillaFlyerAdapter,
+        KauflandFlyerAdapter,
+        LidlFlyerAdapter,
+        PennyFlyerAdapter,
+    )
+
+    for adapter_cls in (
+        AlbertFlyerAdapter,
+        LidlFlyerAdapter,
+        KauflandFlyerAdapter,
+        PennyFlyerAdapter,
+        BillaFlyerAdapter,
+    ):
+        params = inspect.signature(adapter_cls.discover_new_flyers).parameters
+        assert "bypass_etag" in params, f"{adapter_cls.__name__} postrádá parametr bypass_etag"
