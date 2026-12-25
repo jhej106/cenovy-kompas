@@ -32,7 +32,7 @@ def test_legal_guard_catches_encoded_forbidden_terms_without_false_positives() -
     # Běžná česká slova jako 'striktně' či 'metrika' nesmí vyvolat planý poplach
     clean_text = (
         "Striktně matematická metrika porovnává cenu s půlročním mediánem "
-        "v elektrické síti."
+        "v elektrické síti. Pánské triko a trikolóra 100% bavlna."
     )
     assert scan_text_content(clean_text) == []
 

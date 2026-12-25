@@ -22,7 +22,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import date, timedelta
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 from urllib.parse import unquote, urljoin, urlparse
 from urllib.robotparser import RobotFileParser
 
@@ -34,10 +34,12 @@ from kompas.config import (
     POLITE_JITTER_SECONDS,
     POLITE_MIN_DELAY_SECONDS,
 )
-from kompas.db import KompasDB
 from kompas.models import SourceChannel
 from kompas.normalizer import strip_diacritics
 from kompas.vision.pdf_renderer import compute_sha256
+
+if TYPE_CHECKING:
+    from kompas.db import KompasDB
 
 logger = logging.getLogger(__name__)
 

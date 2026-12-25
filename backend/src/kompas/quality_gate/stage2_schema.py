@@ -13,6 +13,7 @@ from kompas.config import (
     QG_MIN_VISION_CONFIDENCE,
 )
 from kompas.db import KompasDB
+from kompas.legal_guard import scan_text_content
 from kompas.models import BaseUnit, NormalizedOffer, RawFlyerItem
 from kompas.normalizer import normalize_raw_flyer_item
 
@@ -112,6 +113,14 @@ def validate_single_offer_rules(
             f"Jednotková cena {offer.unit_price_czk:.2f} Kč/{offer.base_unit} "
             f"je mimo rozumný rozsah kategorie '{offer.category_slug}' "
             f"({min_unit:.2f}–{max_unit:.2f} Kč/{offer.base_unit}).",
+        )
+
+    if scan_text_content(
+        f"{offer.canonical_name} {offer.brand or ''}", location="stage2_item"
+    ):
+        return (
+            None,
+            "Název položky koliduje s právním filtrem (přesunuto do karantény).",
         )
 
     return offer, None

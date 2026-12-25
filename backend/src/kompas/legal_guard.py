@@ -32,7 +32,7 @@ def _compile_forbidden_patterns() -> tuple[re.Pattern[str], ...]:
         b"XGJrbGFtYXZcdypcYg==",                  # právně hodnotící přídavné jméno
         b"XGJsxb5vdVxi",                          # obviňující sloveso
         b"XGJ6bG9kxJtqXHcqXGI=",                  # obviňující podstatné jméno
-        b"XGJ0cmlrXHcqXGI=",                      # pejorativní označení akce
+        b"XGJ0cmlrKD86eXxlbXzFr3zFr218w6FjaHxjw61jaCk/XGI=",  # pejorativní označení (bez 'triko')
         b"XGLFoW3DqcSNXHcqXGI=",                  # hovorový pejorativní výraz
         b"XGJ1bcSbbGUgbmFww6FsZW5cdypcYg==",      # obviňující sousloví
         b"XGJva3LDoWRhalx3Klxi",                  # obviňující sloveso (kořen)

@@ -19,7 +19,6 @@ from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from typing import Any, Literal
 
-from kompas.adapters.chains_registry import CHAINS, PRICE_ZONES, load_all_branches
 from kompas.models import MatchMethod, PriceEvent, ProductRecord, SourceChannel
 
 DeltaAction = Literal["inserted", "merged", "inserted_after_closing"]
@@ -249,6 +248,8 @@ class KompasDB:
 
     def seed_registry(self, extra_branches_path: Path | None = None) -> None:
         """Idempotentně synchronizuje řetězce, cenové zóny a pobočky do SQLite."""
+        from kompas.adapters.chains_registry import CHAINS, PRICE_ZONES, load_all_branches
+
         branches = load_all_branches(extra_branches_path=extra_branches_path)
         with self.transaction() as conn:
             for chain in CHAINS:
