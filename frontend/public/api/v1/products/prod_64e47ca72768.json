@@ -60,6 +60,7 @@
       "canonical_name": "Papír toaletní bílý Velvet",
       "brand": "Velvet",
       "category_slug": "drugstore",
+      "subcategory_slug": "drugstore_other",
       "ean_primary": null,
       "chain_id": "penny",
       "price_zone_id": "penny_national",

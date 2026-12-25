@@ -83,6 +83,7 @@
       "canonical_name": "Velvet Toaletní papír",
       "brand": "Velvet",
       "category_slug": "drugstore",
+      "subcategory_slug": "paper_goods",
       "ean_primary": null,
       "chain_id": "billa",
       "price_zone_id": "billa_standard",

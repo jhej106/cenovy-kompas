@@ -41,6 +41,7 @@
       "canonical_name": "Clever Stelivo pro kočky",
       "brand": "Clever",
       "category_slug": "other",
+      "subcategory_slug": "other_other",
       "ean_primary": null,
       "chain_id": "billa",
       "price_zone_id": "billa_standard",

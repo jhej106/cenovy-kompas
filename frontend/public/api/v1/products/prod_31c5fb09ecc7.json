@@ -62,6 +62,7 @@
       "canonical_name": "Mango",
       "brand": null,
       "category_slug": "produce",
+      "subcategory_slug": "fruit",
       "ean_primary": null,
       "chain_id": "penny",
       "price_zone_id": "penny_national",

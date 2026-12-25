@@ -41,6 +41,7 @@
       "canonical_name": "Nestea čaj",
       "brand": "Nestea",
       "category_slug": "beverages",
+      "subcategory_slug": "coffee_tea",
       "ean_primary": null,
       "chain_id": "penny",
       "price_zone_id": "penny_national",

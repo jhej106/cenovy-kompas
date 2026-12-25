@@ -216,6 +216,7 @@
       "canonical_name": "Coca-Cola",
       "brand": "Coca-Cola",
       "category_slug": "beverages",
+      "subcategory_slug": "soft_drinks",
       "ean_primary": null,
       "chain_id": "billa",
       "price_zone_id": "billa_standard",

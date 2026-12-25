@@ -41,6 +41,7 @@
       "canonical_name": "Tortilla Chips Salto",
       "brand": "Salto",
       "category_slug": "pantry",
+      "subcategory_slug": "sweets_snacks",
       "ean_primary": null,
       "chain_id": "penny",
       "price_zone_id": "penny_national",

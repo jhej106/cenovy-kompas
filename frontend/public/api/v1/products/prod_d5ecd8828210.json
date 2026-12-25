@@ -41,6 +41,7 @@
       "canonical_name": "H&S Šampon citrus",
       "brand": null,
       "category_slug": "drugstore",
+      "subcategory_slug": "hygiene_cosmetics",
       "ean_primary": null,
       "chain_id": "billa",
       "price_zone_id": "billa_standard",

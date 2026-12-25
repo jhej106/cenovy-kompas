@@ -41,6 +41,7 @@
       "canonical_name": "Oskar Vícezrnný, slunečnicový chléb",
       "brand": null,
       "category_slug": "bakery",
+      "subcategory_slug": "bread_rolls",
       "ean_primary": null,
       "chain_id": "billa",
       "price_zone_id": "billa_standard",

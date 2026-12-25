@@ -62,6 +62,7 @@
       "canonical_name": "ALESTO Kalifornské pistácie",
       "brand": "ALESTO",
       "category_slug": "pantry",
+      "subcategory_slug": "pantry_other",
       "ean_primary": null,
       "chain_id": "penny",
       "price_zone_id": "penny_national",

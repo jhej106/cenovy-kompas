@@ -41,6 +41,7 @@
       "canonical_name": "Srdce domova Veka",
       "brand": null,
       "category_slug": "bakery",
+      "subcategory_slug": "packaged_bakery",
       "ean_primary": null,
       "chain_id": "billa",
       "price_zone_id": "billa_standard",

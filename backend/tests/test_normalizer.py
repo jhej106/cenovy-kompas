@@ -195,3 +195,19 @@ def test_ean_priority_matching(tmp_path: Path) -> None:
         prod_b, method_b = resolve_or_create_product(db, item_b, chain_id="kaufland")
         assert prod_b.id == prod_a.id
         assert method_b == "ean"
+
+
+def test_zero_cost_subcategory_classifier() -> None:
+    """Ověří deterministické rozřazení podkategorií (Metoda A – 0 Kč) napříč kategoriemi."""
+    from kompas.subcategories import classify_subcategory
+
+    assert classify_subcategory("Zmrzlina Manhattan vanilka", "frozen") == "ice_cream"
+    assert classify_subcategory("Dr. Oetker Pizza Ristorante", "frozen") == "ready_meals"
+    assert classify_subcategory("Mražený hrášek a kukuřice", "frozen") == "frozen_veg"
+    assert classify_subcategory("Madeta Jihočeské máslo", "dairy") == "butter_fats"
+    assert classify_subcategory("Madeta Jihočeská niva 45%", "dairy") == "cheese"
+    assert classify_subcategory("Bernard 11 světlý ležák", "beverages") == "beer"
+    assert classify_subcategory("Jacobs Krönung mletá káva", "beverages") == "coffee_tea"
+    assert classify_subcategory("Řezníkův talíř Ostravská klobása", "meat") == "sausages_ham"
+    assert classify_subcategory("Neznámá specialita XYZ", "frozen") == "frozen_other"
+

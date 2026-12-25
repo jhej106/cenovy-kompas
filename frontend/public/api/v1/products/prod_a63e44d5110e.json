@@ -83,6 +83,7 @@
       "canonical_name": "Tullamore D.E.W.",
       "brand": "Tullamore D.E.W.",
       "category_slug": "beverages",
+      "subcategory_slug": "spirits",
       "ean_primary": null,
       "chain_id": "billa",
       "price_zone_id": "billa_standard",

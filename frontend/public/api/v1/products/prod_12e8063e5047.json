@@ -41,6 +41,7 @@
       "canonical_name": "Limonáda Karlova Koruna",
       "brand": "Karlova Koruna",
       "category_slug": "beverages",
+      "subcategory_slug": "soft_drinks",
       "ean_primary": null,
       "chain_id": "penny",
       "price_zone_id": "penny_national",

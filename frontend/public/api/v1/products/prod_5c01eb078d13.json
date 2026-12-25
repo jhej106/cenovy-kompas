@@ -62,6 +62,7 @@
       "canonical_name": "ARIEL Prací prášek/gel/kapsle",
       "brand": "Ariel",
       "category_slug": "drugstore",
+      "subcategory_slug": "laundry_cleaning",
       "ean_primary": null,
       "chain_id": "penny",
       "price_zone_id": "penny_national",

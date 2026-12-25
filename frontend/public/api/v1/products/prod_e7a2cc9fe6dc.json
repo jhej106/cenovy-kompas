@@ -41,6 +41,7 @@
       "canonical_name": "Tatra Kravík",
       "brand": "Tatra",
       "category_slug": "dairy",
+      "subcategory_slug": "milk_cream",
       "ean_primary": null,
       "chain_id": "billa",
       "price_zone_id": "billa_standard",

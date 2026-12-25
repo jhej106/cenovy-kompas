@@ -41,6 +41,7 @@
       "canonical_name": "Cesar Granule hovězí a drůbeží",
       "brand": "Cesar",
       "category_slug": "other",
+      "subcategory_slug": "other_other",
       "ean_primary": null,
       "chain_id": "billa",
       "price_zone_id": "billa_standard",

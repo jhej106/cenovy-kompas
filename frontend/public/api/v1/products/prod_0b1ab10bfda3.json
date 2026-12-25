@@ -41,6 +41,7 @@
       "canonical_name": "Bumbu The Original craft rum",
       "brand": "Bumbu",
       "category_slug": "beverages",
+      "subcategory_slug": "spirits",
       "ean_primary": null,
       "chain_id": "billa",
       "price_zone_id": "billa_standard",

@@ -41,6 +41,7 @@
       "canonical_name": "Ondrášovka s příchutí",
       "brand": "Ondrášovka",
       "category_slug": "beverages",
+      "subcategory_slug": "water",
       "ean_primary": null,
       "chain_id": "penny",
       "price_zone_id": "penny_national",

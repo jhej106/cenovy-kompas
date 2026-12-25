@@ -201,6 +201,7 @@
       "canonical_name": "Jägermeister",
       "brand": "Jägermeister",
       "category_slug": "beverages",
+      "subcategory_slug": "spirits",
       "ean_primary": null,
       "chain_id": "billa",
       "price_zone_id": "billa_standard",

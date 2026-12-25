@@ -79,6 +79,7 @@
       "canonical_name": "Tvaroh tučný Karlova Koruna",
       "brand": "Karlova Koruna",
       "category_slug": "dairy",
+      "subcategory_slug": "curd_spreads",
       "ean_primary": null,
       "chain_id": "penny",
       "price_zone_id": "penny_national",

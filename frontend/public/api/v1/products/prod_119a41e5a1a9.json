@@ -41,6 +41,7 @@
       "canonical_name": "Milko Tvaroh a jogurt Matylda Bio",
       "brand": "Milko",
       "category_slug": "dairy",
+      "subcategory_slug": "yogurt_desserts",
       "ean_primary": null,
       "chain_id": "penny",
       "price_zone_id": "penny_national",

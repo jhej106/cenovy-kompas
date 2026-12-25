@@ -83,6 +83,7 @@
       "canonical_name": "Bohemilk Smetana ke šlehání 33%",
       "brand": "Bohemilk",
       "category_slug": "dairy",
+      "subcategory_slug": "milk_cream",
       "ean_primary": null,
       "chain_id": "billa",
       "price_zone_id": "billa_standard",

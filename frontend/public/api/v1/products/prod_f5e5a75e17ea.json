@@ -104,6 +104,7 @@
       "canonical_name": "Zlatý Bažant světlý ležák",
       "brand": "Zlatý Bažant",
       "category_slug": "beverages",
+      "subcategory_slug": "beer",
       "ean_primary": null,
       "chain_id": "penny",
       "price_zone_id": "penny_national",

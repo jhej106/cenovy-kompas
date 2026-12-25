@@ -75,6 +75,7 @@ export function App() {
   const [sortMode, setSortMode] = useState<SortMode>('rating_desc');
   const [selectedChainFilter, setSelectedChainFilter] = useState<ChainId | 'all'>('all');
   const [selectedCategory, setSelectedCategory] = useState<CategorySlug | 'all'>('all');
+  const [selectedSubcategory, setSelectedSubcategory] = useState<string | 'all'>('all');
   const [onlyGradesAB, setOnlyGradesAB] = useState(false);
   const [onlyYearlyLows, setOnlyYearlyLows] = useState(false);
   const [onlyShrinkflation, setOnlyShrinkflation] = useState(false);
@@ -251,6 +252,33 @@ export function App() {
     return { items, fuse };
   }, [activeOffers]);
 
+  // Živé počty podkategorií podle aktuálně vybraných obchodů (před filtrem podkategorie)
+  const subcategoryCounts = useMemo(() => {
+    const counts: Record<string, number> = {};
+    const seenBySub = new Map<string, Set<string>>();
+    for (const offer of activeOffers) {
+      if (selectedChainFilter !== 'all' && offer.chain_id !== selectedChainFilter) {
+        continue;
+      }
+      if (selectedCategory !== 'all' && offer.category_slug !== selectedCategory) {
+        continue;
+      }
+      const sub = offer.subcategory_slug;
+      if (!sub) continue;
+      if (groupingEnabled) {
+        let set = seenBySub.get(sub);
+        if (!set) {
+          set = new Set<string>();
+          seenBySub.set(sub, set);
+        }
+        if (set.has(offer.product_id)) continue;
+        set.add(offer.product_id);
+      }
+      counts[sub] = (counts[sub] ?? 0) + 1;
+    }
+    return counts;
+  }, [activeOffers, groupingEnabled, selectedCategory, selectedChainFilter]);
+
   const filteredOffers = useMemo(() => {
     const normQ = normalizeCzechSearch(searchQuery);
     let candidateOffers: OfferItem[] = activeOffers;
@@ -286,6 +314,12 @@ export function App() {
       if (selectedCategory !== 'all' && offer.category_slug !== selectedCategory) {
         return false;
       }
+      if (
+        selectedSubcategory !== 'all' &&
+        offer.subcategory_slug !== selectedSubcategory
+      ) {
+        return false;
+      }
       const rating = getEffectiveRating(offer, loyaltyMode);
       if (onlyGradesAB && rating.grade !== 'A' && rating.grade !== 'B') {
         return false;
@@ -312,6 +346,7 @@ export function App() {
     searchableIndex,
     selectedCategory,
     selectedChainFilter,
+    selectedSubcategory,
   ]);
 
   const groupedOffers = useMemo(() => {
@@ -326,14 +361,34 @@ export function App() {
     );
   }, [filteredOffers, groupingEnabled, loyaltyMode, sortMode]);
 
-  const resetAllFilters = () => {
-    setSearchQuery('');
-    setSelectedChainFilter('all');
-    setSelectedCategory('all');
+  const handleSelectCategory = (cat: CategorySlug | 'all') => {
+    setSelectedCategory(cat);
+    setSelectedSubcategory('all');
+  };
+
+  const handleSelectSubcategory = (
+    sub: string | 'all',
+    parentCategory?: CategorySlug
+  ) => {
+    setSelectedSubcategory(sub);
+    if (sub !== 'all' && parentCategory && selectedCategory === 'all') {
+      setSelectedCategory(parentCategory);
+    }
+  };
+
+  const resetAdvancedFilters = () => {
+    setSelectedSubcategory('all');
     setOnlyGradesAB(false);
     setOnlyYearlyLows(false);
     setOnlyShrinkflation(false);
     setOnlySinglePieceNoMin(false);
+  };
+
+  const resetAllFilters = () => {
+    setSearchQuery('');
+    setSelectedChainFilter('all');
+    setSelectedCategory('all');
+    resetAdvancedFilters();
   };
 
   const openLegalModal = (tab: LegalModalTab) => {
@@ -407,7 +462,10 @@ export function App() {
               selectedChainFilter={selectedChainFilter}
               onSelectChainFilter={setSelectedChainFilter}
               selectedCategory={selectedCategory}
-              onSelectCategory={setSelectedCategory}
+              onSelectCategory={handleSelectCategory}
+              selectedSubcategory={selectedSubcategory}
+              onSelectSubcategory={handleSelectSubcategory}
+              subcategoryCounts={subcategoryCounts}
               onlyGradesAB={onlyGradesAB}
               onToggleOnlyGradesAB={() => setOnlyGradesAB((v) => !v)}
               onlyYearlyLows={onlyYearlyLows}
@@ -416,6 +474,7 @@ export function App() {
               onToggleOnlyShrinkflation={() => setOnlyShrinkflation((v) => !v)}
               onlySinglePieceNoMin={onlySinglePieceNoMin}
               onToggleOnlySinglePieceNoMin={() => setOnlySinglePieceNoMin((v) => !v)}
+              onResetAdvancedFilters={resetAdvancedFilters}
               totalResultsCount={totalDisplayed}
             />
 

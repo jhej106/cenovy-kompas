@@ -41,6 +41,7 @@
       "canonical_name": "Smažený kuřecí řízek s kaší Penny To Go",
       "brand": "Penny To Go",
       "category_slug": "frozen",
+      "subcategory_slug": "ready_meals",
       "ean_primary": null,
       "chain_id": "penny",
       "price_zone_id": "penny_national",

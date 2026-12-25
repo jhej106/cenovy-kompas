@@ -41,6 +41,7 @@
       "canonical_name": "Tarapacá Merlot",
       "brand": "Tarapacá",
       "category_slug": "beverages",
+      "subcategory_slug": "wine_sparkling",
       "ean_primary": null,
       "chain_id": "billa",
       "price_zone_id": "billa_standard",

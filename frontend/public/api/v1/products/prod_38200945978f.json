@@ -41,6 +41,7 @@
       "canonical_name": "Vepřová krkovice Dobré maso",
       "brand": null,
       "category_slug": "meat",
+      "subcategory_slug": "pork_beef",
       "ean_primary": null,
       "chain_id": "penny",
       "price_zone_id": "penny_national",

@@ -227,10 +227,15 @@ export function BranchSelectorModal({
         </div>
 
         {/* Patička modálu */}
-        <div className="flex items-center justify-between border-t border-slate-200 bg-slate-50 px-5 py-3 dark:border-slate-800 dark:bg-slate-900">
-          <span className="text-xs text-slate-600 dark:text-slate-400">
-            Vybráno {selectedBranchIds.length} poboček ({activeZoneIds.length} cenových zón)
-          </span>
+        <div className="flex items-center justify-between gap-2 border-t border-slate-200 bg-slate-50 px-5 py-3 dark:border-slate-800 dark:bg-slate-900">
+          <div className="flex flex-col">
+            <span className="text-xs text-slate-600 dark:text-slate-400">
+              Vybráno {selectedBranchIds.length} poboček ({activeZoneIds.length} cenových zón)
+            </span>
+            <span className="text-[10px] tracking-wide text-slate-400/80 dark:text-slate-500/80">
+              Cenový Kompas v1.1 · by jhej106
+            </span>
+          </div>
           <button
             id="btn-confirm-branches"
             type="button"

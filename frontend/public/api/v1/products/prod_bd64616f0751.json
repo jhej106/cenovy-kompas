@@ -41,6 +41,7 @@
       "canonical_name": "Fernet Stock Originál, Citrus",
       "brand": "Fernet Stock",
       "category_slug": "beverages",
+      "subcategory_slug": "spirits",
       "ean_primary": null,
       "chain_id": "penny",
       "price_zone_id": "penny_national",

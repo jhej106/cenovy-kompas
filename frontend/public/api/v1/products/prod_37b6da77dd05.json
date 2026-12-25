@@ -60,6 +60,7 @@
       "canonical_name": "Delikatesní slanina Morliny",
       "brand": "Morliny",
       "category_slug": "meat",
+      "subcategory_slug": "sausages_ham",
       "ean_primary": null,
       "chain_id": "penny",
       "price_zone_id": "penny_national",

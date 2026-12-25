@@ -60,6 +60,7 @@
       "canonical_name": "Selský jogurt Hollandia",
       "brand": "Hollandia",
       "category_slug": "dairy",
+      "subcategory_slug": "yogurt_desserts",
       "ean_primary": null,
       "chain_id": "penny",
       "price_zone_id": "penny_national",

@@ -41,6 +41,7 @@
       "canonical_name": "Bio čaj Leros heřmánek, meduňka",
       "brand": "Leros",
       "category_slug": "beverages",
+      "subcategory_slug": "coffee_tea",
       "ean_primary": null,
       "chain_id": "penny",
       "price_zone_id": "penny_national",

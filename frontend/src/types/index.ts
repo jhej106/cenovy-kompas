@@ -116,6 +116,7 @@ export interface OfferItem {
   canonical_name: string;
   brand: string | null;
   category_slug: CategorySlug;
+  subcategory_slug?: string;
   ean_primary: string | null;
   chain_id: ChainId;
   price_zone_id: string;

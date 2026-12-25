@@ -41,6 +41,7 @@
       "canonical_name": "Vánočka s máslem a medem",
       "brand": null,
       "category_slug": "bakery",
+      "subcategory_slug": "sweet_pastry",
       "ean_primary": null,
       "chain_id": "penny",
       "price_zone_id": "penny_national",

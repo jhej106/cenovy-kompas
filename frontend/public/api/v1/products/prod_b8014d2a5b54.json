@@ -62,6 +62,7 @@
       "canonical_name": "Contello Prosecco Frizzante",
       "brand": "Contello",
       "category_slug": "beverages",
+      "subcategory_slug": "wine_sparkling",
       "ean_primary": null,
       "chain_id": "billa",
       "price_zone_id": "billa_standard",

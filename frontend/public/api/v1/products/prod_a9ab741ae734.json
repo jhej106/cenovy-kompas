@@ -62,6 +62,7 @@
       "canonical_name": "Royal Crown Cola",
       "brand": "Royal Crown",
       "category_slug": "beverages",
+      "subcategory_slug": "soft_drinks",
       "ean_primary": null,
       "chain_id": "penny",
       "price_zone_id": "penny_national",

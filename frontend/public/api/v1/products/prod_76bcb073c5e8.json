@@ -41,6 +41,7 @@
       "canonical_name": "Bref WC Power",
       "brand": "Bref",
       "category_slug": "drugstore",
+      "subcategory_slug": "laundry_cleaning",
       "ean_primary": null,
       "chain_id": "penny",
       "price_zone_id": "penny_national",

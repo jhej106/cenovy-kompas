@@ -41,6 +41,7 @@
       "canonical_name": "České brambory",
       "brand": null,
       "category_slug": "produce",
+      "subcategory_slug": "vegetables",
       "ean_primary": null,
       "chain_id": "penny",
       "price_zone_id": "penny_national",

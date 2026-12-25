@@ -41,6 +41,7 @@
       "canonical_name": "Bylinné čaje Tea Party",
       "brand": "Tea Party",
       "category_slug": "beverages",
+      "subcategory_slug": "coffee_tea",
       "ean_primary": null,
       "chain_id": "penny",
       "price_zone_id": "penny_national",

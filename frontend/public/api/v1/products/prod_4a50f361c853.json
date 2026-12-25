@@ -41,6 +41,7 @@
       "canonical_name": "Hrášek Bonduelle",
       "brand": "Bonduelle",
       "category_slug": "pantry",
+      "subcategory_slug": "canned_sauces",
       "ean_primary": null,
       "chain_id": "penny",
       "price_zone_id": "penny_national",

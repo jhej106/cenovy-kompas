@@ -41,6 +41,7 @@
       "canonical_name": "Slovanský krajánek",
       "brand": null,
       "category_slug": "bakery",
+      "subcategory_slug": "bakery_other",
       "ean_primary": null,
       "chain_id": "billa",
       "price_zone_id": "billa_standard",

@@ -41,6 +41,7 @@
       "canonical_name": "Mléko čerstvé 3,5% Karlova Koruna",
       "brand": "Karlova Koruna",
       "category_slug": "dairy",
+      "subcategory_slug": "milk_cream",
       "ean_primary": null,
       "chain_id": "penny",
       "price_zone_id": "penny_national",

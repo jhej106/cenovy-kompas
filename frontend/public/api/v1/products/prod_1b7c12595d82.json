@@ -60,6 +60,7 @@
       "canonical_name": "Klatovské kuřecí párky",
       "brand": "Klatovské",
       "category_slug": "meat",
+      "subcategory_slug": "poultry",
       "ean_primary": null,
       "chain_id": "penny",
       "price_zone_id": "penny_national",

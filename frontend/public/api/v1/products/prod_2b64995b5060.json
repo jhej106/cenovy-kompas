@@ -41,6 +41,7 @@
       "canonical_name": "Sýýýr Gouda 48% Plátky",
       "brand": "Sýýýr",
       "category_slug": "dairy",
+      "subcategory_slug": "cheese",
       "ean_primary": null,
       "chain_id": "billa",
       "price_zone_id": "billa_standard",

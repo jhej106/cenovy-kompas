@@ -83,6 +83,7 @@
       "canonical_name": "Olma Mléko čerstvé 1,5%",
       "brand": "Olma",
       "category_slug": "dairy",
+      "subcategory_slug": "milk_cream",
       "ean_primary": null,
       "chain_id": "billa",
       "price_zone_id": "billa_standard",

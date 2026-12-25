@@ -41,6 +41,7 @@
       "canonical_name": "Actimel Zakysaný nápoj",
       "brand": "Actimel",
       "category_slug": "dairy",
+      "subcategory_slug": "yogurt_desserts",
       "ean_primary": null,
       "chain_id": "billa",
       "price_zone_id": "billa_standard",

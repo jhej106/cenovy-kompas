@@ -5,6 +5,7 @@ import {
   Download,
   ExternalLink,
   Heart,
+  Info,
   Scale,
   ShieldCheck,
   Trash2,
@@ -49,14 +50,16 @@ export function LegalMethodologyModal({
   const [tab, setTab] = useState<LegalModalTab>(initialTab);
   const [importMessage, setImportMessage] = useState<string | null>(null);
   const [confirmWipe, setConfirmWipe] = useState(false);
-  const [aboutMeOpen, setAboutMeOpen] = useState(false);
+  const [activeInfoDrawer, setActiveInfoDrawer] = useState<
+    'none' | 'about_me' | 'about_app'
+  >('none');
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
     setTab(initialTab);
     setConfirmWipe(false);
     setImportMessage(null);
-    setAboutMeOpen(false);
+    setActiveInfoDrawer('none');
   }, [initialTab, isOpen]);
 
   if (!isOpen) return null;
@@ -443,27 +446,59 @@ export function LegalMethodologyModal({
                 )}
               </div>
 
-              {/* Malé tlačítko "O mně" + rozbalovací vizitka s odkazem na Liberapay */}
+              {/* Malá tlačítka "O mně" a "O aplikaci" (včetně transparentních nákladů na provoz) */}
               <div className="pt-1">
-                <div className="flex items-center justify-between">
+                <div className="flex flex-wrap items-center gap-2">
                   <button
                     id="btn-toggle-about-me"
                     type="button"
-                    aria-expanded={aboutMeOpen}
-                    onClick={() => setAboutMeOpen((prev) => !prev)}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-[11px] font-semibold text-slate-600 transition hover:border-teal-600 hover:text-teal-700 dark:border-slate-800 dark:bg-slate-800/70 dark:text-slate-300 dark:hover:border-teal-500 dark:hover:text-teal-400"
+                    aria-expanded={activeInfoDrawer === 'about_me'}
+                    onClick={() =>
+                      setActiveInfoDrawer((prev) =>
+                        prev === 'about_me' ? 'none' : 'about_me'
+                      )
+                    }
+                    className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[11px] font-semibold transition ${
+                      activeInfoDrawer === 'about_me'
+                        ? 'border-teal-600 bg-teal-50 text-teal-800 dark:border-teal-500 dark:bg-teal-950/50 dark:text-teal-300'
+                        : 'border-slate-200 bg-slate-50 text-slate-600 hover:border-teal-600 hover:text-teal-700 dark:border-slate-800 dark:bg-slate-800/70 dark:text-slate-300 dark:hover:border-teal-500 dark:hover:text-teal-400'
+                    }`}
                   >
                     <User className="h-3.5 w-3.5" />
                     <span>O mně</span>
                     <ChevronDown
                       className={`h-3 w-3 transition-transform duration-200 ${
-                        aboutMeOpen ? 'rotate-180' : ''
+                        activeInfoDrawer === 'about_me' ? 'rotate-180' : ''
+                      }`}
+                    />
+                  </button>
+
+                  <button
+                    id="btn-toggle-about-app"
+                    type="button"
+                    aria-expanded={activeInfoDrawer === 'about_app'}
+                    onClick={() =>
+                      setActiveInfoDrawer((prev) =>
+                        prev === 'about_app' ? 'none' : 'about_app'
+                      )
+                    }
+                    className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[11px] font-semibold transition ${
+                      activeInfoDrawer === 'about_app'
+                        ? 'border-teal-600 bg-teal-50 text-teal-800 dark:border-teal-500 dark:bg-teal-950/50 dark:text-teal-300'
+                        : 'border-slate-200 bg-slate-50 text-slate-600 hover:border-teal-600 hover:text-teal-700 dark:border-slate-800 dark:bg-slate-800/70 dark:text-slate-300 dark:hover:border-teal-500 dark:hover:text-teal-400'
+                    }`}
+                  >
+                    <Info className="h-3.5 w-3.5" />
+                    <span>O aplikaci</span>
+                    <ChevronDown
+                      className={`h-3 w-3 transition-transform duration-200 ${
+                        activeInfoDrawer === 'about_app' ? 'rotate-180' : ''
                       }`}
                     />
                   </button>
                 </div>
 
-                {aboutMeOpen && (
+                {activeInfoDrawer === 'about_me' && (
                   <div className="mt-2.5 space-y-3 rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 dark:border-slate-800 dark:bg-slate-800/40">
                     <div>
                       <p className="font-bold text-slate-900 dark:text-white">
@@ -523,6 +558,87 @@ export function LegalMethodologyModal({
                           {AUTHOR_PROFILE.smallNote}
                         </p>
                       )}
+                    </div>
+                  </div>
+                )}
+
+                {activeInfoDrawer === 'about_app' && (
+                  <div className="mt-2.5 space-y-3 rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 dark:border-slate-800 dark:bg-slate-800/40">
+                    <div>
+                      <p className="font-bold text-slate-900 dark:text-white">
+                        Cenový Kompas · Transparentní provoz
+                      </p>
+                      <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">
+                        Nekomerční open-source PWA bez reklam a bez sledování. 2× denně
+                        automaticky kontroluje letáky 5 českých řetězců, čte je přes
+                        Vision AI (bez ukládání PDF) a před zveřejněním vše ověřuje
+                        5fázovou kontrolou kvality.
+                      </p>
+                    </div>
+
+                    <div className="grid gap-2 sm:grid-cols-2">
+                      <div className="rounded-lg border border-slate-200 bg-white p-2.5 dark:border-slate-700 dark:bg-slate-900">
+                        <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">
+                          Servery a hosting
+                        </p>
+                        <p className="mt-0.5 text-sm font-bold text-emerald-700 dark:text-emerald-400">
+                          0 Kč / měsíc
+                        </p>
+                        <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                          GitHub Pages + GitHub Actions
+                        </p>
+                      </div>
+
+                      <div className="rounded-lg border border-slate-200 bg-white p-2.5 dark:border-slate-700 dark:bg-slate-900">
+                        <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">
+                          AI čtení letáků ({meta?.budget_month_key ?? 'tento měsíc'})
+                        </p>
+                        <p className="mt-0.5 text-sm font-bold text-slate-900 dark:text-white">
+                          {meta ? formatCzk(meta.budget_spent_czk) : '—'}
+                          <span className="ml-1 text-xs font-normal text-slate-500">
+                            / strop {meta ? formatCzk(meta.budget_limit_czk) : '80 Kč'}
+                          </span>
+                        </p>
+                        <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                          Ceníkový odhad Gemini Flash-Lite (0 Kč při beze změn)
+                        </p>
+                      </div>
+                    </div>
+
+                    {meta && (
+                      <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                        Aktuálně v aplikaci:{' '}
+                        <strong className="text-slate-700 dark:text-slate-200">
+                          {meta.active_offers_count}
+                        </strong>{' '}
+                        aktivních nabídek ·{' '}
+                        <strong className="text-slate-700 dark:text-slate-200">
+                          {meta.products_count}
+                        </strong>{' '}
+                        unikátních produktů ·{' '}
+                        <strong className="text-slate-700 dark:text-slate-200">
+                          {meta.chains_count}
+                        </strong>{' '}
+                        řetězců ({meta.branches_count} poboček).
+                      </p>
+                    )}
+
+                    <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 pt-2.5 dark:border-slate-700/70">
+                      {AUTHOR_PROFILE.liberapayUrl.trim() !== '' && (
+                        <a
+                          href={AUTHOR_PROFILE.liberapayUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 rounded-lg bg-amber-500 px-3 py-1.5 text-xs font-bold text-slate-950 shadow-sm transition hover:bg-amber-400"
+                        >
+                          <Heart className="h-3.5 w-3.5 fill-current" />
+                          <span>Přispět na provoz (Liberapay)</span>
+                          <ExternalLink className="h-3 w-3 opacity-80" />
+                        </a>
+                      )}
+                      <span className="text-[10px] tracking-wide text-slate-400 dark:text-slate-500">
+                        Cenový Kompas v1.1 · by jhej106
+                      </span>
                     </div>
                   </div>
                 )}

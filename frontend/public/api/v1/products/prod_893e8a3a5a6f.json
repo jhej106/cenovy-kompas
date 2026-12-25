@@ -41,6 +41,7 @@
       "canonical_name": "Velkopopovický Kozel V. Kozel 11",
       "brand": "Velkopopovický Kozel",
       "category_slug": "beverages",
+      "subcategory_slug": "beer",
       "ean_primary": null,
       "chain_id": "billa",
       "price_zone_id": "billa_standard",

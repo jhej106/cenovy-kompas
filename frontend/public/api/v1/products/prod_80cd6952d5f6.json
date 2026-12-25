@@ -41,6 +41,7 @@
       "canonical_name": "Moravský Košt hruška, švestka",
       "brand": "Moravský Košt",
       "category_slug": "beverages",
+      "subcategory_slug": "beverages_other",
       "ean_primary": null,
       "chain_id": "penny",
       "price_zone_id": "penny_national",

@@ -34,6 +34,7 @@ from kompas.shrinkflation import (
     detect_shrinkflation_for_product,
     detect_shrinkflation_in_events,
 )
+from kompas.subcategories import classify_subcategory
 
 
 def _write_json(target_path: Path, data: Any) -> None:
@@ -188,6 +189,9 @@ def export_static_api(
             "canonical_name": product.canonical_name,
             "brand": product.brand,
             "category_slug": product.category_slug,
+            "subcategory_slug": classify_subcategory(
+                product.canonical_name, product.category_slug, product.brand
+            ),
             "ean_primary": product.ean_primary,
             "chain_id": current_chain_id,
             "price_zone_id": ev.price_zone_id,
@@ -269,6 +273,9 @@ def export_static_api(
                 "canonical_name": product.canonical_name,
                 "brand": product.brand,
                 "category_slug": product.category_slug,
+                "subcategory_slug": classify_subcategory(
+                    product.canonical_name, product.category_slug, product.brand
+                ),
                 "ean_primary": product.ean_primary,
                 "current_package_size": product.current_package_size,
                 "current_package_unit": product.current_package_unit,

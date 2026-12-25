@@ -41,6 +41,7 @@
       "canonical_name": "BILLA Premium Hot Smoked Salmon",
       "brand": "BILLA Premium",
       "category_slug": "meat",
+      "subcategory_slug": "meat_other",
       "ean_primary": null,
       "chain_id": "billa",
       "price_zone_id": "billa_standard",

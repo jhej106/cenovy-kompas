@@ -83,6 +83,7 @@
       "canonical_name": "AW Olomoucké tvarůžky malé",
       "brand": "AW",
       "category_slug": "dairy",
+      "subcategory_slug": "cheese",
       "ean_primary": null,
       "chain_id": "billa",
       "price_zone_id": "billa_standard",
