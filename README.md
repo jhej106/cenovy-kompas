@@ -1,5 +1,7 @@
 # Cenový Kompas
 
+> **Jazyk / Language:** **Čeština** | [English](./README_EN.md)
+
 **Otevřená, nekomerční webová a mobilní aplikace (PWA) pro objektivní sledování vývoje cen potravin v 5 největších českých řetězcích (Albert, Lidl, Kaufland, Penny, Billa).**
 
 **Živá aplikace (mobil i PC, instalovatelná PWA):** https://jhej106.github.io/cenovy-kompas/
@@ -58,6 +60,7 @@ Při běžném prohlížení akčních letáků vidí zákazník aktuální ceno
 - **Právní zásady a Notice & Takedown:** [LEGAL_AND_DISCLAIMER.md](./LEGAL_AND_DISCLAIMER.md)
 - **Soukromí a nulový sběr dat:** [PRIVACY.md](./PRIVACY.md)
 - **Přehled open-source licencí:** [ATTRIBUTION.md](./ATTRIBUTION.md)
+- **English documentation:** [README_EN.md](./README_EN.md) · [METHODOLOGY_EN.md](./docs/en/METHODOLOGY_EN.md) · [SETUP_EN.md](./docs/en/SETUP_EN.md)
 
 ---
 

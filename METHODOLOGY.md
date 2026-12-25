@@ -1,5 +1,7 @@
 # Metodika výpočtu hodnocení cen a detekce změny balení (METHODOLOGY)
 
+> **Jazyk / Language:** **Čeština** | [English](./docs/en/METHODOLOGY_EN.md)
+>
 > **Poznámka:** Tento dokument transparentně popisuje matematické algoritmy použité v aplikaci **Cenový Kompas**. Skóre a známky `A`–`D` vyjadřují čistě statistické postavení aktuální ceny vůči historicky zaznamenaným cenám stejného výrobku, nikoliv právní posouzení souladu s předpisy na ochranu spotřebitele.
 
 ---
