@@ -34,6 +34,11 @@ from kompas.vision.pdf_renderer import compute_sha256
 
 logger = logging.getLogger(__name__)
 _EMAIL_PDF_URL_RE = re.compile(r'https?://[^\s"\'<>]+\.pdf(?:\?[^\s"\'<>]*)?', re.I)
+_EMAIL_WEB_URL_RE = re.compile(r'https?://[^\s"\'<>]+', re.I)
+_SCHWARZ_VIEWER_SLUG_RE = re.compile(
+    r'(?:flyer_identifier=|/l/cs/[^/"\'<>]+/|leaflets\.kaufland\.com/[^/"\'<>]+/|/prolistovat/|/letak/view/)([A-Za-z0-9_-]{6,})',
+    re.I,
+)
 
 
 class IMAPConnectionProtocol(Protocol):
@@ -48,7 +53,15 @@ class IMAPConnectionProtocol(Protocol):
 
 
 class NewsletterEmailBridge:
-    """Čte nepřečtené letákové newslettery 5 českých řetězců z dedikované schránky."""
+    """Čte nepřečtené letákové newslettery a e-mailová upozornění z dedikované schránky.
+
+    Podporuje 3 reálné formáty českých řetězců:
+    1. Přímá PDF příloha v e-mailu.
+    2. Přímý `.pdf` odkaz v těle e-mailu.
+    3. Pouhé upozornění „Vyšel nový leták“ s webovým odkazem (např. Kaufland / Lidl) –
+       následuje oficiální odkaz (1 hop přes RobotsGuard) a zároveň označí řetězec v
+       `last_triggered_chains`, aby Web Discovery udělal čerstvou kontrolu bez ETag cache.
+    """
 
     def __init__(
         self,
@@ -70,6 +83,7 @@ class NewsletterEmailBridge:
             user_agent=settings.http_user_agent, transport=http_transport
         )
         self.rate_limiter = rate_limiter or PoliteRateLimiter()
+        self.last_triggered_chains: set[str] = set()
 
     def _match_chain_by_sender(self, from_header: str) -> tuple[str, str] | None:
         """Podle domény odesílatele vrátí `(chain_id, výchozí_price_zone_id)`."""
@@ -89,13 +103,44 @@ class NewsletterEmailBridge:
                         return chain_id, first_zone
         return None
 
+    def _is_relevant_flyer_web_link(self, url: str, chain_id: str) -> bool:
+        low = url.lower()
+        if any(skip in low for skip in ("unsubscribe", "odhlas", "privacy", "ochrana", "cookie")):
+            return False
+        cfg = self.sources_config.get(chain_id) or {}
+        domains = list(cfg.get("newsletter_domains") or []) + [
+            "leaflets.schwarz",
+            "leaflets.kaufland.com",
+        ]
+        host = url.split("://", 1)[-1].split("/", 1)[0].lower()
+        domain_ok = any(host == d or host.endswith(f".{d}") for d in domains)
+        keyword_ok = any(
+            kw in low for kw in ("letak", "flyer", "akc", "nabidk", "katalog", "leaflets")
+        )
+        return domain_ok and keyword_ok
+
+    def _try_download_pdf(
+        self, pdf_url: str, *, http_client: httpx.Client
+    ) -> tuple[bytes, str] | None:
+        if not self.robots_guard.is_allowed(pdf_url):
+            return None
+        self.rate_limiter.wait_for_url(pdf_url)
+        try:
+            resp = http_client.get(pdf_url)
+        except httpx.HTTPError:
+            return None
+        if resp.status_code < 400 and resp.content.startswith(b"%PDF-"):
+            return resp.content, pdf_url
+        return None
+
     def _extract_pdfs_from_message(
         self,
         msg: Message,
         *,
+        chain_id: str,
         http_client: httpx.Client,
     ) -> list[tuple[bytes, str | None]]:
-        """Vrátí seznam `(pdf_bytes, source_url)` z příloh nebo PDF odkazů v těle e-mailu."""
+        """Vrátí `(pdf_bytes, source_url)` z příloh, PDF odkazů nebo 1-hop webového odkazu."""
         found: list[tuple[bytes, str | None]] = []
         body_texts: list[str] = []
 
@@ -116,22 +161,73 @@ class NewsletterEmailBridge:
         if found:
             return found
 
-        # Pokud PDF nebylo přímo v příloze, zkontrolujeme odkazy na veřejné PDF
-        combined_body = "\n".join(body_texts)
+        combined_body = "\n".join(body_texts).replace(r"\/", "/")
+
+        # 2. Přímé odkazy na PDF v těle e-mailu
         seen_urls: set[str] = set()
         for pdf_url in _EMAIL_PDF_URL_RE.findall(combined_body):
             if pdf_url in seen_urls:
                 continue
             seen_urls.add(pdf_url)
-            if not self.robots_guard.is_allowed(pdf_url):
+            downloaded = self._try_download_pdf(pdf_url, http_client=http_client)
+            if downloaded is not None:
+                found.append(downloaded)
+
+        if found:
+            return found
+
+        # 3. Upozorňovací e-maily bez PDF přílohy (např. Kaufland / Lidl):
+        #    následujeme max. 2 oficiální odkazy na stránku letáku a hledáme PDF / Schwarz JSON
+        web_links = [
+            u.rstrip(".,);\"'")
+            for u in _EMAIL_WEB_URL_RE.findall(combined_body)
+            if self._is_relevant_flyer_web_link(u, chain_id)
+        ]
+        for web_url in list(dict.fromkeys(web_links))[:2]:
+            if not self.robots_guard.is_allowed(web_url):
                 continue
-            self.rate_limiter.wait_for_url(pdf_url)
+            self.rate_limiter.wait_for_url(web_url)
             try:
-                resp = http_client.get(pdf_url)
+                page_resp = http_client.get(web_url)
             except httpx.HTTPError:
                 continue
-            if resp.status_code < 400 and resp.content.startswith(b"%PDF-"):
-                found.append((resp.content, pdf_url))
+            if page_resp.status_code >= 400:
+                continue
+
+            page_text = page_resp.text.replace(r"\/", "/")
+            for pdf_url in _EMAIL_PDF_URL_RE.findall(page_text)[:3]:
+                if pdf_url in seen_urls:
+                    continue
+                seen_urls.add(pdf_url)
+                downloaded = self._try_download_pdf(pdf_url, http_client=http_client)
+                if downloaded is not None:
+                    found.append(downloaded)
+
+            if not found:
+                for slug in _SCHWARZ_VIEWER_SLUG_RE.findall(
+                    f"{page_resp.url}\n{page_text}"
+                )[:2]:
+                    api_url = f"https://endpoints.leaflets.schwarz/v4/flyer?flyer_identifier={slug}"
+                    if not self.robots_guard.is_allowed(api_url):
+                        continue
+                    self.rate_limiter.wait_for_url(api_url)
+                    try:
+                        api_resp = http_client.get(api_url)
+                        data = api_resp.json() if api_resp.status_code < 400 else {}
+                    except (httpx.HTTPError, ValueError):
+                        continue
+                    flyer_obj = data.get("flyer") if isinstance(data, dict) else None
+                    pdf_url = (
+                        flyer_obj.get("pdfUrl") or flyer_obj.get("hiResPdfUrl")
+                        if isinstance(flyer_obj, dict)
+                        else None
+                    )
+                    if isinstance(pdf_url, str) and pdf_url.startswith("http"):
+                        downloaded = self._try_download_pdf(
+                            pdf_url, http_client=http_client
+                        )
+                        if downloaded is not None:
+                            found.append(downloaded)
 
         return found
 
@@ -142,6 +238,7 @@ class NewsletterEmailBridge:
         as_of: date | None = None,
     ) -> list[DiscoveredFlyer]:
         """Zkontroluje nepřečtené e-maily (INBOX i Hromadné/newsletters) a vrátí PDF v RAM."""
+        self.last_triggered_chains = set()
         if not self.settings.has_newsletter_imap:
             return []
 
@@ -208,8 +305,13 @@ class NewsletterEmailBridge:
                             continue
 
                         chain_id, default_zone_id = matched
+                        # E-mail od známého řetězce slouží zároveň jako signál čerstvosti (trigger)
+                        self.last_triggered_chains.add(chain_id)
+
                         extracted_pdfs = self._extract_pdfs_from_message(
-                            parsed_msg, http_client=http_client
+                            parsed_msg,
+                            chain_id=chain_id,
+                            http_client=http_client,
                         )
                         for pdf_bytes, src_url in extracted_pdfs:
                             sha = compute_sha256(pdf_bytes)

@@ -487,3 +487,102 @@ def test_gemini_list_json_normalization_and_resilient_item_coercion() -> None:
     assert items[0].min_quantity == 1
     assert items[0].package_text == "1 ks"
 
+
+def test_alert_only_newsletter_and_json_escaped_pdf_discovery(tmp_path: Path) -> None:
+    """Ověří upozorňovací e-mail bez PDF (Kaufland -> Schwarz API) a JSON-escaped Kontent.ai PDF."""
+    sample_pdf = _build_synthetic_pdf_bytes(["Kaufland maslo 250 g 41,90 Kc"])
+
+    # 1. JSON-escaped SSR URL (Billa / Penny Kontent.ai CDN)
+    fast_limiter = PoliteRateLimiter(
+        min_delay_seconds=0.0, jitter_seconds=0.0, sleep_fn=lambda _: None
+    )
+    ssr_html = (
+        '<script id="__NEXT_DATA__">{"pdf":"https:\\/\\/assets-eu-01.kc-usercontent.com'
+        '\\/abc\\/51KW_weekly_leaflet.pdf","rules":"https:\\/\\/assets-eu-01.kc-usercontent.com'
+        '\\/abc\\/pravidla_souteze.pdf"}</script>'
+    )
+    from kompas.adapters.penny import PennyFlyerAdapter
+
+    penny = PennyFlyerAdapter(rate_limiter=fast_limiter)
+    extracted = penny.extract_pdf_links(
+        ssr_html, base_url="https://www.penny.cz/nabidky/letaky"
+    )
+    assert extracted == [
+        "https://assets-eu-01.kc-usercontent.com/abc/51KW_weekly_leaflet.pdf"
+    ]
+
+    # 2. Kaufland upozorňovací e-mail (jen odkaz na web, bez PDF přílohy) -> Schwarz JSON -> PDF
+    alert_msg = EmailMessage()
+    alert_msg["From"] = "Kaufland <akce@newsletter.kaufland.cz>"
+    alert_msg["To"] = "kompas.letaky@seznam.cz"
+    alert_msg["Subject"] = "Nový leták Kaufland je venku!"
+    alert_msg.set_content(
+        "Prohlédněte si náš nový leták: https://prodejny.kaufland.cz/letak.html"
+    )
+    raw_alert = alert_msg.as_bytes()
+
+    def mock_http(request: httpx.Request) -> httpx.Response:
+        url = str(request.url)
+        if url.endswith("/robots.txt"):
+            return httpx.Response(200, text="User-agent: *\nAllow: /\n")
+        if url == "https://prodejny.kaufland.cz/letak.html":
+            return httpx.Response(
+                200,
+                text='<a href="https://leaflets.kaufland.com/cz-cs/CZ_KW52_FOOD/view">Letak</a>',
+            )
+        if "endpoints.leaflets.schwarz/v4/flyer?flyer_identifier=CZ_KW52_FOOD" in url:
+            return httpx.Response(
+                200,
+                json={
+                    "flyer": {
+                        "title": "Akční leták potraviny",
+                        "pdfUrl": "https://cdn.leaflets.schwarz/cz_kw52_food.pdf",
+                    }
+                },
+            )
+        if url == "https://cdn.leaflets.schwarz/cz_kw52_food.pdf":
+            return httpx.Response(200, content=sample_pdf)
+        return httpx.Response(404)
+
+    class AlertFakeIMAP:
+        def login(self, user: str, password: str) -> tuple[str, list[Any]]:
+            return "OK", []
+
+        def select(self, mailbox: str = "INBOX") -> tuple[str, list[Any]]:
+            return ("OK", [b"1"]) if mailbox == "newsletters" else ("NO", [])
+
+        def search(self, charset: str | None, *criteria: str) -> tuple[str, list[bytes]]:
+            return "OK", [b"7"]
+
+        def fetch(self, message_set: str, message_parts: str) -> tuple[str, list[Any]]:
+            return "OK", [(b"7 (RFC822)", raw_alert)]
+
+        def store(self, message_set: str, command: str, flags: str) -> tuple[str, list[Any]]:
+            return "OK", []
+
+        def logout(self) -> tuple[str, list[Any]]:
+            return "BYE", []
+
+    transport = httpx.MockTransport(mock_http)
+    settings = _test_settings(
+        tmp_path,
+        newsletter_imap_host="imap.seznam.cz",
+        newsletter_imap_user="kompas.letaky@seznam.cz",
+        newsletter_imap_pass="secret",
+    )
+    with KompasDB(settings.sqlite_path) as db:
+        db.initialize()
+        bridge = NewsletterEmailBridge(
+            settings,
+            imap_factory=lambda _h, _p: AlertFakeIMAP(),
+            robots_guard=RobotsGuard(transport=transport),
+            rate_limiter=fast_limiter,
+            http_transport=transport,
+        )
+        found = bridge.poll_unread_flyers(db, as_of=date(2026, 12, 25))
+        assert bridge.last_triggered_chains == {"kaufland"}
+        assert len(found) == 1
+        assert found[0].chain_id == "kaufland"
+        assert found[0].source_url == "https://cdn.leaflets.schwarz/cz_kw52_food.pdf"
+
+

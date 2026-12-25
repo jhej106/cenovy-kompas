@@ -4,36 +4,54 @@
 # PROČ JSOU ADRESY TADY A NE NATVRDO V PYTHONU:
 # Když některý obchodník přejmenuje podstránku s letáky, stačí upravit 1 řádek
 # v tomto čitelném YAML souboru bez jakéhokoliv zásahu do zdrojového kódu.
+#
+# AKTUALIZACE PO REÁLNÉM NASAZENÍ (viz docs/REAL_WORLD_FINDINGS_CZ.md):
+# - Albert používá jednotnou stránku `albert.cz/aktualni-letaky`.
+# - Billa a Penny (skupina REWE) hostují PDF na CDN `kc-usercontent.com` (JSON SSR).
+# - Penny od února 2026 začíná akční týden ve středu a nemá e-mailový newsletter.
+# - Lidl a Kaufland (skupina Schwarz) používají veřejný prohlížeč `leaflets.schwarz`.
 # ==============================================================================
 
 chains:
   albert:
     name: "Albert"
     loyalty_program: "Můj Albert"
+    has_newsletter: true
     cycle_start_weekday: 2  # Středa (0=Pondělí ... 6=Neděle)
     default_validity_days: 7
     newsletter_domains:
       - "albert.cz"
       - "news.albert.cz"
+      - "email.albert.cz"
     skip_keywords:
       - "katalog-hracek"
       - "magazin"
+      - "pravidla"
+      - "podminky"
+      - "gdpr"
+      - "ochrana"
+      - "kariera"
     zones:
       albert_hypermarket:
-        discovery_url: "https://www.albert.cz/letaky/hypermarket"
-        pdf_url_regex: 'https?://[^\s"''<>]+albert[^\s"''<>]*hyper[^\s"''<>]*\.pdf'
+        discovery_url: "https://www.albert.cz/aktualni-letaky"
+        pdf_url_regex: 'https?://[^\s"''<>]+(?:hyper|hm|letak)[^\s"''<>]*\.pdf'
+        subpage_url_regex: 'https?://(?:www\.)?albert\.cz/aktualni-letaky/[^\s"''<>]+'
       albert_supermarket:
-        discovery_url: "https://www.albert.cz/letaky/supermarket"
-        pdf_url_regex: 'https?://[^\s"''<>]+albert[^\s"''<>]*super[^\s"''<>]*\.pdf'
+        discovery_url: "https://www.albert.cz/aktualni-letaky"
+        pdf_url_regex: 'https?://[^\s"''<>]+(?:super|sm|letak)[^\s"''<>]*\.pdf'
+        subpage_url_regex: 'https?://(?:www\.)?albert\.cz/aktualni-letaky/[^\s"''<>]+'
 
   lidl:
     name: "Lidl"
     loyalty_program: "Lidl Plus"
+    has_newsletter: true
     cycle_start_weekday: 0  # Pondělní a čtvrteční vlna
     default_validity_days: 4
     newsletter_domains:
       - "lidl.cz"
       - "news.lidl.cz"
+      - "newsletter.lidl.cz"
+      - "e.lidl.cz"
     # Přeskočení čistě nepotravinových sezónních katalogů šetří desítky % AI tokenů
     skip_keywords:
       - "parkside"
@@ -44,44 +62,63 @@ chains:
       - "zahrad"
       - "dilna"
       - "moda"
+      - "spotrebni"
+      - "darkov"
+      - "navod"
+      - "mazlic"
+      - "pravidla"
+      - "podminky"
     zones:
       lidl_national:
         discovery_url: "https://www.lidl.cz/c/akcni-letak/s10008644"
-        pdf_url_regex: 'https?://[^\s"''<>]+lidl[^\s"''<>]*\.pdf'
+        pdf_url_regex: 'https?://[^\s"''<>]+(?:lidl|leaflets\.schwarz)[^\s"''<>]*\.pdf'
+        schwarz_slug_regex: '/l/cs/[^/"''<>]+/([^/"''<>?#]+)'
 
   kaufland:
     name: "Kaufland"
     loyalty_program: "Kaufland Card"
+    has_newsletter: true  # Posílá e-mailové upozornění s odkazem na web (bez PDF přílohy)
     cycle_start_weekday: 2  # Středa–Úterý
     default_validity_days: 7
     newsletter_domains:
       - "kaufland.cz"
       - "newsletter.kaufland.cz"
+      - "mail.kaufland.cz"
+      - "e.kaufland.cz"
     skip_keywords:
       - "recepty"
       - "soutez"
+      - "spotrebni"
+      - "pravidla"
+      - "podminky"
+      - "gdpr"
     zones:
       kaufland_praha:
         region_store_code: "CZ1100"
-        discovery_url: "https://prodejny.kaufland.cz/letak.html?store=CZ1100"
-        pdf_url_regex: 'https?://[^\s"''<>]+kaufland[^\s"''<>]*\.pdf'
+        discovery_url: "https://prodejny.kaufland.cz/letak.html"
+        pdf_url_regex: 'https?://[^\s"''<>]+(?:kaufland|leaflets\.schwarz)[^\s"''<>]*\.pdf'
+        schwarz_slug_regex: '(?:flyer_identifier=|leaflets\.kaufland\.com/[^/"''<>]+/|/prolistovat/|/letak/view/)([A-Za-z0-9_-]{6,})'
       kaufland_stredni_cechy:
         region_store_code: "CZ2400"
         discovery_url: "https://prodejny.kaufland.cz/letak.html?store=CZ2400"
-        pdf_url_regex: 'https?://[^\s"''<>]+kaufland[^\s"''<>]*\.pdf'
+        pdf_url_regex: 'https?://[^\s"''<>]+(?:kaufland|leaflets\.schwarz)[^\s"''<>]*\.pdf'
+        schwarz_slug_regex: '(?:flyer_identifier=|leaflets\.kaufland\.com/[^/"''<>]+/|/prolistovat/|/letak/view/)([A-Za-z0-9_-]{6,})'
       kaufland_morava:
         region_store_code: "CZ6200"
         discovery_url: "https://prodejny.kaufland.cz/letak.html?store=CZ6200"
-        pdf_url_regex: 'https?://[^\s"''<>]+kaufland[^\s"''<>]*\.pdf'
+        pdf_url_regex: 'https?://[^\s"''<>]+(?:kaufland|leaflets\.schwarz)[^\s"''<>]*\.pdf'
+        schwarz_slug_regex: '(?:flyer_identifier=|leaflets\.kaufland\.com/[^/"''<>]+/|/prolistovat/|/letak/view/)([A-Za-z0-9_-]{6,})'
       kaufland_zapad:
         region_store_code: "CZ3200"
         discovery_url: "https://prodejny.kaufland.cz/letak.html?store=CZ3200"
-        pdf_url_regex: 'https?://[^\s"''<>]+kaufland[^\s"''<>]*\.pdf'
+        pdf_url_regex: 'https?://[^\s"''<>]+(?:kaufland|leaflets\.schwarz)[^\s"''<>]*\.pdf'
+        schwarz_slug_regex: '(?:flyer_identifier=|leaflets\.kaufland\.com/[^/"''<>]+/|/prolistovat/|/letak/view/)([A-Za-z0-9_-]{6,})'
 
   penny:
     name: "Penny"
     loyalty_program: "PENNY karta"
-    cycle_start_weekday: 3  # Čtvrtek–Středa (+ víkendové akce)
+    has_newsletter: false  # Penny v ČR nenabízí e-mailový newsletter -> primární cesta je Web Discovery
+    cycle_start_weekday: 2  # Od února 2026 akční týden Středa–Úterý (+ Super víkend)
     default_validity_days: 7
     newsletter_domains:
       - "penny.cz"
@@ -89,26 +126,47 @@ chains:
     skip_keywords:
       - "penny-zurn"
       - "krizovk"
+      - "pravidla"
+      - "podminky"
+      - "ochrana"
+      - "pristupnost"
+      - "kartick"
+      - "gdpr"
+      - "soutez"
+      - "zviratk"
+      - "spotrebni"
     zones:
       penny_national:
         discovery_url: "https://www.penny.cz/nabidky/letaky"
-        pdf_url_regex: 'https?://[^\s"''<>]+penny[^\s"''<>]*\.pdf'
+        pdf_url_regex: 'https?://[^\s"''<>]+(?:kc-usercontent\.com|penny\.cz)[^\s"''<>]*\.pdf'
+        subpage_url_regex: 'https?://(?:www\.)?penny\.cz/nabidky/letaky/[^\s"''<>]+'
 
   billa:
     name: "Billa"
     loyalty_program: "BILLA Klub"
+    has_newsletter: true
     cycle_start_weekday: 2  # Středa–Úterý
     default_validity_days: 7
     newsletter_domains:
       - "billa.cz"
       - "news.billa.cz"
+      - "newsletter.billa.cz"
     skip_keywords:
       - "gusto"
       - "magazin"
+      - "pravidla"
+      - "podminky"
+      - "gdpr"
+      - "ochrana"
+      - "pristupnost"
+      - "premium"
+      - "delikatesy"
     zones:
       billa_standard:
-        discovery_url: "https://www.billa.cz/akce-a-letaky"
-        pdf_url_regex: 'https?://[^\s"''<>]+billa[^\s"''<>]*\.pdf'
+        discovery_url: "https://www.billa.cz/letaky-billa/velky-letak-aktualni"
+        pdf_url_regex: 'https?://[^\s"''<>]+(?:kc-usercontent\.com|billa\.cz)[^\s"''<>]*\.pdf'
+        subpage_url_regex: 'https?://(?:www\.)?billa\.cz/letaky-billa/velky-letak[^\s"''<>]*'
       billa_express_city:
-        discovery_url: "https://www.billa.cz/akce-a-letaky/mestske-prodejny"
-        pdf_url_regex: 'https?://[^\s"''<>]+billa[^\s"''<>]*(?:express|city|mestske)[^\s"''<>]*\.pdf'
+        discovery_url: "https://www.billa.cz/letaky-billa"
+        pdf_url_regex: 'https?://[^\s"''<>]+(?:kc-usercontent\.com|billa\.cz)[^\s"''<>]*\.pdf'
+        subpage_url_regex: 'https?://(?:www\.)?billa\.cz/letaky-billa/maly-letak[^\s"''<>]*'

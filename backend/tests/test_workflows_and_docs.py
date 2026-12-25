@@ -47,6 +47,7 @@ def test_complete_beginner_and_architecture_documentation_present() -> None:
         REPO_ROOT / "docs" / "GLOSSARY_CZ.md",
         REPO_ROOT / "docs" / "ARCHITECTURE.md",
         REPO_ROOT / "docs" / "ADAPTER_AND_NEWSLETTER_GUIDE.md",
+        REPO_ROOT / "docs" / "REAL_WORLD_FINDINGS_CZ.md",
         REPO_ROOT / "README.md",
         REPO_ROOT / "LICENSE",
         REPO_ROOT / "LEGAL_AND_DISCLAIMER.md",

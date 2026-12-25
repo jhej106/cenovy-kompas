@@ -232,19 +232,25 @@ def run_pipeline(
             )
 
             # 2. Anti-křehký IMAP Newsletter Bridge (pokud je nastaven)
+            triggered_chains: set[str] = set()
             if settings.has_newsletter_imap:
-                discovered.extend(
-                    NewsletterEmailBridge(settings).poll_unread_flyers(
-                        db, as_of=today
-                    )
-                )
+                bridge = NewsletterEmailBridge(settings)
+                discovered.extend(bridge.poll_unread_flyers(db, as_of=today))
+                triggered_chains = set(bridge.last_triggered_chains)
 
-            # 3. Veřejný Web Discovery všech 5 řetězců
+            # 3. Veřejný Web Discovery všech 5 řetězců (u řetězců s čerstvým e-mailovým
+            #    upozorněním obejde ETag cache a zkontroluje rovnou čerstvou stránku)
             if check_web:
                 for adapter in build_all_web_adapters(
                     user_agent=settings.http_user_agent
                 ):
-                    discovered.extend(adapter.discover_new_flyers(db, as_of=today))
+                    discovered.extend(
+                        adapter.discover_new_flyers(
+                            db,
+                            as_of=today,
+                            bypass_etag=(adapter.chain_id in triggered_chains),
+                        )
+                    )
 
             if discovered:
                 f_saved, app_cnt, quar_cnt = ingest_discovered_flyers(

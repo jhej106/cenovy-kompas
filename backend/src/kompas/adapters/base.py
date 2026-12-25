@@ -235,27 +235,108 @@ class BaseFlyerAdapter:
         base_url: str,
         zone_pdf_regex: str | None = None,
     ) -> list[str]:
-        """Najde v HTML stránce odkazy na PDF letáky a odfiltruje nepotravinové katalogy."""
+        """Najde v HTML i vloženém SSR JSONu odkazy na PDF letáky a odfiltruje šum."""
+        # Moderní SSR weby (Billa, Penny, Albert) často vkládají PDF URL jako `https:\/\/...`
+        normalized_text = html_or_text.replace(r"\/", "/")
+
         candidates: list[str] = []
         if zone_pdf_regex:
-            for match in re.findall(zone_pdf_regex, html_or_text, flags=re.IGNORECASE):
+            for match in re.findall(zone_pdf_regex, normalized_text, flags=re.IGNORECASE):
                 candidates.append(str(match))
 
-        for rel_or_abs in _HREF_PDF_RE.findall(html_or_text):
+        for rel_or_abs in _HREF_PDF_RE.findall(normalized_text):
             candidates.append(urljoin(base_url, rel_or_abs))
 
-        for abs_link in _GENERIC_PDF_LINK_RE.findall(html_or_text):
+        for abs_link in _GENERIC_PDF_LINK_RE.findall(normalized_text):
             candidates.append(abs_link)
 
         unique_filtered: list[str] = []
         seen: set[str] = set()
         for url in candidates:
-            clean_url = url.strip()
+            clean_url = url.strip().rstrip("\\\"'")
             if clean_url in seen or self.should_skip_catalog_url(clean_url):
                 continue
             seen.add(clean_url)
             unique_filtered.append(clean_url)
         return unique_filtered
+
+    def resolve_schwarz_pdf_urls(
+        self,
+        html_or_text: str,
+        *,
+        client: httpx.Client,
+        schwarz_slug_regex: str | None,
+        max_slugs: int = 3,
+    ) -> list[tuple[str, str | None, str | None]]:
+        """Převede veřejné identifikátory letáků Schwarz (Lidl/Kaufland) na oficiální PDF URL."""
+        if not schwarz_slug_regex:
+            return []
+
+        normalized_text = html_or_text.replace(r"\/", "/")
+        raw_slugs = re.findall(schwarz_slug_regex, normalized_text, flags=re.IGNORECASE)
+        unique_slugs: list[str] = []
+        for slug in raw_slugs:
+            s = str(slug).strip().strip("/")
+            if not s or s in unique_slugs or self.should_skip_catalog_url(s):
+                continue
+            unique_slugs.append(s)
+
+        resolved: list[tuple[str, str | None, str | None]] = []
+        for slug in unique_slugs[:max_slugs]:
+            api_url = f"https://endpoints.leaflets.schwarz/v4/flyer?flyer_identifier={slug}"
+            if not self.robots_guard.is_allowed(api_url):
+                continue
+            self.rate_limiter.wait_for_url(api_url)
+            try:
+                api_resp = client.get(api_url)
+            except httpx.HTTPError:
+                continue
+            if api_resp.status_code >= 400:
+                continue
+            try:
+                data = api_resp.json()
+            except ValueError:
+                continue
+
+            flyer_obj = data.get("flyer") if isinstance(data, dict) else None
+            if not isinstance(flyer_obj, dict):
+                continue
+
+            title = str(flyer_obj.get("title") or flyer_obj.get("name") or slug)
+            if self.should_skip_catalog_url(title):
+                continue
+
+            pdf_url = flyer_obj.get("pdfUrl") or flyer_obj.get("hiResPdfUrl")
+            if isinstance(pdf_url, str) and pdf_url.startswith("http"):
+                start_d = flyer_obj.get("offerStartDate") or flyer_obj.get("startDate")
+                end_d = flyer_obj.get("offerEndDate") or flyer_obj.get("endDate")
+                v_from = (
+                    str(start_d)[:10] if isinstance(start_d, str) and len(start_d) >= 10 else None
+                )
+                v_to = str(end_d)[:10] if isinstance(end_d, str) and len(end_d) >= 10 else None
+                resolved.append((pdf_url, v_from, v_to))
+        return resolved
+
+    def _extract_subpage_links(
+        self,
+        html_or_text: str,
+        *,
+        base_url: str,
+        subpage_url_regex: str | None,
+        max_links: int = 3,
+    ) -> list[str]:
+        if not subpage_url_regex:
+            return []
+        normalized_text = html_or_text.replace(r"\/", "/")
+        found: list[str] = []
+        for match in re.findall(subpage_url_regex, normalized_text, flags=re.IGNORECASE):
+            url = urljoin(base_url, str(match).strip().rstrip("\\\"'"))
+            if url == base_url or url in found or self.should_skip_catalog_url(url):
+                continue
+            found.append(url)
+            if len(found) >= max_links:
+                break
+        return found
 
     def _get_latest_db_etag(self, db: KompasDB, price_zone_id: str) -> str | None:
         row = db.connection.execute(
@@ -273,6 +354,7 @@ class BaseFlyerAdapter:
         db: KompasDB,
         *,
         as_of: date | None = None,
+        bypass_etag: bool = False,
     ) -> list[DiscoveredFlyer]:
         """Projde všechny cenové zóny řetězce a vrátí jen skutečně nové PDF letáky."""
         discovered: list[DiscoveredFlyer] = []
@@ -301,15 +383,16 @@ class BaseFlyerAdapter:
 
                 self.rate_limiter.wait_for_url(discovery_url)
                 cond_headers: dict[str, str] = {}
-                cached_etag = self._etag_cache.get(
-                    discovery_url
-                ) or self._get_latest_db_etag(db, zone_id)
-                if cached_etag:
-                    cond_headers["If-None-Match"] = cached_etag
-                if discovery_url in self._last_modified_cache:
-                    cond_headers["If-Modified-Since"] = self._last_modified_cache[
+                if not bypass_etag:
+                    cached_etag = self._etag_cache.get(
                         discovery_url
-                    ]
+                    ) or self._get_latest_db_etag(db, zone_id)
+                    if cached_etag:
+                        cond_headers["If-None-Match"] = cached_etag
+                    if discovery_url in self._last_modified_cache:
+                        cond_headers["If-Modified-Since"] = self._last_modified_cache[
+                            discovery_url
+                        ]
 
                 try:
                     resp = client.get(discovery_url, headers=cond_headers)
@@ -348,13 +431,56 @@ class BaseFlyerAdapter:
                         "Last-Modified"
                     ]
 
-                pdf_links = self.extract_pdf_links(
-                    resp.text,
-                    base_url=discovery_url,
-                    zone_pdf_regex=z_cfg.get("pdf_url_regex"),
-                )
+                # 1. Přímé PDF odkazy na stránce (včetně JSON SSR URL)
+                candidate_entries: list[tuple[str, str, str]] = [
+                    (url, default_from, default_to)
+                    for url in self.extract_pdf_links(
+                        resp.text,
+                        base_url=discovery_url,
+                        zone_pdf_regex=z_cfg.get("pdf_url_regex"),
+                    )
+                ]
 
-                for pdf_url in pdf_links:
+                # 2. Veřejný Schwarz prohlížeč letáků (Lidl / Kaufland)
+                for pdf_url, v_from, v_to in self.resolve_schwarz_pdf_urls(
+                    resp.text,
+                    client=client,
+                    schwarz_slug_regex=z_cfg.get("schwarz_slug_regex"),
+                ):
+                    candidate_entries.append(
+                        (pdf_url, v_from or default_from, v_to or default_to)
+                    )
+
+                # 3. 1-hop následování podstránek letáku (pokud na přehledu nebyl přímý PDF)
+                if not candidate_entries:
+                    subpages = self._extract_subpage_links(
+                        resp.text,
+                        base_url=discovery_url,
+                        subpage_url_regex=z_cfg.get("subpage_url_regex"),
+                    )
+                    for sub_url in subpages:
+                        if not self.robots_guard.is_allowed(sub_url):
+                            continue
+                        self.rate_limiter.wait_for_url(sub_url)
+                        try:
+                            sub_resp = client.get(sub_url)
+                        except httpx.HTTPError:
+                            continue
+                        if sub_resp.status_code >= 400:
+                            continue
+                        for pdf_url in self.extract_pdf_links(
+                            sub_resp.text,
+                            base_url=sub_url,
+                            zone_pdf_regex=z_cfg.get("pdf_url_regex"),
+                        ):
+                            candidate_entries.append((pdf_url, default_from, default_to))
+
+                seen_pdf_urls: set[str] = set()
+                for pdf_url, v_from, v_to in candidate_entries:
+                    if pdf_url in seen_pdf_urls:
+                        continue
+                    seen_pdf_urls.add(pdf_url)
+
                     if not self.robots_guard.is_allowed(pdf_url):
                         logger.info(
                             "[%s/%s] PDF %s zakázáno v robots.txt – přeskakuji.",
@@ -398,8 +524,8 @@ class BaseFlyerAdapter:
                             chain_id=self.chain_id,
                             price_zone_id=zone_id,
                             source_channel="web_discovery",
-                            valid_from=default_from,
-                            valid_to=default_to,
+                            valid_from=v_from,
+                            valid_to=v_to,
                             pdf_bytes=pdf_resp.content,
                             flyer_sha256=pdf_hash,
                             source_url=pdf_url,

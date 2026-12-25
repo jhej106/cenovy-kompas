@@ -50,6 +50,7 @@ Při běžném prohlížení akčních letáků vidí zákazník aktuální ceno
 - **Roadmapa budoucího rozvoje (přidání anglické dokumentace a CZ/EN verze apky):** [docs/ROADMAP.md](./docs/ROADMAP.md)
 - **Technická architektura a diagram pipeline:** [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md)
 - **Úprava adaptérů, poboček a Newsletter Bridge:** [docs/ADAPTER_AND_NEWSLETTER_GUIDE.md](./docs/ADAPTER_AND_NEWSLETTER_GUIDE.md)
+- **Zjištění z reálného nasazení (proč Penny nemá newsletter, Kaufland upozornění a jak jsme to vyřešili):** [docs/REAL_WORLD_FINDINGS_CZ.md](./docs/REAL_WORLD_FINDINGS_CZ.md)
 - **Nerozumíte nějakému IT pojmu? Lidský slovníček:** [docs/GLOSSARY_CZ.md](./docs/GLOSSARY_CZ.md)
 - **Jak přesně se počítá skóre A–D (otevřená metodika):** [METHODOLOGY.md](./METHODOLOGY.md)
 - **Právní zásady a Notice & Takedown:** [LEGAL_AND_DISCLAIMER.md](./LEGAL_AND_DISCLAIMER.md)
