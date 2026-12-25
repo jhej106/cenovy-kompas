@@ -1,0 +1,60 @@
+{
+  "product": {
+    "id": "prod_c972f0b617d8",
+    "canonical_name": "Loved By Pets Pochoutky pro psy",
+    "brand": "Loved By Pets",
+    "category_slug": "other",
+    "ean_primary": null,
+    "current_package_size": 120.0,
+    "current_package_unit": "g",
+    "base_unit": "kg",
+    "created_at": "2026-12-25T21:21:11+00:00",
+    "updated_at": "2026-12-25T21:18:50+00:00"
+  },
+  "history_by_zone": {
+    "albert_hypermarket": [
+      {
+        "id": 1544,
+        "product_id": "prod_c972f0b617d8",
+        "price_zone_id": "albert_hypermarket",
+        "flyer_id": 11,
+        "price_czk": 19.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 165.83,
+        "loyalty_unit_price_czk": null,
+        "package_size": 120.0,
+        "package_unit": "g",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-27",
+        "valid_to": "2027-01-03",
+        "last_verified_at": "2026-12-25T21:18:50+00:00"
+      }
+    ],
+    "albert_supermarket": [
+      {
+        "id": 1975,
+        "product_id": "prod_c972f0b617d8",
+        "price_zone_id": "albert_supermarket",
+        "flyer_id": 12,
+        "price_czk": 19.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 165.83,
+        "loyalty_unit_price_czk": null,
+        "package_size": 120.0,
+        "package_unit": "g",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-27",
+        "valid_to": "2027-01-03",
+        "last_verified_at": "2026-12-25T21:18:50+00:00"
+      }
+    ]
+  },
+  "active_offers": [],
+  "shrinkflation_events": []
+}

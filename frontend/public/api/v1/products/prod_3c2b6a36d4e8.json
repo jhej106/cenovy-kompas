@@ -1,0 +1,191 @@
+{
+  "product": {
+    "id": "prod_3c2b6a36d4e8",
+    "canonical_name": "Coca-Cola 4pack",
+    "brand": "Coca-Cola",
+    "category_slug": "beverages",
+    "ean_primary": null,
+    "current_package_size": 6000.0,
+    "current_package_unit": "ml",
+    "base_unit": "l",
+    "created_at": "2026-12-25T21:23:06+00:00",
+    "updated_at": "2026-12-25T21:18:50+00:00"
+  },
+  "history_by_zone": {
+    "albert_hypermarket": [
+      {
+        "id": 2296,
+        "product_id": "prod_3c2b6a36d4e8",
+        "price_zone_id": "albert_hypermarket",
+        "flyer_id": 13,
+        "price_czk": 59.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 45.38,
+        "loyalty_unit_price_czk": null,
+        "package_size": 1320.0,
+        "package_unit": "ml",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-23",
+        "valid_to": "2026-12-29",
+        "last_verified_at": "2026-12-25T21:18:50+00:00"
+      },
+      {
+        "id": 2303,
+        "product_id": "prod_3c2b6a36d4e8",
+        "price_zone_id": "albert_hypermarket",
+        "flyer_id": 13,
+        "price_czk": 99.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 16.65,
+        "loyalty_unit_price_czk": null,
+        "package_size": 6000.0,
+        "package_unit": "ml",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-23",
+        "valid_to": "2026-12-29",
+        "last_verified_at": "2026-12-25T21:18:50+00:00"
+      }
+    ],
+    "albert_supermarket": [
+      {
+        "id": 2636,
+        "product_id": "prod_3c2b6a36d4e8",
+        "price_zone_id": "albert_supermarket",
+        "flyer_id": 14,
+        "price_czk": 59.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 45.38,
+        "loyalty_unit_price_czk": null,
+        "package_size": 1320.0,
+        "package_unit": "ml",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-23",
+        "valid_to": "2026-12-29",
+        "last_verified_at": "2026-12-25T21:18:50+00:00"
+      },
+      {
+        "id": 2642,
+        "product_id": "prod_3c2b6a36d4e8",
+        "price_zone_id": "albert_supermarket",
+        "flyer_id": 14,
+        "price_czk": 99.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 16.65,
+        "loyalty_unit_price_czk": null,
+        "package_size": 6000.0,
+        "package_unit": "ml",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-23",
+        "valid_to": "2026-12-29",
+        "last_verified_at": "2026-12-25T21:18:50+00:00"
+      }
+    ]
+  },
+  "active_offers": [
+    {
+      "offer_id": "albert_hypermarket:prod_3c2b6a36d4e8:2303",
+      "product_id": "prod_3c2b6a36d4e8",
+      "canonical_name": "Coca-Cola 4pack",
+      "brand": "Coca-Cola",
+      "category_slug": "beverages",
+      "ean_primary": null,
+      "chain_id": "albert",
+      "price_zone_id": "albert_hypermarket",
+      "price_czk": 99.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 16.65,
+      "loyalty_unit_price_czk": null,
+      "package_size": 6000.0,
+      "package_unit": "ml",
+      "base_unit": "l",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-23",
+      "valid_to": "2026-12-29",
+      "last_verified_at": "2026-12-25T21:18:50+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
+      "offer_id": "albert_supermarket:prod_3c2b6a36d4e8:2642",
+      "product_id": "prod_3c2b6a36d4e8",
+      "canonical_name": "Coca-Cola 4pack",
+      "brand": "Coca-Cola",
+      "category_slug": "beverages",
+      "ean_primary": null,
+      "chain_id": "albert",
+      "price_zone_id": "albert_supermarket",
+      "price_czk": 99.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 16.65,
+      "loyalty_unit_price_czk": null,
+      "package_size": 6000.0,
+      "package_unit": "ml",
+      "base_unit": "l",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-23",
+      "valid_to": "2026-12-29",
+      "last_verified_at": "2026-12-25T21:18:50+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    }
+  ],
+  "shrinkflation_events": []
+}

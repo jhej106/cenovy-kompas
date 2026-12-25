@@ -1,14 +1,14 @@
 {
   "api_version": "v1",
-  "generated_at": "2026-12-25T08:53:39+00:00",
+  "generated_at": "2026-12-25T21:27:32+00:00",
   "as_of_date": "2026-12-25",
-  "data_mode": "demo",
+  "data_mode": "live",
   "chains_count": 5,
   "zones_count": 10,
   "branches_count": 38,
-  "products_count": 20,
-  "active_offers_count": 97,
+  "products_count": 1003,
+  "active_offers_count": 1076,
   "budget_month_key": "2026-12",
-  "budget_spent_czk": 0.0,
+  "budget_spent_czk": 9.38,
   "budget_limit_czk": 80.0
 }

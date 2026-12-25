@@ -9,7 +9,7 @@
     "current_package_unit": "ml",
     "base_unit": "l",
     "created_at": "2026-12-25T08:37:47+00:00",
-    "updated_at": "2026-12-25T08:37:47+00:00"
+    "updated_at": "2026-12-25T21:18:50+00:00"
   },
   "history_by_zone": {
     "lidl_national": [
@@ -258,7 +258,7 @@
         "price_type": "receipt_regular",
         "valid_from": "2026-11-12",
         "valid_to": "2026-11-12",
-        "last_verified_at": "2026-12-25T08:53:39+00:00"
+        "last_verified_at": "2026-12-25T21:17:11+00:00"
       },
       {
         "id": 169,
@@ -1156,8 +1156,27 @@
         "loyalty_only": false,
         "price_type": "flyer_promo",
         "valid_from": "2026-12-23",
-        "valid_to": "2026-12-30",
-        "last_verified_at": "2026-12-25T08:53:39+00:00"
+        "valid_to": "2026-12-26",
+        "last_verified_at": "2026-12-25T21:18:50+00:00"
+      },
+      {
+        "id": 1329,
+        "product_id": "ean_8594404000015",
+        "price_zone_id": "albert_hypermarket",
+        "flyer_id": 11,
+        "price_czk": 28.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 57.8,
+        "loyalty_unit_price_czk": null,
+        "package_size": 500.0,
+        "package_unit": "ml",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-27",
+        "valid_to": "2027-01-03",
+        "last_verified_at": "2026-12-25T21:18:50+00:00"
       }
     ],
     "kaufland_zapad": [
@@ -1490,6 +1509,27 @@
         "valid_to": "2026-12-30",
         "last_verified_at": "2026-12-25T08:37:47+00:00"
       }
+    ],
+    "albert_supermarket": [
+      {
+        "id": 1761,
+        "product_id": "ean_8594404000015",
+        "price_zone_id": "albert_supermarket",
+        "flyer_id": 12,
+        "price_czk": 28.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 57.8,
+        "loyalty_unit_price_czk": null,
+        "package_size": 500.0,
+        "package_unit": "ml",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-27",
+        "valid_to": "2027-01-03",
+        "last_verified_at": "2026-12-25T21:18:50+00:00"
+      }
     ]
   },
   "active_offers": [
@@ -1703,8 +1743,8 @@
       "is_per_100g": false,
       "min_quantity": 1,
       "valid_from": "2026-12-23",
-      "valid_to": "2026-12-30",
-      "last_verified_at": "2026-12-25T08:53:39+00:00",
+      "valid_to": "2026-12-26",
+      "last_verified_at": "2026-12-25T21:18:50+00:00",
       "standard_rating": {
         "grade": "B",
         "score": 71.0,

@@ -1,0 +1,60 @@
+{
+  "product": {
+    "id": "prod_c8d1efa03562",
+    "canonical_name": "Emco Tyčinka",
+    "brand": "Emco",
+    "category_slug": "bakery",
+    "ean_primary": null,
+    "current_package_size": 35.0,
+    "current_package_unit": "g",
+    "base_unit": "kg",
+    "created_at": "2026-12-25T21:21:10+00:00",
+    "updated_at": "2026-12-25T21:18:50+00:00"
+  },
+  "history_by_zone": {
+    "albert_hypermarket": [
+      {
+        "id": 1480,
+        "product_id": "prod_c8d1efa03562",
+        "price_zone_id": "albert_hypermarket",
+        "flyer_id": 11,
+        "price_czk": 18.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 540.0,
+        "loyalty_unit_price_czk": null,
+        "package_size": 35.0,
+        "package_unit": "g",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-27",
+        "valid_to": "2027-01-03",
+        "last_verified_at": "2026-12-25T21:18:50+00:00"
+      }
+    ],
+    "albert_supermarket": [
+      {
+        "id": 1912,
+        "product_id": "prod_c8d1efa03562",
+        "price_zone_id": "albert_supermarket",
+        "flyer_id": 12,
+        "price_czk": 18.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 540.0,
+        "loyalty_unit_price_czk": null,
+        "package_size": 35.0,
+        "package_unit": "g",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-27",
+        "valid_to": "2027-01-03",
+        "last_verified_at": "2026-12-25T21:18:50+00:00"
+      }
+    ]
+  },
+  "active_offers": [],
+  "shrinkflation_events": []
+}

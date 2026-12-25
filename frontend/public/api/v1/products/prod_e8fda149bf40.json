@@ -1,0 +1,98 @@
+{
+  "product": {
+    "id": "prod_e8fda149bf40",
+    "canonical_name": "Albert Pure Juicy 100% šťáva",
+    "brand": "Albert Pure",
+    "category_slug": "beverages",
+    "ean_primary": null,
+    "current_package_size": 2000.0,
+    "current_package_unit": "ml",
+    "base_unit": "l",
+    "created_at": "2026-12-25T21:21:11+00:00",
+    "updated_at": "2026-12-25T21:18:50+00:00"
+  },
+  "history_by_zone": {
+    "albert_hypermarket": [
+      {
+        "id": 1601,
+        "product_id": "prod_e8fda149bf40",
+        "price_zone_id": "albert_hypermarket",
+        "flyer_id": 17,
+        "price_czk": 54.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 54.9,
+        "loyalty_unit_price_czk": null,
+        "package_size": 1000.0,
+        "package_unit": "ml",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-27",
+        "valid_to": "2027-01-03",
+        "last_verified_at": "2026-12-25T21:18:50+00:00"
+      },
+      {
+        "id": 1602,
+        "product_id": "prod_e8fda149bf40",
+        "price_zone_id": "albert_hypermarket",
+        "flyer_id": 11,
+        "price_czk": 99.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 49.95,
+        "loyalty_unit_price_czk": null,
+        "package_size": 2000.0,
+        "package_unit": "ml",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-27",
+        "valid_to": "2027-01-03",
+        "last_verified_at": "2026-12-25T21:18:50+00:00"
+      }
+    ],
+    "albert_supermarket": [
+      {
+        "id": 2032,
+        "product_id": "prod_e8fda149bf40",
+        "price_zone_id": "albert_supermarket",
+        "flyer_id": 18,
+        "price_czk": 54.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 54.9,
+        "loyalty_unit_price_czk": null,
+        "package_size": 1000.0,
+        "package_unit": "ml",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-27",
+        "valid_to": "2027-01-03",
+        "last_verified_at": "2026-12-25T21:18:50+00:00"
+      },
+      {
+        "id": 2033,
+        "product_id": "prod_e8fda149bf40",
+        "price_zone_id": "albert_supermarket",
+        "flyer_id": 12,
+        "price_czk": 99.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 49.95,
+        "loyalty_unit_price_czk": null,
+        "package_size": 2000.0,
+        "package_unit": "ml",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-27",
+        "valid_to": "2027-01-03",
+        "last_verified_at": "2026-12-25T21:18:50+00:00"
+      }
+    ]
+  },
+  "active_offers": [],
+  "shrinkflation_events": []
+}
