@@ -1,0 +1,39 @@
+{
+  "product": {
+    "id": "prod_fc06b7dfbdfb",
+    "canonical_name": "Hovězí zadní kýta",
+    "brand": null,
+    "category_slug": "meat",
+    "ean_primary": null,
+    "current_package_size": 1000.0,
+    "current_package_unit": "g",
+    "base_unit": "kg",
+    "created_at": "2026-12-25T22:37:42+00:00",
+    "updated_at": "2026-12-25T22:35:06+00:00"
+  },
+  "history_by_zone": {
+    "lidl_national": [
+      {
+        "id": 4260,
+        "product_id": "prod_fc06b7dfbdfb",
+        "price_zone_id": "lidl_national",
+        "flyer_id": 25,
+        "price_czk": 299.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 299.9,
+        "loyalty_unit_price_czk": null,
+        "package_size": 1000.0,
+        "package_unit": "g",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-28",
+        "valid_to": "2026-12-31",
+        "last_verified_at": "2026-12-25T22:35:06+00:00"
+      }
+    ]
+  },
+  "active_offers": [],
+  "shrinkflation_events": []
+}

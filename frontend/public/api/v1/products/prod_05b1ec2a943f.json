@@ -1,0 +1,39 @@
+{
+  "product": {
+    "id": "prod_05b1ec2a943f",
+    "canonical_name": "Agrola Jihočeský jogurt jahoda",
+    "brand": "Agrola",
+    "category_slug": "dairy",
+    "ean_primary": null,
+    "current_package_size": 200.0,
+    "current_package_unit": "g",
+    "base_unit": "kg",
+    "created_at": "2026-12-25T22:36:32+00:00",
+    "updated_at": "2026-12-25T22:35:06+00:00"
+  },
+  "history_by_zone": {
+    "lidl_national": [
+      {
+        "id": 4141,
+        "product_id": "prod_05b1ec2a943f",
+        "price_zone_id": "lidl_national",
+        "flyer_id": 24,
+        "price_czk": 16.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 84.5,
+        "loyalty_unit_price_czk": null,
+        "package_size": 200.0,
+        "package_unit": "g",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-21",
+        "valid_to": "2026-12-24",
+        "last_verified_at": "2026-12-25T22:35:06+00:00"
+      }
+    ]
+  },
+  "active_offers": [],
+  "shrinkflation_events": []
+}

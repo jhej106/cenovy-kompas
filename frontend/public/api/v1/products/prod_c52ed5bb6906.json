@@ -1,0 +1,77 @@
+{
+  "product": {
+    "id": "prod_c52ed5bb6906",
+    "canonical_name": "Coca Cola Regular/Zero",
+    "brand": "Coca Cola",
+    "category_slug": "beverages",
+    "ean_primary": null,
+    "current_package_size": 1980.0,
+    "current_package_unit": "ml",
+    "base_unit": "l",
+    "created_at": "2026-12-25T22:36:31+00:00",
+    "updated_at": "2026-12-25T22:35:06+00:00"
+  },
+  "history_by_zone": {
+    "lidl_national": [
+      {
+        "id": 4051,
+        "product_id": "prod_c52ed5bb6906",
+        "price_zone_id": "lidl_national",
+        "flyer_id": 24,
+        "price_czk": 89.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 12.84,
+        "loyalty_unit_price_czk": null,
+        "package_size": 7000.0,
+        "package_unit": "ml",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-21",
+        "valid_to": "2026-12-24",
+        "last_verified_at": "2026-12-25T22:35:06+00:00"
+      },
+      {
+        "id": 4237,
+        "product_id": "prod_c52ed5bb6906",
+        "price_zone_id": "lidl_national",
+        "flyer_id": 25,
+        "price_czk": 31.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 15.95,
+        "loyalty_unit_price_czk": null,
+        "package_size": 2000.0,
+        "package_unit": "ml",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-28",
+        "valid_to": "2026-12-31",
+        "last_verified_at": "2026-12-25T22:35:06+00:00"
+      },
+      {
+        "id": 4417,
+        "product_id": "prod_c52ed5bb6906",
+        "price_zone_id": "lidl_national",
+        "flyer_id": 25,
+        "price_czk": 89.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 45.4,
+        "loyalty_unit_price_czk": null,
+        "package_size": 1980.0,
+        "package_unit": "ml",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-28",
+        "valid_to": "2026-12-31",
+        "last_verified_at": "2026-12-25T22:35:06+00:00"
+      }
+    ]
+  },
+  "active_offers": [],
+  "shrinkflation_events": []
+}

@@ -606,7 +606,7 @@
       "last_verified_at": "2026-12-25T08:53:39+00:00",
       "standard_rating": {
         "grade": "C",
-        "score": 54.1,
+        "score": 54.3,
         "label_cz": "Často se opakující letáková cena",
         "is_yearly_low": true,
         "history_mode": "combined",
@@ -614,12 +614,12 @@
           "median_score": 11.8,
           "rarity_score": 100.0,
           "percentile_score": 96.8,
-          "market_score": 44.0,
+          "market_score": 46.3,
           "median_180d_unit_price_czk": 604.5,
           "regular_receipt_median_unit_price_czk": 1004.5,
           "promo_weeks_ratio_26w": 0.0385,
           "min_365d_unit_price_czk": 579.5,
-          "other_chains_median_unit_price_czk": 578.25,
+          "other_chains_median_unit_price_czk": 584.5,
           "sanity_cap_applied": false
         },
         "explanations": [
@@ -630,7 +630,7 @@
       },
       "loyalty_rating": {
         "grade": "C",
-        "score": 57.4,
+        "score": 57.7,
         "label_cz": "Často se opakující letáková cena",
         "is_yearly_low": true,
         "history_mode": "combined",
@@ -638,12 +638,12 @@
           "median_score": 19.2,
           "rarity_score": 100.0,
           "percentile_score": 96.8,
-          "market_score": 43.9,
+          "market_score": 46.4,
           "median_180d_unit_price_czk": 594.5,
           "regular_receipt_median_unit_price_czk": 1004.5,
           "promo_weeks_ratio_26w": 0.0385,
           "min_365d_unit_price_czk": 554.5,
-          "other_chains_median_unit_price_czk": 553.25,
+          "other_chains_median_unit_price_czk": 559.5,
           "sanity_cap_applied": false
         },
         "explanations": [
@@ -2307,8 +2307,8 @@
     {
       "offer_id": "billa_standard:prod_5e72760a08b0:3837",
       "product_id": "prod_5e72760a08b0",
-      "canonical_name": "Jablko Golden Delicious",
-      "brand": null,
+      "canonical_name": "Jarmark Jablko Golden Delicious",
+      "brand": "Jarmark",
       "category_slug": "produce",
       "ean_primary": null,
       "chain_id": "billa",
@@ -5679,8 +5679,8 @@
     {
       "offer_id": "billa_standard:prod_42e0f8ae6708:4031",
       "product_id": "prod_42e0f8ae6708",
-      "canonical_name": "Kukuřičná strouhanka",
-      "brand": null,
+      "canonical_name": "Extrudo Kukuřičná strouhanka",
+      "brand": "Extrudo",
       "category_slug": "pantry",
       "ean_primary": null,
       "chain_id": "billa",
@@ -7979,8 +7979,8 @@
     {
       "offer_id": "billa_standard:prod_b880ad2b2a33:3863",
       "product_id": "prod_b880ad2b2a33",
-      "canonical_name": "Kuřecí prsní šunka",
-      "brand": null,
+      "canonical_name": "Pikok Pure Kuřecí prsní šunka",
+      "brand": "Pikok Pure",
       "category_slug": "meat",
       "ean_primary": null,
       "chain_id": "billa",
@@ -8025,8 +8025,8 @@
     {
       "offer_id": "billa_standard:prod_67aa1b5acd46:3861",
       "product_id": "prod_67aa1b5acd46",
-      "canonical_name": "Šunka výběrová",
-      "brand": null,
+      "canonical_name": "Pikok Šunka výběrová",
+      "brand": "Pikok",
       "category_slug": "meat",
       "ean_primary": null,
       "chain_id": "billa",

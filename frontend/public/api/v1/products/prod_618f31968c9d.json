@@ -12,6 +12,27 @@
     "updated_at": "2026-12-25T21:18:50+00:00"
   },
   "history_by_zone": {
+    "lidl_national": [
+      {
+        "id": 4228,
+        "product_id": "prod_618f31968c9d",
+        "price_zone_id": "lidl_national",
+        "flyer_id": 24,
+        "price_czk": 19.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 39.8,
+        "loyalty_unit_price_czk": null,
+        "package_size": 500.0,
+        "package_unit": "ml",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-21",
+        "valid_to": "2026-12-24",
+        "last_verified_at": "2026-12-25T22:35:06+00:00"
+      }
+    ],
     "albert_hypermarket": [
       {
         "id": 1251,

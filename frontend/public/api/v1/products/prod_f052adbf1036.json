@@ -1,0 +1,39 @@
+{
+  "product": {
+    "id": "prod_f052adbf1036",
+    "canonical_name": "Olma Florian smetanový jogurt",
+    "brand": "Olma",
+    "category_slug": "dairy",
+    "ean_primary": null,
+    "current_package_size": 150.0,
+    "current_package_unit": "g",
+    "base_unit": "kg",
+    "created_at": "2026-12-25T22:36:32+00:00",
+    "updated_at": "2026-12-25T22:35:06+00:00"
+  },
+  "history_by_zone": {
+    "lidl_national": [
+      {
+        "id": 4140,
+        "product_id": "prod_f052adbf1036",
+        "price_zone_id": "lidl_national",
+        "flyer_id": 24,
+        "price_czk": 7.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 52.67,
+        "loyalty_unit_price_czk": null,
+        "package_size": 150.0,
+        "package_unit": "g",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-21",
+        "valid_to": "2026-12-24",
+        "last_verified_at": "2026-12-25T22:35:06+00:00"
+      }
+    ]
+  },
+  "active_offers": [],
+  "shrinkflation_events": []
+}

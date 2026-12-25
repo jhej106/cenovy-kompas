@@ -1,0 +1,39 @@
+{
+  "product": {
+    "id": "prod_a60a0eb18048",
+    "canonical_name": "Jihlavanka Standard",
+    "brand": "Jihlavanka",
+    "category_slug": "pantry",
+    "ean_primary": null,
+    "current_package_size": 150.0,
+    "current_package_unit": "g",
+    "base_unit": "kg",
+    "created_at": "2026-12-25T22:36:32+00:00",
+    "updated_at": "2026-12-25T22:35:06+00:00"
+  },
+  "history_by_zone": {
+    "lidl_national": [
+      {
+        "id": 4170,
+        "product_id": "prod_a60a0eb18048",
+        "price_zone_id": "lidl_national",
+        "flyer_id": 24,
+        "price_czk": 59.9,
+        "loyalty_price_czk": 59.9,
+        "unit_price_czk": 399.33,
+        "loyalty_unit_price_czk": 399.33,
+        "package_size": 150.0,
+        "package_unit": "g",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": true,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-21",
+        "valid_to": "2026-12-24",
+        "last_verified_at": "2026-12-25T22:35:06+00:00"
+      }
+    ]
+  },
+  "active_offers": [],
+  "shrinkflation_events": []
+}

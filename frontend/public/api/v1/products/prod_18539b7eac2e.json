@@ -9,9 +9,93 @@
     "current_package_unit": "g",
     "base_unit": "kg",
     "created_at": "2026-12-25T21:21:10+00:00",
-    "updated_at": "2026-12-25T21:18:50+00:00"
+    "updated_at": "2026-12-25T22:35:06+00:00"
   },
   "history_by_zone": {
+    "kaufland_praha": [
+      {
+        "id": 4440,
+        "product_id": "prod_18539b7eac2e",
+        "price_zone_id": "kaufland_praha",
+        "flyer_id": 26,
+        "price_czk": 64.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 259.6,
+        "loyalty_unit_price_czk": null,
+        "package_size": 250.0,
+        "package_unit": "g",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-21",
+        "valid_to": "2026-12-27",
+        "last_verified_at": "2026-12-25T22:35:06+00:00"
+      }
+    ],
+    "kaufland_stredni_cechy": [
+      {
+        "id": 4885,
+        "product_id": "prod_18539b7eac2e",
+        "price_zone_id": "kaufland_stredni_cechy",
+        "flyer_id": 27,
+        "price_czk": 64.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 259.6,
+        "loyalty_unit_price_czk": null,
+        "package_size": 250.0,
+        "package_unit": "g",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-21",
+        "valid_to": "2026-12-27",
+        "last_verified_at": "2026-12-25T22:35:06+00:00"
+      }
+    ],
+    "kaufland_morava": [
+      {
+        "id": 5330,
+        "product_id": "prod_18539b7eac2e",
+        "price_zone_id": "kaufland_morava",
+        "flyer_id": 28,
+        "price_czk": 64.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 259.6,
+        "loyalty_unit_price_czk": null,
+        "package_size": 250.0,
+        "package_unit": "g",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-21",
+        "valid_to": "2026-12-27",
+        "last_verified_at": "2026-12-25T22:35:06+00:00"
+      }
+    ],
+    "kaufland_zapad": [
+      {
+        "id": 5775,
+        "product_id": "prod_18539b7eac2e",
+        "price_zone_id": "kaufland_zapad",
+        "flyer_id": 29,
+        "price_czk": 64.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 259.6,
+        "loyalty_unit_price_czk": null,
+        "package_size": 250.0,
+        "package_unit": "g",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-21",
+        "valid_to": "2026-12-27",
+        "last_verified_at": "2026-12-25T22:35:06+00:00"
+      }
+    ],
     "billa_standard": [
       {
         "id": 3774,
@@ -74,9 +158,214 @@
         "valid_to": "2027-01-03",
         "last_verified_at": "2026-12-25T21:18:50+00:00"
       }
+    ],
+    "lidl_national": [
+      {
+        "id": 4235,
+        "product_id": "prod_18539b7eac2e",
+        "price_zone_id": "lidl_national",
+        "flyer_id": 25,
+        "price_czk": 39.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 159.6,
+        "loyalty_unit_price_czk": null,
+        "package_size": 250.0,
+        "package_unit": "g",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-28",
+        "valid_to": "2026-12-31",
+        "last_verified_at": "2026-12-25T22:35:06+00:00"
+      }
     ]
   },
   "active_offers": [
+    {
+      "offer_id": "kaufland_morava:prod_18539b7eac2e:5330",
+      "product_id": "prod_18539b7eac2e",
+      "canonical_name": "Jahody",
+      "brand": null,
+      "category_slug": "produce",
+      "ean_primary": null,
+      "chain_id": "kaufland",
+      "price_zone_id": "kaufland_morava",
+      "price_czk": 64.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 259.6,
+      "loyalty_unit_price_czk": null,
+      "package_size": 250.0,
+      "package_unit": "g",
+      "base_unit": "kg",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-21",
+      "valid_to": "2026-12-27",
+      "last_verified_at": "2026-12-25T22:35:06+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
+      "offer_id": "kaufland_praha:prod_18539b7eac2e:4440",
+      "product_id": "prod_18539b7eac2e",
+      "canonical_name": "Jahody",
+      "brand": null,
+      "category_slug": "produce",
+      "ean_primary": null,
+      "chain_id": "kaufland",
+      "price_zone_id": "kaufland_praha",
+      "price_czk": 64.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 259.6,
+      "loyalty_unit_price_czk": null,
+      "package_size": 250.0,
+      "package_unit": "g",
+      "base_unit": "kg",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-21",
+      "valid_to": "2026-12-27",
+      "last_verified_at": "2026-12-25T22:35:06+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
+      "offer_id": "kaufland_stredni_cechy:prod_18539b7eac2e:4885",
+      "product_id": "prod_18539b7eac2e",
+      "canonical_name": "Jahody",
+      "brand": null,
+      "category_slug": "produce",
+      "ean_primary": null,
+      "chain_id": "kaufland",
+      "price_zone_id": "kaufland_stredni_cechy",
+      "price_czk": 64.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 259.6,
+      "loyalty_unit_price_czk": null,
+      "package_size": 250.0,
+      "package_unit": "g",
+      "base_unit": "kg",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-21",
+      "valid_to": "2026-12-27",
+      "last_verified_at": "2026-12-25T22:35:06+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
+      "offer_id": "kaufland_zapad:prod_18539b7eac2e:5775",
+      "product_id": "prod_18539b7eac2e",
+      "canonical_name": "Jahody",
+      "brand": null,
+      "category_slug": "produce",
+      "ean_primary": null,
+      "chain_id": "kaufland",
+      "price_zone_id": "kaufland_zapad",
+      "price_czk": 64.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 259.6,
+      "loyalty_unit_price_czk": null,
+      "package_size": 250.0,
+      "package_unit": "g",
+      "base_unit": "kg",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-21",
+      "valid_to": "2026-12-27",
+      "last_verified_at": "2026-12-25T22:35:06+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    },
     {
       "offer_id": "billa_standard:prod_18539b7eac2e:3774",
       "product_id": "prod_18539b7eac2e",

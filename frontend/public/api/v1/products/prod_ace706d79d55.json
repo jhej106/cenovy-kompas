@@ -12,6 +12,90 @@
     "updated_at": "2026-12-25T21:55:31+00:00"
   },
   "history_by_zone": {
+    "kaufland_praha": [
+      {
+        "id": 4481,
+        "product_id": "prod_ace706d79d55",
+        "price_zone_id": "kaufland_praha",
+        "flyer_id": 26,
+        "price_czk": 139.9,
+        "loyalty_price_czk": 129.9,
+        "unit_price_czk": 1399.0,
+        "loyalty_unit_price_czk": 1299.0,
+        "package_size": 100.0,
+        "package_unit": "g",
+        "is_per_100g": true,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-21",
+        "valid_to": "2026-12-27",
+        "last_verified_at": "2026-12-25T22:35:06+00:00"
+      }
+    ],
+    "kaufland_stredni_cechy": [
+      {
+        "id": 4926,
+        "product_id": "prod_ace706d79d55",
+        "price_zone_id": "kaufland_stredni_cechy",
+        "flyer_id": 27,
+        "price_czk": 139.9,
+        "loyalty_price_czk": 129.9,
+        "unit_price_czk": 1399.0,
+        "loyalty_unit_price_czk": 1299.0,
+        "package_size": 100.0,
+        "package_unit": "g",
+        "is_per_100g": true,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-21",
+        "valid_to": "2026-12-27",
+        "last_verified_at": "2026-12-25T22:35:06+00:00"
+      }
+    ],
+    "kaufland_morava": [
+      {
+        "id": 5371,
+        "product_id": "prod_ace706d79d55",
+        "price_zone_id": "kaufland_morava",
+        "flyer_id": 28,
+        "price_czk": 139.9,
+        "loyalty_price_czk": 129.9,
+        "unit_price_czk": 1399.0,
+        "loyalty_unit_price_czk": 1299.0,
+        "package_size": 100.0,
+        "package_unit": "g",
+        "is_per_100g": true,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-21",
+        "valid_to": "2026-12-27",
+        "last_verified_at": "2026-12-25T22:35:06+00:00"
+      }
+    ],
+    "kaufland_zapad": [
+      {
+        "id": 5816,
+        "product_id": "prod_ace706d79d55",
+        "price_zone_id": "kaufland_zapad",
+        "flyer_id": 29,
+        "price_czk": 139.9,
+        "loyalty_price_czk": 129.9,
+        "unit_price_czk": 1399.0,
+        "loyalty_unit_price_czk": 1299.0,
+        "package_size": 100.0,
+        "package_unit": "g",
+        "is_per_100g": true,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-21",
+        "valid_to": "2026-12-27",
+        "last_verified_at": "2026-12-25T22:35:06+00:00"
+      }
+    ],
     "albert_hypermarket": [
       {
         "id": 3493,
@@ -77,6 +161,190 @@
     ]
   },
   "active_offers": [
+    {
+      "offer_id": "kaufland_morava:prod_ace706d79d55:5371",
+      "product_id": "prod_ace706d79d55",
+      "canonical_name": "Davidoff instantní káva",
+      "brand": "Davidoff",
+      "category_slug": "pantry",
+      "ean_primary": null,
+      "chain_id": "kaufland",
+      "price_zone_id": "kaufland_morava",
+      "price_czk": 139.9,
+      "loyalty_price_czk": 129.9,
+      "loyalty_only": false,
+      "unit_price_czk": 1399.0,
+      "loyalty_unit_price_czk": 1299.0,
+      "package_size": 100.0,
+      "package_unit": "g",
+      "base_unit": "kg",
+      "is_per_100g": true,
+      "min_quantity": 1,
+      "valid_from": "2026-12-21",
+      "valid_to": "2026-12-27",
+      "last_verified_at": "2026-12-25T22:35:06+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
+      "offer_id": "kaufland_praha:prod_ace706d79d55:4481",
+      "product_id": "prod_ace706d79d55",
+      "canonical_name": "Davidoff instantní káva",
+      "brand": "Davidoff",
+      "category_slug": "pantry",
+      "ean_primary": null,
+      "chain_id": "kaufland",
+      "price_zone_id": "kaufland_praha",
+      "price_czk": 139.9,
+      "loyalty_price_czk": 129.9,
+      "loyalty_only": false,
+      "unit_price_czk": 1399.0,
+      "loyalty_unit_price_czk": 1299.0,
+      "package_size": 100.0,
+      "package_unit": "g",
+      "base_unit": "kg",
+      "is_per_100g": true,
+      "min_quantity": 1,
+      "valid_from": "2026-12-21",
+      "valid_to": "2026-12-27",
+      "last_verified_at": "2026-12-25T22:35:06+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
+      "offer_id": "kaufland_stredni_cechy:prod_ace706d79d55:4926",
+      "product_id": "prod_ace706d79d55",
+      "canonical_name": "Davidoff instantní káva",
+      "brand": "Davidoff",
+      "category_slug": "pantry",
+      "ean_primary": null,
+      "chain_id": "kaufland",
+      "price_zone_id": "kaufland_stredni_cechy",
+      "price_czk": 139.9,
+      "loyalty_price_czk": 129.9,
+      "loyalty_only": false,
+      "unit_price_czk": 1399.0,
+      "loyalty_unit_price_czk": 1299.0,
+      "package_size": 100.0,
+      "package_unit": "g",
+      "base_unit": "kg",
+      "is_per_100g": true,
+      "min_quantity": 1,
+      "valid_from": "2026-12-21",
+      "valid_to": "2026-12-27",
+      "last_verified_at": "2026-12-25T22:35:06+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
+      "offer_id": "kaufland_zapad:prod_ace706d79d55:5816",
+      "product_id": "prod_ace706d79d55",
+      "canonical_name": "Davidoff instantní káva",
+      "brand": "Davidoff",
+      "category_slug": "pantry",
+      "ean_primary": null,
+      "chain_id": "kaufland",
+      "price_zone_id": "kaufland_zapad",
+      "price_czk": 139.9,
+      "loyalty_price_czk": 129.9,
+      "loyalty_only": false,
+      "unit_price_czk": 1399.0,
+      "loyalty_unit_price_czk": 1299.0,
+      "package_size": 100.0,
+      "package_unit": "g",
+      "base_unit": "kg",
+      "is_per_100g": true,
+      "min_quantity": 1,
+      "valid_from": "2026-12-21",
+      "valid_to": "2026-12-27",
+      "last_verified_at": "2026-12-25T22:35:06+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    },
     {
       "offer_id": "billa_standard:prod_ace706d79d55:3783",
       "product_id": "prod_ace706d79d55",

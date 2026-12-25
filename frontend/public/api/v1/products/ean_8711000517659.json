@@ -1195,6 +1195,90 @@
         "valid_to": "2026-12-30",
         "last_verified_at": "2026-12-25T08:53:39+00:00"
       }
+    ],
+    "kaufland_praha": [
+      {
+        "id": 4850,
+        "product_id": "ean_8711000517659",
+        "price_zone_id": "kaufland_praha",
+        "flyer_id": 26,
+        "price_czk": 189.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 633.0,
+        "loyalty_unit_price_czk": null,
+        "package_size": 300.0,
+        "package_unit": "g",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-21",
+        "valid_to": "2026-12-27",
+        "last_verified_at": "2026-12-25T22:35:06+00:00"
+      }
+    ],
+    "kaufland_stredni_cechy": [
+      {
+        "id": 5296,
+        "product_id": "ean_8711000517659",
+        "price_zone_id": "kaufland_stredni_cechy",
+        "flyer_id": 27,
+        "price_czk": 189.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 633.0,
+        "loyalty_unit_price_czk": null,
+        "package_size": 300.0,
+        "package_unit": "g",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-21",
+        "valid_to": "2026-12-27",
+        "last_verified_at": "2026-12-25T22:35:06+00:00"
+      }
+    ],
+    "kaufland_morava": [
+      {
+        "id": 5743,
+        "product_id": "ean_8711000517659",
+        "price_zone_id": "kaufland_morava",
+        "flyer_id": 28,
+        "price_czk": 189.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 633.0,
+        "loyalty_unit_price_czk": null,
+        "package_size": 300.0,
+        "package_unit": "g",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-21",
+        "valid_to": "2026-12-27",
+        "last_verified_at": "2026-12-25T22:35:06+00:00"
+      }
+    ],
+    "kaufland_zapad": [
+      {
+        "id": 6188,
+        "product_id": "ean_8711000517659",
+        "price_zone_id": "kaufland_zapad",
+        "flyer_id": 29,
+        "price_czk": 189.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 633.0,
+        "loyalty_unit_price_czk": null,
+        "package_size": 300.0,
+        "package_unit": "g",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-21",
+        "valid_to": "2026-12-27",
+        "last_verified_at": "2026-12-25T22:35:06+00:00"
+      }
     ]
   },
   "active_offers": [
@@ -1222,7 +1306,7 @@
       "last_verified_at": "2026-12-25T08:53:39+00:00",
       "standard_rating": {
         "grade": "C",
-        "score": 54.7,
+        "score": 54.8,
         "label_cz": "Často se opakující letáková cena",
         "is_yearly_low": true,
         "history_mode": "combined",
@@ -1230,12 +1314,12 @@
           "median_score": 12.0,
           "rarity_score": 100.0,
           "percentile_score": 97.5,
-          "market_score": 48.3,
+          "market_score": 49.2,
           "median_180d_unit_price_czk": 597.0,
           "regular_receipt_median_unit_price_czk": 997.0,
           "promo_weeks_ratio_26w": 0.0385,
           "min_365d_unit_price_czk": 572.0,
-          "other_chains_median_unit_price_czk": 582.0,
+          "other_chains_median_unit_price_czk": 584.5,
           "sanity_cap_applied": false
         },
         "explanations": [
@@ -1246,7 +1330,7 @@
       },
       "loyalty_rating": {
         "grade": "C",
-        "score": 58.1,
+        "score": 58.2,
         "label_cz": "Často se opakující letáková cena",
         "is_yearly_low": true,
         "history_mode": "combined",
@@ -1254,12 +1338,12 @@
           "median_score": 19.5,
           "rarity_score": 100.0,
           "percentile_score": 97.5,
-          "market_score": 48.4,
+          "market_score": 49.4,
           "median_180d_unit_price_czk": 587.0,
           "regular_receipt_median_unit_price_czk": 997.0,
           "promo_weeks_ratio_26w": 0.0385,
           "min_365d_unit_price_czk": 547.0,
-          "other_chains_median_unit_price_czk": 557.0,
+          "other_chains_median_unit_price_czk": 559.5,
           "sanity_cap_applied": false
         },
         "explanations": [
@@ -1294,7 +1378,7 @@
       "last_verified_at": "2026-12-25T08:53:39+00:00",
       "standard_rating": {
         "grade": "C",
-        "score": 54.1,
+        "score": 54.3,
         "label_cz": "Často se opakující letáková cena",
         "is_yearly_low": true,
         "history_mode": "combined",
@@ -1302,12 +1386,12 @@
           "median_score": 11.8,
           "rarity_score": 100.0,
           "percentile_score": 96.8,
-          "market_score": 44.0,
+          "market_score": 46.3,
           "median_180d_unit_price_czk": 604.5,
           "regular_receipt_median_unit_price_czk": 1004.5,
           "promo_weeks_ratio_26w": 0.0385,
           "min_365d_unit_price_czk": 579.5,
-          "other_chains_median_unit_price_czk": 578.25,
+          "other_chains_median_unit_price_czk": 584.5,
           "sanity_cap_applied": false
         },
         "explanations": [
@@ -1318,7 +1402,7 @@
       },
       "loyalty_rating": {
         "grade": "C",
-        "score": 57.4,
+        "score": 57.7,
         "label_cz": "Často se opakující letáková cena",
         "is_yearly_low": true,
         "history_mode": "combined",
@@ -1326,12 +1410,12 @@
           "median_score": 19.2,
           "rarity_score": 100.0,
           "percentile_score": 96.8,
-          "market_score": 43.9,
+          "market_score": 46.4,
           "median_180d_unit_price_czk": 594.5,
           "regular_receipt_median_unit_price_czk": 1004.5,
           "promo_weeks_ratio_26w": 0.0385,
           "min_365d_unit_price_czk": 554.5,
-          "other_chains_median_unit_price_czk": 553.25,
+          "other_chains_median_unit_price_czk": 559.5,
           "sanity_cap_applied": false
         },
         "explanations": [
@@ -1366,7 +1450,7 @@
       "last_verified_at": "2026-12-25T08:53:39+00:00",
       "standard_rating": {
         "grade": "C",
-        "score": 53.9,
+        "score": 54.0,
         "label_cz": "Často se opakující letáková cena",
         "is_yearly_low": true,
         "history_mode": "combined",
@@ -1374,12 +1458,12 @@
           "median_score": 11.7,
           "rarity_score": 100.0,
           "percentile_score": 97.5,
-          "market_score": 41.1,
+          "market_score": 42.5,
           "median_180d_unit_price_czk": 609.5,
           "regular_receipt_median_unit_price_czk": 1009.5,
           "promo_weeks_ratio_26w": 0.0385,
           "min_365d_unit_price_czk": 584.5,
-          "other_chains_median_unit_price_czk": 575.75,
+          "other_chains_median_unit_price_czk": 579.5,
           "sanity_cap_applied": false
         },
         "explanations": [
@@ -1390,7 +1474,7 @@
       },
       "loyalty_rating": {
         "grade": "C",
-        "score": 57.2,
+        "score": 57.3,
         "label_cz": "Často se opakující letáková cena",
         "is_yearly_low": true,
         "history_mode": "combined",
@@ -1398,18 +1482,202 @@
           "median_score": 19.1,
           "rarity_score": 100.0,
           "percentile_score": 97.5,
-          "market_score": 40.9,
+          "market_score": 42.4,
           "median_180d_unit_price_czk": 599.5,
           "regular_receipt_median_unit_price_czk": 1009.5,
           "promo_weeks_ratio_26w": 0.0385,
           "min_365d_unit_price_czk": 559.5,
-          "other_chains_median_unit_price_czk": 550.75,
+          "other_chains_median_unit_price_czk": 554.5,
           "sanity_cap_applied": false
         },
         "explanations": [
           "Jednotková cena 559,50 Kč/kg je o 6,7 % nižší než 180denní medián (599,50 Kč/kg).",
           "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců.",
           "Oproti evidované běžné regálové ceně z účtenek (1009,50 Kč/kg) je cena nižší o 44,6 %."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
+      "offer_id": "kaufland_morava:ean_8711000517659:5743",
+      "product_id": "ean_8711000517659",
+      "canonical_name": "Jacobs Velvet instantní káva",
+      "brand": "Jacobs",
+      "category_slug": "pantry",
+      "ean_primary": "8711000517659",
+      "chain_id": "kaufland",
+      "price_zone_id": "kaufland_morava",
+      "price_czk": 189.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 633.0,
+      "loyalty_unit_price_czk": null,
+      "package_size": 300.0,
+      "package_unit": "g",
+      "base_unit": "kg",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-21",
+      "valid_to": "2026-12-27",
+      "last_verified_at": "2026-12-25T22:35:06+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
+      "offer_id": "kaufland_praha:ean_8711000517659:4850",
+      "product_id": "ean_8711000517659",
+      "canonical_name": "Jacobs Velvet instantní káva",
+      "brand": "Jacobs",
+      "category_slug": "pantry",
+      "ean_primary": "8711000517659",
+      "chain_id": "kaufland",
+      "price_zone_id": "kaufland_praha",
+      "price_czk": 189.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 633.0,
+      "loyalty_unit_price_czk": null,
+      "package_size": 300.0,
+      "package_unit": "g",
+      "base_unit": "kg",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-21",
+      "valid_to": "2026-12-27",
+      "last_verified_at": "2026-12-25T22:35:06+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
+      "offer_id": "kaufland_stredni_cechy:ean_8711000517659:5296",
+      "product_id": "ean_8711000517659",
+      "canonical_name": "Jacobs Velvet instantní káva",
+      "brand": "Jacobs",
+      "category_slug": "pantry",
+      "ean_primary": "8711000517659",
+      "chain_id": "kaufland",
+      "price_zone_id": "kaufland_stredni_cechy",
+      "price_czk": 189.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 633.0,
+      "loyalty_unit_price_czk": null,
+      "package_size": 300.0,
+      "package_unit": "g",
+      "base_unit": "kg",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-21",
+      "valid_to": "2026-12-27",
+      "last_verified_at": "2026-12-25T22:35:06+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
+      "offer_id": "kaufland_zapad:ean_8711000517659:6188",
+      "product_id": "ean_8711000517659",
+      "canonical_name": "Jacobs Velvet instantní káva",
+      "brand": "Jacobs",
+      "category_slug": "pantry",
+      "ean_primary": "8711000517659",
+      "chain_id": "kaufland",
+      "price_zone_id": "kaufland_zapad",
+      "price_czk": 189.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 633.0,
+      "loyalty_unit_price_czk": null,
+      "package_size": 300.0,
+      "package_unit": "g",
+      "base_unit": "kg",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-21",
+      "valid_to": "2026-12-27",
+      "last_verified_at": "2026-12-25T22:35:06+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "shrinkflation": null

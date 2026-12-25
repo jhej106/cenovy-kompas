@@ -1,0 +1,39 @@
+{
+  "product": {
+    "id": "prod_2771a8c96a70",
+    "canonical_name": "NIXE Sledové filety",
+    "brand": "NIXE",
+    "category_slug": "pantry",
+    "ean_primary": null,
+    "current_package_size": 170.0,
+    "current_package_unit": "g",
+    "base_unit": "kg",
+    "created_at": "2026-12-25T22:37:43+00:00",
+    "updated_at": "2026-12-25T22:35:06+00:00"
+  },
+  "history_by_zone": {
+    "lidl_national": [
+      {
+        "id": 4390,
+        "product_id": "prod_2771a8c96a70",
+        "price_zone_id": "lidl_national",
+        "flyer_id": 25,
+        "price_czk": 24.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 146.47,
+        "loyalty_unit_price_czk": null,
+        "package_size": 170.0,
+        "package_unit": "g",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-28",
+        "valid_to": "2026-12-31",
+        "last_verified_at": "2026-12-25T22:35:06+00:00"
+      }
+    ]
+  },
+  "active_offers": [],
+  "shrinkflation_events": []
+}

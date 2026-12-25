@@ -12,6 +12,27 @@
     "updated_at": "2026-12-25T21:55:31+00:00"
   },
   "history_by_zone": {
+    "lidl_national": [
+      {
+        "id": 4148,
+        "product_id": "prod_22276a1c0b60",
+        "price_zone_id": "lidl_national",
+        "flyer_id": 24,
+        "price_czk": 19.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 66.33,
+        "loyalty_unit_price_czk": null,
+        "package_size": 300.0,
+        "package_unit": "g",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-21",
+        "valid_to": "2026-12-24",
+        "last_verified_at": "2026-12-25T22:35:06+00:00"
+      }
+    ],
     "billa_standard": [
       {
         "id": 3910,

@@ -5,13 +5,53 @@
     "brand": null,
     "category_slug": "bakery",
     "ean_primary": null,
-    "current_package_size": 360.0,
+    "current_package_size": 400.0,
     "current_package_unit": "g",
     "base_unit": "kg",
     "created_at": "2026-12-25T21:21:10+00:00",
-    "updated_at": "2026-12-25T21:18:50+00:00"
+    "updated_at": "2026-12-25T22:35:06+00:00"
   },
   "history_by_zone": {
+    "lidl_national": [
+      {
+        "id": 4083,
+        "product_id": "prod_f40405f7ae80",
+        "price_zone_id": "lidl_national",
+        "flyer_id": 24,
+        "price_czk": 22.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 57.25,
+        "loyalty_unit_price_czk": null,
+        "package_size": 400.0,
+        "package_unit": "g",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-21",
+        "valid_to": "2026-12-24",
+        "last_verified_at": "2026-12-25T22:35:06+00:00"
+      },
+      {
+        "id": 4264,
+        "product_id": "prod_f40405f7ae80",
+        "price_zone_id": "lidl_national",
+        "flyer_id": 25,
+        "price_czk": 22.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 57.25,
+        "loyalty_unit_price_czk": null,
+        "package_size": 400.0,
+        "package_unit": "g",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-28",
+        "valid_to": "2026-12-31",
+        "last_verified_at": "2026-12-25T22:35:06+00:00"
+      }
+    ],
     "albert_hypermarket": [
       {
         "id": 1397,

@@ -12,6 +12,111 @@
     "updated_at": "2026-12-25T21:18:50+00:00"
   },
   "history_by_zone": {
+    "lidl_national": [
+      {
+        "id": 4085,
+        "product_id": "prod_3471de415909",
+        "price_zone_id": "lidl_national",
+        "flyer_id": 24,
+        "price_czk": 59.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 95.84,
+        "loyalty_unit_price_czk": null,
+        "package_size": 625.0,
+        "package_unit": "ml",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-21",
+        "valid_to": "2026-12-24",
+        "last_verified_at": "2026-12-25T22:35:06+00:00"
+      }
+    ],
+    "kaufland_praha": [
+      {
+        "id": 4457,
+        "product_id": "prod_3471de415909",
+        "price_zone_id": "kaufland_praha",
+        "flyer_id": 26,
+        "price_czk": 64.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 103.84,
+        "loyalty_unit_price_czk": null,
+        "package_size": 625.0,
+        "package_unit": "ml",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-21",
+        "valid_to": "2026-12-27",
+        "last_verified_at": "2026-12-25T22:35:06+00:00"
+      }
+    ],
+    "kaufland_stredni_cechy": [
+      {
+        "id": 4902,
+        "product_id": "prod_3471de415909",
+        "price_zone_id": "kaufland_stredni_cechy",
+        "flyer_id": 27,
+        "price_czk": 64.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 103.84,
+        "loyalty_unit_price_czk": null,
+        "package_size": 625.0,
+        "package_unit": "ml",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-21",
+        "valid_to": "2026-12-27",
+        "last_verified_at": "2026-12-25T22:35:06+00:00"
+      }
+    ],
+    "kaufland_morava": [
+      {
+        "id": 5347,
+        "product_id": "prod_3471de415909",
+        "price_zone_id": "kaufland_morava",
+        "flyer_id": 28,
+        "price_czk": 64.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 103.84,
+        "loyalty_unit_price_czk": null,
+        "package_size": 625.0,
+        "package_unit": "ml",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-21",
+        "valid_to": "2026-12-27",
+        "last_verified_at": "2026-12-25T22:35:06+00:00"
+      }
+    ],
+    "kaufland_zapad": [
+      {
+        "id": 5792,
+        "product_id": "prod_3471de415909",
+        "price_zone_id": "kaufland_zapad",
+        "flyer_id": 29,
+        "price_czk": 64.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 103.84,
+        "loyalty_unit_price_czk": null,
+        "package_size": 625.0,
+        "package_unit": "ml",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-21",
+        "valid_to": "2026-12-27",
+        "last_verified_at": "2026-12-25T22:35:06+00:00"
+      }
+    ],
     "albert_hypermarket": [
       {
         "id": 2249,
@@ -191,6 +296,190 @@
     ]
   },
   "active_offers": [
+    {
+      "offer_id": "kaufland_morava:prod_3471de415909:5347",
+      "product_id": "prod_3471de415909",
+      "canonical_name": "Hellmann's Tatarská omáčka/Majonéza",
+      "brand": "Hellmann's",
+      "category_slug": "pantry",
+      "ean_primary": null,
+      "chain_id": "kaufland",
+      "price_zone_id": "kaufland_morava",
+      "price_czk": 64.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 103.84,
+      "loyalty_unit_price_czk": null,
+      "package_size": 625.0,
+      "package_unit": "ml",
+      "base_unit": "l",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-21",
+      "valid_to": "2026-12-27",
+      "last_verified_at": "2026-12-25T22:35:06+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
+      "offer_id": "kaufland_praha:prod_3471de415909:4457",
+      "product_id": "prod_3471de415909",
+      "canonical_name": "Hellmann's Tatarská omáčka/Majonéza",
+      "brand": "Hellmann's",
+      "category_slug": "pantry",
+      "ean_primary": null,
+      "chain_id": "kaufland",
+      "price_zone_id": "kaufland_praha",
+      "price_czk": 64.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 103.84,
+      "loyalty_unit_price_czk": null,
+      "package_size": 625.0,
+      "package_unit": "ml",
+      "base_unit": "l",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-21",
+      "valid_to": "2026-12-27",
+      "last_verified_at": "2026-12-25T22:35:06+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
+      "offer_id": "kaufland_stredni_cechy:prod_3471de415909:4902",
+      "product_id": "prod_3471de415909",
+      "canonical_name": "Hellmann's Tatarská omáčka/Majonéza",
+      "brand": "Hellmann's",
+      "category_slug": "pantry",
+      "ean_primary": null,
+      "chain_id": "kaufland",
+      "price_zone_id": "kaufland_stredni_cechy",
+      "price_czk": 64.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 103.84,
+      "loyalty_unit_price_czk": null,
+      "package_size": 625.0,
+      "package_unit": "ml",
+      "base_unit": "l",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-21",
+      "valid_to": "2026-12-27",
+      "last_verified_at": "2026-12-25T22:35:06+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
+      "offer_id": "kaufland_zapad:prod_3471de415909:5792",
+      "product_id": "prod_3471de415909",
+      "canonical_name": "Hellmann's Tatarská omáčka/Majonéza",
+      "brand": "Hellmann's",
+      "category_slug": "pantry",
+      "ean_primary": null,
+      "chain_id": "kaufland",
+      "price_zone_id": "kaufland_zapad",
+      "price_czk": 64.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 103.84,
+      "loyalty_unit_price_czk": null,
+      "package_size": 625.0,
+      "package_unit": "ml",
+      "base_unit": "l",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-21",
+      "valid_to": "2026-12-27",
+      "last_verified_at": "2026-12-25T22:35:06+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    },
     {
       "offer_id": "billa_standard:prod_3471de415909:3786",
       "product_id": "prod_3471de415909",

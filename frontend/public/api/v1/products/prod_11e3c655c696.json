@@ -1,0 +1,39 @@
+{
+  "product": {
+    "id": "prod_11e3c655c696",
+    "canonical_name": "SOMAT Tablety do myčky Excellence 3v1",
+    "brand": "Somat",
+    "category_slug": "drugstore",
+    "ean_primary": null,
+    "current_package_size": 70.0,
+    "current_package_unit": "ks",
+    "base_unit": "ks",
+    "created_at": "2026-12-25T22:36:32+00:00",
+    "updated_at": "2026-12-25T22:35:06+00:00"
+  },
+  "history_by_zone": {
+    "lidl_national": [
+      {
+        "id": 4210,
+        "product_id": "prod_11e3c655c696",
+        "price_zone_id": "lidl_national",
+        "flyer_id": 24,
+        "price_czk": 289.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 4.14,
+        "loyalty_unit_price_czk": null,
+        "package_size": 70.0,
+        "package_unit": "ks",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-21",
+        "valid_to": "2026-12-24",
+        "last_verified_at": "2026-12-25T22:35:06+00:00"
+      }
+    ]
+  },
+  "active_offers": [],
+  "shrinkflation_events": []
+}

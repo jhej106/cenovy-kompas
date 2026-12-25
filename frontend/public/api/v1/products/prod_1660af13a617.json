@@ -1,0 +1,39 @@
+{
+  "product": {
+    "id": "prod_1660af13a617",
+    "canonical_name": "Kania Sladká chilli omáčka",
+    "brand": null,
+    "category_slug": "pantry",
+    "ean_primary": null,
+    "current_package_size": 700.0,
+    "current_package_unit": "ml",
+    "base_unit": "l",
+    "created_at": "2026-12-25T22:37:43+00:00",
+    "updated_at": "2026-12-25T22:35:06+00:00"
+  },
+  "history_by_zone": {
+    "lidl_national": [
+      {
+        "id": 4377,
+        "product_id": "prod_1660af13a617",
+        "price_zone_id": "lidl_national",
+        "flyer_id": 25,
+        "price_czk": 44.9,
+        "loyalty_price_czk": 44.9,
+        "unit_price_czk": 64.14,
+        "loyalty_unit_price_czk": 64.14,
+        "package_size": 700.0,
+        "package_unit": "ml",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": true,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-28",
+        "valid_to": "2026-12-31",
+        "last_verified_at": "2026-12-25T22:35:06+00:00"
+      }
+    ]
+  },
+  "active_offers": [],
+  "shrinkflation_events": []
+}

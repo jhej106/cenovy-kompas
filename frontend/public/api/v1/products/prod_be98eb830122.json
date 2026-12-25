@@ -1,0 +1,39 @@
+{
+  "product": {
+    "id": "prod_be98eb830122",
+    "canonical_name": "CASTELGY London Dry / Pink Gin",
+    "brand": "CASTELGY",
+    "category_slug": "beverages",
+    "ean_primary": null,
+    "current_package_size": 700.0,
+    "current_package_unit": "ml",
+    "base_unit": "l",
+    "created_at": "2026-12-25T22:37:42+00:00",
+    "updated_at": "2026-12-25T22:35:06+00:00"
+  },
+  "history_by_zone": {
+    "lidl_national": [
+      {
+        "id": 4352,
+        "product_id": "prod_be98eb830122",
+        "price_zone_id": "lidl_national",
+        "flyer_id": 25,
+        "price_czk": 179.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 257.0,
+        "loyalty_unit_price_czk": null,
+        "package_size": 700.0,
+        "package_unit": "ml",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-28",
+        "valid_to": "2026-12-31",
+        "last_verified_at": "2026-12-25T22:35:06+00:00"
+      }
+    ]
+  },
+  "active_offers": [],
+  "shrinkflation_events": []
+}
