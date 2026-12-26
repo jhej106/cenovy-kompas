@@ -47,10 +47,6 @@ Při běžném prohlížení akčních letáků vidí zákazník aktuální ceno
 
 ---
 
-Poznámka autora: Tohle je můj první větší studentský projekt, na kterém se za pochodu učím fungování GitHubu, scrapování a vývoj s pomocí AI (vibecoding). Naprostou většinu samotného kódu napsala AI pod mým vedením – já řeším nápad, směřování, testování a to, aby to celé v praxi fungovalo.
-
----
-
 ## Rychlá orientace v dokumentaci
 
 - **Kompletní příručka k projektu (jak apku používat, upravit „O mně“ i spravovat):** [docs/PROJECT_HANDBOOK_CZ.md](./docs/PROJECT_HANDBOOK_CZ.md)
@@ -72,3 +68,9 @@ Poznámka autora: Tohle je můj první větší studentský projekt, na kterém 
 
 Zdrojový kód projektu je šířen pod otevřenou licencí [MIT](./LICENSE).
 Projekt tvořím ve volném čase jako student Smíchovské střední (**jhej106**). Aplikace je a zůstane kompletně zdarma a bez reklam – pokud vám pomáhá a chcete přispět na provoz AI tokenů nebo další vývoj, budu moc vděčný za jakoukoliv dobrovolnou podporu přes [Liberapay](https://liberapay.com/jhej106).
+
+---
+
+Poznámka autora: Tohle je můj první větší studentský projekt, na kterém se za pochodu učím fungování GitHubu, scrapování a vývoj s pomocí AI (vibecoding). Naprostou většinu samotného kódu napsala AI pod mým vedením – já řeším nápad, směřování, testování a to, aby to celé v praxi fungovalo.
+
+---
