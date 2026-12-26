@@ -6,6 +6,7 @@ import {
   ExternalLink,
   Heart,
   Info,
+  Map as MapIcon,
   Scale,
   ShieldCheck,
   Trash2,
@@ -36,6 +37,7 @@ interface LegalMethodologyModalProps {
   notificationsPermission: NotificationPermission;
   onEnableNotifications: () => Promise<{ ok: boolean; denied?: boolean }>;
   onDisableNotifications: () => void;
+  onOpenRoadmap: () => void;
   onExportBackup: () => string;
   onImportBackup: (jsonText: string) => void;
   onWipeAllData: () => void;
@@ -55,6 +57,7 @@ export function LegalMethodologyModal({
   notificationsPermission,
   onEnableNotifications,
   onDisableNotifications,
+  onOpenRoadmap,
   onExportBackup,
   onImportBackup,
   onWipeAllData,
@@ -694,21 +697,32 @@ export function LegalMethodologyModal({
                       </p>
                     )}
 
-                    <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 pt-2.5 dark:border-slate-700/70">
-                      {AUTHOR_PROFILE.liberapayUrl.trim() !== '' && (
-                        <a
-                          href={AUTHOR_PROFILE.liberapayUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 rounded-lg bg-amber-500 px-3 py-1.5 text-xs font-bold text-slate-950 shadow-sm transition hover:bg-amber-400"
+                    <div className="flex flex-wrap items-end justify-between gap-3 border-t border-slate-200 pt-3 dark:border-slate-700/70">
+                      <div className="flex flex-col items-start gap-2">
+                        {AUTHOR_PROFILE.liberapayUrl.trim() !== '' && (
+                          <a
+                            href={AUTHOR_PROFILE.liberapayUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 rounded-lg bg-amber-500 px-3 py-1.5 text-xs font-bold text-slate-950 shadow-sm transition hover:bg-amber-400"
+                          >
+                            <Heart className="h-3.5 w-3.5 fill-current" />
+                            <span>{t.aboutAppSupportBtn}</span>
+                            <ExternalLink className="h-3 w-3 opacity-80" />
+                          </a>
+                        )}
+                        <button
+                          id="btn-open-roadmap"
+                          type="button"
+                          onClick={onOpenRoadmap}
+                          className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-teal-600 hover:text-teal-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-teal-500"
                         >
-                          <Heart className="h-3.5 w-3.5 fill-current" />
-                          <span>{t.aboutAppSupportBtn}</span>
-                          <ExternalLink className="h-3 w-3 opacity-80" />
-                        </a>
-                      )}
+                          <MapIcon className="h-3.5 w-3.5 text-teal-700 dark:text-teal-400" />
+                          <span>{t.aboutAppRoadmapBtn}</span>
+                        </button>
+                      </div>
                       <span className="text-[10px] tracking-wide text-slate-400 dark:text-slate-500">
-                        Cenový Kompas v1.4.0 · by jhej106
+                        Cenový Kompas v1.4.1 · by jhej106
                       </span>
                     </div>
                   </div>

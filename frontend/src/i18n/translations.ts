@@ -346,6 +346,7 @@ export interface TranslationDict {
   aboutAppStatsChains: string;
   aboutAppStatsBranches: string;
   aboutAppSupportBtn: string;
+  aboutAppRoadmapBtn: string;
 
   // v1.4.0 – Nearest branches, deep-link share, watchlist alerts & local notifications
   findNearestBtn: string;
@@ -653,6 +654,7 @@ export const TRANSLATIONS: Record<Language, TranslationDict> = {
     aboutAppStatsChains: 'řetězců',
     aboutAppStatsBranches: 'poboček',
     aboutAppSupportBtn: 'Přispět na provoz (Liberapay)',
+    aboutAppRoadmapBtn: 'Roadmapa projektu',
 
     findNearestBtn: 'Nejbližší podle polohy',
     locatingBtn: 'Hledám polohu…',
@@ -959,6 +961,7 @@ export const TRANSLATIONS: Record<Language, TranslationDict> = {
     aboutAppStatsChains: 'chains',
     aboutAppStatsBranches: 'branches',
     aboutAppSupportBtn: 'Support operating costs (Liberapay)',
+    aboutAppRoadmapBtn: 'Project roadmap',
 
     findNearestBtn: 'Find nearest',
     locatingBtn: 'Locating…',

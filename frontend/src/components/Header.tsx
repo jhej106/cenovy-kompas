@@ -5,7 +5,7 @@ import { formatDateShort } from '../utils/formatters';
 
 interface HeaderProps {
   meta: ApiMeta | null;
-  activeTab: 'offers' | 'watchlist';
+  activeTab: 'offers' | 'watchlist' | 'roadmap';
   onTabChange: (tab: 'offers' | 'watchlist') => void;
   selectedBranchesCount: number;
   activeChainsCount: number;

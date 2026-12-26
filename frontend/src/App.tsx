@@ -11,6 +11,7 @@ import {
   type LegalModalTab,
 } from './components/LegalMethodologyModal';
 import { ProductDetailModal } from './components/ProductDetailModal';
+import { RoadmapPage } from './components/RoadmapPage';
 import { SingleOfferCard } from './components/SingleOfferCard';
 import { WatchlistAlertBanner } from './components/WatchlistAlertBanner';
 import { WatchlistView } from './components/WatchlistView';
@@ -70,6 +71,16 @@ function readDeepLinkTarget(): {
   }
 }
 
+function readInitialTab(): 'offers' | 'watchlist' | 'roadmap' {
+  try {
+    const view = new URLSearchParams(window.location.search).get('view')?.trim();
+    if (view === 'roadmap') return 'roadmap';
+  } catch {
+    // Fallback na nabídky
+  }
+  return 'offers';
+}
+
 export function App() {
   const { lang, t } = useI18n();
   const [meta, setMeta] = useState<ApiMeta | null>(null);
@@ -82,8 +93,10 @@ export function App() {
   const [zonesLoading, setZonesLoading] = useState(false);
   const [fatalError, setFatalError] = useState<string | null>(null);
 
-  // Navigace a modální okna (s podporou Deep-link URL `?product=...`)
-  const [activeTab, setActiveTab] = useState<'offers' | 'watchlist'>('offers');
+  // Navigace a modální okna (s podporou Deep-link URL `?product=...` a `?view=roadmap`)
+  const [activeTab, setActiveTab] = useState<'offers' | 'watchlist' | 'roadmap'>(
+    readInitialTab
+  );
   const [branchModalOpen, setBranchModalOpen] = useState(false);
   const [legalModalOpen, setLegalModalOpen] = useState(false);
   const [legalModalTab, setLegalModalTab] = useState<LegalModalTab>('methodology');
@@ -281,7 +294,7 @@ export function App() {
 
   const watchlistHitsCount = watchlistHits.length;
 
-  // Synchronizace Deep-link URL `?product=...&zone=...` při otevření/zavření detailu produktu
+  // Synchronizace Deep-link URL (`?product=...` a `?view=roadmap`)
   useEffect(() => {
     try {
       const url = new URL(window.location.href);
@@ -296,11 +309,16 @@ export function App() {
         url.searchParams.delete('product');
         url.searchParams.delete('zone');
       }
+      if (activeTab === 'roadmap') {
+        url.searchParams.set('view', 'roadmap');
+      } else {
+        url.searchParams.delete('view');
+      }
       window.history.replaceState({}, '', url.toString());
     } catch {
       // Ignorováno při nedostupném History API
     }
-  }, [detailTarget]);
+  }, [activeTab, detailTarget]);
 
   // Volitelná lokální PWA notifikace (0 serverů, max 1× na datum letáku a cenu)
   useEffect(() => {
@@ -502,7 +520,9 @@ export function App() {
           </div>
         )}
 
-        {initialLoading ? (
+        {activeTab === 'roadmap' ? (
+          <RoadmapPage onBack={() => setActiveTab('offers')} />
+        ) : initialLoading ? (
           <div className="flex items-center justify-center py-20 text-sm text-slate-500">
             <Loader2 className="mr-2 h-5 w-5 animate-spin text-teal-700" />
             <span>{t.initialLoading}</span>
@@ -718,6 +738,11 @@ export function App() {
         notificationsPermission={notificationsPermission}
         onEnableNotifications={enableNotifications}
         onDisableNotifications={disableNotifications}
+        onOpenRoadmap={() => {
+          setLegalModalOpen(false);
+          setActiveTab('roadmap');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }}
         onExportBackup={exportUserBackupJson}
         onImportBackup={importUserBackupJson}
         onWipeAllData={wipeAllLocalData}
