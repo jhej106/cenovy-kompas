@@ -15,14 +15,14 @@ flowchart TD
     v13 --> v14["v1.4 – Deep-link sdílení, Watchlist notifikace a nejbližší pobočky (Hotovo)"]
     v14 --> v141["v1.4.1 – Podstránka Roadmapa projektu přímo v aplikaci (Hotovo)"]
     v141 --> v15["v1.5 – Výběr poboček podle měst, Matcher v2 a offline režim (Hotovo)"]
-    v15 --> v16["v1.6 – Statistiky v O aplikaci, komunitní běžné ceny a hlášení chyb"]
+    v15 --> v16["v1.6 – Statistiky v O aplikaci, běžné ceny a hlášení chyb (Hotovo)"]
     v16 --> v17["v1.7 – Čistý komfort (kompaktní řádky, skrytí kategorií, zkratky)"]
     v17 --> v18["v1.8 – Přidání řetězce Globus"]
 ```
 
 ---
 
-## Hotovo (`v1.0` až `v1.5`)
+## Hotovo (`v1.0` až `v1.6`)
 
 - [x] **`v1.0` – Jádro aplikace pro 5 českých řetězců:** Automatické 2× denní hlídání letáků (Albert, Lidl, Kaufland, Penny, Billa), Vision AI s finanční brzdou pod 80 Kč/měsíc, 5fázový Quality Gate, schůdkové grafy a Rating `A` až `D`.
 - [x] **`v1.1` – Pokročilé filtry (0 Kč) a sekce „O aplikaci“:** Deterministické podkategorie v rozbalovacím šuplíku (*Zmrzlina, Maso a uzeniny, Káva a čaj* atd.) bez nákladů na AI + přehled živých provozních nákladů a odkaz na dobrovolnou podporu přes Liberapay.
@@ -32,18 +32,11 @@ flowchart TD
 - [x] **`v1.4` – Deep-link sdílení, Watchlist upozornění + lokální notifikace a nejbližší pobočky:** Přímé sdílení produktů (`?product=...`), horní banner při poklesu pod cílovou cenu + volitelné lokální PWA notifikace (0 serverů), rozšíření na **21 českých měst (101 poboček)** a 100% lokální GPS vyhledání nejbližších prodejen.
 - [x] **`v1.4.1` – Podstránka „Roadmapa projektu“ přímo v aplikaci:** Přehled hotových i chystaných verzí přístupný přímo z okna *O aplikaci* i sdílitelnou adresou `?view=roadmap` (v češtině i angličtině).
 - [x] **`v1.5` – Přehlednější výběr poboček podle měst, Matcher v2 a offline režim v obchodě:** Nový výběr poboček bez dlouhého scrollování (*Podle města / Podle řetězce / Moje vybrané*, čipy měst a *„Vybrat vše v městě“*), vylepšené párování stejných produktů napříč řetězci (Matcher v2) a tichý offline režim s rozšířenou PWA mezipamětí pro supermarkety bez mobilního signálu.
+- [x] **`v1.6` – Transparentní statistiky, komunitní běžné ceny a hlášení chyb:** Rozbalovací podrobné statistiky v *O aplikaci* (měsíční historie AI nákladů, počet zpracovaných letáků, zachycené položky Quality Gatem a čerstvost každého z 5 řetězců), nenápadné odkazy *„Nahlásit chybu ceny“* a *„Přidat běžnou cenu z regálu“* v detailu produktu a šablona + GitHub formulář pro komunitní běžné ceny.
 
 ---
 
 ## Plánované verze
-
-### `v1.6` – Transparentní statistiky, komunitní běžné ceny a hlášení chyb · `0 Kč`
-- [ ] **Rozšířený přehled transparentnosti v „O aplikaci“:**
-  - Historie měsíčních nákladů na Vision AI, počet zpracovaných letáků, počet položek zachycených Quality Gatem do karantény a datum posledního letáku pro každý z 5 řetězců (vše z již existujících tabulek SQLite přes `meta.json`).
-- [ ] **Nenápadné tlačítko „Nahlásit chybu ceny“ v detailu produktu:**
-  - Textový odkaz na spodu detailu produktu otevře předvyplněný GitHub Issue formulář (`data_correction.yml`) s ID produktu, cenou a obchodem, aby šlo rychle opravit případný překlep z letáku.
-- [ ] **Snadnější přidávání běžných regálových cen komunitou:**
-  - Jednoduchá šablona pro vkládání běžných (neakčních) cen do `data/community_receipts/`, aby grafy a rating ukazovaly i porovnání oproti standardní ceně mimo leták.
 
 ### `v1.7` – Čistší každodenní komfort (méně smogu, rychlejší prohlížení) · `0 Kč`
 - [ ] **Kompaktní řádkový režim (přepínač Karty ↔ Řádky):**

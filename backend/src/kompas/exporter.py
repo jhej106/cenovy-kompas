@@ -283,12 +283,27 @@ def export_static_api(
             }
         )
 
-    # 3. Zápis katalogu produktů, registrů obchodů a metadat
+    # 3. Zápis katalogu produktů, registrů obchodů a metadat (včetně transparentních statistik)
     _write_json(
         staging_dir / "products_catalog.json",
         {"products": catalog_entries},
     )
     _write_json(staging_dir / "stores.json", registry)
+
+    active_offers_by_chain: dict[str, int] = {}
+    for zone_id, zone_list in offers_by_zone.items():
+        z_def = zones_map.get(zone_id)
+        if z_def is not None:
+            active_offers_by_chain[z_def.chain_id] = (
+                active_offers_by_chain.get(z_def.chain_id, 0) + len(zone_list)
+            )
+
+    transparency = _collect_transparency_stats(
+        db=db,
+        chains=registry["chains"],
+        active_offers_by_chain=active_offers_by_chain,
+        current_month_key=month_key,
+    )
 
     spent_czk = round(db.get_monthly_ai_cost_czk(month_key), 2)
     meta_payload: dict[str, Any] = {
@@ -304,6 +319,11 @@ def export_static_api(
         "budget_month_key": month_key,
         "budget_spent_czk": spent_czk,
         "budget_limit_czk": budget_limit_czk,
+        "flyers_processed_count": transparency["flyers_processed_count"],
+        "quarantine_caught_count": transparency["quarantine_caught_count"],
+        "receipt_prices_count": transparency["receipt_prices_count"],
+        "monthly_budget_history": transparency["monthly_budget_history"],
+        "chain_freshness": transparency["chain_freshness"],
     }
     _write_json(staging_dir / "meta.json", meta_payload)
 
@@ -314,3 +334,120 @@ def export_static_api(
         notifier=notifier,
     )
     return meta_payload
+
+
+def _collect_transparency_stats(
+    *,
+    db: KompasDB,
+    chains: list[dict[str, Any]],
+    active_offers_by_chain: dict[str, int],
+    current_month_key: str,
+) -> dict[str, Any]:
+    """Vytáhne transparentní provozní statistiky z již existujících tabulek SQLite (0 Kč)."""
+    conn = db.connection
+    flyers_processed = int(
+        conn.execute("SELECT COUNT(*) FROM ingested_flyers").fetchone()[0]
+    )
+    quarantine_rows = int(
+        conn.execute("SELECT COUNT(*) FROM quarantine_queue").fetchone()[0]
+    )
+    flyers_quarantined = int(
+        conn.execute(
+            "SELECT COALESCE(SUM(items_quarantined), 0) FROM ingested_flyers"
+        ).fetchone()[0]
+    )
+    receipt_prices = int(
+        conn.execute(
+            """
+            SELECT COUNT(*) FROM price_events
+            WHERE price_type IN ('receipt_regular', 'community_verified')
+            """
+        ).fetchone()[0]
+    )
+
+    budget_rows = conn.execute(
+        """
+        SELECT
+            month_key,
+            ROUND(COALESCE(SUM(estimated_cost_czk), 0.0), 2) AS spent_czk,
+            COALESCE(SUM(input_tokens), 0) AS input_tokens,
+            COALESCE(SUM(output_tokens), 0) AS output_tokens,
+            COUNT(*) AS api_calls
+        FROM ai_budget_ledger
+        GROUP BY month_key
+        ORDER BY month_key DESC
+        LIMIT 6
+        """
+    ).fetchall()
+    monthly_budget_history = [
+        {
+            "month_key": str(r["month_key"]),
+            "spent_czk": round(float(r["spent_czk"]), 2),
+            "input_tokens": int(r["input_tokens"]),
+            "output_tokens": int(r["output_tokens"]),
+            "api_calls": int(r["api_calls"]),
+        }
+        for r in budget_rows
+    ]
+    if not monthly_budget_history:
+        monthly_budget_history = [
+            {
+                "month_key": current_month_key,
+                "spent_czk": 0.0,
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "api_calls": 0,
+            }
+        ]
+
+    freshness_rows = conn.execute(
+        """
+        SELECT
+            chain_id,
+            COUNT(*) AS flyers_count,
+            MAX(valid_from) AS last_flyer_valid_from,
+            MAX(valid_to) AS last_flyer_valid_to,
+            MAX(processed_at) AS last_processed_at
+        FROM ingested_flyers
+        GROUP BY chain_id
+        """
+    ).fetchall()
+    freshness_by_chain = {str(r["chain_id"]): r for r in freshness_rows}
+
+    chain_freshness: list[dict[str, Any]] = []
+    for chain in chains:
+        c_id = str(chain["id"])
+        row = freshness_by_chain.get(c_id)
+        chain_freshness.append(
+            {
+                "chain_id": c_id,
+                "name": str(chain["name"]),
+                "short_code": str(chain["short_code"]),
+                "accent_color": str(chain["accent_color"]),
+                "flyers_count": int(row["flyers_count"]) if row else 0,
+                "active_offers_count": int(active_offers_by_chain.get(c_id, 0)),
+                "last_flyer_valid_from": (
+                    str(row["last_flyer_valid_from"])
+                    if row and row["last_flyer_valid_from"]
+                    else None
+                ),
+                "last_flyer_valid_to": (
+                    str(row["last_flyer_valid_to"])
+                    if row and row["last_flyer_valid_to"]
+                    else None
+                ),
+                "last_processed_at": (
+                    str(row["last_processed_at"])
+                    if row and row["last_processed_at"]
+                    else None
+                ),
+            }
+        )
+
+    return {
+        "flyers_processed_count": flyers_processed,
+        "quarantine_caught_count": max(quarantine_rows, flyers_quarantined),
+        "receipt_prices_count": receipt_prices,
+        "monthly_budget_history": monthly_budget_history,
+        "chain_freshness": chain_freshness,
+    }

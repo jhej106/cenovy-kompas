@@ -389,6 +389,21 @@ export interface TranslationDict {
   offlineBannerTitle: string;
   offlineBannerWithDate: string;
   offlineBannerNoDate: string;
+
+  // v1.6.0 – Transparency stats, price error reporting & regular shelf prices
+  aboutAppDetailedStatsBtn: string;
+  statsFlyersProcessed: string;
+  statsQualityGateCaught: string;
+  statsReceiptPrices: string;
+  statsChainFreshnessTitle: string;
+  statsChainFlyersUnit: string;
+  statsChainOffersUnit: string;
+  statsChainValidToPrefix: string;
+  statsMonthlyHistoryTitle: string;
+  statsMonthlyCallsSuffix: string;
+  statsAddReceiptLink: string;
+  reportPriceErrorLink: string;
+  submitRegularPriceLink: string;
 }
 
 export const TRANSLATIONS: Record<Language, TranslationDict> = {
@@ -711,6 +726,20 @@ export const TRANSLATIONS: Record<Language, TranslationDict> = {
     offlineBannerTitle: 'Offline režim (bez signálu)',
     offlineBannerWithDate: 'prohlížíte naposledy stažená data z {date}.',
     offlineBannerNoDate: 'prohlížíte naposledy stažená data z mezipaměti.',
+
+    aboutAppDetailedStatsBtn: 'Podrobné statistiky provozu & čerstvost řetězců',
+    statsFlyersProcessed: 'Zpracovaných letáků',
+    statsQualityGateCaught: 'Zachyceno Quality Gatem',
+    statsReceiptPrices: 'Běžných cen z účtenek',
+    statsChainFreshnessTitle: 'Čerstvost letáků podle řetězce',
+    statsChainFlyersUnit: 'letáků',
+    statsChainOffersUnit: 'nabídek',
+    statsChainValidToPrefix: 'do',
+    statsMonthlyHistoryTitle: 'Měsíční historie AI nákladů',
+    statsMonthlyCallsSuffix: 'AI volání',
+    statsAddReceiptLink: 'Přidat běžnou regálovou cenu z účtenky',
+    reportPriceErrorLink: 'Nahlásit chybu ceny',
+    submitRegularPriceLink: 'Přidat běžnou cenu z regálu',
   },
 
   en: {
@@ -1032,5 +1061,19 @@ export const TRANSLATIONS: Record<Language, TranslationDict> = {
     offlineBannerTitle: 'Offline mode (no signal)',
     offlineBannerWithDate: 'browsing last cached prices from {date}.',
     offlineBannerNoDate: 'browsing last cached prices from local memory.',
+
+    aboutAppDetailedStatsBtn: 'Detailed operation stats & chain freshness',
+    statsFlyersProcessed: 'Flyers processed',
+    statsQualityGateCaught: 'Caught by Quality Gate',
+    statsReceiptPrices: 'Regular shelf prices',
+    statsChainFreshnessTitle: 'Flyer freshness by chain',
+    statsChainFlyersUnit: 'flyers',
+    statsChainOffersUnit: 'offers',
+    statsChainValidToPrefix: 'until',
+    statsMonthlyHistoryTitle: 'Monthly AI cost history',
+    statsMonthlyCallsSuffix: 'AI calls',
+    statsAddReceiptLink: 'Submit a regular shelf price from a receipt',
+    reportPriceErrorLink: 'Report price error',
+    submitRegularPriceLink: 'Submit regular shelf price',
   },
 };

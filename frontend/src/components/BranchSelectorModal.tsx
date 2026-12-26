@@ -732,7 +732,7 @@ export function BranchSelectorModal({
               ({t.branchFooterZones.replace('{zones}', String(activeZoneIds.length))})
             </span>
             <span className="text-[10px] tracking-wide text-slate-400/80 dark:text-slate-500/80">
-              Cenový Kompas v1.5.0 · by jhej106
+              Cenový Kompas v1.6.0 · by jhej106
             </span>
           </div>
           <button

@@ -1,0 +1,59 @@
+name: "Přidání běžné regálové ceny (z účtenky)"
+description: "Nahlášení běžné neakční ceny z prodejny pro zpřesnění grafů a kombinované historie."
+title: "[BĚŽNÁ CENA] "
+labels: ["community-receipt"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Pomozte zpřesnit grafy Cenového Kompasu! Letáky ukazují jen akční nabídky – zadáním **běžné (neakční) regálové ceny** z vlastní účtenky nebo prodejny se u produktu v grafu zobrazí i porovnání vůči standardní ceně mimo akci.
+
+        **Soukromí a autorská práva:** Nenahrávejte prosím fotografie celých účtenek (mohou obsahovat osobní údaje) ani cizí grafiku – postačí čistě textové údaje níže.
+  - type: dropdown
+    id: chain
+    attributes:
+      label: "Obchodní řetězec"
+      options:
+        - "Albert"
+        - "Lidl"
+        - "Kaufland"
+        - "Penny"
+        - "Billa"
+    validations:
+      required: true
+  - type: input
+    id: product_name
+    attributes:
+      label: "Název produktu"
+      placeholder: "Např. Madeta Jihočeské máslo"
+    validations:
+      required: true
+  - type: input
+    id: package_text
+    attributes:
+      label: "Velikost balení / gramáž"
+      placeholder: "Např. 250 g, 1 l, 500 ml, 100 g"
+    validations:
+      required: true
+  - type: input
+    id: regular_price_czk
+    attributes:
+      label: "Běžná (neakční) cena v Kč"
+      description: "Uveďte standardní regálovou cenu bez letákové slevy a bez věrnostní karty."
+      placeholder: "Např. 69,90"
+    validations:
+      required: true
+  - type: input
+    id: observed_date
+    attributes:
+      label: "Datum nákupu / pozorování (RRRR-MM-DD)"
+      placeholder: "Např. 2026-12-26"
+    validations:
+      required: false
+  - type: input
+    id: ean
+    attributes:
+      label: "Čárový kód EAN (nepovinné, ale přesnější)"
+      placeholder: "Např. 8593807234501"
+    validations:
+      required: false

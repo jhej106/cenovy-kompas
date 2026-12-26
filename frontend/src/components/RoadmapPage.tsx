@@ -30,23 +30,12 @@ const ROADMAP_CONTENT = {
       'Cenový Kompas má jednoduchý cíl: ukazovat čistá matematická fakta o cenách potravin bez vizuálního smogu, bez účtů a s provozem serverů za 0 Kč.',
     githubLink: 'Celá roadmapa na GitHubu',
     sectionPlanned: 'Co chystáme dál',
-    sectionDone: 'Hotové verze (v1.0 – v1.5)',
+    sectionDone: 'Hotové verze (v1.0 – v1.6)',
     sectionSomeday: 'Možná do neurčita (jen pokud nezahltí oči)',
     sectionNever: 'Co sem záměrně NIKDY nedáme',
     statusDone: 'Hotovo',
     statusPlanned: 'V plánu',
     planned: [
-      {
-        version: 'v1.6',
-        title: 'Transparentní statistiky, běžné ceny & hlášení chyb',
-        cost: '0 Kč',
-        status: 'planned' as const,
-        items: [
-          'Rozšířené statistiky v „O aplikaci“: historie měsíčních útrat za AI, počet zpracovaných letáků, zachycené položky Quality Gatem a datum posledního letáku u každého řetězce.',
-          'Nenápadný odkaz „Nahlásit chybu ceny“ v detailu produktu (předvyplněný GitHub Issue formulář).',
-          'Snadnější komunitní přidávání běžných regálových cen do grafů.',
-        ],
-      },
       {
         version: 'v1.7',
         title: 'Čistší každodenní komfort (méně smogu)',
@@ -69,6 +58,17 @@ const ROADMAP_CONTENT = {
       },
     ] as RoadmapMilestone[],
     done: [
+      {
+        version: 'v1.6',
+        title: 'Transparentní statistiky, běžné ceny & hlášení chyb',
+        cost: '0 Kč',
+        status: 'done' as const,
+        items: [
+          'Rozbalovací statistiky v „O aplikaci“: měsíční historie AI útrat, zpracované letáky, položky zachycené Quality Gatem a čerstvost všech 5 řetězců.',
+          'Nenápadné odkazy „Nahlásit chybu ceny“ a „Přidat běžnou cenu z regálu“ v detailu produktu (předvyplněné GitHub formuláře).',
+          'Snadná šablona a návod pro komunitní přidávání běžných regálových cen do grafů.',
+        ],
+      },
       {
         version: 'v1.5',
         title: 'Přehlednější výběr poboček, Matcher v2 & offline režim',
@@ -147,23 +147,12 @@ const ROADMAP_CONTENT = {
       'Cenový Kompas follows one minimalist goal: show clean mathematical facts about Czech grocery prices with zero visual clutter, zero accounts, and 0 CZK server costs.',
     githubLink: 'Full roadmap on GitHub',
     sectionPlanned: 'What’s coming next',
-    sectionDone: 'Shipped versions (v1.0 – v1.5)',
+    sectionDone: 'Shipped versions (v1.0 – v1.6)',
     sectionSomeday: 'Someday / Maybe (only if it keeps UI clean)',
     sectionNever: 'What we will NEVER add',
     statusDone: 'Shipped',
     statusPlanned: 'Planned',
     planned: [
-      {
-        version: 'v1.6',
-        title: 'Transparency stats, regular shelf prices & error reports',
-        cost: '0 CZK',
-        status: 'planned' as const,
-        items: [
-          'Extended "About app" transparency: monthly AI cost history, flyers processed, Quality Gate quarantine counts, and last flyer date per chain.',
-          'Subtle "Report price error" link inside product details (pre-filled GitHub Issue form).',
-          'Easier community submissions of regular non-promo shelf prices.',
-        ],
-      },
       {
         version: 'v1.7',
         title: 'Cleaner everyday browsing (less visual noise)',
@@ -186,6 +175,17 @@ const ROADMAP_CONTENT = {
       },
     ] as RoadmapMilestone[],
     done: [
+      {
+        version: 'v1.6',
+        title: 'Transparency stats, regular shelf prices & error reports',
+        cost: '0 CZK',
+        status: 'done' as const,
+        items: [
+          'Collapsible stats in "About app": monthly AI cost history, flyers processed, Quality Gate quarantine counts, and freshness of all 5 chains.',
+          'Subtle "Report price error" and "Submit regular shelf price" links in product details (pre-filled GitHub forms).',
+          'Simple template and guide for community regular shelf price submissions.',
+        ],
+      },
       {
         version: 'v1.5',
         title: 'City-first branch picker, Matcher v2 & offline store mode',

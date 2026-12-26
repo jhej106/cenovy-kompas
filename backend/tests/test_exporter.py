@@ -46,6 +46,15 @@ def test_full_demo_pipeline_exports_all_zones_products_and_grades(
 
     assert meta["chains_count"] == 5
     assert meta["zones_count"] == 10
+    assert meta["flyers_processed_count"] >= 5
+    assert meta["quarantine_caught_count"] >= 0
+    assert meta["receipt_prices_count"] >= 1
+    assert len(meta["monthly_budget_history"]) >= 1
+    assert len(meta["chain_freshness"]) == 5
+    assert all(
+        "active_offers_count" in item and "flyers_count" in item
+        for item in meta["chain_freshness"]
+    )
     assert len(stores["branches"]) >= 37
     assert len(catalog["products"]) >= 18
 

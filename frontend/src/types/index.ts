@@ -23,6 +23,26 @@ export type SortMode =
   | 'package_price_asc'
   | 'newest_desc';
 
+export interface MonthlyBudgetEntry {
+  month_key: string;
+  spent_czk: number;
+  input_tokens: number;
+  output_tokens: number;
+  api_calls: number;
+}
+
+export interface ChainFreshnessEntry {
+  chain_id: ChainId;
+  name: string;
+  short_code: string;
+  accent_color: string;
+  flyers_count: number;
+  active_offers_count: number;
+  last_flyer_valid_from: string | null;
+  last_flyer_valid_to: string | null;
+  last_processed_at: string | null;
+}
+
 export interface ApiMeta {
   api_version: string;
   generated_at: string;
@@ -36,6 +56,11 @@ export interface ApiMeta {
   budget_month_key: string;
   budget_spent_czk: number;
   budget_limit_czk: number;
+  flyers_processed_count?: number;
+  quarantine_caught_count?: number;
+  receipt_prices_count?: number;
+  monthly_budget_history?: MonthlyBudgetEntry[];
+  chain_freshness?: ChainFreshnessEntry[];
 }
 
 export interface ChainInfo {

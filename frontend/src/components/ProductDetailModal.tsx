@@ -3,7 +3,9 @@ import {
   Bookmark,
   Check,
   ChevronDown,
+  Flag,
   Loader2,
+  ReceiptText,
   Share2,
   Store,
   X,
@@ -186,6 +188,42 @@ export function ProductDetailModal({
       window.prompt(t.shareProductBtn, urlStr);
     }
   };
+
+  // Předvyplněné GitHub Issue formuláře pro nenápadné nahlášení chyby ceny nebo přidání běžné ceny
+  const activeChainName = highlightedOffer
+    ? chainsMap.get(highlightedOffer.chain_id)?.name ?? 'Více řetězců / Obecný dotaz'
+    : 'Více řetězců / Obecný dotaz';
+
+  const reportErrorUrl = detail
+    ? (() => {
+        const params = new URLSearchParams({
+          template: 'data_correction.yml',
+          title: `[DATA] ${detail.product.canonical_name}`,
+          request_type:
+            'Oprava chybně přečtené ceny, gramáže nebo podmínky věrnostní karty',
+          chain: activeChainName,
+          product_name: `${detail.product.canonical_name} (ID: ${detail.product.id}${chartZoneId ? `, zóna: ${chartZoneId}` : ''})`,
+          details: highlightedOffer
+            ? `Aplikace zobrazuje: ${formatCzk(getEffectivePrice(highlightedOffer, loyaltyMode), 'cs')} (${formatUnitCzk(getEffectiveUnitPrice(highlightedOffer, loyaltyMode), detail.product.base_unit, 'cs')}), balení ${highlightedOffer.package_size} ${highlightedOffer.package_unit}.\nSkutečnost v letáku / na prodejně: `
+            : 'Popis nepřesnosti: ',
+        });
+        return `https://github.com/jhej106/cenovy-kompas/issues/new?${params.toString()}`;
+      })()
+    : '';
+
+  const submitRegularPriceUrl = detail
+    ? (() => {
+        const params = new URLSearchParams({
+          template: 'regular_price_submission.yml',
+          title: `[BĚŽNÁ CENA] ${detail.product.canonical_name}`,
+          chain: activeChainName,
+          product_name: detail.product.canonical_name,
+          package_text: `${detail.product.current_package_size} ${detail.product.current_package_unit}`,
+          ean: detail.product.ean_primary ?? '',
+        });
+        return `https://github.com/jhej106/cenovy-kompas/issues/new?${params.toString()}`;
+      })()
+    : '';
 
   return (
     <div
@@ -469,6 +507,30 @@ export function ProductDetailModal({
                     />
                   </div>
                 )}
+              </div>
+
+              {/* Nenápadná patička detailu: nahlášení chyby ceny + přidání běžné ceny z regálu */}
+              <div className="flex flex-wrap items-center justify-end gap-x-4 gap-y-1.5 border-t border-slate-100 pt-2.5 text-[11px] text-slate-400 dark:border-slate-800/80 dark:text-slate-500">
+                <a
+                  id="link-submit-regular-price"
+                  href={submitRegularPriceUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 transition hover:text-teal-700 hover:underline dark:hover:text-teal-400"
+                >
+                  <ReceiptText className="h-3 w-3" />
+                  <span>{t.submitRegularPriceLink}</span>
+                </a>
+                <a
+                  id="link-report-price-error"
+                  href={reportErrorUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 transition hover:text-slate-700 hover:underline dark:hover:text-slate-300"
+                >
+                  <Flag className="h-3 w-3" />
+                  <span>{t.reportPriceErrorLink}</span>
+                </a>
               </div>
             </>
           )}

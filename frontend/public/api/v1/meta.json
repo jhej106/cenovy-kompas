@@ -1,6 +1,6 @@
 {
   "api_version": "v1",
-  "generated_at": "2026-12-26T11:35:04+00:00",
+  "generated_at": "2026-12-26T11:47:38+00:00",
   "as_of_date": "2026-12-26",
   "data_mode": "live",
   "chains_count": 5,
@@ -10,5 +10,74 @@
   "active_offers_count": 3705,
   "budget_month_key": "2026-12",
   "budget_spent_czk": 24.67,
-  "budget_limit_czk": 80.0
+  "budget_limit_czk": 80.0,
+  "flyers_processed_count": 31,
+  "quarantine_caught_count": 174,
+  "receipt_prices_count": 154,
+  "monthly_budget_history": [
+    {
+      "month_key": "2026-12",
+      "spent_czk": 24.67,
+      "input_tokens": 831303,
+      "output_tokens": 532665,
+      "api_calls": 304
+    }
+  ],
+  "chain_freshness": [
+    {
+      "chain_id": "albert",
+      "name": "Albert",
+      "short_code": "AL",
+      "accent_color": "#0ea5e9",
+      "flyers_count": 14,
+      "active_offers_count": 1262,
+      "last_flyer_valid_from": "2026-12-27",
+      "last_flyer_valid_to": "2027-01-03",
+      "last_processed_at": "2026-12-25T21:55:31+00:00"
+    },
+    {
+      "chain_id": "lidl",
+      "name": "Lidl",
+      "short_code": "LI",
+      "accent_color": "#6366f1",
+      "flyers_count": 3,
+      "active_offers_count": 8,
+      "last_flyer_valid_from": "2026-12-28",
+      "last_flyer_valid_to": "2026-12-31",
+      "last_processed_at": "2026-12-25T22:35:06+00:00"
+    },
+    {
+      "chain_id": "kaufland",
+      "name": "Kaufland",
+      "short_code": "KA",
+      "accent_color": "#e11d48",
+      "flyers_count": 8,
+      "active_offers_count": 1794,
+      "last_flyer_valid_from": "2026-12-23",
+      "last_flyer_valid_to": "2026-12-30",
+      "last_processed_at": "2026-12-25T22:35:06+00:00"
+    },
+    {
+      "chain_id": "penny",
+      "name": "Penny",
+      "short_code": "PE",
+      "accent_color": "#f59e0b",
+      "flyers_count": 3,
+      "active_offers_count": 344,
+      "last_flyer_valid_from": "2026-12-27",
+      "last_flyer_valid_to": "2027-01-02",
+      "last_processed_at": "2026-12-25T22:44:52+00:00"
+    },
+    {
+      "chain_id": "billa",
+      "name": "Billa",
+      "short_code": "BI",
+      "accent_color": "#10b981",
+      "flyers_count": 3,
+      "active_offers_count": 297,
+      "last_flyer_valid_from": "2026-12-23",
+      "last_flyer_valid_to": "2026-12-30",
+      "last_processed_at": "2026-12-25T21:55:31+00:00"
+    }
+  ]
 }

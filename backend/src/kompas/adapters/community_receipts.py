@@ -89,6 +89,8 @@ def import_receipts_directory(
 
     imported_count = 0
     for json_file in sorted(target_dir.glob("*.json")):
+        if json_file.name.startswith("_") or json_file.name.upper().startswith("TEMPLATE"):
+            continue
         payload = json.loads(json_file.read_text(encoding="utf-8"))
         entries = payload if isinstance(payload, list) else payload.get("items", [])
         for entry in entries:

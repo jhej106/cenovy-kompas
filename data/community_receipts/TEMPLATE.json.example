@@ -1,0 +1,15 @@
+{
+  "description": "Šablona pro přidání běžných (neakčních regálových) cen z účtenek. Zkopírujte tento soubor jako např. receipts_2026_12_moje.json a doplňte reálné položky.",
+  "items": [
+    {
+      "price_zone_id": "albert_hypermarket",
+      "raw_name": "Madeta Jihočeské máslo",
+      "brand": "Madeta",
+      "category_slug": "dairy",
+      "package_text": "250 g",
+      "price_czk": 69.90,
+      "observed_date": "2026-12-26",
+      "ean": "8593807234501"
+    }
+  ]
+}
