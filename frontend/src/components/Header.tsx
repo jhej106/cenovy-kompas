@@ -2,6 +2,7 @@ import { Bookmark, MapPin, Moon, Settings, Sun } from 'lucide-react';
 import { useI18n } from '../i18n/I18nContext';
 import type { ApiMeta } from '../types';
 import { formatDateShort } from '../utils/formatters';
+import { BrandMark } from './BrandMark';
 
 interface HeaderProps {
   meta: ApiMeta | null;
@@ -41,12 +42,7 @@ export function Header({
           onClick={() => onTabChange('offers')}
           className="flex min-w-0 items-center gap-2 text-left sm:gap-2.5"
         >
-          <span
-            aria-hidden="true"
-            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-neutral-950 font-mono text-xs font-bold tracking-tight text-white dark:bg-neutral-100 dark:text-neutral-950"
-          >
-            CK
-          </span>
+          <BrandMark className="h-8 w-8 shrink-0" />
           <div className="min-w-0">
             <div className="flex items-center gap-2">
               <h1 className="truncate text-[15px] font-bold tracking-tight text-neutral-950 sm:text-base dark:text-neutral-50">
