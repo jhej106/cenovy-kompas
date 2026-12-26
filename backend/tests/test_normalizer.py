@@ -296,3 +296,94 @@ def test_packaged_multipack_guard_prevents_inflated_unit_prices() -> None:
     assert norm_misa.min_quantity == 1
 
 
+def test_matcher_v2_merges_word_order_descriptors_and_brand_variants_safely(
+    tmp_path: Path,
+) -> None:
+    """Ověří Matcher v2: sloučí reálné duplicity napříč řetězci a nikdy nesloučí různé edice."""
+    with KompasDB(tmp_path / "matcher_v2.sqlite3") as db:
+        db.initialize()
+
+        def resolve(
+            raw_name: str,
+            brand: str | None,
+            pkg: str,
+            chain_id: str,
+            category: str = "beverages",
+        ) -> str:
+            offer = normalize_raw_flyer_item(
+                RawFlyerItem(
+                    raw_name=raw_name,
+                    brand=brand,
+                    category_slug=category,  # type: ignore[arg-type]
+                    package_text=pkg,
+                    regular_promo_price_czk=24.90,
+                ),
+                valid_from="2026-12-24",
+                valid_to="2026-12-30",
+            )
+            prod, _ = resolve_or_create_product(db, offer, chain_id=chain_id)
+            return prod.id
+
+        # 1. Kozel 11 napříč Albert / Kaufland / Billa (zkratka "V. Kozel" + slovo "Pivo")
+        kozel_al = resolve("Velkopopovický Kozel 11", "Velkopopovický Kozel", "500 ml", "albert")
+        kozel_ka = resolve(
+            "Velkopopovický Kozel 11 Pivo", "Velkopopovický Kozel", "500 ml", "kaufland"
+        )
+        kozel_bi = resolve("V. Kozel 11", "V. Kozel", "500 ml", "billa")
+        assert kozel_al == kozel_ka == kozel_bi
+
+        # Kozel 10 se NIKDY nesmí sloučit s Kozlem 11!
+        kozel_10 = resolve("Velkopopovický Kozel 10", "Velkopopovický Kozel", "500 ml", "lidl")
+        assert kozel_10 != kozel_al
+
+        # 2. Gambrinus 10: Penny vs. Albert ("Originál") vs. Lidl ("pivo světlé výčepní")
+        gamb_pe = resolve("Gambrinus 10", "Gambrinus", "500 ml", "penny")
+        gamb_al = resolve("Gambrinus Original 10", "Gambrinus", "500 ml", "albert")
+        gamb_li = resolve("Gambrinus 10 pivo světlé výčepní", "Gambrinus", "500 ml", "lidl")
+        assert gamb_pe == gamb_al == gamb_li
+
+        # 3. Pilsner Urquell vs. "Pivo světlý ležák" -> sloučí se, ale 10pack zůstane zvlášť!
+        pils_al = resolve("Pilsner Urquell", "Pilsner Urquell", "500 ml", "albert")
+        pils_ka = resolve(
+            "Pilsner Urquell Pivo světlý ležák", "Pilsner Urquell", "500 ml", "kaufland"
+        )
+        pils_10p = resolve("Pilsner Urquell 10pack", "Pilsner Urquell", "10 x 500 ml", "albert")
+        assert pils_al == pils_ka
+        assert pils_10p != pils_al
+
+        # 4. Jacobs Krönung instantní: odlišný slovosled a slovo "Káva"
+        jacobs_al = resolve("Jacobs Krönung instantní káva", "Jacobs", "200 g", "albert")
+        jacobs_pe = resolve("Káva Jacobs Krönung instantní", "Jacobs", "200 g", "penny")
+        assert jacobs_al == jacobs_pe
+
+        # 5. Mattoni přírodní vs. Mattoni Esence (ochucená edice zůstane oddělená!)
+        mat_al = resolve("Mattoni", "Mattoni", "1,5 l", "albert")
+        mat_ka = resolve("MATTONI Minerální voda přírodní", "Mattoni", "1,5 l", "kaufland")
+        mat_es = resolve("Mattoni Esence", "Mattoni", "1,5 l", "billa")
+        assert mat_al == mat_ka
+        assert mat_es != mat_al
+
+        # 6. Coca-Cola s pomlčkou i bez pomlčky vs. Coca-Cola Zero
+        cola_al = resolve("Coca-Cola", "Coca-Cola", "2 l", "albert")
+        cola_pe = resolve("Coca Cola", "Coca Cola", "2 l", "penny")
+        cola_zero = resolve("Coca-Cola Zero", "Coca-Cola", "2 l", "lidl")
+        assert cola_al == cola_pe
+        assert cola_zero != cola_al
+
+        # 7. Budvar Výčepní (10°) se NIKDY nesmí sloučit s Budweiser Budvar Original (12°)
+        bud_vyc_a = resolve("Budvar Výčepní", "Budweiser Budvar", "500 ml", "albert")
+        bud_vyc_b = resolve("Budvar pivo světlé výčepní", "Budvar", "500 ml", "kaufland")
+        bud_orig = resolve("Budweiser Budvar Original", "Budweiser Budvar", "500 ml", "billa")
+        assert bud_vyc_a == bud_vyc_b
+        assert bud_orig != bud_vyc_a
+
+        # 8. Privátní značka BILLA se NIKDY nesmí sloučit s jiným výrobcem (Crip Crop)
+        toast_billa = resolve("BILLA Toustový chléb máslový", None, "500 g", "billa", "bakery")
+        toast_crip = resolve(
+            "Chléb toustový máslový Crip Crop", "Crip Crop", "500 g", "penny", "bakery"
+        )
+        assert toast_billa != toast_crip
+
+
+
+

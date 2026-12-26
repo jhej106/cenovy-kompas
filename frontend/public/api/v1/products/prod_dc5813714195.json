@@ -2,14 +2,14 @@
   "product": {
     "id": "prod_dc5813714195",
     "canonical_name": "COLGATE Zubní pasta Total",
-    "brand": "COLGATE",
+    "brand": "Colgate",
     "category_slug": "drugstore",
     "ean_primary": null,
     "current_package_size": 75.0,
     "current_package_unit": "ml",
     "base_unit": "l",
     "created_at": "2026-12-25T22:37:43+00:00",
-    "updated_at": "2026-12-25T22:35:06+00:00"
+    "updated_at": "2026-12-26T11:35:03+00:00"
   },
   "history_by_zone": {
     "lidl_national": [

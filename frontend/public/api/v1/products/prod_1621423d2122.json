@@ -2,14 +2,14 @@
   "product": {
     "id": "prod_1621423d2122",
     "canonical_name": "Pampers dětské pleny",
-    "brand": null,
+    "brand": "Pampers",
     "category_slug": "drugstore",
     "ean_primary": null,
     "current_package_size": 38.0,
     "current_package_unit": "ks",
     "base_unit": "ks",
     "created_at": "2026-12-25T22:40:15+00:00",
-    "updated_at": "2026-12-25T22:35:06+00:00"
+    "updated_at": "2026-12-26T11:35:03+00:00"
   },
   "history_by_zone": {
     "kaufland_praha": [
@@ -102,7 +102,7 @@
       "offer_id": "kaufland_morava:prod_1621423d2122:5694",
       "product_id": "prod_1621423d2122",
       "canonical_name": "Pampers dětské pleny",
-      "brand": null,
+      "brand": "Pampers",
       "category_slug": "drugstore",
       "subcategory_slug": "paper_goods",
       "ean_primary": null,
@@ -149,7 +149,7 @@
       "offer_id": "kaufland_praha:prod_1621423d2122:4804",
       "product_id": "prod_1621423d2122",
       "canonical_name": "Pampers dětské pleny",
-      "brand": null,
+      "brand": "Pampers",
       "category_slug": "drugstore",
       "subcategory_slug": "paper_goods",
       "ean_primary": null,
@@ -196,7 +196,7 @@
       "offer_id": "kaufland_stredni_cechy:prod_1621423d2122:5249",
       "product_id": "prod_1621423d2122",
       "canonical_name": "Pampers dětské pleny",
-      "brand": null,
+      "brand": "Pampers",
       "category_slug": "drugstore",
       "subcategory_slug": "paper_goods",
       "ean_primary": null,
@@ -243,7 +243,7 @@
       "offer_id": "kaufland_zapad:prod_1621423d2122:6139",
       "product_id": "prod_1621423d2122",
       "canonical_name": "Pampers dětské pleny",
-      "brand": null,
+      "brand": "Pampers",
       "category_slug": "drugstore",
       "subcategory_slug": "paper_goods",
       "ean_primary": null,

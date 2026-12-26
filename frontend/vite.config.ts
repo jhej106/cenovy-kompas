@@ -46,8 +46,8 @@ export default defineConfig({
             options: {
               cacheName: 'kompas-static-api-v1',
               expiration: {
-                maxEntries: 150,
-                maxAgeSeconds: 60 * 60 * 24 * 7,
+                maxEntries: 400,
+                maxAgeSeconds: 60 * 60 * 24 * 14,
               },
             },
           },

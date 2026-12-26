@@ -2,14 +2,14 @@
   "product": {
     "id": "prod_330805c8192c",
     "canonical_name": "K-CLASSIC Pistácie",
-    "brand": "K-CLASSIC",
+    "brand": "K-Classic",
     "category_slug": "pantry",
     "ean_primary": null,
     "current_package_size": 250.0,
     "current_package_unit": "g",
     "base_unit": "kg",
     "created_at": "2026-12-25T22:40:14+00:00",
-    "updated_at": "2026-12-25T22:35:06+00:00"
+    "updated_at": "2026-12-26T11:35:03+00:00"
   },
   "history_by_zone": {
     "kaufland_praha": [
@@ -102,7 +102,7 @@
       "offer_id": "kaufland_morava:prod_330805c8192c:5622",
       "product_id": "prod_330805c8192c",
       "canonical_name": "K-CLASSIC Pistácie",
-      "brand": "K-CLASSIC",
+      "brand": "K-Classic",
       "category_slug": "pantry",
       "subcategory_slug": "pantry_other",
       "ean_primary": null,
@@ -149,7 +149,7 @@
       "offer_id": "kaufland_praha:prod_330805c8192c:4732",
       "product_id": "prod_330805c8192c",
       "canonical_name": "K-CLASSIC Pistácie",
-      "brand": "K-CLASSIC",
+      "brand": "K-Classic",
       "category_slug": "pantry",
       "subcategory_slug": "pantry_other",
       "ean_primary": null,
@@ -196,7 +196,7 @@
       "offer_id": "kaufland_stredni_cechy:prod_330805c8192c:5177",
       "product_id": "prod_330805c8192c",
       "canonical_name": "K-CLASSIC Pistácie",
-      "brand": "K-CLASSIC",
+      "brand": "K-Classic",
       "category_slug": "pantry",
       "subcategory_slug": "pantry_other",
       "ean_primary": null,
@@ -243,7 +243,7 @@
       "offer_id": "kaufland_zapad:prod_330805c8192c:6067",
       "product_id": "prod_330805c8192c",
       "canonical_name": "K-CLASSIC Pistácie",
-      "brand": "K-CLASSIC",
+      "brand": "K-Classic",
       "category_slug": "pantry",
       "subcategory_slug": "pantry_other",
       "ean_primary": null,

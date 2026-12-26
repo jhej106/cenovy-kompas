@@ -2,14 +2,14 @@
   "product": {
     "id": "prod_ce7276cf01d7",
     "canonical_name": "Albert 100% pomeranč s dužinou",
-    "brand": null,
+    "brand": "Albert",
     "category_slug": "beverages",
     "ean_primary": null,
     "current_package_size": 2000.0,
     "current_package_unit": "ml",
     "base_unit": "l",
     "created_at": "2026-12-25T21:26:08+00:00",
-    "updated_at": "2026-12-25T21:18:50+00:00"
+    "updated_at": "2026-12-26T11:35:03+00:00"
   },
   "history_by_zone": {
     "albert_hypermarket": [

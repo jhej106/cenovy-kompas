@@ -2,14 +2,14 @@
   "product": {
     "id": "prod_092dd9439cf7",
     "canonical_name": "PANZANI Semolinové těstoviny",
-    "brand": "PANZANI",
+    "brand": "Panzani",
     "category_slug": "pantry",
     "ean_primary": null,
     "current_package_size": 500.0,
     "current_package_unit": "g",
     "base_unit": "kg",
     "created_at": "2026-12-25T22:40:12+00:00",
-    "updated_at": "2026-12-25T22:35:06+00:00"
+    "updated_at": "2026-12-26T11:35:03+00:00"
   },
   "history_by_zone": {
     "kaufland_praha": [
@@ -102,7 +102,7 @@
       "offer_id": "kaufland_morava:prod_092dd9439cf7:5364",
       "product_id": "prod_092dd9439cf7",
       "canonical_name": "PANZANI Semolinové těstoviny",
-      "brand": "PANZANI",
+      "brand": "Panzani",
       "category_slug": "pantry",
       "subcategory_slug": "pasta_rice_flour",
       "ean_primary": null,
@@ -149,7 +149,7 @@
       "offer_id": "kaufland_praha:prod_092dd9439cf7:4474",
       "product_id": "prod_092dd9439cf7",
       "canonical_name": "PANZANI Semolinové těstoviny",
-      "brand": "PANZANI",
+      "brand": "Panzani",
       "category_slug": "pantry",
       "subcategory_slug": "pasta_rice_flour",
       "ean_primary": null,
@@ -196,7 +196,7 @@
       "offer_id": "kaufland_stredni_cechy:prod_092dd9439cf7:4919",
       "product_id": "prod_092dd9439cf7",
       "canonical_name": "PANZANI Semolinové těstoviny",
-      "brand": "PANZANI",
+      "brand": "Panzani",
       "category_slug": "pantry",
       "subcategory_slug": "pasta_rice_flour",
       "ean_primary": null,
@@ -243,7 +243,7 @@
       "offer_id": "kaufland_zapad:prod_092dd9439cf7:5809",
       "product_id": "prod_092dd9439cf7",
       "canonical_name": "PANZANI Semolinové těstoviny",
-      "brand": "PANZANI",
+      "brand": "Panzani",
       "category_slug": "pantry",
       "subcategory_slug": "pasta_rice_flour",
       "ean_primary": null,

@@ -2,14 +2,14 @@
   "product": {
     "id": "prod_10c8beaf723d",
     "canonical_name": "PICK Balíček",
-    "brand": "PICK",
+    "brand": "Pick",
     "category_slug": "meat",
     "ean_primary": null,
     "current_package_size": 520.0,
     "current_package_unit": "g",
     "base_unit": "kg",
     "created_at": "2026-12-25T21:24:32+00:00",
-    "updated_at": "2026-12-25T21:18:50+00:00"
+    "updated_at": "2026-12-26T11:35:03+00:00"
   },
   "history_by_zone": {
     "albert_hypermarket": [
@@ -60,7 +60,7 @@
       "offer_id": "albert_hypermarket:prod_10c8beaf723d:2869",
       "product_id": "prod_10c8beaf723d",
       "canonical_name": "PICK Balíček",
-      "brand": "PICK",
+      "brand": "Pick",
       "category_slug": "meat",
       "subcategory_slug": "meat_other",
       "ean_primary": null,
@@ -107,7 +107,7 @@
       "offer_id": "albert_supermarket:prod_10c8beaf723d:3002",
       "product_id": "prod_10c8beaf723d",
       "canonical_name": "PICK Balíček",
-      "brand": "PICK",
+      "brand": "Pick",
       "category_slug": "meat",
       "subcategory_slug": "meat_other",
       "ean_primary": null,

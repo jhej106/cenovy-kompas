@@ -2,14 +2,14 @@
   "product": {
     "id": "prod_ab11492a8c8c",
     "canonical_name": "Albert Chléb pšenično-žitný",
-    "brand": null,
+    "brand": "Albert",
     "category_slug": "bakery",
     "ean_primary": null,
     "current_package_size": 570.0,
     "current_package_unit": "g",
     "base_unit": "kg",
     "created_at": "2026-12-25T21:21:10+00:00",
-    "updated_at": "2026-12-25T21:18:50+00:00"
+    "updated_at": "2026-12-26T11:35:03+00:00"
   },
   "history_by_zone": {
     "albert_hypermarket": [

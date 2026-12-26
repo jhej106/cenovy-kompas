@@ -2,14 +2,14 @@
   "product": {
     "id": "prod_3ed57a8d5127",
     "canonical_name": "PICK Paštika s telecími játry",
-    "brand": "PICK",
+    "brand": "Pick",
     "category_slug": "meat",
     "ean_primary": null,
     "current_package_size": 100.0,
     "current_package_unit": "g",
     "base_unit": "kg",
     "created_at": "2026-12-25T22:40:13+00:00",
-    "updated_at": "2026-12-25T22:35:06+00:00"
+    "updated_at": "2026-12-26T11:35:03+00:00"
   },
   "history_by_zone": {
     "kaufland_praha": [
@@ -102,7 +102,7 @@
       "offer_id": "kaufland_morava:prod_3ed57a8d5127:5492",
       "product_id": "prod_3ed57a8d5127",
       "canonical_name": "PICK Paštika s telecími játry",
-      "brand": "PICK",
+      "brand": "Pick",
       "category_slug": "meat",
       "subcategory_slug": "sausages_ham",
       "ean_primary": null,
@@ -149,7 +149,7 @@
       "offer_id": "kaufland_praha:prod_3ed57a8d5127:4602",
       "product_id": "prod_3ed57a8d5127",
       "canonical_name": "PICK Paštika s telecími játry",
-      "brand": "PICK",
+      "brand": "Pick",
       "category_slug": "meat",
       "subcategory_slug": "sausages_ham",
       "ean_primary": null,
@@ -196,7 +196,7 @@
       "offer_id": "kaufland_stredni_cechy:prod_3ed57a8d5127:5047",
       "product_id": "prod_3ed57a8d5127",
       "canonical_name": "PICK Paštika s telecími játry",
-      "brand": "PICK",
+      "brand": "Pick",
       "category_slug": "meat",
       "subcategory_slug": "sausages_ham",
       "ean_primary": null,
@@ -243,7 +243,7 @@
       "offer_id": "kaufland_zapad:prod_3ed57a8d5127:5937",
       "product_id": "prod_3ed57a8d5127",
       "canonical_name": "PICK Paštika s telecími játry",
-      "brand": "PICK",
+      "brand": "Pick",
       "category_slug": "meat",
       "subcategory_slug": "sausages_ham",
       "ean_primary": null,

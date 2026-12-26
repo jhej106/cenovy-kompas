@@ -2,14 +2,14 @@
   "product": {
     "id": "prod_698fdfb09a6a",
     "canonical_name": "ZNOJMIA Cocktail okurky",
-    "brand": "ZNOJMIA",
+    "brand": "Znojmia",
     "category_slug": "pantry",
     "ean_primary": null,
     "current_package_size": 340.0,
     "current_package_unit": "g",
     "base_unit": "kg",
     "created_at": "2026-12-25T22:36:31+00:00",
-    "updated_at": "2026-12-25T22:35:06+00:00"
+    "updated_at": "2026-12-26T11:35:03+00:00"
   },
   "history_by_zone": {
     "lidl_national": [

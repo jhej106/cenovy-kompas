@@ -84,9 +84,40 @@ export function useSelectedBranches(allBranches: BranchInfo[]) {
     [allBranches, persist, selectedBranchIds]
   );
 
+  const toggleCityBranches = useCallback(
+    (city: string) => {
+      const cityBranchIds = allBranches
+        .filter((b) => b.city === city)
+        .map((b) => b.id);
+      const allSelected =
+        cityBranchIds.length > 0 &&
+        cityBranchIds.every((id) => selectedBranchIds.includes(id));
+
+      if (allSelected) {
+        persist(selectedBranchIds.filter((id) => !cityBranchIds.includes(id)));
+      } else {
+        const union = Array.from(new Set([...selectedBranchIds, ...cityBranchIds]));
+        persist(union);
+      }
+    },
+    [allBranches, persist, selectedBranchIds]
+  );
+
+  const selectBranchesBatch = useCallback(
+    (branchIds: string[]) => {
+      const union = Array.from(new Set([...selectedBranchIds, ...branchIds]));
+      persist(union);
+    },
+    [persist, selectedBranchIds]
+  );
+
   const selectAllBranches = useCallback(() => {
     persist(allBranches.map((b) => b.id));
   }, [allBranches, persist]);
+
+  const clearAllBranches = useCallback(() => {
+    persist([]);
+  }, [persist]);
 
   const selectedBranches = useMemo(() => {
     const idSet = new Set(selectedBranchIds);
@@ -109,6 +140,9 @@ export function useSelectedBranches(allBranches: BranchInfo[]) {
     setSelectedBranchIds: persist,
     toggleBranch,
     toggleWholeChain,
+    toggleCityBranches,
+    selectBranchesBatch,
     selectAllBranches,
+    clearAllBranches,
   };
 }

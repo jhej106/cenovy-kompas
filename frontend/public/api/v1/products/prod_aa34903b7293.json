@@ -2,14 +2,14 @@
   "product": {
     "id": "prod_aa34903b7293",
     "canonical_name": "LAY'S",
-    "brand": "LAY'S",
+    "brand": "Lay's",
     "category_slug": "pantry",
     "ean_primary": null,
     "current_package_size": 250.0,
     "current_package_unit": "g",
     "base_unit": "kg",
     "created_at": "2026-12-25T22:37:42+00:00",
-    "updated_at": "2026-12-25T22:35:06+00:00"
+    "updated_at": "2026-12-26T11:35:03+00:00"
   },
   "history_by_zone": {
     "lidl_national": [

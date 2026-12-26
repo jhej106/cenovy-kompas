@@ -18,6 +18,7 @@ import hashlib
 import re
 import unicodedata
 from difflib import SequenceMatcher
+from functools import lru_cache
 
 from kompas.config import FUZZY_MATCH_THRESHOLD
 from kompas.db import KompasDB, utc_now_iso
@@ -52,7 +53,8 @@ _PROMO_NOISE_PATTERNS: tuple[re.Pattern[str], ...] = tuple(
 )
 
 # Časté české a středoevropské značky pro rozpoznání značky přímo z textu názvu,
-# pokud ji Vision AI neoddělila do samostatného pole `brand`.
+# pokud ji Vision AI neoddělila do samostatného pole `brand`, nebo pro sjednocení variant
+# ("Coca Cola" -> "Coca-Cola", "V. Kozel" -> "Velkopopovický Kozel").
 _KNOWN_BRANDS: dict[str, str] = {
     "madeta": "Madeta",
     "olma": "Olma",
@@ -64,27 +66,84 @@ _KNOWN_BRANDS: dict[str, str] = {
     "kiri": "Kiri",
     "lučina": "Lučina",
     "lucina": "Lučina",
+    "danone": "Danone",
+    "activia": "Activia",
+    "müller": "Müller",
+    "muller": "Müller",
+    "zott": "Zott",
+    "pribináček": "Pribináček",
+    "pribinacek": "Pribináček",
+    "rama": "Rama",
+    "flora": "Flora",
+    "perla": "Perla",
+    "hera": "Hera",
+    "alpro": "Alpro",
     "choceňská mlékárna": "Choceňská mlékárna",
     "chocenska mlekarna": "Choceňská mlékárna",
     "kostelecké uzeniny": "Kostelecké uzeniny",
     "kostelecke uzeniny": "Kostelecké uzeniny",
     "vodňanské kuře": "Vodňanské kuře",
     "vodnanske kure": "Vodňanské kuře",
+    "pick": "Pick",
+    "krahulík": "Krahulík",
+    "krahulik": "Krahulík",
     "mattoni": "Mattoni",
     "magnesia": "Magnesia",
     "poděbradka": "Poděbradka",
     "podebradka": "Poděbradka",
+    "rajec": "Rajec",
+    "korunní": "Korunní",
+    "korunni": "Korunní",
+    "dobrá voda": "Dobrá voda",
+    "dobra voda": "Dobrá voda",
     "kofola": "Kofola",
+    "coca-cola": "Coca-Cola",
+    "coca cola": "Coca-Cola",
+    "pepsi": "Pepsi",
+    "fanta": "Fanta",
+    "sprite": "Sprite",
+    "red bull": "Red Bull",
+    "monster": "Monster",
+    "capri-sun": "Capri-Sun",
+    "capri sun": "Capri-Sun",
     "pilsner urquell": "Pilsner Urquell",
     "radegast": "Radegast",
     "gambrinus": "Gambrinus",
     "velkopopovický kozel": "Velkopopovický Kozel",
+    "velkopopovicky kozel": "Velkopopovický Kozel",
+    "v. kozel": "Velkopopovický Kozel",
+    "v kozel": "Velkopopovický Kozel",
     "kozel": "Velkopopovický Kozel",
+    "birell": "Birell",
+    "staropramen": "Staropramen",
+    "budweiser budvar": "Budweiser Budvar",
+    "budvar": "Budweiser Budvar",
+    "krušovice": "Krušovice",
+    "krusovice": "Krušovice",
+    "starobrno": "Starobrno",
+    "bernard": "Bernard",
+    "braník": "Braník",
+    "branik": "Braník",
     "bohemia": "Bohemia",
+    "lay's": "Lay's",
+    "lays": "Lay's",
+    "pringles": "Pringles",
     "penam": "Penam",
+    "odkolek": "Odkolek",
     "vitana": "Vitana",
     "hamé": "Hamé",
     "hame": "Hamé",
+    "znojmia": "Znojmia",
+    "otma": "Otma",
+    "hellmann's": "Hellmann's",
+    "hellmanns": "Hellmann's",
+    "heinz": "Heinz",
+    "maggi": "Maggi",
+    "barilla": "Barilla",
+    "panzani": "Panzani",
+    "rio mare": "Rio Mare",
+    "dr. oetker": "Dr. Oetker",
+    "dr oetker": "Dr. Oetker",
     "bonduelle": "Bonduelle",
     "nowaco": "Nowaco",
     "jacobs": "Jacobs",
@@ -94,11 +153,81 @@ _KNOWN_BRANDS: dict[str, str] = {
     "milka": "Milka",
     "orion": "Orion",
     "opavia": "Opavia",
+    "nutella": "Nutella",
+    "ferrero": "Ferrero",
+    "kinder": "Kinder",
+    "lindt": "Lindt",
+    "haribo": "Haribo",
     "jar": "Jar",
     "ariel": "Ariel",
     "persil": "Persil",
     "savo": "Savo",
+    "lenor": "Lenor",
+    "silan": "Silan",
+    "somat": "Somat",
+    "finish": "Finish",
+    "pampers": "Pampers",
+    "nivea": "Nivea",
+    "dove": "Dove",
+    "colgate": "Colgate",
+    "oral-b": "Oral-B",
+    "oral b": "Oral-B",
+    "fino": "Fino",
+    "whiskas": "Whiskas",
+    "felix": "Felix",
+    "pedigree": "Pedigree",
+    "purina": "Purina",
+    "prevital": "Prevital",
+    # Privátní značky řetězců – zabraňují sloučení privátní značky s jiným výrobcem
+    "billa": "Billa",
+    "clever": "Clever",
+    "albert": "Albert",
+    "nature's promise": "Nature's Promise",
+    "natures promise": "Nature's Promise",
+    "k-classic": "K-Classic",
+    "k-jarmark": "K-Jarmark",
+    "pilos": "Pilos",
+    "pikok": "Pikok",
+    "karlův dvůr": "Karlův dvůr",
+    "karluv dvur": "Karlův dvůr",
+    "řezníkův talíř": "Řezníkův talíř",
+    "reznikuv talir": "Řezníkův talíř",
+    "penny": "Penny",
 }
+
+# Čistě popisná česká slova, která jeden řetězec do názvu napíše a jiný vynechá
+# (např. "Pilsner Urquell" vs. "Pilsner Urquell Pivo světlý ležák").
+# Používají se VÝHRADNĚ při porovnávání tokenů se známou značkou – nikdy nemění
+# zobrazovaný kanonický název produktu pro uživatele.
+_COMPARISON_STOPWORDS_BY_CATEGORY: dict[str, frozenset[str]] = {
+    "beverages": frozenset(
+        {
+            "pivo",
+            "svetle",
+            "svetly",
+            "lezak",
+            "kava",
+            "mineralni",
+            "voda",
+            "prirodni",
+            "limonada",
+            "napoj",
+            "original",
+            "v",
+        }
+    ),
+    "pantry": frozenset({"kava", "original"}),
+}
+# Slovo "výčepní" se vynechává jen tehdy, když už název jasně obsahuje stupeň (10/11/12),
+# aby se "Budvar Výčepní" (10°) nikdy nesloučil s "Budweiser Budvar Original" (12°).
+_DEGREE_ONLY_BEVERAGE_STOPWORDS: frozenset[str] = frozenset({"vycepni"})
+_DEFAULT_BRAND_STOPWORDS: frozenset[str] = frozenset({"original"})
+
+# Tokeny rozlišující odlišné balení / edici, které se nikdy nesmí sloučit se standardním kusem
+_PACK_VARIANT_TOKEN_RE = re.compile(
+    r"^(?:\d+pack|multipack|duopack|triopack|sud|keg|basa)$"
+)
+_NUMERIC_GRADE_TOKEN_RE = re.compile(r"^\d+(?:[.,]\d+)?%?$")
 
 # Regulární výrazy pro české gramáže a multipacky:
 # Multipack: "6 x 1,5 l", "4×125 g", "10 x 20g", "3x80 g", i rozsah "6 x 45–55 ml"
@@ -260,19 +389,48 @@ def parse_czech_package(
     )
 
 
+def normalize_brand_key(brand: str | None) -> str:
+    """Sjednotí značku pro porovnání bez diakritiky, mezer, pomlček a teček.
+
+    Příklady: 'Coca-Cola' == 'Coca Cola' -> 'cocacola'; 'Dr. Oetker' -> 'droetker'.
+    """
+    if not brand:
+        return ""
+    return re.sub(r"[^a-z0-9]+", "", strip_diacritics(brand.lower()))
+
+
+_KNOWN_BRANDS_BY_COMPACT_KEY: dict[str, str] = {
+    normalize_brand_key(k): v for k, v in _KNOWN_BRANDS.items()
+}
+
+# Předkompilované regulární výrazy značek (seřazené od nejdelších víceslovných)
+# zabraňují opakované kompilaci při párování tisíců produktů.
+_KNOWN_BRAND_PATTERNS: tuple[tuple[re.Pattern[str], str], ...] = tuple(
+    (
+        re.compile(rf"\b{re.escape(strip_diacritics(brand_key))}\b"),
+        _KNOWN_BRANDS[brand_key],
+    )
+    for brand_key in sorted(_KNOWN_BRANDS.keys(), key=len, reverse=True)
+)
+
+
+@lru_cache(maxsize=8192)
 def infer_or_clean_brand(raw_name: str, explicit_brand: str | None) -> str | None:
-    """Vyčistí zadanou značku, případně ji rozpozná ze začátku názvu výrobku."""
+    """Vyčistí zadanou značku, případně ji rozpozná z názvu výrobku."""
     if explicit_brand and explicit_brand.strip():
         cleaned = explicit_brand.strip()
         key = strip_diacritics(cleaned.lower())
-        return _KNOWN_BRANDS.get(key, cleaned)
+        if key in _KNOWN_BRANDS:
+            return _KNOWN_BRANDS[key]
+        compact = normalize_brand_key(cleaned)
+        if compact in _KNOWN_BRANDS_BY_COMPACT_KEY:
+            return _KNOWN_BRANDS_BY_COMPACT_KEY[compact]
+        return cleaned
 
     lowered_ascii = strip_diacritics(raw_name.lower())
-    # Seřadíme od nejdelších víceslovných značek (např. "Kostelecké uzeniny")
-    for brand_key in sorted(_KNOWN_BRANDS.keys(), key=len, reverse=True):
-        ascii_key = strip_diacritics(brand_key)
-        if re.search(rf"\b{re.escape(ascii_key)}\b", lowered_ascii):
-            return _KNOWN_BRANDS[brand_key]
+    for pattern, canonical_brand in _KNOWN_BRAND_PATTERNS:
+        if pattern.search(lowered_ascii):
+            return canonical_brand
     return None
 
 
@@ -280,7 +438,7 @@ def clean_canonical_name(raw_name: str, brand: str | None = None) -> str:
     """Odstraní z názvu produktu reklamní slogany, gramáže a duplicitní mezery.
 
     Zachovává důležité rozlišovací znaky jako obsah tuku ('82 %', '1,5 %') nebo druh.
-    Pokud je značka známá a na začátku názvu chybí, sjednotí čitelný název.
+    Pokud je značka známá a v názvu chybí, sjednotí čitelný název.
     """
     cleaned = raw_name.strip()
     for pattern in _PROMO_NOISE_PATTERNS:
@@ -297,7 +455,11 @@ def clean_canonical_name(raw_name: str, brand: str | None = None) -> str:
     if brand:
         brand_ascii = strip_diacritics(brand.lower())
         cleaned_ascii = strip_diacritics(cleaned.lower())
-        if brand_ascii not in cleaned_ascii:
+        brand_compact = normalize_brand_key(brand)
+        cleaned_compact = normalize_brand_key(cleaned)
+        if brand_ascii not in cleaned_ascii and (
+            not brand_compact or brand_compact not in cleaned_compact
+        ):
             cleaned = f"{brand} {cleaned}".strip()
 
     return cleaned
@@ -310,8 +472,15 @@ def normalize_key_for_alias(text: str) -> str:
     return " ".join(tokens)
 
 
-def _extract_comparison_tokens(name: str, brand: str | None = None) -> list[str]:
-    """Rozloží název na seřazené ASCII tokeny (volitelně bez tokenů značky)."""
+@lru_cache(maxsize=16384)
+def _extract_comparison_tokens(
+    name: str,
+    brand: str | None = None,
+    *,
+    category_slug: str | None = None,
+    strip_category_stopwords: bool = False,
+) -> tuple[str, ...]:
+    """Rozloží název na deduplikované, seřazené ASCII tokeny pro porovnání napříč řetězci."""
     cleaned = clean_canonical_name(name, brand=None)
     ascii_text = strip_diacritics(cleaned.lower())
     tokens = re.findall(r"[a-z0-9%]+", ascii_text)
@@ -320,10 +489,23 @@ def _extract_comparison_tokens(name: str, brand: str | None = None) -> list[str]
             re.findall(r"[a-z0-9%]+", strip_diacritics(brand.lower()))
         )
         tokens = [t for t in tokens if t not in brand_tokens]
-    return sorted(tokens)
+        if strip_category_stopwords:
+            stopwords = (
+                _COMPARISON_STOPWORDS_BY_CATEGORY.get(category_slug or "", frozenset())
+                | _DEFAULT_BRAND_STOPWORDS
+            )
+            if category_slug == "beverages" and any(
+                _NUMERIC_GRADE_TOKEN_RE.match(t) for t in tokens
+            ):
+                stopwords = stopwords | _DEGREE_ONLY_BEVERAGE_STOPWORDS
+            tokens = [t for t in tokens if t not in stopwords]
+    return tuple(sorted(set(tokens)))
 
 
-def token_sort_similarity(tokens_a: list[str], tokens_b: list[str]) -> float:
+def token_sort_similarity(
+    tokens_a: list[str] | tuple[str, ...],
+    tokens_b: list[str] | tuple[str, ...],
+) -> float:
     """Spočítá podobnost (0.0 až 1.0) dvou sad seřazených slov bez ohledu na slovosled."""
     if not tokens_a or not tokens_b:
         return 0.0
@@ -331,7 +513,83 @@ def token_sort_similarity(tokens_a: list[str], tokens_b: list[str]) -> float:
     joined_b = " ".join(sorted(tokens_b))
     if joined_a == joined_b:
         return 1.0
+    # Rychlá horní mez SequenceMatcheru: 2*min(len) / (len_a + len_b)
+    la, lb = len(joined_a), len(joined_b)
+    if (2.0 * min(la, lb)) / (la + lb) < 0.70:
+        return 0.0
     return SequenceMatcher(None, joined_a, joined_b).ratio()
+
+
+def score_product_match(
+    *,
+    name_a: str,
+    brand_a: str | None,
+    category_a: str,
+    base_unit_a: BaseUnit,
+    name_b: str,
+    brand_b: str | None,
+    category_b: str,
+    base_unit_b: BaseUnit,
+) -> float:
+    """Vyhodnotí shodu dvou produktů (0.0 až 1.0) pravidly Matcheru v2.
+
+    Bezpečnostní pojistky:
+    - Rozdílná kategorie, základní jednotka (`kg`/`l`/`ks`) nebo značka -> vždy 0.0.
+    - Rozdílná stupňovitost/procenta (např. '10' vs '11', '12') nebo balení ('10pack' vs kus)
+      -> vždy 0.0.
+    - Při shodné známé značce ignoruje čistě popisný šum ('pivo světlý ležák', 'minerální voda').
+    """
+    if category_a != category_b or base_unit_a != base_unit_b:
+        return 0.0
+
+    resolved_brand_a = infer_or_clean_brand(name_a, brand_a)
+    resolved_brand_b = infer_or_clean_brand(name_b, brand_b)
+    brand_key_a = normalize_brand_key(resolved_brand_a)
+    brand_key_b = normalize_brand_key(resolved_brand_b)
+
+    if brand_key_a and brand_key_b and brand_key_a != brand_key_b:
+        return 0.0
+
+    same_known_brand = bool(brand_key_a and brand_key_a == brand_key_b)
+
+    core_a = _extract_comparison_tokens(
+        name_a,
+        brand=resolved_brand_a,
+        category_slug=category_a,
+        strip_category_stopwords=same_known_brand,
+    )
+    core_b = _extract_comparison_tokens(
+        name_b,
+        brand=resolved_brand_b,
+        category_slug=category_b,
+        strip_category_stopwords=same_known_brand,
+    )
+
+    # Pojistka edic / multipacků ("10pack" vs. samostatná lahev)
+    packs_a = {t for t in core_a if _PACK_VARIANT_TOKEN_RE.match(t)}
+    packs_b = {t for t in core_b if _PACK_VARIANT_TOKEN_RE.match(t)}
+    if packs_a != packs_b:
+        return 0.0
+
+    # Pojistka číselných stupňů / procent tuku (např. Kozel 10 vs. Kozel 11)
+    nums_a = {t for t in core_a if _NUMERIC_GRADE_TOKEN_RE.match(t)}
+    nums_b = {t for t in core_b if _NUMERIC_GRADE_TOKEN_RE.match(t)}
+    if (nums_a or nums_b) and nums_a != nums_b:
+        return 0.0
+
+    if same_known_brand:
+        if not core_a and not core_b:
+            return 1.0
+        if not core_a or not core_b:
+            return 0.0
+        return token_sort_similarity(core_a, core_b)
+
+    full_a = _extract_comparison_tokens(name_a, brand=None)
+    full_b = _extract_comparison_tokens(name_b, brand=None)
+    score = token_sort_similarity(full_a, full_b)
+    if min(len(core_a), len(core_b)) >= 2:
+        score = max(score, token_sort_similarity(core_a, core_b))
+    return score
 
 
 def build_deterministic_product_id(
@@ -346,8 +604,13 @@ def build_deterministic_product_id(
     clean_ean = normalize_ean(ean_primary)
     if clean_ean:
         return f"ean_{clean_ean}"
-    core_tokens = _extract_comparison_tokens(canonical_name, brand=brand)
-    brand_norm = normalize_key_for_alias(brand or "")
+    core_tokens = _extract_comparison_tokens(
+        canonical_name,
+        brand=brand,
+        category_slug=category_slug,
+        strip_category_stopwords=bool(brand),
+    )
+    brand_norm = normalize_brand_key(brand)
     fingerprint = f"{category_slug}|{base_unit}|{brand_norm}|{' '.join(core_tokens)}"
     digest = hashlib.sha256(fingerprint.encode("utf-8")).hexdigest()[:12]
     return f"prod_{digest}"
@@ -551,44 +814,22 @@ def resolve_or_create_product(
         if by_alias is not None:
             return by_alias, "exact"
 
-    # --- PRIORITA 3: TOKEN-SORT FUZZY PÁROVÁNÍ VE STEJNÉ KATEGORII ---
-    offer_brand_norm = normalize_key_for_alias(offer.brand or "")
-    offer_full_tokens = _extract_comparison_tokens(offer.canonical_name, brand=None)
-    offer_core_tokens = _extract_comparison_tokens(
-        offer.canonical_name, brand=offer.brand
-    )
-
+    # --- PRIORITA 3: MATCHER V2 (ZNAČKA + DEDUPLIKOVANÉ TOKENY + BEZPEČNOSTNÍ POJISTKY) ---
     best_match: ProductRecord | None = None
     best_score: float = 0.0
 
     candidates = db.list_products_by_category(offer.category_slug)
     for candidate in candidates:
-        # Nikdy neslučujeme nekompatibilní základní jednotky (např. kg vs. l)
-        if candidate.base_unit != offer.base_unit:
-            continue
-
-        cand_brand_norm = normalize_key_for_alias(candidate.brand or "")
-        # Pokud oba záznamy uvádějí odlišnou značku (např. Madeta vs. Olma), nesmí se sloučit
-        if offer_brand_norm and cand_brand_norm and offer_brand_norm != cand_brand_norm:
-            continue
-
-        cand_full_tokens = _extract_comparison_tokens(
-            candidate.canonical_name, brand=None
+        score = score_product_match(
+            name_a=offer.canonical_name,
+            brand_a=offer.brand,
+            category_a=offer.category_slug,
+            base_unit_a=offer.base_unit,
+            name_b=candidate.canonical_name,
+            brand_b=candidate.brand,
+            category_b=candidate.category_slug,
+            base_unit_b=candidate.base_unit,
         )
-        cand_core_tokens = _extract_comparison_tokens(
-            candidate.canonical_name, brand=candidate.brand
-        )
-
-        if offer_brand_norm and offer_brand_norm == cand_brand_norm:
-            score = token_sort_similarity(offer_core_tokens, cand_core_tokens)
-        else:
-            score = token_sort_similarity(offer_full_tokens, cand_full_tokens)
-            # Pokud v jednom letáku značka chyběla, ale samotný specifický název výrobku
-            # má alespoň 2 slova (např. "Jihočeské máslo"), porovnáme i čisté jádro názvu.
-            if min(len(offer_core_tokens), len(cand_core_tokens)) >= 2:
-                core_score = token_sort_similarity(offer_core_tokens, cand_core_tokens)
-                score = max(score, core_score)
-
         if score >= fuzzy_threshold and score > best_score:
             best_score = score
             best_match = candidate

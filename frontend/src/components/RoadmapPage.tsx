@@ -30,23 +30,12 @@ const ROADMAP_CONTENT = {
       'Cenový Kompas má jednoduchý cíl: ukazovat čistá matematická fakta o cenách potravin bez vizuálního smogu, bez účtů a s provozem serverů za 0 Kč.',
     githubLink: 'Celá roadmapa na GitHubu',
     sectionPlanned: 'Co chystáme dál',
-    sectionDone: 'Hotové verze (v1.0 – v1.4.1)',
+    sectionDone: 'Hotové verze (v1.0 – v1.5)',
     sectionSomeday: 'Možná do neurčita (jen pokud nezahltí oči)',
     sectionNever: 'Co sem záměrně NIKDY nedáme',
     statusDone: 'Hotovo',
     statusPlanned: 'V plánu',
     planned: [
-      {
-        version: 'v1.5',
-        title: 'Přehlednější výběr poboček, Matcher v2 & offline režim',
-        cost: '0 Kč',
-        status: 'planned' as const,
-        items: [
-          'Nový výběr poboček podle měst bez dlouhého scrollování (čipy měst, „Vybrat vše v městě“ a filtr „Jen moje vybrané“).',
-          'Chytřejší párování stejného zboží napříč řetězci (Matcher v2) pro přesnější srovnání cen.',
-          'Spolehlivý offline režim pro supermarkety bez mobilního signálu (tichá lišta + čtení z lokální mezipaměti).',
-        ],
-      },
       {
         version: 'v1.6',
         title: 'Transparentní statistiky, běžné ceny & hlášení chyb',
@@ -80,6 +69,17 @@ const ROADMAP_CONTENT = {
       },
     ] as RoadmapMilestone[],
     done: [
+      {
+        version: 'v1.5',
+        title: 'Přehlednější výběr poboček, Matcher v2 & offline režim',
+        cost: '0 Kč',
+        status: 'done' as const,
+        items: [
+          'Nový výběr poboček podle měst bez dlouhého scrollování (čipy měst, „Vybrat vše v městě“ a záložka „Moje vybrané“).',
+          'Chytřejší párování stejného zboží napříč řetězci (Matcher v2) pro přesnější srovnání cen.',
+          'Tichý offline režim pro supermarkety bez mobilního signálu s rozšířenou PWA mezipamětí.',
+        ],
+      },
       {
         version: 'v1.4.1',
         title: 'Podstránka Roadmapa projektu přímo v aplikaci',
@@ -147,23 +147,12 @@ const ROADMAP_CONTENT = {
       'Cenový Kompas follows one minimalist goal: show clean mathematical facts about Czech grocery prices with zero visual clutter, zero accounts, and 0 CZK server costs.',
     githubLink: 'Full roadmap on GitHub',
     sectionPlanned: 'What’s coming next',
-    sectionDone: 'Shipped versions (v1.0 – v1.4.1)',
+    sectionDone: 'Shipped versions (v1.0 – v1.5)',
     sectionSomeday: 'Someday / Maybe (only if it keeps UI clean)',
     sectionNever: 'What we will NEVER add',
     statusDone: 'Shipped',
     statusPlanned: 'Planned',
     planned: [
-      {
-        version: 'v1.5',
-        title: 'City-first branch picker, Matcher v2 & offline store mode',
-        cost: '0 CZK',
-        status: 'planned' as const,
-        items: [
-          'Faster city-first branch selector without long scrolling (city chips, "Select all in city", and "Only selected" view).',
-          'Smarter cross-chain product matching (Matcher v2) for more accurate store comparisons.',
-          'Reliable offline mode for supermarkets with poor reception (quiet offline notice + cached browsing).',
-        ],
-      },
       {
         version: 'v1.6',
         title: 'Transparency stats, regular shelf prices & error reports',
@@ -197,6 +186,17 @@ const ROADMAP_CONTENT = {
       },
     ] as RoadmapMilestone[],
     done: [
+      {
+        version: 'v1.5',
+        title: 'City-first branch picker, Matcher v2 & offline store mode',
+        cost: '0 CZK',
+        status: 'done' as const,
+        items: [
+          'Faster city-first branch selector without endless scrolling (city chips, "Select all in city", and "My selected" tab).',
+          'Smarter cross-chain product matching (Matcher v2) for more accurate store comparisons.',
+          'Quiet offline mode for supermarkets with poor reception + expanded PWA cache.',
+        ],
+      },
       {
         version: 'v1.4.1',
         title: 'In-app Project Roadmap subpage',

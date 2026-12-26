@@ -12,6 +12,27 @@
     "updated_at": "2026-12-25T21:18:50+00:00"
   },
   "history_by_zone": {
+    "billa_standard": [
+      {
+        "id": 3979,
+        "product_id": "prod_5f8a9a8f19cb",
+        "price_zone_id": "billa_standard",
+        "flyer_id": 23,
+        "price_czk": 32.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 16.45,
+        "loyalty_unit_price_czk": null,
+        "package_size": 2000.0,
+        "package_unit": "ml",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-23",
+        "valid_to": "2026-12-29",
+        "last_verified_at": "2026-12-25T21:55:31+00:00"
+      }
+    ],
     "albert_hypermarket": [
       {
         "id": 1523,
@@ -55,6 +76,54 @@
       }
     ]
   },
-  "active_offers": [],
+  "active_offers": [
+    {
+      "offer_id": "billa_standard:prod_5f8a9a8f19cb:3979",
+      "product_id": "prod_5f8a9a8f19cb",
+      "canonical_name": "Caprio Nápoj",
+      "brand": "Caprio",
+      "category_slug": "beverages",
+      "subcategory_slug": "beverages_other",
+      "ean_primary": null,
+      "chain_id": "billa",
+      "price_zone_id": "billa_standard",
+      "price_czk": 32.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 16.45,
+      "loyalty_unit_price_czk": null,
+      "package_size": 2000.0,
+      "package_unit": "ml",
+      "base_unit": "l",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-23",
+      "valid_to": "2026-12-29",
+      "last_verified_at": "2026-12-25T21:55:31+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    }
+  ],
   "shrinkflation_events": []
 }

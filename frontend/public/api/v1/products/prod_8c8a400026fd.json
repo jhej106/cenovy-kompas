@@ -2,14 +2,14 @@
   "product": {
     "id": "prod_8c8a400026fd",
     "canonical_name": "Bernard 11",
-    "brand": null,
+    "brand": "Bernard",
     "category_slug": "beverages",
     "ean_primary": null,
     "current_package_size": 500.0,
     "current_package_unit": "ml",
     "base_unit": "l",
     "created_at": "2026-12-25T22:00:59+00:00",
-    "updated_at": "2026-12-25T21:55:31+00:00"
+    "updated_at": "2026-12-26T11:35:03+00:00"
   },
   "history_by_zone": {
     "billa_standard": [
@@ -39,7 +39,7 @@
       "offer_id": "billa_standard:prod_8c8a400026fd:4041",
       "product_id": "prod_8c8a400026fd",
       "canonical_name": "Bernard 11",
-      "brand": null,
+      "brand": "Bernard",
       "category_slug": "beverages",
       "subcategory_slug": "beer",
       "ean_primary": null,

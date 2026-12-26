@@ -3,7 +3,7 @@
   "chain_id": "billa",
   "zone_name": "Billa Express & Městský formát",
   "format_type": "express",
-  "as_of_date": "2026-12-25",
+  "as_of_date": "2026-12-26",
   "offers_count": 10,
   "offers": [
     {
@@ -31,20 +31,20 @@
       "last_verified_at": "2026-12-25T08:53:39+00:00",
       "standard_rating": {
         "grade": "C",
-        "score": 53.2,
+        "score": 53.1,
         "label_cz": "Často se opakující letáková cena",
         "is_yearly_low": true,
         "history_mode": "combined",
         "components": {
           "median_score": 19.1,
           "rarity_score": 100.0,
-          "percentile_score": 98.1,
+          "percentile_score": 97.4,
           "market_score": 0.0,
           "median_180d_unit_price_czk": 14.95,
           "regular_receipt_median_unit_price_czk": 21.95,
           "promo_weeks_ratio_26w": 0.0385,
           "min_365d_unit_price_czk": 13.95,
-          "other_chains_median_unit_price_czk": 11.45,
+          "other_chains_median_unit_price_czk": 10.72,
           "sanity_cap_applied": false
         },
         "explanations": [
@@ -55,20 +55,20 @@
       },
       "loyalty_rating": {
         "grade": "C",
-        "score": 53.8,
+        "score": 53.7,
         "label_cz": "Často se opakující letáková cena",
         "is_yearly_low": true,
         "history_mode": "combined",
         "components": {
           "median_score": 20.5,
           "rarity_score": 100.0,
-          "percentile_score": 98.1,
+          "percentile_score": 97.4,
           "market_score": 0.0,
           "median_180d_unit_price_czk": 13.95,
           "regular_receipt_median_unit_price_czk": 21.95,
           "promo_weeks_ratio_26w": 0.0385,
           "min_365d_unit_price_czk": 12.95,
-          "other_chains_median_unit_price_czk": 10.45,
+          "other_chains_median_unit_price_czk": 10.22,
           "sanity_cap_applied": false
         },
         "explanations": [
@@ -104,14 +104,14 @@
       "last_verified_at": "2026-12-25T08:53:39+00:00",
       "standard_rating": {
         "grade": "D",
-        "score": 32.5,
+        "score": 32.4,
         "label_cz": "Běžná nebo vyšší cena oproti 6měsíčnímu mediánu",
         "is_yearly_low": true,
         "history_mode": "combined",
         "components": {
           "median_score": 10.2,
           "rarity_score": 50.6,
-          "percentile_score": 69.2,
+          "percentile_score": 68.5,
           "market_score": 13.9,
           "median_180d_unit_price_czk": 55.8,
           "regular_receipt_median_unit_price_czk": 73.8,
@@ -128,14 +128,14 @@
       },
       "loyalty_rating": {
         "grade": "C",
-        "score": 55.3,
+        "score": 55.1,
         "label_cz": "Často se opakující letáková cena",
         "is_yearly_low": true,
         "history_mode": "combined",
         "components": {
           "median_score": 22.1,
           "rarity_score": 100.0,
-          "percentile_score": 97.2,
+          "percentile_score": 96.3,
           "market_score": 9.5,
           "median_180d_unit_price_czk": 51.8,
           "regular_receipt_median_unit_price_czk": 73.8,

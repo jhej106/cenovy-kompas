@@ -95,6 +95,48 @@
         "valid_to": "2026-12-27",
         "last_verified_at": "2026-12-25T22:35:06+00:00"
       }
+    ],
+    "albert_hypermarket": [
+      {
+        "id": 3145,
+        "product_id": "prod_2ad9bb5a34bb",
+        "price_zone_id": "albert_hypermarket",
+        "flyer_id": 17,
+        "price_czk": 39.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 79.8,
+        "loyalty_unit_price_czk": null,
+        "package_size": 500.0,
+        "package_unit": "g",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-27",
+        "valid_to": "2027-01-03",
+        "last_verified_at": "2026-12-25T21:18:50+00:00"
+      }
+    ],
+    "albert_supermarket": [
+      {
+        "id": 3327,
+        "product_id": "prod_2ad9bb5a34bb",
+        "price_zone_id": "albert_supermarket",
+        "flyer_id": 18,
+        "price_czk": 39.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 79.8,
+        "loyalty_unit_price_czk": null,
+        "package_size": 500.0,
+        "package_unit": "g",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-27",
+        "valid_to": "2027-01-03",
+        "last_verified_at": "2026-12-25T21:18:50+00:00"
+      }
     ]
   },
   "active_offers": [

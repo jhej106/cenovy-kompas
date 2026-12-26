@@ -52,6 +52,69 @@
         "last_verified_at": "2026-12-25T22:44:52+00:00"
       }
     ],
+    "billa_standard": [
+      {
+        "id": 3795,
+        "product_id": "prod_77de34c1cdaf",
+        "price_zone_id": "billa_standard",
+        "flyer_id": 23,
+        "price_czk": 299.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 428.43,
+        "loyalty_unit_price_czk": null,
+        "package_size": 700.0,
+        "package_unit": "ml",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-23",
+        "valid_to": "2026-12-29",
+        "last_verified_at": "2026-12-25T21:55:31+00:00"
+      }
+    ],
+    "albert_hypermarket": [
+      {
+        "id": 1243,
+        "product_id": "prod_77de34c1cdaf",
+        "price_zone_id": "albert_hypermarket",
+        "flyer_id": 17,
+        "price_czk": 299.0,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 427.14,
+        "loyalty_unit_price_czk": null,
+        "package_size": 700.0,
+        "package_unit": "ml",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-27",
+        "valid_to": "2027-01-03",
+        "last_verified_at": "2026-12-25T21:18:50+00:00"
+      }
+    ],
+    "albert_supermarket": [
+      {
+        "id": 1675,
+        "product_id": "prod_77de34c1cdaf",
+        "price_zone_id": "albert_supermarket",
+        "flyer_id": 18,
+        "price_czk": 299.0,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 427.14,
+        "loyalty_unit_price_czk": null,
+        "package_size": 700.0,
+        "package_unit": "ml",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-27",
+        "valid_to": "2027-01-03",
+        "last_verified_at": "2026-12-25T21:18:50+00:00"
+      }
+    ],
     "lidl_national": [
       {
         "id": 4358,
@@ -98,6 +161,53 @@
       "valid_from": "2026-12-21",
       "valid_to": "2026-12-26",
       "last_verified_at": "2026-12-25T22:44:52+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
+      "offer_id": "billa_standard:prod_77de34c1cdaf:3795",
+      "product_id": "prod_77de34c1cdaf",
+      "canonical_name": "TULLAMORE DEW",
+      "brand": "TULLAMORE DEW",
+      "category_slug": "beverages",
+      "subcategory_slug": "spirits",
+      "ean_primary": null,
+      "chain_id": "billa",
+      "price_zone_id": "billa_standard",
+      "price_czk": 299.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 428.43,
+      "loyalty_unit_price_czk": null,
+      "package_size": 700.0,
+      "package_unit": "ml",
+      "base_unit": "l",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-23",
+      "valid_to": "2026-12-29",
+      "last_verified_at": "2026-12-25T21:55:31+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,

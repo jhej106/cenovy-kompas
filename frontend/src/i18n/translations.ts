@@ -374,6 +374,21 @@ export interface TranslationDict {
   notifSystemTitle: string;
   notifSystemBodySingle: string;
   notifSystemBodyMulti: string;
+
+  // v1.5.0 – BranchSelector v2 (city-first) & Offline Supermarket Mode
+  branchTabByCity: string;
+  branchTabByChain: string;
+  branchTabSelected: string;
+  branchSelectAllInCity: string;
+  branchUnselectAllInCity: string;
+  branchCityHint: string;
+  branchNoSelectedYet: string;
+  branchClearAllBtn: string;
+  branchSearchResultsTitle: string;
+  branchNoSearchMatch: string;
+  offlineBannerTitle: string;
+  offlineBannerWithDate: string;
+  offlineBannerNoDate: string;
 }
 
 export const TRANSLATIONS: Record<Language, TranslationDict> = {
@@ -682,6 +697,20 @@ export const TRANSLATIONS: Record<Language, TranslationDict> = {
     notifSystemTitle: 'Cenový Kompas – pokles pod cílovou cenu',
     notifSystemBodySingle: '{name} je nyní za {price} ({chain}).',
     notifSystemBodyMulti: '{count} hlídaných produktů kleslo pod limit (např. {first} za {price}).',
+
+    branchTabByCity: 'Podle města',
+    branchTabByChain: 'Podle řetězce',
+    branchTabSelected: 'Moje vybrané',
+    branchSelectAllInCity: 'Vybrat vše v městě {city}',
+    branchUnselectAllInCity: 'Zrušit vše v městě {city}',
+    branchCityHint: 'Vyberte své město – zobrazí se jen místní prodejny bez dlouhého scrollování.',
+    branchNoSelectedYet: 'Zatím nemáte vybranou žádnou pobočku. Zvolte své město nebo řetězec.',
+    branchClearAllBtn: 'Zrušit výběr',
+    branchSearchResultsTitle: 'Nalezené prodejny ({count})',
+    branchNoSearchMatch: 'Žádná prodejna neodpovídá hledanému textu.',
+    offlineBannerTitle: 'Offline režim (bez signálu)',
+    offlineBannerWithDate: 'prohlížíte naposledy stažená data z {date}.',
+    offlineBannerNoDate: 'prohlížíte naposledy stažená data z mezipaměti.',
   },
 
   en: {
@@ -989,5 +1018,19 @@ export const TRANSLATIONS: Record<Language, TranslationDict> = {
     notifSystemTitle: 'Cenový Kompas – target price reached',
     notifSystemBodySingle: '{name} is now {price} ({chain}).',
     notifSystemBodyMulti: '{count} watched products hit your target (e.g. {first} at {price}).',
+
+    branchTabByCity: 'By city',
+    branchTabByChain: 'By chain',
+    branchTabSelected: 'My selected',
+    branchSelectAllInCity: 'Select all in {city}',
+    branchUnselectAllInCity: 'Clear all in {city}',
+    branchCityHint: 'Pick your city to see only local stores without endless scrolling.',
+    branchNoSelectedYet: 'No branch selected yet. Choose your city or a chain.',
+    branchClearAllBtn: 'Clear selection',
+    branchSearchResultsTitle: 'Matching stores ({count})',
+    branchNoSearchMatch: 'No stores match your search query.',
+    offlineBannerTitle: 'Offline mode (no signal)',
+    offlineBannerWithDate: 'browsing last cached prices from {date}.',
+    offlineBannerNoDate: 'browsing last cached prices from local memory.',
   },
 };

@@ -2,14 +2,14 @@
   "product": {
     "id": "prod_0164063e14c1",
     "canonical_name": "Cola/Fanta/Sprite",
-    "brand": null,
+    "brand": "Sprite",
     "category_slug": "beverages",
     "ean_primary": null,
     "current_package_size": 1500.0,
     "current_package_unit": "ml",
     "base_unit": "l",
     "created_at": "2026-12-25T21:21:10+00:00",
-    "updated_at": "2026-12-25T21:18:50+00:00"
+    "updated_at": "2026-12-26T11:35:03+00:00"
   },
   "history_by_zone": {
     "albert_hypermarket": [

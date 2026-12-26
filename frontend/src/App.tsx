@@ -1,5 +1,5 @@
 import Fuse from 'fuse.js';
-import { AlertCircle, Loader2 } from 'lucide-react';
+import { AlertCircle, Loader2, WifiOff } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { BranchSelectorModal } from './components/BranchSelectorModal';
 import { EmptyState } from './components/EmptyState';
@@ -17,6 +17,7 @@ import { WatchlistAlertBanner } from './components/WatchlistAlertBanner';
 import { WatchlistView } from './components/WatchlistView';
 import { useGrouping } from './hooks/useGrouping';
 import { useLoyaltyMode } from './hooks/useLoyaltyMode';
+import { useOnlineStatus } from './hooks/useOnlineStatus';
 import { usePreferences } from './hooks/usePreferences';
 import { useSelectedBranches } from './hooks/useSelectedBranches';
 import { useWatchlist } from './hooks/useWatchlist';
@@ -40,6 +41,7 @@ import type {
 import {
   compareOffers,
   fetchApiJson,
+  formatDateShort,
   getEffectivePrice,
   getEffectiveRating,
   groupOffersByProduct,
@@ -118,13 +120,17 @@ export function App() {
   const [onlySinglePieceNoMin, setOnlySinglePieceNoMin] = useState(false);
 
   // Stav uložený lokálně v prohlížeči uživatele (žádné cookies ani účty)
+  const isOnline = useOnlineStatus();
   const {
     selectedBranchIds,
     activeZoneIds,
     activeChainIds,
     toggleBranch,
     toggleWholeChain,
+    toggleCityBranches,
+    selectBranchesBatch,
     selectAllBranches,
+    clearAllBranches,
   } = useSelectedBranches(stores?.branches ?? []);
 
   const { loyaltyMode, toggleLoyaltyMode } = useLoyaltyMode();
@@ -509,6 +515,27 @@ export function App() {
         onOpenLegalModal={openLegalModal}
       />
 
+      {!isOnline && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="border-b border-amber-200 bg-amber-50/95 px-4 py-2 text-xs text-amber-950 dark:border-amber-900/50 dark:bg-amber-950/50 dark:text-amber-200"
+        >
+          <div className="mx-auto flex max-w-6xl items-center gap-2">
+            <WifiOff className="h-3.5 w-3.5 shrink-0 text-amber-700 dark:text-amber-400" />
+            <p>
+              <strong className="font-semibold">{t.offlineBannerTitle}</strong> –{' '}
+              {meta?.as_of_date
+                ? t.offlineBannerWithDate.replace(
+                    '{date}',
+                    formatDateShort(meta.as_of_date, lang)
+                  )
+                : t.offlineBannerNoDate}
+            </p>
+          </div>
+        </div>
+      )}
+
       <main className="mx-auto w-full max-w-6xl flex-1 space-y-4 px-4 py-5">
         {fatalError && (
           <div className="flex items-start gap-2.5 rounded-2xl border border-rose-200 bg-rose-50 p-4 text-xs text-rose-900 dark:border-rose-900/60 dark:bg-rose-950/40 dark:text-rose-200">
@@ -700,7 +727,10 @@ export function App() {
         activeZoneIds={activeZoneIds}
         onToggleBranch={toggleBranch}
         onToggleWholeChain={toggleWholeChain}
+        onToggleCityBranches={toggleCityBranches}
+        onSelectBranchesBatch={selectBranchesBatch}
         onSelectAll={selectAllBranches}
+        onClearAll={clearAllBranches}
       />
 
       <ProductDetailModal

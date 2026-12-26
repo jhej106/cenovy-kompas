@@ -1422,7 +1422,7 @@
         "components": {
           "median_score": 0.0,
           "rarity_score": 0.0,
-          "percentile_score": 14.7,
+          "percentile_score": 14.6,
           "market_score": 46.9,
           "median_180d_unit_price_czk": 232.0,
           "regular_receipt_median_unit_price_czk": 432.03,
@@ -1439,14 +1439,14 @@
       },
       "loyalty_rating": {
         "grade": "D",
-        "score": 11.5,
+        "score": 11.4,
         "label_cz": "Běžná nebo vyšší cena oproti 6měsíčnímu mediánu",
         "is_yearly_low": false,
         "history_mode": "combined",
         "components": {
           "median_score": 0.0,
           "rarity_score": 0.0,
-          "percentile_score": 33.7,
+          "percentile_score": 33.3,
           "market_score": 47.2,
           "median_180d_unit_price_czk": 222.0,
           "regular_receipt_median_unit_price_czk": 432.03,
@@ -1509,7 +1509,7 @@
         "components": {
           "median_score": 0.0,
           "rarity_score": 0.0,
-          "percentile_score": 9.0,
+          "percentile_score": 8.9,
           "market_score": 44.4,
           "median_180d_unit_price_czk": 234.5,
           "regular_receipt_median_unit_price_czk": 434.75,
@@ -1533,7 +1533,7 @@
         "components": {
           "median_score": 0.0,
           "rarity_score": 10.1,
-          "percentile_score": 29.2,
+          "percentile_score": 28.9,
           "market_score": 44.4,
           "median_180d_unit_price_czk": 224.5,
           "regular_receipt_median_unit_price_czk": 434.75,
@@ -1596,7 +1596,7 @@
         "components": {
           "median_score": 0.0,
           "rarity_score": 0.0,
-          "percentile_score": 14.7,
+          "percentile_score": 14.6,
           "market_score": 44.4,
           "median_180d_unit_price_czk": 234.5,
           "regular_receipt_median_unit_price_czk": 434.75,
@@ -1620,7 +1620,7 @@
         "components": {
           "median_score": 0.0,
           "rarity_score": 0.0,
-          "percentile_score": 27.4,
+          "percentile_score": 27.1,
           "market_score": 44.4,
           "median_180d_unit_price_czk": 224.5,
           "regular_receipt_median_unit_price_czk": 434.75,
@@ -1683,7 +1683,7 @@
         "components": {
           "median_score": 0.0,
           "rarity_score": 0.0,
-          "percentile_score": 19.8,
+          "percentile_score": 19.6,
           "market_score": 39.5,
           "median_180d_unit_price_czk": 239.5,
           "regular_receipt_median_unit_price_czk": 440.19,
@@ -1700,14 +1700,14 @@
       },
       "loyalty_rating": {
         "grade": "D",
-        "score": 11.4,
+        "score": 11.3,
         "label_cz": "Běžná nebo vyšší cena oproti 6měsíčnímu mediánu",
         "is_yearly_low": false,
         "history_mode": "combined",
         "components": {
           "median_score": 0.0,
           "rarity_score": 0.0,
-          "percentile_score": 37.6,
+          "percentile_score": 37.3,
           "market_score": 38.9,
           "median_180d_unit_price_czk": 229.5,
           "regular_receipt_median_unit_price_czk": 440.19,

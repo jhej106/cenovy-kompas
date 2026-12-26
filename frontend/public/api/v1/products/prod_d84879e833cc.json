@@ -2,14 +2,14 @@
   "product": {
     "id": "prod_d84879e833cc",
     "canonical_name": "Budvar pivo světlé výčepní",
-    "brand": "Budvar",
+    "brand": "Budweiser Budvar",
     "category_slug": "beverages",
     "ean_primary": null,
     "current_package_size": 500.0,
     "current_package_unit": "ml",
     "base_unit": "l",
     "created_at": "2026-12-25T22:40:15+00:00",
-    "updated_at": "2026-12-25T22:35:06+00:00"
+    "updated_at": "2026-12-26T11:35:03+00:00"
   },
   "history_by_zone": {
     "kaufland_praha": [
@@ -95,6 +95,90 @@
         "valid_to": "2026-12-27",
         "last_verified_at": "2026-12-25T22:35:06+00:00"
       }
+    ],
+    "albert_hypermarket": [
+      {
+        "id": 3084,
+        "product_id": "prod_d84879e833cc",
+        "price_zone_id": "albert_hypermarket",
+        "flyer_id": 17,
+        "price_czk": 9.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 19.8,
+        "loyalty_unit_price_czk": null,
+        "package_size": 500.0,
+        "package_unit": "ml",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-27",
+        "valid_to": "2027-01-03",
+        "last_verified_at": "2026-12-25T21:18:50+00:00"
+      }
+    ],
+    "albert_supermarket": [
+      {
+        "id": 3266,
+        "product_id": "prod_d84879e833cc",
+        "price_zone_id": "albert_supermarket",
+        "flyer_id": 18,
+        "price_czk": 9.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 19.8,
+        "loyalty_unit_price_czk": null,
+        "package_size": 500.0,
+        "package_unit": "ml",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-27",
+        "valid_to": "2027-01-03",
+        "last_verified_at": "2026-12-25T21:18:50+00:00"
+      }
+    ],
+    "penny_national": [
+      {
+        "id": 6746,
+        "product_id": "prod_d84879e833cc",
+        "price_zone_id": "penny_national",
+        "flyer_id": 31,
+        "price_czk": 10.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 21.8,
+        "loyalty_unit_price_czk": null,
+        "package_size": 500.0,
+        "package_unit": "ml",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-27",
+        "valid_to": "2027-01-02",
+        "last_verified_at": "2026-12-25T22:44:52+00:00"
+      }
+    ],
+    "lidl_national": [
+      {
+        "id": 4348,
+        "product_id": "prod_d84879e833cc",
+        "price_zone_id": "lidl_national",
+        "flyer_id": 25,
+        "price_czk": 10.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 21.8,
+        "loyalty_unit_price_czk": null,
+        "package_size": 500.0,
+        "package_unit": "ml",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-28",
+        "valid_to": "2026-12-31",
+        "last_verified_at": "2026-12-25T22:35:06+00:00"
+      }
     ]
   },
   "active_offers": [
@@ -102,7 +186,7 @@
       "offer_id": "kaufland_morava:prod_d84879e833cc:5646",
       "product_id": "prod_d84879e833cc",
       "canonical_name": "Budvar pivo světlé výčepní",
-      "brand": "Budvar",
+      "brand": "Budweiser Budvar",
       "category_slug": "beverages",
       "subcategory_slug": "beer",
       "ean_primary": null,
@@ -149,7 +233,7 @@
       "offer_id": "kaufland_praha:prod_d84879e833cc:4756",
       "product_id": "prod_d84879e833cc",
       "canonical_name": "Budvar pivo světlé výčepní",
-      "brand": "Budvar",
+      "brand": "Budweiser Budvar",
       "category_slug": "beverages",
       "subcategory_slug": "beer",
       "ean_primary": null,
@@ -196,7 +280,7 @@
       "offer_id": "kaufland_stredni_cechy:prod_d84879e833cc:5201",
       "product_id": "prod_d84879e833cc",
       "canonical_name": "Budvar pivo světlé výčepní",
-      "brand": "Budvar",
+      "brand": "Budweiser Budvar",
       "category_slug": "beverages",
       "subcategory_slug": "beer",
       "ean_primary": null,
@@ -243,7 +327,7 @@
       "offer_id": "kaufland_zapad:prod_d84879e833cc:6091",
       "product_id": "prod_d84879e833cc",
       "canonical_name": "Budvar pivo světlé výčepní",
-      "brand": "Budvar",
+      "brand": "Budweiser Budvar",
       "category_slug": "beverages",
       "subcategory_slug": "beer",
       "ean_primary": null,

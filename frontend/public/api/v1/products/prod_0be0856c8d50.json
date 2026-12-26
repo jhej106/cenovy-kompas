@@ -96,12 +96,52 @@
         "last_verified_at": "2026-12-25T22:35:06+00:00"
       }
     ],
+    "billa_standard": [
+      {
+        "id": 4000,
+        "product_id": "prod_0be0856c8d50",
+        "price_zone_id": "billa_standard",
+        "flyer_id": 23,
+        "price_czk": 11.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 23.8,
+        "loyalty_unit_price_czk": null,
+        "package_size": 500.0,
+        "package_unit": "ml",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-23",
+        "valid_to": "2026-12-29",
+        "last_verified_at": "2026-12-25T21:55:31+00:00"
+      }
+    ],
     "albert_hypermarket": [
       {
         "id": 1325,
         "product_id": "prod_0be0856c8d50",
         "price_zone_id": "albert_hypermarket",
         "flyer_id": 11,
+        "price_czk": 15.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 31.8,
+        "loyalty_unit_price_czk": null,
+        "package_size": 500.0,
+        "package_unit": "ml",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-27",
+        "valid_to": "2027-01-03",
+        "last_verified_at": "2026-12-25T21:18:50+00:00"
+      },
+      {
+        "id": 3199,
+        "product_id": "prod_0be0856c8d50",
+        "price_zone_id": "albert_hypermarket",
+        "flyer_id": 17,
         "price_czk": 15.9,
         "loyalty_price_czk": null,
         "unit_price_czk": 31.8,
@@ -123,6 +163,25 @@
         "product_id": "prod_0be0856c8d50",
         "price_zone_id": "albert_supermarket",
         "flyer_id": 12,
+        "price_czk": 15.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 31.8,
+        "loyalty_unit_price_czk": null,
+        "package_size": 500.0,
+        "package_unit": "ml",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-27",
+        "valid_to": "2027-01-03",
+        "last_verified_at": "2026-12-25T21:18:50+00:00"
+      },
+      {
+        "id": 3381,
+        "product_id": "prod_0be0856c8d50",
+        "price_zone_id": "albert_supermarket",
+        "flyer_id": 18,
         "price_czk": 15.9,
         "loyalty_price_czk": null,
         "unit_price_czk": 31.8,
@@ -161,6 +220,53 @@
     ]
   },
   "active_offers": [
+    {
+      "offer_id": "billa_standard:prod_0be0856c8d50:4000",
+      "product_id": "prod_0be0856c8d50",
+      "canonical_name": "Svijany Svijanský Máz světlý ležák",
+      "brand": "Svijany",
+      "category_slug": "beverages",
+      "subcategory_slug": "beer",
+      "ean_primary": null,
+      "chain_id": "billa",
+      "price_zone_id": "billa_standard",
+      "price_czk": 11.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 23.8,
+      "loyalty_unit_price_czk": null,
+      "package_size": 500.0,
+      "package_unit": "ml",
+      "base_unit": "l",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-23",
+      "valid_to": "2026-12-29",
+      "last_verified_at": "2026-12-25T21:55:31+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    },
     {
       "offer_id": "kaufland_morava:prod_0be0856c8d50:5642",
       "product_id": "prod_0be0856c8d50",

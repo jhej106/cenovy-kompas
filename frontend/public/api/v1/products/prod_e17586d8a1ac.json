@@ -2,14 +2,14 @@
   "product": {
     "id": "prod_e17586d8a1ac",
     "canonical_name": "Dobrá Voda Sirup",
-    "brand": "Dobrá Voda",
+    "brand": "Dobrá voda",
     "category_slug": "beverages",
     "ean_primary": null,
     "current_package_size": 700.0,
     "current_package_unit": "ml",
     "base_unit": "l",
     "created_at": "2026-12-25T22:40:15+00:00",
-    "updated_at": "2026-12-25T22:35:06+00:00"
+    "updated_at": "2026-12-26T11:35:03+00:00"
   },
   "history_by_zone": {
     "kaufland_praha": [
@@ -102,7 +102,7 @@
       "offer_id": "kaufland_morava:prod_e17586d8a1ac:5667",
       "product_id": "prod_e17586d8a1ac",
       "canonical_name": "Dobrá Voda Sirup",
-      "brand": "Dobrá Voda",
+      "brand": "Dobrá voda",
       "category_slug": "beverages",
       "subcategory_slug": "water",
       "ean_primary": null,
@@ -149,7 +149,7 @@
       "offer_id": "kaufland_praha:prod_e17586d8a1ac:4777",
       "product_id": "prod_e17586d8a1ac",
       "canonical_name": "Dobrá Voda Sirup",
-      "brand": "Dobrá Voda",
+      "brand": "Dobrá voda",
       "category_slug": "beverages",
       "subcategory_slug": "water",
       "ean_primary": null,
@@ -196,7 +196,7 @@
       "offer_id": "kaufland_stredni_cechy:prod_e17586d8a1ac:5222",
       "product_id": "prod_e17586d8a1ac",
       "canonical_name": "Dobrá Voda Sirup",
-      "brand": "Dobrá Voda",
+      "brand": "Dobrá voda",
       "category_slug": "beverages",
       "subcategory_slug": "water",
       "ean_primary": null,
@@ -243,7 +243,7 @@
       "offer_id": "kaufland_zapad:prod_e17586d8a1ac:6112",
       "product_id": "prod_e17586d8a1ac",
       "canonical_name": "Dobrá Voda Sirup",
-      "brand": "Dobrá Voda",
+      "brand": "Dobrá voda",
       "category_slug": "beverages",
       "subcategory_slug": "water",
       "ean_primary": null,

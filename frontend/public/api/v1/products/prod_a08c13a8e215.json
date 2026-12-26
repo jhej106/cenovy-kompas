@@ -2,14 +2,14 @@
   "product": {
     "id": "prod_a08c13a8e215",
     "canonical_name": "CAPRI-SUN Ovocný nápoj",
-    "brand": "CAPRI-SUN",
+    "brand": "Capri-Sun",
     "category_slug": "beverages",
     "ean_primary": null,
     "current_package_size": 200.0,
     "current_package_unit": "ml",
     "base_unit": "l",
     "created_at": "2026-12-25T22:40:12+00:00",
-    "updated_at": "2026-12-25T22:35:06+00:00"
+    "updated_at": "2026-12-26T11:35:03+00:00"
   },
   "history_by_zone": {
     "kaufland_praha": [
@@ -102,7 +102,7 @@
       "offer_id": "kaufland_morava:prod_a08c13a8e215:5373",
       "product_id": "prod_a08c13a8e215",
       "canonical_name": "CAPRI-SUN Ovocný nápoj",
-      "brand": "CAPRI-SUN",
+      "brand": "Capri-Sun",
       "category_slug": "beverages",
       "subcategory_slug": "beverages_other",
       "ean_primary": null,
@@ -149,7 +149,7 @@
       "offer_id": "kaufland_praha:prod_a08c13a8e215:4483",
       "product_id": "prod_a08c13a8e215",
       "canonical_name": "CAPRI-SUN Ovocný nápoj",
-      "brand": "CAPRI-SUN",
+      "brand": "Capri-Sun",
       "category_slug": "beverages",
       "subcategory_slug": "beverages_other",
       "ean_primary": null,
@@ -196,7 +196,7 @@
       "offer_id": "kaufland_stredni_cechy:prod_a08c13a8e215:4928",
       "product_id": "prod_a08c13a8e215",
       "canonical_name": "CAPRI-SUN Ovocný nápoj",
-      "brand": "CAPRI-SUN",
+      "brand": "Capri-Sun",
       "category_slug": "beverages",
       "subcategory_slug": "beverages_other",
       "ean_primary": null,
@@ -243,7 +243,7 @@
       "offer_id": "kaufland_zapad:prod_a08c13a8e215:5818",
       "product_id": "prod_a08c13a8e215",
       "canonical_name": "CAPRI-SUN Ovocný nápoj",
-      "brand": "CAPRI-SUN",
+      "brand": "Capri-Sun",
       "category_slug": "beverages",
       "subcategory_slug": "beverages_other",
       "ean_primary": null,
