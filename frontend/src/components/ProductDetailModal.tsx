@@ -1,8 +1,10 @@
 import {
   BarChart3,
   Bookmark,
+  Check,
   ChevronDown,
   Loader2,
+  Share2,
   Store,
   X,
 } from 'lucide-react';
@@ -68,6 +70,7 @@ export function ProductDetailModal({
   const [error, setError] = useState<string | null>(null);
   const [chartZoneId, setChartZoneId] = useState<string>('');
   const [targetInput, setTargetInput] = useState<string>('');
+  const [shareCopied, setShareCopied] = useState(false);
 
   // Výbalné sekce jsou ve výchozím stavu sbalené, aby uživatel nebyl zahlcen čísly
   const [isBreakdownOpen, setIsBreakdownOpen] = useState(false);
@@ -81,6 +84,7 @@ export function ProductDetailModal({
     let cancelled = false;
     setLoading(true);
     setError(null);
+    setShareCopied(false);
     setIsBreakdownOpen(false);
     setIsStoresOpen(false);
 
@@ -141,6 +145,48 @@ export function ProductDetailModal({
     ? new Set(detail.active_offers.map((o) => o.chain_id)).size
     : 0;
 
+  const handleShareProduct = async () => {
+    if (!detail) return;
+    const shareUrl = new URL(window.location.href);
+    shareUrl.searchParams.set('product', detail.product.id);
+    if (chartZoneId) {
+      shareUrl.searchParams.set('zone', chartZoneId);
+    } else {
+      shareUrl.searchParams.delete('zone');
+    }
+    const urlStr = shareUrl.toString();
+    const priceLabel = highlightedOffer
+      ? formatCzk(getEffectivePrice(highlightedOffer, loyaltyMode), lang)
+      : '';
+    const shareText = priceLabel
+      ? t.shareTextTemplate
+          .replace('{name}', detail.product.canonical_name)
+          .replace('{price}', priceLabel)
+      : detail.product.canonical_name;
+
+    if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
+      try {
+        await navigator.share({
+          title: `${detail.product.canonical_name} · ${t.appTitle}`,
+          text: shareText,
+          url: urlStr,
+        });
+        return;
+      } catch {
+        // Uživatel zavřel dialog sdílení nebo Web Share není dostupný -> fallback do schránky
+      }
+    }
+
+    try {
+      await navigator.clipboard.writeText(urlStr);
+      setShareCopied(true);
+      window.setTimeout(() => setShareCopied(false), 2200);
+    } catch {
+      // Fallback bez Clipboard API
+      window.prompt(t.shareProductBtn, urlStr);
+    }
+  };
+
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/65 p-3 backdrop-blur-sm"
@@ -167,15 +213,36 @@ export function ProductDetailModal({
             </h2>
           </div>
 
-          <button
-            id="btn-close-product-detail"
-            type="button"
-            onClick={onClose}
-            aria-label={t.detailCloseAria}
-            className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800"
-          >
-            <X className="h-5 w-5" />
-          </button>
+          <div className="flex shrink-0 items-center gap-1.5">
+            {detail && (
+              <button
+                id="btn-share-product"
+                type="button"
+                onClick={handleShareProduct}
+                className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition ${
+                  shareCopied
+                    ? 'border-emerald-600 bg-emerald-50 text-emerald-800 dark:border-emerald-500 dark:bg-emerald-950/60 dark:text-emerald-300'
+                    : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-teal-600 hover:text-teal-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200'
+                }`}
+              >
+                {shareCopied ? (
+                  <Check className="h-3.5 w-3.5" />
+                ) : (
+                  <Share2 className="h-3.5 w-3.5" />
+                )}
+                <span>{shareCopied ? t.shareCopiedLabel : t.shareProductBtn}</span>
+              </button>
+            )}
+            <button
+              id="btn-close-product-detail"
+              type="button"
+              onClick={onClose}
+              aria-label={t.detailCloseAria}
+              className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800"
+            >
+              <X className="h-5 w-5" />
+            </button>
+          </div>
         </div>
 
         {/* Tělo modálu */}

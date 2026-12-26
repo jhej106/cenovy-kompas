@@ -1,4 +1,12 @@
-import { Bookmark, CheckCircle2, ChevronDown, ExternalLink, Trash2 } from 'lucide-react';
+import {
+  Bell,
+  BellOff,
+  Bookmark,
+  CheckCircle2,
+  ChevronDown,
+  ExternalLink,
+  Trash2,
+} from 'lucide-react';
 import { useState } from 'react';
 import { getCategoryLabel } from '../constants/categories';
 import { useI18n } from '../i18n/I18nContext';
@@ -28,6 +36,11 @@ interface WatchlistViewProps {
   chainsMap: Map<ChainId, ChainInfo>;
   loyaltyMode: boolean;
   openFoodFactsEnabled: boolean;
+  notificationsSupported: boolean;
+  notificationsEnabled: boolean;
+  notificationsPermission: NotificationPermission;
+  onEnableNotifications: () => Promise<{ ok: boolean; denied?: boolean }>;
+  onDisableNotifications: () => void;
   onSelectProduct: (productId: string, preferredZoneId: string | null) => void;
   onRemoveWatch: (productId: string) => void;
   onUpdateTargetPrice: (productId: string, targetPriceCzk: number | null) => void;
@@ -272,6 +285,11 @@ export function WatchlistView({
   chainsMap,
   loyaltyMode,
   openFoodFactsEnabled,
+  notificationsSupported,
+  notificationsEnabled,
+  notificationsPermission,
+  onEnableNotifications,
+  onDisableNotifications,
   onSelectProduct,
   onRemoveWatch,
   onUpdateTargetPrice,
@@ -319,6 +337,43 @@ export function WatchlistView({
           {t.watchlistSummaryMid}{' '}
           <strong>{loyaltyMode ? t.stateOn : t.stateOff}</strong>).
         </span>
+
+        {notificationsSupported && (
+          <button
+            id="btn-watchlist-notifications"
+            type="button"
+            onClick={() => {
+              if (notificationsEnabled) {
+                onDisableNotifications();
+              } else {
+                void onEnableNotifications();
+              }
+            }}
+            disabled={notificationsPermission === 'denied' && !notificationsEnabled}
+            title={
+              notificationsPermission === 'denied'
+                ? t.notifDeniedNote
+                : t.notifSettingDesc
+            }
+            className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition ${
+              notificationsEnabled
+                ? 'border-emerald-600 bg-emerald-50 text-emerald-800 hover:bg-emerald-100 dark:border-emerald-600 dark:bg-emerald-950/50 dark:text-emerald-300'
+                : 'border-slate-300 bg-slate-50 text-slate-700 hover:border-teal-600 disabled:opacity-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200'
+            }`}
+          >
+            {notificationsEnabled ? (
+              <>
+                <Bell className="h-3.5 w-3.5" />
+                <span>{t.notifWatchlistEnabledBadge}</span>
+              </>
+            ) : (
+              <>
+                <BellOff className="h-3.5 w-3.5" />
+                <span>{t.notifWatchlistPromptBtn}</span>
+              </>
+            )}
+          </button>
+        )}
       </div>
 
       <div className="space-y-3">

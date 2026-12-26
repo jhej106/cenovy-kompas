@@ -346,6 +346,33 @@ export interface TranslationDict {
   aboutAppStatsChains: string;
   aboutAppStatsBranches: string;
   aboutAppSupportBtn: string;
+
+  // v1.4.0 – Nearest branches, deep-link share, watchlist alerts & local notifications
+  findNearestBtn: string;
+  locatingBtn: string;
+  nearestActiveBadge: string;
+  nearestClearBtn: string;
+  nearestSectionTitle: string;
+  nearestSelectNearbyBtn: string;
+  nearestPrivacyNote: string;
+  nearestUnsupportedError: string;
+  nearestDeniedError: string;
+  shareProductBtn: string;
+  shareCopiedLabel: string;
+  shareTextTemplate: string;
+  watchlistBannerTitleSingle: string;
+  watchlistBannerTitleMulti: string;
+  watchlistBannerOpenBtn: string;
+  watchlistBannerDismissAria: string;
+  notifSettingTitle: string;
+  notifSettingDesc: string;
+  notifUnsupportedNote: string;
+  notifDeniedNote: string;
+  notifWatchlistPromptBtn: string;
+  notifWatchlistEnabledBadge: string;
+  notifSystemTitle: string;
+  notifSystemBodySingle: string;
+  notifSystemBodyMulti: string;
 }
 
 export const TRANSLATIONS: Record<Language, TranslationDict> = {
@@ -626,6 +653,33 @@ export const TRANSLATIONS: Record<Language, TranslationDict> = {
     aboutAppStatsChains: 'řetězců',
     aboutAppStatsBranches: 'poboček',
     aboutAppSupportBtn: 'Přispět na provoz (Liberapay)',
+
+    findNearestBtn: 'Nejbližší podle polohy',
+    locatingBtn: 'Hledám polohu…',
+    nearestActiveBadge: 'Seřazeno od nejbližší',
+    nearestClearBtn: 'Zrušit',
+    nearestSectionTitle: 'Nejbližší prodejny ve vašem okolí (do 15 km)',
+    nearestSelectNearbyBtn: 'Vybrat všechny v okolí',
+    nearestPrivacyNote: 'Vzdálenost se počítá 100% lokálně v prohlížeči – GPS poloha nikam neodchází.',
+    nearestUnsupportedError: 'Váš prohlížeč nepodporuje zjištění polohy.',
+    nearestDeniedError: 'Přístup k poloze nebyl povolen nebo selhal – vyhledejte své město ručně.',
+    shareProductBtn: 'Sdílet',
+    shareCopiedLabel: 'Odkaz zkopírován',
+    shareTextTemplate: '{name} – od {price} na Cenovém Kompasu',
+    watchlistBannerTitleSingle: '1 hlídaný produkt klesl pod vaši cílovou cenu!',
+    watchlistBannerTitleMulti: '{count} hlídané produkty klesly pod vaši cílovou cenu!',
+    watchlistBannerOpenBtn: 'Otevřít hlídací seznam',
+    watchlistBannerDismissAria: 'Skrýt upozornění',
+    notifSettingTitle: 'Lokální notifikace hlídacího seznamu',
+    notifSettingDesc:
+      'Zobrazí oznámení v prohlížeči (0 serverů, 0 osobních dat), když se načtou nové letáky a hlídaný produkt klesne pod váš limit. Na iOS slouží horní banner v aplikaci.',
+    notifUnsupportedNote: 'Tento prohlížeč nepodporuje systémové Web Notifications (stále funguje horní banner v aplikaci).',
+    notifDeniedNote: 'Notifikace jsou pro tento web v prohlížeči blokované – můžete je kdykoli povolit v nastavení prohlížeče.',
+    notifWatchlistPromptBtn: 'Zapnout notifikace při poklesu ceny',
+    notifWatchlistEnabledBadge: 'Lokální notifikace aktivní',
+    notifSystemTitle: 'Cenový Kompas – pokles pod cílovou cenu',
+    notifSystemBodySingle: '{name} je nyní za {price} ({chain}).',
+    notifSystemBodyMulti: '{count} hlídaných produktů kleslo pod limit (např. {first} za {price}).',
   },
 
   en: {
@@ -905,5 +959,32 @@ export const TRANSLATIONS: Record<Language, TranslationDict> = {
     aboutAppStatsChains: 'chains',
     aboutAppStatsBranches: 'branches',
     aboutAppSupportBtn: 'Support operating costs (Liberapay)',
+
+    findNearestBtn: 'Find nearest',
+    locatingBtn: 'Locating…',
+    nearestActiveBadge: 'Sorted by distance',
+    nearestClearBtn: 'Clear',
+    nearestSectionTitle: 'Nearest stores around you (within 15 km)',
+    nearestSelectNearbyBtn: 'Select all nearby',
+    nearestPrivacyNote: 'Distances are computed 100% locally in your browser — your GPS location never leaves your device.',
+    nearestUnsupportedError: 'Your browser does not support geolocation.',
+    nearestDeniedError: 'Location access was denied or unavailable — search your city manually.',
+    shareProductBtn: 'Share',
+    shareCopiedLabel: 'Link copied',
+    shareTextTemplate: '{name} – from {price} on Cenový Kompas',
+    watchlistBannerTitleSingle: '1 watched product dropped below your target price!',
+    watchlistBannerTitleMulti: '{count} watched products dropped below your target price!',
+    watchlistBannerOpenBtn: 'Open watchlist',
+    watchlistBannerDismissAria: 'Dismiss alert',
+    notifSettingTitle: 'Local watchlist notifications',
+    notifSettingDesc:
+      'Shows a local browser notification (0 servers, 0 personal data) when fresh flyers load and a watched product hits your target price. On iOS, the top in-app banner is used.',
+    notifUnsupportedNote: 'This browser does not support system Web Notifications (the in-app banner still works).',
+    notifDeniedNote: 'Notifications are blocked for this site in your browser — you can re-enable them in browser settings.',
+    notifWatchlistPromptBtn: 'Enable price-drop notifications',
+    notifWatchlistEnabledBadge: 'Local notifications active',
+    notifSystemTitle: 'Cenový Kompas – target price reached',
+    notifSystemBodySingle: '{name} is now {price} ({chain}).',
+    notifSystemBodyMulti: '{count} watched products hit your target (e.g. {first} at {price}).',
   },
 };

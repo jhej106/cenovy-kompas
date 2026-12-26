@@ -127,6 +127,39 @@ export function formatDateShortCz(isoDate: string): string {
   return formatDateShort(isoDate, 'cs');
 }
 
+/**
+ * Spočítá vzdušnou vzdálenost dvou GPS bodů v kilometrech (Haversine vzorec).
+ * Výpočet probíhá 100% lokálně v prohlížeči – poloha uživatele nikdy neopouští zařízení.
+ */
+export function haversineDistanceKm(
+  lat1: number,
+  lon1: number,
+  lat2: number,
+  lon2: number
+): number {
+  const R = 6371;
+  const toRad = (deg: number) => (deg * Math.PI) / 180;
+  const dLat = toRad(lat2 - lat1);
+  const dLon = toRad(lon2 - lon1);
+  const a =
+    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+    Math.cos(toRad(lat1)) *
+      Math.cos(toRad(lat2)) *
+      Math.sin(dLon / 2) *
+      Math.sin(dLon / 2);
+  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  return R * c;
+}
+
+export function formatDistanceKm(km: number, lang: FormatLang = 'cs'): string {
+  if (km < 1) {
+    const meters = Math.max(50, Math.round((km * 1000) / 50) * 50);
+    return `${meters} m`;
+  }
+  const rounded = km < 10 ? km.toFixed(1) : String(Math.round(km));
+  return `${lang === 'en' ? rounded : rounded.replace('.', ',')} km`;
+}
+
 export function normalizeCzechSearch(text: string): string {
   return text
     .normalize('NFD')

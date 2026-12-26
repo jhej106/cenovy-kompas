@@ -31,6 +31,11 @@ interface LegalMethodologyModalProps {
   onToggleDarkMode: () => void;
   openFoodFactsEnabled: boolean;
   onSetOpenFoodFactsEnabled: (enabled: boolean) => void;
+  notificationsSupported: boolean;
+  notificationsEnabled: boolean;
+  notificationsPermission: NotificationPermission;
+  onEnableNotifications: () => Promise<{ ok: boolean; denied?: boolean }>;
+  onDisableNotifications: () => void;
   onExportBackup: () => string;
   onImportBackup: (jsonText: string) => void;
   onWipeAllData: () => void;
@@ -45,6 +50,11 @@ export function LegalMethodologyModal({
   onToggleDarkMode,
   openFoodFactsEnabled,
   onSetOpenFoodFactsEnabled,
+  notificationsSupported,
+  notificationsEnabled,
+  notificationsPermission,
+  onEnableNotifications,
+  onDisableNotifications,
   onExportBackup,
   onImportBackup,
   onWipeAllData,
@@ -390,6 +400,53 @@ export function LegalMethodologyModal({
                     {openFoodFactsEnabled ? t.stateOn : t.stateOff}
                   </button>
                 </div>
+
+                <hr className="border-slate-100 dark:border-slate-800" />
+
+                <div className="flex items-center justify-between gap-4">
+                  <div>
+                    <p className="font-bold text-slate-900 dark:text-white">
+                      {t.notifSettingTitle}
+                    </p>
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                      {t.notifSettingDesc}
+                    </p>
+                    {!notificationsSupported && (
+                      <p className="mt-1 text-[11px] font-medium text-amber-800 dark:text-amber-300">
+                        {t.notifUnsupportedNote}
+                      </p>
+                    )}
+                    {notificationsSupported && notificationsPermission === 'denied' && (
+                      <p className="mt-1 text-[11px] font-medium text-amber-800 dark:text-amber-300">
+                        {t.notifDeniedNote}
+                      </p>
+                    )}
+                  </div>
+                  <button
+                    id="btn-toggle-watchlist-notifications"
+                    type="button"
+                    role="switch"
+                    aria-checked={notificationsEnabled}
+                    disabled={
+                      !notificationsSupported ||
+                      (notificationsPermission === 'denied' && !notificationsEnabled)
+                    }
+                    onClick={() => {
+                      if (notificationsEnabled) {
+                        onDisableNotifications();
+                      } else {
+                        void onEnableNotifications();
+                      }
+                    }}
+                    className={`shrink-0 rounded-lg px-3 py-1.5 text-xs font-bold transition disabled:opacity-50 ${
+                      notificationsEnabled
+                        ? 'bg-teal-700 text-white'
+                        : 'border border-slate-300 bg-slate-100 text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200'
+                    }`}
+                  >
+                    {notificationsEnabled ? t.stateOn : t.stateOff}
+                  </button>
+                </div>
               </div>
 
               {/* GDPR & Soukromí */}
@@ -651,7 +708,7 @@ export function LegalMethodologyModal({
                         </a>
                       )}
                       <span className="text-[10px] tracking-wide text-slate-400 dark:text-slate-500">
-                        Cenový Kompas v1.3.0 · by jhej106
+                        Cenový Kompas v1.4.0 · by jhej106
                       </span>
                     </div>
                   </div>

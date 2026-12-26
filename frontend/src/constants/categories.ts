@@ -8,6 +8,7 @@ export const STORAGE_KEYS = {
   DARK_MODE: 'kompas_dark_mode_v1',
   OPEN_FOOD_FACTS: 'kompas_openfoodfacts_optin_v1',
   LANGUAGE: 'kompas_language_v1',
+  WATCHLIST_NOTIFICATIONS: 'kompas_watchlist_notifications_v1',
 } as const;
 
 export const CATEGORY_LABELS_CZ: Record<CategorySlug, string> = {

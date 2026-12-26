@@ -12,12 +12,17 @@ import {
 } from './components/LegalMethodologyModal';
 import { ProductDetailModal } from './components/ProductDetailModal';
 import { SingleOfferCard } from './components/SingleOfferCard';
+import { WatchlistAlertBanner } from './components/WatchlistAlertBanner';
 import { WatchlistView } from './components/WatchlistView';
 import { useGrouping } from './hooks/useGrouping';
 import { useLoyaltyMode } from './hooks/useLoyaltyMode';
 import { usePreferences } from './hooks/usePreferences';
 import { useSelectedBranches } from './hooks/useSelectedBranches';
 import { useWatchlist } from './hooks/useWatchlist';
+import {
+  useWatchlistNotifications,
+  type WatchlistHitSummary,
+} from './hooks/useWatchlistNotifications';
 import { useI18n } from './i18n/I18nContext';
 import type {
   ApiMeta,
@@ -50,8 +55,23 @@ interface SearchableOffer {
   normBrand: string;
 }
 
+function readDeepLinkTarget(): {
+  productId: string;
+  preferredZoneId: string | null;
+} | null {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const productId = params.get('product')?.trim();
+    if (!productId) return null;
+    const preferredZoneId = params.get('zone')?.trim() || null;
+    return { productId, preferredZoneId };
+  } catch {
+    return null;
+  }
+}
+
 export function App() {
-  const { t } = useI18n();
+  const { lang, t } = useI18n();
   const [meta, setMeta] = useState<ApiMeta | null>(null);
   const [stores, setStores] = useState<StoresPayload | null>(null);
   const [catalogProducts, setCatalogProducts] = useState<CatalogProduct[]>([]);
@@ -62,7 +82,7 @@ export function App() {
   const [zonesLoading, setZonesLoading] = useState(false);
   const [fatalError, setFatalError] = useState<string | null>(null);
 
-  // Navigace a modální okna
+  // Navigace a modální okna (s podporou Deep-link URL `?product=...`)
   const [activeTab, setActiveTab] = useState<'offers' | 'watchlist'>('offers');
   const [branchModalOpen, setBranchModalOpen] = useState(false);
   const [legalModalOpen, setLegalModalOpen] = useState(false);
@@ -70,7 +90,8 @@ export function App() {
   const [detailTarget, setDetailTarget] = useState<{
     productId: string;
     preferredZoneId: string | null;
-  } | null>(null);
+  } | null>(readDeepLinkTarget);
+  const [watchlistBannerDismissed, setWatchlistBannerDismissed] = useState(false);
 
   // Filtry a řazení
   const [searchQuery, setSearchQuery] = useState('');
@@ -97,6 +118,14 @@ export function App() {
   const { groupingEnabled, toggleGrouping } = useGrouping(activeZoneIds.length);
   const { watchlist, watchlistMap, isWatched, toggleWatch, updateTargetPrice } =
     useWatchlist();
+  const {
+    supported: notificationsSupported,
+    permission: notificationsPermission,
+    enabled: notificationsEnabled,
+    enableNotifications,
+    disableNotifications,
+    notifyHits,
+  } = useWatchlistNotifications();
   const {
     darkMode,
     toggleDarkMode,
@@ -219,21 +248,65 @@ export function App() {
     return list;
   }, [activeZoneIds, zonePayloads]);
 
-  // Počet položek ve Watchlistu, které jsou aktuálně na nebo pod cílovou cenou
-  const watchlistHitsCount = useMemo(() => {
-    if (watchlist.length === 0 || activeOffers.length === 0) return 0;
-    let hits = 0;
+  // Položky ve Watchlistu, které klesly na nebo pod cílovou cenu
+  const watchlistHits = useMemo<WatchlistHitSummary[]>(() => {
+    if (watchlist.length === 0 || activeOffers.length === 0) return [];
+    const results: WatchlistHitSummary[] = [];
     for (const entry of watchlist) {
       if (entry.target_price_czk === null) continue;
-      const hit = activeOffers.some(
-        (o) =>
-          o.product_id === entry.product_id &&
-          getEffectivePrice(o, loyaltyMode) <= (entry.target_price_czk ?? 0)
-      );
-      if (hit) hits += 1;
+      let bestOffer: OfferItem | null = null;
+      let bestPrice = Number.POSITIVE_INFINITY;
+      for (const o of activeOffers) {
+        if (o.product_id !== entry.product_id) continue;
+        const p = getEffectivePrice(o, loyaltyMode);
+        if (p <= entry.target_price_czk && p < bestPrice) {
+          bestPrice = p;
+          bestOffer = o;
+        }
+      }
+      if (bestOffer) {
+        const chain = chainsMap.get(bestOffer.chain_id);
+        results.push({
+          product_id: entry.product_id,
+          canonical_name: bestOffer.canonical_name,
+          best_price_czk: bestPrice,
+          target_price_czk: entry.target_price_czk,
+          chain_name: chain?.name ?? bestOffer.chain_id,
+          preferred_zone_id: bestOffer.price_zone_id,
+        });
+      }
     }
-    return hits;
-  }, [activeOffers, loyaltyMode, watchlist]);
+    return results;
+  }, [activeOffers, chainsMap, loyaltyMode, watchlist]);
+
+  const watchlistHitsCount = watchlistHits.length;
+
+  // Synchronizace Deep-link URL `?product=...&zone=...` při otevření/zavření detailu produktu
+  useEffect(() => {
+    try {
+      const url = new URL(window.location.href);
+      if (detailTarget?.productId) {
+        url.searchParams.set('product', detailTarget.productId);
+        if (detailTarget.preferredZoneId) {
+          url.searchParams.set('zone', detailTarget.preferredZoneId);
+        } else {
+          url.searchParams.delete('zone');
+        }
+      } else {
+        url.searchParams.delete('product');
+        url.searchParams.delete('zone');
+      }
+      window.history.replaceState({}, '', url.toString());
+    } catch {
+      // Ignorováno při nedostupném History API
+    }
+  }, [detailTarget]);
+
+  // Volitelná lokální PWA notifikace (0 serverů, max 1× na datum letáku a cenu)
+  useEffect(() => {
+    if (!meta || watchlistHits.length === 0) return;
+    void notifyHits(watchlistHits, meta.as_of_date, lang);
+  }, [lang, meta, notifyHits, watchlistHits]);
 
   // Fuzzy vyhledávání bez diakritiky s tolerancí překlepů (Fuse.js)
   const searchableIndex = useMemo(() => {
@@ -442,6 +515,11 @@ export function App() {
             chainsMap={chainsMap}
             loyaltyMode={loyaltyMode}
             openFoodFactsEnabled={openFoodFactsEnabled}
+            notificationsSupported={notificationsSupported}
+            notificationsEnabled={notificationsEnabled}
+            notificationsPermission={notificationsPermission}
+            onEnableNotifications={enableNotifications}
+            onDisableNotifications={disableNotifications}
             onSelectProduct={(productId, preferredZoneId) =>
               setDetailTarget({ productId, preferredZoneId })
             }
@@ -451,6 +529,17 @@ export function App() {
           />
         ) : (
           <>
+            {!watchlistBannerDismissed && watchlistHits.length > 0 && (
+              <WatchlistAlertBanner
+                hits={watchlistHits}
+                onSelectProduct={(productId, preferredZoneId) =>
+                  setDetailTarget({ productId, preferredZoneId })
+                }
+                onOpenWatchlist={() => setActiveTab('watchlist')}
+                onDismiss={() => setWatchlistBannerDismissed(true)}
+              />
+            )}
+
             <FilterSortBar
               searchQuery={searchQuery}
               onSearchChange={setSearchQuery}
@@ -624,6 +713,11 @@ export function App() {
         onToggleDarkMode={toggleDarkMode}
         openFoodFactsEnabled={openFoodFactsEnabled}
         onSetOpenFoodFactsEnabled={setOpenFoodFactsEnabled}
+        notificationsSupported={notificationsSupported}
+        notificationsEnabled={notificationsEnabled}
+        notificationsPermission={notificationsPermission}
+        onEnableNotifications={enableNotifications}
+        onDisableNotifications={disableNotifications}
         onExportBackup={exportUserBackupJson}
         onImportBackup={importUserBackupJson}
         onWipeAllData={wipeAllLocalData}

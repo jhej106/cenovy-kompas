@@ -1,7 +1,7 @@
 {
   "name": "cenovy-kompas-frontend",
   "private": true,
-  "version": "1.3.0",
+  "version": "1.4.0",
   "type": "module",
   "description": "Nekomerční open-source PWA pro objektivní sledování cen potravin v 5 českých řetězcích",
   "scripts": {
