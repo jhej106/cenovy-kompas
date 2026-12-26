@@ -1,12 +1,5 @@
-import {
-  ArrowLeft,
-  CheckCircle2,
-  Circle,
-  Clock,
-  ExternalLink,
-  Map,
-  ShieldAlert,
-} from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, Check, ChevronDown } from 'lucide-react';
+import { useState } from 'react';
 import { useI18n } from '../i18n/I18nContext';
 
 interface RoadmapPageProps {
@@ -17,41 +10,49 @@ interface RoadmapMilestone {
   version: string;
   title: string;
   cost: string;
-  status: 'done' | 'planned';
+  highlight?: boolean;
+  summary?: string;
   items: string[];
 }
 
 const ROADMAP_CONTENT = {
   cs: {
-    backBtn: 'Zpět na akční nabídky',
-    badge: 'Veřejný plán rozvoje',
-    heading: 'Roadmapa projektu',
+    backBtn: 'Zpět na nabídky',
+    eyebrow: 'Roadmapa · v1.6.1',
+    heading: 'Kam směřuje Cenový Kompas',
     subtitle:
-      'Cenový Kompas má jednoduchý cíl: ukazovat čistá matematická fakta o cenách potravin bez vizuálního smogu, bez účtů a s provozem serverů za 0 Kč.',
-    githubLink: 'Celá roadmapa na GitHubu',
-    sectionPlanned: 'Co chystáme dál',
-    sectionDone: 'Hotové verze (v1.0 – v1.6)',
-    sectionSomeday: 'Možná do neurčita (jen pokud nezahltí oči)',
-    sectionNever: 'Co sem záměrně NIKDY nedáme',
-    statusDone: 'Hotovo',
-    statusPlanned: 'V plánu',
+      'Minimalistický, nekomerční nástroj pro čistá matematická fakta o cenách potravin. Bez účtů, bez vizuálního smogu a s provozem serverů za 0 Kč.',
+    githubLink: 'docs/ROADMAP.md',
+    sectionNext: 'Další kroky',
+    nextTag: 'Příští verze',
+    plannedTag: 'V plánu',
+    sectionShipped: 'Vydané verze',
+    shippedCountSuffix: 'milníků',
+    showOlderBtn: 'Zobrazit starší verze ({count})',
+    hideOlderBtn: 'Skrýt starší verze',
+    sectionSomeday: 'Možná časem',
+    sectionNever: 'Co sem záměrně nedáme',
     planned: [
       {
         version: 'v1.7',
-        title: 'Čistší každodenní komfort (méně smogu)',
+        title: 'Kompletní rework UI (vyvážený design) & každodenní komfort',
         cost: '0 Kč',
-        status: 'planned' as const,
+        highlight: true,
+        summary:
+          'Zcela přepracované, klidné rozhraní bez generického „AI“ vzhledu – vyvážené na oko, čitelnější ceny a rychlejší orientace v obchodě.',
         items: [
-          'Volitelný kompaktní řádkový režim (Karty ↔ Řádky) pro rychlé projetí slev na mobilu.',
-          'Možnost tiše skrýt v Nastavení kategorie, které nenakupujete (např. Alkohol nebo Pro mazlíčky).',
-          'Klávesové zkratky na počítači („/“ pro hledání, „Esc“ pro zavření okna) bez jediného prvku navíc.',
+          'Nová teplejší barevná paleta (papír / uhel), ostrá typografie a méně vnořených rámečků i barevných pilulek.',
+          'Vyvážená karta produktu: jasná hierarchie název → cena → jednotková cena → diskrétní známka A–D.',
+          'Volitelný kompaktní řádkový režim (Karty ↔ Řádky) a přirozenější detail produktu na mobilu.',
+          'Tiché skrytí nepoužívaných kategorií v Nastavení + klávesové zkratky na počítači („/“ a „Esc“).',
         ],
       },
       {
         version: 'v1.8',
         title: 'Rozšíření o další český řetězec: Globus',
         cost: '~ +5 až +8 Kč/měs.',
-        status: 'planned' as const,
+        summary:
+          'Šestý český řetězec při zachování nízkých nákladů hluboko pod měsíčním stropem 80 Kč.',
         items: [
           'Plná integrace letáků Globusu včetně věrnostního programu Můj Globus, respektování robots.txt a pravidla Zero-Retention.',
         ],
@@ -59,116 +60,119 @@ const ROADMAP_CONTENT = {
     ] as RoadmapMilestone[],
     done: [
       {
+        version: 'v1.6.1',
+        title: 'Sleek redesign roadmapy & plán UI reworku',
+        cost: '0 Kč',
+        items: [
+          'Čistší redakční časová osa bez zbytečných krabiček a doplnění kompletního reworku UI do verze v1.7.',
+        ],
+      },
+      {
         version: 'v1.6',
         title: 'Transparentní statistiky, běžné ceny & hlášení chyb',
         cost: '0 Kč',
-        status: 'done' as const,
         items: [
-          'Rozbalovací statistiky v „O aplikaci“: měsíční historie AI útrat, zpracované letáky, položky zachycené Quality Gatem a čerstvost všech 5 řetězců.',
-          'Nenápadné odkazy „Nahlásit chybu ceny“ a „Přidat běžnou cenu z regálu“ v detailu produktu (předvyplněné GitHub formuláře).',
-          'Snadná šablona a návod pro komunitní přidávání běžných regálových cen do grafů.',
+          'Rozbalovací statistiky v O aplikaci (měsíční AI náklady, letáky, Quality Gate a čerstvost všech 5 řetězců), předvyplněné hlášení chyb a šablona běžných cen.',
         ],
       },
       {
         version: 'v1.5',
-        title: 'Přehlednější výběr poboček, Matcher v2 & offline režim',
+        title: 'Výběr poboček podle měst, Matcher v2 & offline režim',
         cost: '0 Kč',
-        status: 'done' as const,
         items: [
-          'Nový výběr poboček podle měst bez dlouhého scrollování (čipy měst, „Vybrat vše v městě“ a záložka „Moje vybrané“).',
-          'Chytřejší párování stejného zboží napříč řetězci (Matcher v2) pro přesnější srovnání cen.',
-          'Tichý offline režim pro supermarkety bez mobilního signálu s rozšířenou PWA mezipamětí.',
+          'Výběr prodejen po městech bez scrollování (čipy měst + Moje vybrané), přesnější párování produktů napříč řetězci a tichý offline režim pro supermarkety.',
         ],
       },
       {
         version: 'v1.4.1',
-        title: 'Podstránka Roadmapa projektu přímo v aplikaci',
+        title: 'Podstránka Roadmapa přímo v aplikaci',
         cost: '0 Kč',
-        status: 'done' as const,
         items: [
-          'Přehledný veřejný plán rozvoje v češtině i angličtině přístupný z okna O aplikaci i přes odkaz ?view=roadmap.',
+          'Veřejný plán rozvoje v CZ i EN přímo v aplikaci (?view=roadmap).',
         ],
       },
       {
         version: 'v1.4',
-        title: 'Deep-link sdílení, Watchlist notifikace & 21 českých měst',
+        title: 'Deep-link sdílení, Watchlist notifikace & 21 měst',
         cost: '0 Kč',
-        status: 'done' as const,
         items: [
-          'Sdílení konkrétního produktu jedním kliknutím (?product=...), horní upozornění + volitelné lokální PWA notifikace (0 serverů).',
-          'Rozšíření na 101 poboček ve 21 městech ČR + lokální GPS vyhledání nejbližších prodejen.',
+          'Sdílení produktu jedním klikem, horní banner + lokální PWA notifikace a 101 poboček s lokálním GPS hledáním.',
         ],
       },
       {
         version: 'v1.3',
-        title: 'Přepínač jazyka CZ / EN přímo v PWA',
+        title: 'Dvojjazyčné rozhraní CZ / EN',
         cost: '0 Kč',
-        status: 'done' as const,
         items: [
-          'Kompletní dvojjazyčné rozhraní bez externích knihoven při zachování originálních českých názvů zboží.',
+          'Kompletní přepínač češtiny a angličtiny bez externích knihoven.',
         ],
       },
       {
         version: 'v1.2.1',
         title: 'Oprava multipacků a rozsahových balení',
         cost: '0 Kč',
-        status: 'done' as const,
         items: [
-          'Přesné jednotkové ceny u uzavřených balení nanuků, kapsiček a nápojů + rozsahové zápisy typu 6 × 45–55 ml.',
+          'Přesné jednotkové ceny u uzavřených balení nanuků, kapsiček a nápojů.',
         ],
       },
       {
         version: 'v1.0 – v1.2',
         title: '5 českých řetězců, pokročilé filtry & EN dokumentace',
         cost: '0 Kč servery',
-        status: 'done' as const,
         items: [
-          'Albert, Lidl, Kaufland, Penny a Billa 2× denně přes Vision AI + 5fázový Quality Gate, rozbalovací podkategorie, schůdkové grafy a Rating A–D.',
+          'Albert, Lidl, Kaufland, Penny a Billa 2× denně přes Vision AI + 5fázový Quality Gate, podkategorie, schůdkové grafy a Rating A–D.',
         ],
       },
     ] as RoadmapMilestone[],
     someday: [
-      'Štítky „Končí dnes/zítra“ a náhled budoucích letáků („Od středy“) – jen pokud půjdou zobrazit naprosto nenápadně bez zahlcení karet.',
-      'Export cenové historie produktu do CSV schovaný až uvnitř rozbaleného matematického rozboru.',
+      'Nenápadné štítky „Končí zítra“ a náhled nadcházejících letáků – jen bez zahlcení karet.',
+      'Export historie cen produktu do CSV schovaný uvnitř matematického rozboru.',
     ],
     never: [
-      'Žádná AI, chatboti ani „chytré“ našeptávače uvnitř uživatelské aplikace.',
+      'Žádná AI, chatboti ani „chytré“ našeptávače uvnitř aplikace.',
       'Žádné nákupní seznamy ani plánovače košíků.',
-      'Žádné uživatelské účty, reklamy, sledovací cookies ani placené servery.',
+      'Žádné účty, reklamy, sledovací cookies ani placené servery.',
       'Bez řetězce Tesco.',
     ],
   },
 
   en: {
     backBtn: 'Back to deals',
-    badge: 'Public development plan',
-    heading: 'Project Roadmap',
+    eyebrow: 'Roadmap · v1.6.1',
+    heading: 'Where Cenový Kompas is headed',
     subtitle:
-      'Cenový Kompas follows one minimalist goal: show clean mathematical facts about Czech grocery prices with zero visual clutter, zero accounts, and 0 CZK server costs.',
-    githubLink: 'Full roadmap on GitHub',
-    sectionPlanned: 'What’s coming next',
-    sectionDone: 'Shipped versions (v1.0 – v1.6)',
-    sectionSomeday: 'Someday / Maybe (only if it keeps UI clean)',
-    sectionNever: 'What we will NEVER add',
-    statusDone: 'Shipped',
-    statusPlanned: 'Planned',
+      'A minimalist, non-commercial tool for pure mathematical grocery price facts. Zero accounts, zero visual clutter, and 0 CZK server costs.',
+    githubLink: 'docs/ROADMAP.md',
+    sectionNext: 'Up next',
+    nextTag: 'Next release',
+    plannedTag: 'Planned',
+    sectionShipped: 'Shipped',
+    shippedCountSuffix: 'releases',
+    showOlderBtn: 'Show earlier releases ({count})',
+    hideOlderBtn: 'Hide earlier releases',
+    sectionSomeday: 'Someday, maybe',
+    sectionNever: 'Firmly out of scope',
     planned: [
       {
         version: 'v1.7',
-        title: 'Cleaner everyday browsing (less visual noise)',
+        title: 'Complete UI rework (balanced human craft) & everyday comfort',
         cost: '0 CZK',
-        status: 'planned' as const,
+        highlight: true,
+        summary:
+          'A full visual redesign moving away from generic "AI-template" styling toward a calm, balanced, sharp everyday interface.',
         items: [
-          'Optional compact list mode (Cards ↔ Compact rows) to scan dozens of deals quickly on mobile.',
-          'Quietly hide categories you never shop for (e.g. Alcohol or Pet supplies) in Settings.',
-          'Desktop keyboard shortcuts ("/" to focus search, "Esc" to close modals) with zero visual clutter.',
+          'Warmer paper & charcoal palette, deliberate typography, and far fewer nested boxes or noisy pill badges.',
+          'Balanced product cards with clear visual hierarchy: name → price → unit price → subtle A–D rating.',
+          'Optional compact row mode (Cards ↔ Rows) and a cleaner mobile bottom-sheet detail view.',
+          'Quietly hide unused categories in Settings + desktop keyboard shortcuts ("/" and "Esc").',
         ],
       },
       {
         version: 'v1.8',
-        title: 'Adding another Czech chain: Globus',
+        title: 'Adding a 6th Czech chain: Globus',
         cost: '~ +5 to +8 CZK/mo',
-        status: 'planned' as const,
+        summary:
+          'Expanding coverage while keeping monthly Vision AI spend well below the 80 CZK cap.',
         items: [
           'Full Globus flyer integration including Můj Globus loyalty prices, robots.txt compliance, and Zero-Retention processing.',
         ],
@@ -176,77 +180,73 @@ const ROADMAP_CONTENT = {
     ] as RoadmapMilestone[],
     done: [
       {
+        version: 'v1.6.1',
+        title: 'Sleek roadmap redesign & v1.7 UI rework plan',
+        cost: '0 CZK',
+        items: [
+          'Cleaner editorial timeline without heavy card boxes, plus the full v1.7 UI rework direction.',
+        ],
+      },
+      {
         version: 'v1.6',
         title: 'Transparency stats, regular shelf prices & error reports',
         cost: '0 CZK',
-        status: 'done' as const,
         items: [
-          'Collapsible stats in "About app": monthly AI cost history, flyers processed, Quality Gate quarantine counts, and freshness of all 5 chains.',
-          'Subtle "Report price error" and "Submit regular shelf price" links in product details (pre-filled GitHub forms).',
-          'Simple template and guide for community regular shelf price submissions.',
+          'Collapsible stats in About app (monthly AI spend, flyers, Quality Gate, freshness of all 5 chains), pre-filled error reports, and community shelf-price template.',
         ],
       },
       {
         version: 'v1.5',
         title: 'City-first branch picker, Matcher v2 & offline store mode',
         cost: '0 CZK',
-        status: 'done' as const,
         items: [
-          'Faster city-first branch selector without endless scrolling (city chips, "Select all in city", and "My selected" tab).',
-          'Smarter cross-chain product matching (Matcher v2) for more accurate store comparisons.',
-          'Quiet offline mode for supermarkets with poor reception + expanded PWA cache.',
+          'No-scroll city-first branch selector (city chips + My selected), smarter cross-chain matching, and quiet offline supermarket mode.',
         ],
       },
       {
         version: 'v1.4.1',
         title: 'In-app Project Roadmap subpage',
         cost: '0 CZK',
-        status: 'done' as const,
         items: [
-          'Clean CZ/EN roadmap subpage accessible from About app and directly via ?view=roadmap.',
+          'Bilingual public roadmap built directly into the app (?view=roadmap).',
         ],
       },
       {
         version: 'v1.4',
         title: 'Deep-link sharing, Watchlist alerts & 21 Czech cities',
         cost: '0 CZK',
-        status: 'done' as const,
         items: [
-          'One-tap product sharing (?product=...), price-drop top banner + opt-in local PWA notifications (0 servers).',
-          'Expanded to 101 branches across 21 Czech cities + 100% local GPS nearest-store finder.',
+          'One-tap product sharing, price-drop banner + local PWA notifications, and 101 branches with local GPS lookup.',
         ],
       },
       {
         version: 'v1.3',
         title: 'Built-in CZ / EN language switcher',
         cost: '0 CZK',
-        status: 'done' as const,
         items: [
-          'Zero-dependency bilingual interface keeping original Czech product names for easy shelf lookup.',
+          'Zero-dependency bilingual UI keeping Czech product names intact.',
         ],
       },
       {
         version: 'v1.2.1',
         title: 'Multipack & range-pack unit price fix',
         cost: '0 CZK',
-        status: 'done' as const,
         items: [
-          'Accurate unit prices on closed popsicle/pet-food/drink multipacks and range sizes like 6 × 45–55 ml.',
+          'Accurate unit pricing for closed popsicle, pet-food, and beverage multipacks.',
         ],
       },
       {
         version: 'v1.0 – v1.2',
         title: '5 Czech chains, advanced filters & EN docs',
         cost: '0 CZK servers',
-        status: 'done' as const,
         items: [
-          'Albert, Lidl, Kaufland, Penny, and Billa checked twice daily via Vision AI + 5-stage Quality Gate, collapsible subcategories, step-line charts, and A–D ratings.',
+          'Albert, Lidl, Kaufland, Penny, and Billa checked twice daily via Vision AI + 5-stage Quality Gate, subcategories, step-line charts, and A–D ratings.',
         ],
       },
     ] as RoadmapMilestone[],
     someday: [
-      '"Ends tomorrow" badges and upcoming flyer preview ("From Wednesday") — only if it never clutters product cards.',
-      'CSV price-history export tucked inside the expanded mathematical breakdown.',
+      'Subtle "Ends tomorrow" hints and upcoming flyer preview — only if cards stay clean.',
+      'CSV price-history export tucked inside the expanded rating breakdown.',
     ],
     never: [
       'No AI assistants, chatbots, or gimmicks inside the user-facing app.',
@@ -260,22 +260,26 @@ const ROADMAP_CONTENT = {
 export function RoadmapPage({ onBack }: RoadmapPageProps) {
   const { lang } = useI18n();
   const c = ROADMAP_CONTENT[lang];
+  const [showAllShipped, setShowAllShipped] = useState(false);
+
+  const visibleDone = showAllShipped ? c.done : c.done.slice(0, 4);
+  const hiddenDoneCount = c.done.length - 4;
 
   return (
     <section
       aria-label={c.heading}
-      className="mx-auto max-w-4xl space-y-6 pb-4"
+      className="mx-auto max-w-3xl space-y-10 pb-8 pt-1"
     >
-      {/* Horní navigace zpět + hlavička podstránky */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-        <div className="flex flex-wrap items-center justify-between gap-3">
+      {/* Otevřená redakční hlavička bez těžké vnější krabice */}
+      <header className="space-y-5 border-b border-slate-200/90 pb-7 dark:border-slate-800/90">
+        <div className="flex items-center justify-between gap-4">
           <button
             id="btn-roadmap-back"
             type="button"
             onClick={onBack}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-teal-600 hover:text-teal-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+            className="group inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 transition hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
           >
-            <ArrowLeft className="h-3.5 w-3.5" />
+            <ArrowLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-0.5" />
             <span>{c.backBtn}</span>
           </button>
 
@@ -283,133 +287,182 @@ export function RoadmapPage({ onBack }: RoadmapPageProps) {
             href="https://github.com/jhej106/cenovy-kompas/blob/main/docs/ROADMAP.md"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 text-xs font-semibold text-teal-700 hover:underline dark:text-teal-400"
+            className="inline-flex items-center gap-1 font-mono text-[11px] text-slate-500 transition hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
           >
             <span>{c.githubLink}</span>
-            <ExternalLink className="h-3.5 w-3.5" />
+            <ArrowUpRight className="h-3.5 w-3.5" />
           </a>
         </div>
 
-        <div className="mt-4 flex items-start gap-3">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-teal-700 dark:bg-teal-950/60 dark:text-teal-400">
-            <Map className="h-5 w-5" />
-          </div>
-          <div>
-            <span className="text-[11px] font-bold uppercase tracking-wider text-teal-700 dark:text-teal-400">
-              {c.badge}
-            </span>
-            <h2 className="text-xl font-extrabold tracking-tight text-slate-900 dark:text-white">
-              {c.heading}
-            </h2>
-            <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
-              {c.subtitle}
-            </p>
-          </div>
+        <div className="space-y-2">
+          <p className="font-mono text-[11px] font-medium uppercase tracking-widest text-teal-700 dark:text-teal-400">
+            {c.eyebrow}
+          </p>
+          <h2 className="text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl dark:text-white">
+            {c.heading}
+          </h2>
+          <p className="max-w-2xl text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+            {c.subtitle}
+          </p>
         </div>
-      </div>
+      </header>
 
-      {/* Plánované verze */}
-      <div className="space-y-3">
-        <h3 className="px-1 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-          {c.sectionPlanned}
-        </h3>
-        <div className="grid gap-3 md:grid-cols-2">
-          {c.planned.map((m) => (
-            <article
-              key={m.version}
-              className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900"
-            >
-              <div className="flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2">
-                  <span className="rounded-lg bg-teal-700 px-2 py-0.5 text-xs font-bold text-white">
-                    {m.version}
-                  </span>
-                  <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[10px] font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
-                    {m.cost}
-                  </span>
-                </div>
-                <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-                  <Circle className="h-3 w-3" />
-                  <span>{c.statusPlanned}</span>
-                </span>
-              </div>
-              <h4 className="mt-2.5 text-sm font-bold text-slate-900 dark:text-white">
-                {m.title}
-              </h4>
-              <ul className="mt-2 space-y-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
-                {m.items.map((item, idx) => (
-                  <li key={idx} className="flex items-start gap-2">
-                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-teal-600" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </article>
-          ))}
-        </div>
-      </div>
-
-      {/* Hotové verze */}
-      <div className="space-y-3">
-        <h3 className="px-1 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-          {c.sectionDone}
-        </h3>
-        <div className="space-y-2.5">
-          {c.done.map((m) => (
-            <article
-              key={m.version}
-              className="rounded-2xl border border-slate-200/80 bg-white/80 p-4 dark:border-slate-800 dark:bg-slate-900/70"
-            >
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="rounded-lg bg-emerald-50 px-2 py-0.5 text-xs font-bold text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">
-                    {m.version}
-                  </span>
-                  <h4 className="text-sm font-bold text-slate-900 dark:text-white">
-                    {m.title}
-                  </h4>
-                </div>
-                <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 dark:text-emerald-400">
-                  <CheckCircle2 className="h-3.5 w-3.5" />
-                  <span>{c.statusDone}</span>
-                </span>
-              </div>
-              <ul className="mt-2 space-y-1 text-xs text-slate-600 dark:text-slate-400">
-                {m.items.map((item, idx) => (
-                  <li key={idx}>{item}</li>
-                ))}
-              </ul>
-            </article>
-          ))}
-        </div>
-      </div>
-
-      {/* Do neurčita + Co sem nikdy nedáme */}
-      <div className="grid gap-3 md:grid-cols-2">
-        <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
-          <h3 className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
-            <Clock className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400" />
-            <span>{c.sectionSomeday}</span>
+      {/* Plánované milníky na čisté svislé časové ose */}
+      <div className="space-y-5">
+        <div className="flex items-center justify-between">
+          <h3 className="text-xs font-semibold uppercase tracking-widest text-slate-400 dark:text-slate-500">
+            {c.sectionNext}
           </h3>
-          <ul className="mt-2.5 space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
+        </div>
+
+        <div className="relative space-y-6 before:absolute before:bottom-3 before:left-[7px] before:top-2 before:w-px before:bg-slate-200 dark:before:bg-slate-800">
+          {c.planned.map((m) => (
+            <article key={m.version} className="relative pl-7">
+              {/* Uzel na časové ose */}
+              <span
+                className={`absolute left-0 top-1.5 flex h-[15px] w-[15px] items-center justify-center rounded-full border-2 ${
+                  m.highlight
+                    ? 'border-teal-600 bg-white dark:border-teal-400 dark:bg-slate-950'
+                    : 'border-slate-300 bg-slate-50 dark:border-slate-700 dark:bg-slate-950'
+                }`}
+              >
+                {m.highlight && (
+                  <span className="h-1.5 w-1.5 rounded-full bg-teal-600 dark:bg-teal-400" />
+                )}
+              </span>
+
+              <div
+                className={`rounded-xl border p-4 sm:p-5 transition ${
+                  m.highlight
+                    ? 'border-slate-300/90 bg-white dark:border-slate-700/90 dark:bg-slate-900/90'
+                    : 'border-slate-200/80 bg-white/60 dark:border-slate-800/80 dark:bg-slate-900/40'
+                }`}
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2.5">
+                    <span className="font-mono text-xs font-bold text-slate-900 dark:text-white">
+                      {m.version}
+                    </span>
+                    <span className="text-slate-300 dark:text-slate-700">/</span>
+                    <span className="font-mono text-[11px] text-slate-500 dark:text-slate-400">
+                      {m.cost}
+                    </span>
+                  </div>
+                  <span
+                    className={`font-mono text-[10px] font-semibold uppercase tracking-wider ${
+                      m.highlight
+                        ? 'text-teal-700 dark:text-teal-400'
+                        : 'text-slate-400 dark:text-slate-500'
+                    }`}
+                  >
+                    {m.highlight ? c.nextTag : c.plannedTag}
+                  </span>
+                </div>
+
+                <h4 className="mt-2 text-base font-semibold tracking-tight text-slate-950 dark:text-white">
+                  {m.title}
+                </h4>
+
+                {m.summary && (
+                  <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+                    {m.summary}
+                  </p>
+                )}
+
+                <ul className="mt-3.5 space-y-2 border-t border-slate-100 pt-3.5 text-xs leading-relaxed text-slate-700 dark:border-slate-800/80 dark:text-slate-300">
+                  {m.items.map((item, idx) => (
+                    <li key={idx} className="flex items-start gap-2.5">
+                      <span className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-slate-400 dark:bg-slate-500" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+
+      {/* Kompaktní changelog hotových verzí oddělený jemnými linkami */}
+      <div className="space-y-4">
+        <div className="flex items-baseline justify-between border-b border-slate-200/90 pb-2.5 dark:border-slate-800/90">
+          <h3 className="text-xs font-semibold uppercase tracking-widest text-slate-400 dark:text-slate-500">
+            {c.sectionShipped}
+          </h3>
+          <span className="font-mono text-[11px] text-slate-400 dark:text-slate-500">
+            {c.done.length} {c.shippedCountSuffix}
+          </span>
+        </div>
+
+        <div className="divide-y divide-slate-200/70 dark:divide-slate-800/70">
+          {visibleDone.map((m) => (
+            <div
+              key={m.version}
+              className="grid gap-1.5 py-3.5 sm:grid-cols-[88px_1fr] sm:gap-4"
+            >
+              <div className="flex items-center gap-1.5 sm:items-start sm:pt-0.5">
+                <Check className="h-3.5 w-3.5 shrink-0 text-teal-600 dark:text-teal-400" />
+                <span className="font-mono text-xs font-semibold text-slate-700 dark:text-slate-300">
+                  {m.version}
+                </span>
+              </div>
+              <div className="space-y-1">
+                <h4 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+                  {m.title}
+                </h4>
+                <p className="text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+                  {m.items[0]}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {hiddenDoneCount > 0 && (
+          <button
+            id="btn-toggle-older-releases"
+            type="button"
+            onClick={() => setShowAllShipped((v) => !v)}
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 transition hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
+          >
+            <span>
+              {showAllShipped
+                ? c.hideOlderBtn
+                : c.showOlderBtn.replace('{count}', String(hiddenDoneCount))}
+            </span>
+            <ChevronDown
+              className={`h-3.5 w-3.5 transition-transform duration-200 ${
+                showAllShipped ? 'rotate-180' : ''
+              }`}
+            />
+          </button>
+        )}
+      </div>
+
+      {/* Klidná dvousloupcová patička zásad a budoucích úvah bez barevných boxů */}
+      <div className="grid gap-8 border-t border-slate-200/90 pt-7 sm:grid-cols-2 dark:border-slate-800/90">
+        <div className="space-y-2.5">
+          <h3 className="text-xs font-semibold uppercase tracking-widest text-slate-400 dark:text-slate-500">
+            {c.sectionSomeday}
+          </h3>
+          <ul className="space-y-2 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
             {c.someday.map((item, idx) => (
-              <li key={idx} className="flex items-start gap-2">
-                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-500" />
+              <li key={idx} className="flex items-start gap-2.5">
+                <span className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-slate-300 dark:bg-slate-600" />
                 <span>{item}</span>
               </li>
             ))}
           </ul>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-900/60">
-          <h3 className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
-            <ShieldAlert className="h-3.5 w-3.5 text-slate-500" />
-            <span>{c.sectionNever}</span>
+        <div className="space-y-2.5">
+          <h3 className="text-xs font-semibold uppercase tracking-widest text-slate-400 dark:text-slate-500">
+            {c.sectionNever}
           </h3>
-          <ul className="mt-2.5 space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
+          <ul className="space-y-2 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
             {c.never.map((item, idx) => (
-              <li key={idx} className="flex items-start gap-2">
-                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-slate-400" />
+              <li key={idx} className="flex items-start gap-2.5">
+                <span className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-slate-400 dark:bg-slate-500" />
                 <span>{item}</span>
               </li>
             ))}

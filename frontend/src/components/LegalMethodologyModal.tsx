@@ -883,7 +883,7 @@ export function LegalMethodologyModal({
                         </button>
                       </div>
                       <span className="text-[10px] tracking-wide text-slate-400 dark:text-slate-500">
-                        Cenový Kompas v1.6.0 · by jhej106
+                        Cenový Kompas v1.6.1 · by jhej106
                       </span>
                     </div>
                   </div>
