@@ -1,4 +1,6 @@
 import { Award } from 'lucide-react';
+import { useI18n } from '../i18n/I18nContext';
+import { getLocalizedGradeLabel } from '../i18n/translations';
 import type { RatingGrade, RatingResult } from '../types';
 
 interface RatingBadgeProps {
@@ -16,13 +18,16 @@ const GRADE_STYLES: Record<RatingGrade, string> = {
 };
 
 export function RatingBadge({ rating, compact = false }: RatingBadgeProps) {
+  const { lang, t } = useI18n();
+  const localizedLabel = getLocalizedGradeLabel(rating, lang);
+
   if (rating.grade === 'INSUFFICIENT_DATA') {
     return (
       <span
-        title={rating.explanations[0] ?? rating.label_cz}
+        title={localizedLabel}
         className={`inline-flex items-center gap-1 rounded-lg border px-2 py-0.5 text-[11px] font-semibold ${GRADE_STYLES.INSUFFICIENT_DATA}`}
       >
-        Sbíráme historii
+        {t.collectingHistory}
       </span>
     );
   }
@@ -30,19 +35,23 @@ export function RatingBadge({ rating, compact = false }: RatingBadgeProps) {
   return (
     <div className="inline-flex flex-wrap items-center gap-1.5">
       <span
-        title={`${rating.label_cz} (${rating.score ?? 0}/100 bodů)`}
+        title={`${localizedLabel} (${rating.score ?? 0}/100 ${t.pointsFull})`}
         className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-0.5 text-xs font-bold tabular-nums ${GRADE_STYLES[rating.grade]}`}
       >
-        <span>Rating {rating.grade}</span>
+        <span>
+          {t.ratingWord} {rating.grade}
+        </span>
         {rating.score !== null && !compact && (
-          <span className="opacity-85">· {Math.round(rating.score)} b.</span>
+          <span className="opacity-85">
+            · {Math.round(rating.score)} {t.pointsShort}
+          </span>
         )}
       </span>
 
       {rating.is_yearly_low && (
         <span className="inline-flex items-center gap-1 rounded-md bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">
           <Award className="h-3 w-3" />
-          <span>12M minimum</span>
+          <span>{t.yearlyLowBadge}</span>
         </span>
       )}
     </div>

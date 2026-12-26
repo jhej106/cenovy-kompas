@@ -12,13 +12,19 @@ import {
 import * as echarts from 'echarts/core';
 import { CanvasRenderer } from 'echarts/renderers';
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { useI18n } from '../i18n/I18nContext';
 import type {
   BaseUnit,
   PriceHistoryEvent,
   PriceZoneInfo,
   ShrinkflationEvent,
 } from '../types';
-import { formatCzk, formatDateShortCz, formatUnitCzk } from '../utils/formatters';
+import {
+  formatBaseUnit,
+  formatCzk,
+  formatDateShort,
+  formatUnitCzk,
+} from '../utils/formatters';
 
 // Registrujeme pouze skutečně používané moduly ECharts (ušetří přes 800 kB v mobilní PWA)
 echarts.use([
@@ -75,6 +81,7 @@ export function PriceStepChart({
   darkMode,
   asOfDate,
 }: PriceStepChartProps) {
+  const { lang, t } = useI18n();
   const chartContainerRef = useRef<HTMLDivElement | null>(null);
   const chartInstanceRef = useRef<echarts.ECharts | null>(null);
 
@@ -173,10 +180,10 @@ export function PriceStepChart({
     if (yAxisMode === 'unit' && median180dUnitPrice && median180dUnitPrice > 0) {
       markLineData.push({
         yAxis: median180dUnitPrice,
-        name: '180d medián',
+        name: t.chartMedianLabel,
         lineStyle: { color: medianColor, type: 'dashed', width: 1.5 },
         label: {
-          formatter: `180d medián: ${formatUnitCzk(median180dUnitPrice, baseUnit)}`,
+          formatter: `${t.chartMedianLabel}: ${formatUnitCzk(median180dUnitPrice, baseUnit, lang)}`,
           color: textColor,
           fontSize: 11,
         },
@@ -184,23 +191,26 @@ export function PriceStepChart({
     }
 
     for (const sh of zoneShrinkEvents) {
+      const shUnit = lang === 'en' && sh.package_unit === 'ks' ? 'pcs' : sh.package_unit;
       markLineData.push({
         xAxis: sh.new_valid_from,
-        name: 'Změna balení',
+        name: t.chartShrinkLabel,
         lineStyle: { color: '#b45309', type: 'dotted', width: 1.5 },
         label: {
-          formatter: `${sh.old_package_size} -> ${sh.new_package_size} ${sh.package_unit}`,
+          formatter: `${sh.old_package_size} -> ${sh.new_package_size} ${shUnit}`,
           color: darkMode ? '#fcd34d' : '#92400e',
           fontSize: 10,
         },
       });
     }
 
-    const unitSuffix = yAxisMode === 'unit' ? `Kč/${baseUnit}` : 'Kč';
+    const currency = lang === 'en' ? 'CZK' : 'Kč';
+    const unitLabel = formatBaseUnit(baseUnit, lang);
+    const unitSuffix = yAxisMode === 'unit' ? `${currency}/${unitLabel}` : currency;
 
     const option: StepChartOption = {
       animationDuration: 250,
-      grid: { left: 54, right: 20, top: 34, bottom: 36 },
+      grid: { left: 58, right: 20, top: 34, bottom: 36 },
       tooltip: {
         trigger: 'axis',
         backgroundColor: darkMode ? '#0f172a' : '#ffffff',
@@ -210,7 +220,9 @@ export function PriceStepChart({
           const items = Array.isArray(params) ? params : [params];
           if (items.length === 0) return '';
           const first = items[0] as { axisValue?: string };
-          const dateLabel = first.axisValue ? formatDateShortCz(String(first.axisValue)) : '';
+          const dateLabel = first.axisValue
+            ? formatDateShort(String(first.axisValue), lang)
+            : '';
           const lines = items.map((entry) => {
             const e = entry as {
               seriesName?: string;
@@ -219,7 +231,9 @@ export function PriceStepChart({
             };
             const val = Array.isArray(e.data) ? e.data[1] : 0;
             const formatted =
-              yAxisMode === 'unit' ? formatUnitCzk(val, baseUnit) : formatCzk(val);
+              yAxisMode === 'unit'
+                ? formatUnitCzk(val, baseUnit, lang)
+                : formatCzk(val, lang);
             return `<div><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${e.color};margin-right:6px;"></span>${e.seriesName}: <strong>${formatted}</strong></div>`;
           });
           return `<div style="font-weight:700;margin-bottom:4px;">${dateLabel}</div>${lines.join('')}`;
@@ -235,7 +249,7 @@ export function PriceStepChart({
         axisLabel: {
           color: textColor,
           fontSize: 11,
-          formatter: '{d}. {M}.',
+          formatter: lang === 'en' ? '{M}/{d}' : '{d}. {M}.',
         },
         axisLine: { lineStyle: { color: gridColor } },
         splitLine: { show: false },
@@ -252,7 +266,7 @@ export function PriceStepChart({
       },
       series: [
         {
-          name: loyaltyMode ? 'Letáková cena (s kartou)' : 'Letáková cena',
+          name: loyaltyMode ? t.chartSeriesFlyerLoyalty : t.chartSeriesFlyer,
           type: 'line',
           step: 'end',
           showSymbol: true,
@@ -275,7 +289,7 @@ export function PriceStepChart({
         ...(filteredData.receiptPoints.length > 0
           ? [
               {
-                name: 'Běžná regálová cena (účtenky)',
+                name: t.chartSeriesReceipt,
                 type: 'scatter' as const,
                 symbol: 'diamond',
                 symbolSize: 10,
@@ -292,11 +306,15 @@ export function PriceStepChart({
     baseUnit,
     darkMode,
     filteredData,
+    lang,
     loyaltyMode,
     median180dUnitPrice,
+    t,
     yAxisMode,
     zoneShrinkEvents,
   ]);
+
+  const currencyShort = lang === 'en' ? 'CZK' : 'Kč';
 
   return (
     <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900/70">
@@ -307,7 +325,7 @@ export function PriceStepChart({
             <select
               value={activeZone}
               onChange={(e) => onSelectZoneId(e.target.value)}
-              aria-label="Cenová zóna v grafu"
+              aria-label={t.chartZoneAria}
               className="rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
             >
               {availableZones.map((zId) => (
@@ -328,7 +346,7 @@ export function PriceStepChart({
                   : 'text-slate-600 dark:text-slate-400'
               }`}
             >
-              Jednotková (Kč/{baseUnit})
+              {t.chartAxisUnit} ({currencyShort}/{formatBaseUnit(baseUnit, lang)})
             </button>
             <button
               type="button"
@@ -339,7 +357,7 @@ export function PriceStepChart({
                   : 'text-slate-600 dark:text-slate-400'
               }`}
             >
-              Za balení (Kč)
+              {t.chartAxisPackage}
             </button>
           </div>
         </div>
@@ -356,7 +374,7 @@ export function PriceStepChart({
                   : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
               }`}
             >
-              {key === 'ALL' ? 'Vše' : key}
+              {key === 'ALL' ? t.chartPeriodAll : key === '1R' ? t.chartPeriod1Y : key}
             </button>
           ))}
         </div>
@@ -365,7 +383,7 @@ export function PriceStepChart({
       <div
         ref={chartContainerRef}
         className="h-64 w-full"
-        aria-label="Schůdkový graf historie cen produktu"
+        aria-label={t.chartContainerAria}
       />
     </div>
   );

@@ -18,6 +18,7 @@ import { useLoyaltyMode } from './hooks/useLoyaltyMode';
 import { usePreferences } from './hooks/usePreferences';
 import { useSelectedBranches } from './hooks/useSelectedBranches';
 import { useWatchlist } from './hooks/useWatchlist';
+import { useI18n } from './i18n/I18nContext';
 import type {
   ApiMeta,
   CatalogProduct,
@@ -50,6 +51,7 @@ interface SearchableOffer {
 }
 
 export function App() {
+  const { t } = useI18n();
   const [meta, setMeta] = useState<ApiMeta | null>(null);
   const [stores, setStores] = useState<StoresPayload | null>(null);
   const [catalogProducts, setCatalogProducts] = useState<CatalogProduct[]>([]);
@@ -421,7 +423,7 @@ export function App() {
           <div className="flex items-start gap-2.5 rounded-2xl border border-rose-200 bg-rose-50 p-4 text-xs text-rose-900 dark:border-rose-900/60 dark:bg-rose-950/40 dark:text-rose-200">
             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
             <div>
-              <p className="font-bold">Chyba při načítání dat</p>
+              <p className="font-bold">{t.loadErrorTitle}</p>
               <p className="mt-0.5">{fatalError}</p>
             </div>
           </div>
@@ -430,7 +432,7 @@ export function App() {
         {initialLoading ? (
           <div className="flex items-center justify-center py-20 text-sm text-slate-500">
             <Loader2 className="mr-2 h-5 w-5 animate-spin text-teal-700" />
-            <span>Načítám ceníky a pobočky 5 českých řetězců…</span>
+            <span>{t.initialLoading}</span>
           </div>
         ) : activeTab === 'watchlist' ? (
           <WatchlistView
@@ -481,7 +483,7 @@ export function App() {
             {zonesLoading && (
               <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
                 <Loader2 className="h-3.5 w-3.5 animate-spin text-teal-700" />
-                <span>Aktualizuji nabídky pro zvolené cenové zóny…</span>
+                <span>{t.updatingZones}</span>
               </div>
             )}
 
@@ -493,7 +495,7 @@ export function App() {
               />
             ) : groupingEnabled ? (
               <section
-                aria-label="Seskupené akční nabídky"
+                aria-label={t.ariaGroupedOffers}
                 className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
               >
                 {groupedOffers.map((group) => (
@@ -515,7 +517,7 @@ export function App() {
               </section>
             ) : (
               <section
-                aria-label="Jednotlivé akční nabídky"
+                aria-label={t.ariaSingleOffers}
                 className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
               >
                 {sortedSingleOffers.map((offer) => (
@@ -545,9 +547,7 @@ export function App() {
       <footer className="mt-10 border-t border-slate-200 bg-white px-4 py-6 text-xs text-slate-500 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400">
         <div className="mx-auto flex max-w-6xl flex-col justify-between gap-3 sm:flex-row sm:items-center">
           <p>
-            <strong>Cenový Kompas</strong> · Nezávislý nekomerční open-source projekt
-            (MIT). Údaje jsou informativní – rozhodující je vždy platná cenovka přímo na
-            prodejně.
+            <strong>{t.appTitle}</strong> · {t.footerDesc}
           </p>
           <div className="flex flex-wrap items-center gap-4 font-semibold text-slate-600 dark:text-slate-300">
             <button
@@ -555,21 +555,21 @@ export function App() {
               onClick={() => openLegalModal('methodology')}
               className="hover:text-teal-700 hover:underline dark:hover:text-teal-400"
             >
-              Metodika ratingu
+              {t.footerMethodology}
             </button>
             <button
               type="button"
               onClick={() => openLegalModal('legal')}
               className="hover:text-teal-700 hover:underline dark:hover:text-teal-400"
             >
-              Právní výhrada &amp; Notice-Takedown
+              {t.footerLegal}
             </button>
             <button
               type="button"
               onClick={() => openLegalModal('privacy')}
               className="hover:text-teal-700 hover:underline dark:hover:text-teal-400"
             >
-              Soukromí &amp; Nastavení
+              {t.footerPrivacy}
             </button>
           </div>
         </div>

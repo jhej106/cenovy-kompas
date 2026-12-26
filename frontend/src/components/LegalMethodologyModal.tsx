@@ -15,8 +15,10 @@ import {
 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { AUTHOR_PROFILE } from '../constants/author';
+import { useI18n } from '../i18n/I18nContext';
+import { GRADE_LABELS } from '../i18n/translations';
 import type { ApiMeta } from '../types';
-import { formatCzk, formatDateShortCz } from '../utils/formatters';
+import { formatCzk, formatDateShort } from '../utils/formatters';
 
 export type LegalModalTab = 'methodology' | 'legal' | 'privacy';
 
@@ -47,6 +49,7 @@ export function LegalMethodologyModal({
   onImportBackup,
   onWipeAllData,
 }: LegalMethodologyModalProps) {
+  const { lang, setLang, t } = useI18n();
   const [tab, setTab] = useState<LegalModalTab>(initialTab);
   const [importMessage, setImportMessage] = useState<string | null>(null);
   const [confirmWipe, setConfirmWipe] = useState(false);
@@ -71,7 +74,7 @@ export function LegalMethodologyModal({
     const link = document.createElement('a');
     const today = new Date().toISOString().slice(0, 10);
     link.href = url;
-    link.download = `cenovy-kompas-zaloha-${today}.json`;
+    link.download = `cenovy-kompas-backup-${today}.json`;
     document.body.appendChild(link);
     link.click();
     link.remove();
@@ -85,13 +88,19 @@ export function LegalMethodologyModal({
       const text = await file.text();
       onImportBackup(text);
     } catch (err: unknown) {
-      setImportMessage(
-        err instanceof Error ? err.message : 'Soubor se nepodařilo načíst.'
-      );
+      setImportMessage(err instanceof Error ? err.message : t.backupReadError);
     } finally {
       e.target.value = '';
     }
   };
+
+  const grades = GRADE_LABELS[lang];
+  const authorBio =
+    lang === 'en' && AUTHOR_PROFILE.bioEn ? AUTHOR_PROFILE.bioEn : AUTHOR_PROFILE.bio;
+  const authorLiberapayLabel =
+    lang === 'en' && AUTHOR_PROFILE.liberapayLabelEn
+      ? AUTHOR_PROFILE.liberapayLabelEn
+      : AUTHOR_PROFILE.liberapayLabel;
 
   return (
     <div
@@ -107,13 +116,13 @@ export function LegalMethodologyModal({
             id="legal-modal-title"
             className="text-base font-bold text-slate-900 dark:text-white"
           >
-            Metodika výpočtu, právní informace a soukromí
+            {t.legalModalTitle}
           </h2>
           <button
             id="btn-close-legal-modal"
             type="button"
             onClick={onClose}
-            aria-label="Zavřít informační okno"
+            aria-label={t.legalCloseAria}
             className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800"
           >
             <X className="h-5 w-5" />
@@ -132,7 +141,7 @@ export function LegalMethodologyModal({
             }`}
           >
             <BookOpen className="h-3.5 w-3.5" />
-            <span>Metodika ratingu</span>
+            <span>{t.tabMethodology}</span>
           </button>
           <button
             type="button"
@@ -144,7 +153,7 @@ export function LegalMethodologyModal({
             }`}
           >
             <Scale className="h-3.5 w-3.5" />
-            <span>Právní výhrada</span>
+            <span>{t.tabLegal}</span>
           </button>
           <button
             type="button"
@@ -156,7 +165,7 @@ export function LegalMethodologyModal({
             }`}
           >
             <ShieldCheck className="h-3.5 w-3.5" />
-            <span>Nastavení & Soukromí</span>
+            <span>{t.tabPrivacy}</span>
           </button>
         </div>
 
@@ -165,40 +174,29 @@ export function LegalMethodologyModal({
           {tab === 'methodology' && (
             <div className="space-y-4">
               <p>
-                <strong>Cenový Kompas</strong> hodnotí nabídky výhradně na základě
-                historické matematiky přepočtených jednotkových cen (
-                <code>Kč/kg</code>, <code>Kč/l</code>, <code>Kč/ks</code>). Přeškrtnuté
-                orientační ceny ani procenta uváděná v letácích do výpočtu nikdy
-                nevstupují.
+                <strong>Cenový Kompas</strong> {t.methIntroPre}
+                <code>{lang === 'en' ? 'CZK/kg' : 'Kč/kg'}</code>,{' '}
+                <code>{lang === 'en' ? 'CZK/l' : 'Kč/l'}</code>,{' '}
+                <code>{lang === 'en' ? 'CZK/pcs' : 'Kč/ks'}</code>
+                {t.methIntroPost}
               </p>
 
               <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 dark:border-slate-800 dark:bg-slate-800/50">
                 <h3 className="mb-2 font-bold text-slate-900 dark:text-white">
-                  Čtyři složky skóre (0–100 bodů)
+                  {t.meth4ComponentsTitle}
                 </h3>
                 <ul className="list-disc space-y-1.5 pl-4">
                   <li>
-                    <strong>Odchylka od 180denního mediánu (váha 45 %):</strong> Porovnává
-                    aktuální jednotkovou cenu s časově váženým mediánem za posledních
-                    180 dní v dané cenové zóně (35 % pod mediánem = 100 bodů).
+                    <strong>{t.methComp1Title}</strong> {t.methComp1Body}
                   </li>
                   <li>
-                    <strong>Frekvence opakování za 26 týdnů (váha 25 %):</strong> Měří,
-                    kolik týdnů z posledního půlroku byla v letáku stejná nebo nižší cena
-                    (tolerance +3 %). Vzácná nabídka získává více bodů než cena opakovaná
-                    každý druhý týden.
+                    <strong>{t.methComp2Title}</strong> {t.methComp2Body}
                   </li>
                   <li>
-                    <strong>Roční historický percentil – 365 dní (váha 20 %):</strong>{' '}
-                    Podíl historických záznamů za 12 měsíců, které měly vyšší jednotkovou
-                    cenu. Při dosažení ročního minima se zobrazí štítek{' '}
-                    <em>12M minimum</em>.
+                    <strong>{t.methComp3Title}</strong> {t.methComp3Body}
                   </li>
                   <li>
-                    <strong>Srovnání napříč řetězci (váha 10 %):</strong> Porovnání s
-                    mediánem aktuálních cen téhož produktu v ostatních sledovaných
-                    řetězcích. Pokud produkt jinde aktuálně v nabídce není, zbylé 3 váhy
-                    se proporcionálně přepočítají na součet 100 %.
+                    <strong>{t.methComp4Title}</strong> {t.methComp4Body}
                   </li>
                 </ul>
               </div>
@@ -206,44 +204,39 @@ export function LegalMethodologyModal({
               <div className="grid gap-3 sm:grid-cols-2">
                 <div className="rounded-xl border border-slate-200 p-3 dark:border-slate-800">
                   <h4 className="font-bold text-slate-900 dark:text-white">
-                    Ochranná brzda a minimum dat
+                    {t.methCapTitle}
                   </h4>
                   <p className="mt-1">
-                    Pokud je dnešní cena rovna nebo vyšší než 180denní medián, celkové
-                    skóre je zastropováno na max. <strong>35 bodů</strong>. Známka se
-                    počítá až při alespoň 3 historických výskytech nebo 21 sledovaných
-                    dnech.
+                    {t.methCapBodyPre} <strong>35 {t.pointsFull}</strong>.{' '}
+                    {t.methCapBodyPost}
                   </p>
                 </div>
                 <div className="rounded-xl border border-slate-200 p-3 dark:border-slate-800">
                   <h4 className="font-bold text-slate-900 dark:text-white">
-                    Detekce změny velikosti balení
+                    {t.methShrinkTitle}
                   </h4>
                   <p className="mt-1">
-                    Systém automaticky upozorní, pokud se za posledních 365 dní zmenší
-                    velikost balení alespoň o <strong>3 %</strong> a jednotková cena přitom
-                    neklesne (zůstane na &ge; 99 % původní úrovně).
+                    {t.methShrinkBodyPre} <strong>3 %</strong> {t.methShrinkBodyPost}
                   </p>
                 </div>
               </div>
 
               <div className="rounded-xl border border-slate-200 p-3 dark:border-slate-800">
                 <h4 className="mb-1.5 font-bold text-slate-900 dark:text-white">
-                  Stupnice neutrálních známek
+                  {t.methGradesTitle}
                 </h4>
                 <ul className="space-y-1">
                   <li>
-                    <strong>A (80–100 b.):</strong> Historicky mimořádně výhodná cena
+                    <strong>A (80–100 {t.pointsShort}):</strong> {grades.A}
                   </li>
                   <li>
-                    <strong>B (60–79 b.):</strong> Nadprůměrně výhodná cena oproti historii
+                    <strong>B (60–79 {t.pointsShort}):</strong> {grades.B}
                   </li>
                   <li>
-                    <strong>C (35–59 b.):</strong> Často se opakující letáková cena
+                    <strong>C (35–59 {t.pointsShort}):</strong> {grades.C}
                   </li>
                   <li>
-                    <strong>D (0–34 b.):</strong> Běžná nebo vyšší cena oproti 6měsíčnímu
-                    mediánu
+                    <strong>D (0–34 {t.pointsShort}):</strong> {grades.D}
                   </li>
                 </ul>
               </div>
@@ -253,44 +246,28 @@ export function LegalMethodologyModal({
           {tab === 'legal' && (
             <div className="space-y-3.5">
               <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-3.5 text-amber-950 dark:border-amber-900/60 dark:bg-amber-950/30 dark:text-amber-200">
-                <p className="font-bold">Informativní charakter údajů</p>
+                <p className="font-bold">{t.legalInfoBoxTitle}</p>
                 <p className="mt-1">
-                  Veškeré ceny, přepočty a hodnocení v aplikaci Cenový Kompas slouží
-                  výhradně pro osobní spotřebitelskou orientaci. Automatizované čtení
-                  letáků může obsahovat nepřesnosti –{' '}
-                  <strong>rozhodující je vždy platná cenovka přímo na prodejně</strong>.
+                  {t.legalInfoBoxPre} <strong>{t.legalInfoBoxBold}</strong>.
                 </p>
               </div>
 
               <p>
-                <strong>Nezávislost a ochranné známky:</strong> Cenový Kompas je
-                nezávislý, nekomerční open-source projekt (licence MIT) bez reklam,
-                prodeje dat a affiliate odkazů. Projekt není spojen s žádným obchodním
-                řetězcem. Textové názvy obchodů (Albert, Lidl, Kaufland, Penny, Billa) a
-                jejich věrnostních programů jsou použity výhradně v informačním
-                (nominativním) významu pro orientaci spotřebitele; aplikace nepoužívá
-                žádná loga třetích stran.
+                <strong>{t.legalIndependenceTitle}</strong> {t.legalIndependenceBody}
               </p>
 
               <p>
-                <strong>Autorské právo a pravidlo Zero-Retention:</strong> Aplikace
-                neukládá ani nezobrazuje soubory PDF letáků, reklamní grafiku ani
-                fotografie z letáků. Zpracovávány jsou pouze prosté faktické údaje (název
-                zboží, velikost balení, cena a doba platnosti).
+                <strong>{t.legalZeroRetentionTitle}</strong> {t.legalZeroRetentionBody}
               </p>
 
               <p>
-                <strong>Oprava dat / Notice &amp; Takedown:</strong> Narazíte-li na
-                chybně načtený údaj nebo máte-li právní podnět, využijte v GitHub
-                repozitáři projektu formulář{' '}
-                <em>Issues &rarr; Oprava dat / Notice &amp; Takedown</em>. Správce podnět
-                bezodkladně prověří.
+                <strong>{t.legalNoticeTitle}</strong> {t.legalNoticePre}{' '}
+                <em>Issues &rarr; Oprava dat / Notice &amp; Takedown</em>.{' '}
+                {t.legalNoticePost}
               </p>
 
               <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                Upozornění: Tyto informace nepředstavují formální právní poradenství.
-                Software je poskytován „tak, jak stojí a leží“, bez záruk jakéhokoliv
-                druhu.
+                {t.legalDisclaimerNote}
               </p>
             </div>
           )}
@@ -301,35 +278,74 @@ export function LegalMethodologyModal({
               {meta && (
                 <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 dark:border-slate-800 dark:bg-slate-800/50">
                   <h3 className="font-bold text-slate-900 dark:text-white">
-                    Stav dat a automatické kontroly letáků
+                    {t.statusTitle}
                   </h3>
                   <p className="mt-1">
-                    Datum přehledu: <strong>{formatDateShortCz(meta.as_of_date)}</strong> ·
-                    Režim:{' '}
+                    {t.statusDateLabel}{' '}
+                    <strong>{formatDateShort(meta.as_of_date, lang)}</strong> ·{' '}
+                    {t.statusModeLabel}{' '}
                     <strong>
-                      {meta.data_mode === 'demo'
-                        ? 'Syntetická demo data (0 Kč)'
-                        : 'Produkční letáky'}
+                      {meta.data_mode === 'demo' ? t.statusModeDemo : t.statusModeLive}
                     </strong>{' '}
-                    · Aktivních nabídek: <strong>{meta.active_offers_count}</strong>
+                    · {t.statusActiveOffersLabel}{' '}
+                    <strong>{meta.active_offers_count}</strong>
                   </p>
                   <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
-                    Rozpočtová pojistka AI ({meta.budget_month_key}): vyčerpáno{' '}
-                    {formatCzk(meta.budget_spent_czk)} z měsíčního stropu{' '}
-                    {formatCzk(meta.budget_limit_czk)}.
+                    {t.statusBudgetLine} ({meta.budget_month_key}):{' '}
+                    {formatCzk(meta.budget_spent_czk, lang)} {t.statusBudgetOf}{' '}
+                    {formatCzk(meta.budget_limit_czk, lang)}.
                   </p>
                 </div>
               )}
 
-              {/* Přepínače vzhledu a Open Food Facts */}
+              {/* Přepínače jazyka, vzhledu a Open Food Facts */}
               <div className="space-y-2.5 rounded-xl border border-slate-200 p-3.5 dark:border-slate-800">
                 <div className="flex items-center justify-between gap-4">
                   <div>
                     <p className="font-bold text-slate-900 dark:text-white">
-                      Tmavý režim zobrazení
+                      {t.languageSettingTitle}
                     </p>
                     <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                      Šetří zrak při večerním prohlížení na telefonu.
+                      {t.languageSettingDesc}
+                    </p>
+                  </div>
+                  <div className="inline-flex shrink-0 rounded-lg border border-slate-200 bg-slate-100 p-0.5 dark:border-slate-700 dark:bg-slate-800">
+                    <button
+                      id="btn-lang-cs"
+                      type="button"
+                      onClick={() => setLang('cs')}
+                      className={`rounded-md px-2.5 py-1 text-xs font-bold transition ${
+                        lang === 'cs'
+                          ? 'bg-teal-700 text-white shadow-sm'
+                          : 'text-slate-600 hover:text-slate-900 dark:text-slate-300'
+                      }`}
+                    >
+                      Čeština (CZ)
+                    </button>
+                    <button
+                      id="btn-lang-en"
+                      type="button"
+                      onClick={() => setLang('en')}
+                      className={`rounded-md px-2.5 py-1 text-xs font-bold transition ${
+                        lang === 'en'
+                          ? 'bg-teal-700 text-white shadow-sm'
+                          : 'text-slate-600 hover:text-slate-900 dark:text-slate-300'
+                      }`}
+                    >
+                      English (EN)
+                    </button>
+                  </div>
+                </div>
+
+                <hr className="border-slate-100 dark:border-slate-800" />
+
+                <div className="flex items-center justify-between gap-4">
+                  <div>
+                    <p className="font-bold text-slate-900 dark:text-white">
+                      {t.darkModeTitle}
+                    </p>
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                      {t.darkModeDesc}
                     </p>
                   </div>
                   <button
@@ -343,7 +359,7 @@ export function LegalMethodologyModal({
                         : 'border border-slate-300 bg-slate-100 text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200'
                     }`}
                   >
-                    {darkMode ? 'Zapnuto' : 'Vypnuto'}
+                    {darkMode ? t.stateOn : t.stateOff}
                   </button>
                 </div>
 
@@ -352,12 +368,10 @@ export function LegalMethodologyModal({
                 <div className="flex items-center justify-between gap-4">
                   <div>
                     <p className="font-bold text-slate-900 dark:text-white">
-                      Ilustrační fotografie z Open Food Facts (Opt-in)
+                      {t.offTitle}
                     </p>
                     <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                      Výchozí: VYPNUTO (používají se vlastní vektorové ikony). Po zapnutí
-                      prohlížeč načítá otevřené fotografie podle EAN z{' '}
-                      <code>world.openfoodfacts.org</code> pod licencí{' '}
+                      {t.offDescPre} <code>world.openfoodfacts.org</code> {t.offDescMid}{' '}
                       <strong>ODbL / CC-BY-SA 3.0</strong>.
                     </p>
                   </div>
@@ -373,7 +387,7 @@ export function LegalMethodologyModal({
                         : 'border border-slate-300 bg-slate-100 text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200'
                     }`}
                   >
-                    {openFoodFactsEnabled ? 'Zapnuto' : 'Vypnuto'}
+                    {openFoodFactsEnabled ? t.stateOn : t.stateOff}
                   </button>
                 </div>
               </div>
@@ -381,14 +395,11 @@ export function LegalMethodologyModal({
               {/* GDPR & Soukromí */}
               <div className="rounded-xl border border-slate-200 p-3.5 dark:border-slate-800">
                 <h3 className="font-bold text-slate-900 dark:text-white">
-                  Nulový sběr osobních údajů (GDPR)
+                  {t.gdprTitle}
                 </h3>
                 <p className="mt-1">
-                  Aplikace nevyžaduje registraci, nepoužívá analytické skripty ani
-                  sledovací cookies. Vaše vybrané prodejny, hlídací seznam i nastavení jsou
-                  uloženy <strong>výhradně v paměti vašeho zařízení</strong> (
-                  <code>localStorage</code>). Statický hosting (GitHub Pages) zpracovává
-                  pouze běžné technické síťové požadavky nutné k doručení stránky.
+                  {t.gdprBodyPre} <strong>{t.gdprBodyBold}</strong> (
+                  <code>localStorage</code>). {t.gdprBodyPost}
                 </p>
 
                 {/* Záloha, obnovení a smazání */}
@@ -399,7 +410,7 @@ export function LegalMethodologyModal({
                     className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:border-teal-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
                   >
                     <Download className="h-3.5 w-3.5" />
-                    <span>Exportovat nastavení (JSON)</span>
+                    <span>{t.exportBackupBtn}</span>
                   </button>
 
                   <input
@@ -415,7 +426,7 @@ export function LegalMethodologyModal({
                     className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:border-teal-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
                   >
                     <Upload className="h-3.5 w-3.5" />
-                    <span>Importovat zálohu</span>
+                    <span>{t.importBackupBtn}</span>
                   </button>
 
                   {!confirmWipe ? (
@@ -425,7 +436,7 @@ export function LegalMethodologyModal({
                       className="inline-flex items-center gap-1.5 rounded-lg border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-semibold text-rose-800 hover:bg-rose-100 dark:border-rose-900/60 dark:bg-rose-950/40 dark:text-rose-300"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
-                      <span>Smazat všechna moje data</span>
+                      <span>{t.wipeDataBtn}</span>
                     </button>
                   ) : (
                     <button
@@ -434,7 +445,7 @@ export function LegalMethodologyModal({
                       className="inline-flex items-center gap-1.5 rounded-lg bg-rose-700 px-3 py-1.5 text-xs font-bold text-white hover:bg-rose-800"
                     >
                       <AlertTriangle className="h-3.5 w-3.5" />
-                      <span>Potvrdit trvalé smazání z prohlížeče</span>
+                      <span>{t.confirmWipeBtn}</span>
                     </button>
                   )}
                 </div>
@@ -465,7 +476,7 @@ export function LegalMethodologyModal({
                     }`}
                   >
                     <User className="h-3.5 w-3.5" />
-                    <span>O mně</span>
+                    <span>{t.aboutMeBtn}</span>
                     <ChevronDown
                       className={`h-3 w-3 transition-transform duration-200 ${
                         activeInfoDrawer === 'about_me' ? 'rotate-180' : ''
@@ -489,7 +500,7 @@ export function LegalMethodologyModal({
                     }`}
                   >
                     <Info className="h-3.5 w-3.5" />
-                    <span>O aplikaci</span>
+                    <span>{t.aboutAppBtn}</span>
                     <ChevronDown
                       className={`h-3 w-3 transition-transform duration-200 ${
                         activeInfoDrawer === 'about_app' ? 'rotate-180' : ''
@@ -505,7 +516,7 @@ export function LegalMethodologyModal({
                         {AUTHOR_PROFILE.name}
                       </p>
                       <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">
-                        {AUTHOR_PROFILE.bio}
+                        {authorBio}
                       </p>
                       {AUTHOR_PROFILE.funFact.trim() !== '' && (
                         <p className="mt-1.5 text-xs text-slate-700 dark:text-slate-200">
@@ -526,7 +537,7 @@ export function LegalMethodologyModal({
                           className="inline-flex items-center gap-1.5 rounded-lg bg-amber-500 px-3 py-1.5 text-xs font-bold text-slate-950 shadow-sm transition hover:bg-amber-400"
                         >
                           <Heart className="h-3.5 w-3.5 fill-current" />
-                          <span>{AUTHOR_PROFILE.liberapayLabel}</span>
+                          <span>{authorLiberapayLabel}</span>
                           <ExternalLink className="h-3 w-3 opacity-80" />
                         </a>
                       )}
@@ -539,7 +550,9 @@ export function LegalMethodologyModal({
                           rel="noopener noreferrer"
                           className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-teal-600 hover:text-teal-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-teal-500"
                         >
-                          <span>{item.label}</span>
+                          <span>
+                            {lang === 'en' && item.labelEn ? item.labelEn : item.label}
+                          </span>
                           <ExternalLink className="h-3 w-3 text-slate-400" />
                         </a>
                       ))}
@@ -548,9 +561,7 @@ export function LegalMethodologyModal({
                     <div className="space-y-1">
                       {AUTHOR_PROFILE.liberapayUrl.trim() !== '' && (
                         <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                          Dobrovolná podpora přes Liberapay je zcela nepovinná – aplikace je
-                          a vždy zůstane zdarma, open-source a bez reklam. Za jakoukoli
-                          podporu ale moc děkuju!
+                          {t.voluntarySupportNote}
                         </p>
                       )}
                       {AUTHOR_PROFILE.smallNote.trim() !== '' && (
@@ -566,23 +577,20 @@ export function LegalMethodologyModal({
                   <div className="mt-2.5 space-y-3 rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 dark:border-slate-800 dark:bg-slate-800/40">
                     <div>
                       <p className="font-bold text-slate-900 dark:text-white">
-                        Cenový Kompas · Transparentní provoz
+                        {t.aboutAppTitle}
                       </p>
                       <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">
-                        Nekomerční open-source PWA bez reklam a bez sledování. 2× denně
-                        automaticky kontroluje letáky 5 českých řetězců, čte je přes
-                        Vision AI (bez ukládání PDF) a před zveřejněním vše ověřuje
-                        5fázovou kontrolou kvality.
+                        {t.aboutAppDesc}
                       </p>
                     </div>
 
                     <div className="grid gap-2 sm:grid-cols-2">
                       <div className="rounded-lg border border-slate-200 bg-white p-2.5 dark:border-slate-700 dark:bg-slate-900">
                         <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">
-                          Servery a hosting
+                          {t.aboutAppServersLabel}
                         </p>
                         <p className="mt-0.5 text-sm font-bold text-emerald-700 dark:text-emerald-400">
-                          0 Kč / měsíc
+                          {t.aboutAppServersValue}
                         </p>
                         <p className="text-[11px] text-slate-500 dark:text-slate-400">
                           GitHub Pages + GitHub Actions
@@ -591,35 +599,41 @@ export function LegalMethodologyModal({
 
                       <div className="rounded-lg border border-slate-200 bg-white p-2.5 dark:border-slate-700 dark:bg-slate-900">
                         <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">
-                          AI čtení letáků ({meta?.budget_month_key ?? 'tento měsíc'})
+                          {t.aboutAppAiLabel} ({meta?.budget_month_key ?? t.aboutAppThisMonth})
                         </p>
                         <p className="mt-0.5 text-sm font-bold text-slate-900 dark:text-white">
-                          {meta ? formatCzk(meta.budget_spent_czk) : '—'}
+                          {meta ? formatCzk(meta.budget_spent_czk, lang) : '—'}
                           <span className="ml-1 text-xs font-normal text-slate-500">
-                            / strop {meta ? formatCzk(meta.budget_limit_czk) : '80 Kč'}
+                            {t.aboutAppCapPrefix}{' '}
+                            {meta
+                              ? formatCzk(meta.budget_limit_czk, lang)
+                              : lang === 'en'
+                                ? '80 CZK'
+                                : '80 Kč'}
                           </span>
                         </p>
                         <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                          Ceníkový odhad Gemini Flash-Lite (0 Kč při beze změn)
+                          {t.aboutAppAiSub}
                         </p>
                       </div>
                     </div>
 
                     {meta && (
                       <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                        Aktuálně v aplikaci:{' '}
+                        {t.aboutAppStatsPrefix}{' '}
                         <strong className="text-slate-700 dark:text-slate-200">
                           {meta.active_offers_count}
                         </strong>{' '}
-                        aktivních nabídek ·{' '}
+                        {t.aboutAppStatsOffers} ·{' '}
                         <strong className="text-slate-700 dark:text-slate-200">
                           {meta.products_count}
                         </strong>{' '}
-                        unikátních produktů ·{' '}
+                        {t.aboutAppStatsProducts} ·{' '}
                         <strong className="text-slate-700 dark:text-slate-200">
                           {meta.chains_count}
                         </strong>{' '}
-                        řetězců ({meta.branches_count} poboček).
+                        {t.aboutAppStatsChains} ({meta.branches_count}{' '}
+                        {t.aboutAppStatsBranches}).
                       </p>
                     )}
 
@@ -632,12 +646,12 @@ export function LegalMethodologyModal({
                           className="inline-flex items-center gap-1.5 rounded-lg bg-amber-500 px-3 py-1.5 text-xs font-bold text-slate-950 shadow-sm transition hover:bg-amber-400"
                         >
                           <Heart className="h-3.5 w-3.5 fill-current" />
-                          <span>Přispět na provoz (Liberapay)</span>
+                          <span>{t.aboutAppSupportBtn}</span>
                           <ExternalLink className="h-3 w-3 opacity-80" />
                         </a>
                       )}
                       <span className="text-[10px] tracking-wide text-slate-400 dark:text-slate-500">
-                        Cenový Kompas v1.2.1 · by jhej106
+                        Cenový Kompas v1.3.0 · by jhej106
                       </span>
                     </div>
                   </div>

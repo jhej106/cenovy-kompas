@@ -11,7 +11,7 @@ flowchart TD
     v10["v1.0 – Česká PWA pro 5 řetězců (Hotovo)"] --> v11["v1.1 – Pokročilé filtry (0 Kč) a O aplikaci (Hotovo)"]
     v11 --> v12["v1.2 – Anglická dokumentace repozitáře (Hotovo)"]
     v12 --> v121["v1.2.1 – Oprava multipacků a jednotkových cen (Hotovo)"]
-    v121 --> v13["v1.3 – Přepínač jazyka CZ / EN přímo v aplikaci"]
+    v121 --> v13["v1.3 – Přepínač jazyka CZ / EN přímo v aplikaci (Hotovo)"]
     v13 --> v14["v1.4 – Deep-link sdílení, Watchlist notifikace a nejbližší pobočky"]
     v14 --> v15["v1.5 – Matcher v2, statistiky v O aplikaci a komunitní běžné ceny"]
     v15 --> v16["v1.6 – Přidání řetězce Globus"]
@@ -19,23 +19,17 @@ flowchart TD
 
 ---
 
-## Hotovo (`v1.0` až `v1.2.1`)
+## Hotovo (`v1.0` až `v1.3`)
 
 - [x] **`v1.0` – Jádro aplikace pro 5 českých řetězců:** Automatické 2× denní hlídání letáků (Albert, Lidl, Kaufland, Penny, Billa), Vision AI s finanční brzdou pod 80 Kč/měsíc, 5fázový Quality Gate, schůdkové grafy a Rating `A` až `D`.
 - [x] **`v1.1` – Pokročilé filtry (0 Kč) a sekce „O aplikaci“:** Deterministické podkategorie v rozbalovacím šuplíku (*Zmrzlina, Maso a uzeniny, Káva a čaj* atd.) bez nákladů na AI + přehled živých provozních nákladů a odkaz na dobrovolnou podporu přes Liberapay.
 - [x] **`v1.2` – Anglická dokumentace repozitáře:** `README_EN.md`, `docs/en/METHODOLOGY_EN.md` a `docs/en/SETUP_EN.md`.
 - [x] **`v1.2.1` – Oprava multipacků a jednotkových cen:** Přesné rozlišení uzavřených multipacků (nanuky, kapsičky, nápojové balíky) od skutečných množstevních slev + podpora rozsahových balení (`6 × 45–55 ml`).
+- [x] **`v1.3` – Dvojjazyčné rozhraní aplikace (`CZ / EN` přepínač v PWA):** Lehký jazykový slovník (`frontend/src/i18n/`) bez externích knihoven, přepínač v hlavičce i v Nastavení, anglické kategorie, podkategorie, grafy, metodika i vysvětlení ratingu při zachování originálních českých názvů produktů.
 
 ---
 
 ## Plánované verze
-
-### `v1.3` – Dvojjazyčné rozhraní aplikace (`CZ / EN` přepínač v PWA) · `0 Kč`
-- [ ] **Lehký jazykový slovník (`frontend/src/i18n/`):** Čistý překlad pro češtinu a angličtinu bez těžkých externích knihoven, který nezpomalí načítání na mobilu.
-- [ ] **Přepínač `CZ / EN` v Nastavení (a hlavičce):**
-  - Přeloží všechny ovládací prvky, kategorie, podkategorie, filtry, popisky schůdkových grafů, věty matematického rozboru i právní texty (ideální pro cizince a studenty v ČR).
-  - Názvy samotných výrobků zůstanou v originálním českém znění, aby je uživatel v regálu okamžitě poznal.
-  - Zvolený jazyk se ukládá výhradně lokálně v `localStorage`.
 
 ### `v1.4` – Sdílení produktů, chytrý Watchlist s notifikacemi a nejbližší pobočky · `0 Kč`
 - [ ] **Sdílení konkrétního produktu jedním kliknutím (Deep-link):**

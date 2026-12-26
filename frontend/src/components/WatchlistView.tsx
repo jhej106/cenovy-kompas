@@ -1,6 +1,7 @@
 import { Bookmark, CheckCircle2, ChevronDown, ExternalLink, Trash2 } from 'lucide-react';
 import { useState } from 'react';
-import { CATEGORY_LABELS_CZ } from '../constants/categories';
+import { getCategoryLabel } from '../constants/categories';
+import { useI18n } from '../i18n/I18nContext';
 import type {
   CatalogProduct,
   ChainId,
@@ -56,6 +57,7 @@ function WatchlistRow({
   onRemoveWatch,
   onUpdateTargetPrice,
 }: WatchlistRowProps) {
+  const { lang, t } = useI18n();
   const [limitText, setLimitText] = useState<string>(
     entry.target_price_czk !== null ? String(entry.target_price_czk) : ''
   );
@@ -125,18 +127,20 @@ function WatchlistRow({
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
-                {CATEGORY_LABELS_CZ[categorySlug]}
+                {getCategoryLabel(categorySlug, lang)}
                 {product
                   ? ` · ${formatPackageSize(
                       product.current_package_size,
-                      product.current_package_unit
+                      product.current_package_unit,
+                      false,
+                      lang
                     )}`
                   : ''}
               </span>
               {isBelowTarget && (
                 <span className="inline-flex items-center gap-1 rounded-full bg-emerald-600 px-2 py-0.5 text-[11px] font-bold text-white">
                   <CheckCircle2 className="h-3 w-3" />
-                  <span>Pod vaší cílovou cenou!</span>
+                  <span>{t.watchlistBelowTarget}</span>
                 </span>
               )}
               {bestRating && <RatingBadge rating={bestRating} compact />}
@@ -157,11 +161,12 @@ function WatchlistRow({
               <div className="mt-2 space-y-1.5 text-xs">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="font-extrabold tabular-nums text-slate-900 dark:text-white">
-                    Nejlevněji: {formatCzk(bestPrice)} ({bestChain?.name ?? bestOffer.chain_id})
+                    {t.cheapestPrefix} {formatCzk(bestPrice, lang)} (
+                    {bestChain?.name ?? bestOffer.chain_id})
                   </span>
                   <span className="text-slate-500 dark:text-slate-400">
-                    · {formatUnitCzk(bestUnitPrice, baseUnit)} ·{' '}
-                    {formatValidityUntil(bestOffer.valid_to)}
+                    · {formatUnitCzk(bestUnitPrice, baseUnit, lang)} ·{' '}
+                    {formatValidityUntil(bestOffer.valid_to, lang)}
                   </span>
                   {bestPerChain.length > 1 && (
                     <button
@@ -170,7 +175,9 @@ function WatchlistRow({
                       onClick={() => setStoresOpen((prev) => !prev)}
                       className="inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[11px] font-semibold text-teal-700 hover:bg-teal-50 dark:text-teal-400 dark:hover:bg-teal-950/50"
                     >
-                      <span>Všechny obchody ({bestPerChain.length})</span>
+                      <span>
+                        {t.allStoresBtn} ({bestPerChain.length})
+                      </span>
                       <ChevronDown
                         className={`h-3 w-3 transition-transform duration-200 ${
                           storesOpen ? 'rotate-180' : ''
@@ -201,7 +208,7 @@ function WatchlistRow({
                           </span>
                           <span>{chain?.name ?? offer.chain_id}:</span>
                           <span className="font-bold">
-                            {formatCzk(getEffectivePrice(offer, loyaltyMode))}
+                            {formatCzk(getEffectivePrice(offer, loyaltyMode), lang)}
                           </span>
                         </button>
                       );
@@ -211,8 +218,7 @@ function WatchlistRow({
               </div>
             ) : (
               <p className="mt-1.5 text-xs text-slate-500 dark:text-slate-400">
-                Momentálně není v akčních letácích vašich vybraných prodejen. Kliknutím
-                zobrazíte historický graf.
+                {t.watchlistNoActiveOffer}
               </p>
             )}
           </div>
@@ -225,7 +231,7 @@ function WatchlistRow({
               htmlFor={`watch-limit-${entry.product_id}`}
               className="text-xs font-medium text-slate-600 dark:text-slate-300"
             >
-              Cíl (Kč):
+              {t.watchlistTargetShort}
             </label>
             <input
               id={`watch-limit-${entry.product_id}`}
@@ -233,22 +239,22 @@ function WatchlistRow({
               inputMode="decimal"
               value={limitText}
               onChange={(e) => setLimitText(e.target.value)}
-              placeholder="např. 39,90"
+              placeholder={t.targetPricePlaceholder}
               className="w-24 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold tabular-nums text-slate-900 focus:border-teal-600 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white"
             />
             <button
               type="submit"
               className="rounded-lg bg-slate-800 px-2.5 py-1.5 text-xs font-semibold text-white hover:bg-slate-900 dark:bg-slate-200 dark:text-slate-900"
             >
-              {savedNotice ? 'Uloženo' : 'Uložit'}
+              {savedNotice ? t.watchlistSaved : t.watchlistSave}
             </button>
           </form>
 
           <button
             type="button"
             onClick={() => onRemoveWatch(entry.product_id)}
-            title="Odebrat z hlídacího seznamu"
-            aria-label="Odebrat z hlídacího seznamu"
+            title={t.watchRemoveAria}
+            aria-label={t.watchRemoveAria}
             className="rounded-lg border border-slate-200 p-1.5 text-slate-500 hover:border-rose-300 hover:bg-rose-50 hover:text-rose-700 dark:border-slate-700 dark:text-slate-400 dark:hover:border-rose-800 dark:hover:bg-rose-950/40 dark:hover:text-rose-300"
           >
             <Trash2 className="h-4 w-4" />
@@ -271,23 +277,24 @@ export function WatchlistView({
   onUpdateTargetPrice,
   onSwitchToOffers,
 }: WatchlistViewProps) {
+  const { t } = useI18n();
+
   if (watchlist.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-14 text-center dark:border-slate-700 dark:bg-slate-900">
         <Bookmark className="mb-3 h-8 w-8 text-teal-700 dark:text-teal-400" />
         <h2 className="text-base font-bold text-slate-900 dark:text-white">
-          Váš hlídací seznam je zatím prázdný
+          {t.watchlistEmptyTitle}
         </h2>
         <p className="mt-1 max-w-md text-xs text-slate-500 dark:text-slate-400">
-          Klikněte na ikonu záložky u libovolné potraviny a nastavte si vlastní cílovou
-          cenu. Data zůstávají uložena pouze ve vašem prohlížeči.
+          {t.watchlistEmptyDesc}
         </p>
         <button
           type="button"
           onClick={onSwitchToOffers}
           className="mt-4 rounded-xl bg-teal-700 px-4 py-2 text-xs font-bold text-white hover:bg-teal-800"
         >
-          Procházet akční nabídky
+          {t.watchlistBrowseOffersBtn}
         </button>
       </div>
     );
@@ -304,12 +311,13 @@ export function WatchlistView({
   }
 
   return (
-    <section aria-label="Hlídací seznam produktů" className="space-y-3">
+    <section aria-label={t.watchlistSectionAria} className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-slate-200 bg-white px-4 py-3 text-xs text-slate-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">
         <span>
-          Sledujete <strong className="text-slate-900 dark:text-white">{watchlist.length}</strong>{' '}
-          položek. Ceny se porovnávají s aktivními letáky vašich vybraných prodejen (režim
-          věrnostních karet: <strong>{loyaltyMode ? 'ZAPNUTO' : 'VYPNUTO'}</strong>).
+          {t.watchlistSummaryPrefix}{' '}
+          <strong className="text-slate-900 dark:text-white">{watchlist.length}</strong>{' '}
+          {t.watchlistSummaryMid}{' '}
+          <strong>{loyaltyMode ? t.stateOn : t.stateOff}</strong>).
         </span>
       </div>
 

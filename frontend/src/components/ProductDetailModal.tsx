@@ -7,7 +7,9 @@ import {
   X,
 } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
-import { CATEGORY_LABELS_CZ } from '../constants/categories';
+import { getCategoryLabel } from '../constants/categories';
+import { useI18n } from '../i18n/I18nContext';
+import { getLocalizedGradeLabel } from '../i18n/translations';
 import type {
   ChainId,
   ChainInfo,
@@ -60,6 +62,7 @@ export function ProductDetailModal({
   onUpdateTargetPrice,
   onOpenMethodology,
 }: ProductDetailModalProps) {
+  const { lang, t } = useI18n();
   const [detail, setDetail] = useState<ProductDetailPayload | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -94,7 +97,7 @@ export function ProductDetailModal({
       })
       .catch((err: unknown) => {
         if (!cancelled) {
-          setError(err instanceof Error ? err.message : 'Nelze načíst detail produktu.');
+          setError(err instanceof Error ? err.message : t.detailLoadError);
         }
       })
       .finally(() => {
@@ -104,7 +107,7 @@ export function ProductDetailModal({
     return () => {
       cancelled = true;
     };
-  }, [preferredZoneId, productId]);
+  }, [preferredZoneId, productId, t.detailLoadError]);
 
   useEffect(() => {
     setTargetInput(
@@ -151,7 +154,7 @@ export function ProductDetailModal({
           <div>
             {detail && (
               <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
-                {CATEGORY_LABELS_CZ[detail.product.category_slug]}
+                {getCategoryLabel(detail.product.category_slug, lang)}
                 {detail.product.brand ? ` · ${detail.product.brand}` : ''}
                 {detail.product.ean_primary ? ` · EAN ${detail.product.ean_primary}` : ''}
               </p>
@@ -160,7 +163,7 @@ export function ProductDetailModal({
               id="product-detail-title"
               className="text-lg font-bold text-slate-900 dark:text-white"
             >
-              {detail?.product.canonical_name ?? 'Načítám detail produktu…'}
+              {detail?.product.canonical_name ?? t.detailLoadingTitle}
             </h2>
           </div>
 
@@ -168,7 +171,7 @@ export function ProductDetailModal({
             id="btn-close-product-detail"
             type="button"
             onClick={onClose}
-            aria-label="Zavřít detail produktu"
+            aria-label={t.detailCloseAria}
             className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800"
           >
             <X className="h-5 w-5" />
@@ -180,7 +183,7 @@ export function ProductDetailModal({
           {loading && (
             <div className="flex items-center justify-center py-14 text-sm text-slate-500">
               <Loader2 className="mr-2 h-5 w-5 animate-spin text-teal-700" />
-              <span>Načítám 210denní historii cen a graf…</span>
+              <span>{t.detailLoadingHistory}</span>
             </div>
           )}
 
@@ -198,13 +201,16 @@ export function ProductDetailModal({
                   {highlightedOffer && (
                     <div className="flex items-baseline gap-2 pr-2">
                       <span className="text-lg font-extrabold tabular-nums text-slate-900 dark:text-white">
-                        {formatCzk(getEffectivePrice(highlightedOffer, loyaltyMode))}
+                        {formatCzk(getEffectivePrice(highlightedOffer, loyaltyMode), lang)}
                       </span>
                       <span className="text-xs font-semibold tabular-nums text-slate-500 dark:text-slate-400">
-                        ({formatUnitCzk(
+                        (
+                        {formatUnitCzk(
                           getEffectiveUnitPrice(highlightedOffer, loyaltyMode),
-                          detail.product.base_unit
-                        )})
+                          detail.product.base_unit,
+                          lang
+                        )}
+                        )
                       </span>
                     </div>
                   )}
@@ -228,9 +234,7 @@ export function ProductDetailModal({
                     <Bookmark
                       className={`h-3.5 w-3.5 ${watchEntry ? 'fill-current' : ''}`}
                     />
-                    <span>
-                      {watchEntry ? 'Sledováno ve Watchlistu' : 'Hlídat tento produkt'}
-                    </span>
+                    <span>{watchEntry ? t.watchingBtn : t.watchBtn}</span>
                   </button>
                 </div>
 
@@ -249,7 +253,7 @@ export function ProductDetailModal({
                     htmlFor="input-target-price"
                     className="font-medium text-slate-600 dark:text-slate-300"
                   >
-                    Cílová cena (Kč):
+                    {t.targetPriceLabel}
                   </label>
                   <input
                     id="input-target-price"
@@ -259,8 +263,8 @@ export function ProductDetailModal({
                     onChange={(e) => setTargetInput(e.target.value)}
                     placeholder={
                       highlightedOffer
-                        ? formatCzk(getEffectivePrice(highlightedOffer, loyaltyMode))
-                        : 'např. 39,90'
+                        ? formatCzk(getEffectivePrice(highlightedOffer, loyaltyMode), lang)
+                        : t.targetPricePlaceholder
                     }
                     className="w-24 rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs font-semibold tabular-nums text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
                   />
@@ -268,7 +272,7 @@ export function ProductDetailModal({
                     type="submit"
                     className="rounded-lg bg-slate-800 px-3 py-1 text-xs font-semibold text-white hover:bg-slate-900 dark:bg-slate-200 dark:text-slate-900"
                   >
-                    Uložit limit
+                    {t.saveLimitBtn}
                   </button>
                 </form>
               </div>
@@ -279,7 +283,7 @@ export function ProductDetailModal({
               {/* Schůdkový graf Apache ECharts */}
               <div>
                 <h3 className="mb-2 text-sm font-bold text-slate-900 dark:text-white">
-                  Vývoj ceny v čase (schůdkový graf letáků a účtenek)
+                  {t.chartHeading}
                 </h3>
                 <PriceStepChart
                   historyByZone={detail.history_by_zone}
@@ -311,12 +315,12 @@ export function ProductDetailModal({
                       <BarChart3 className="h-4 w-4 shrink-0 text-teal-700 dark:text-teal-400" />
                       <div className="min-w-0">
                         <span className="block text-sm font-bold text-slate-900 dark:text-white">
-                          Matematický rozbor hodnocení
+                          {t.breakdownTitle}
                         </span>
                         <span className="block truncate text-xs text-slate-500 dark:text-slate-400">
                           {zonesMap.get(highlightedOffer?.price_zone_id ?? '')
                             ?.zone_name ?? chartZoneId}{' '}
-                          · {activeRating.label_cz}
+                          · {getLocalizedGradeLabel(activeRating, lang)}
                         </span>
                       </div>
                     </div>
@@ -356,12 +360,14 @@ export function ProductDetailModal({
                     <Store className="h-4 w-4 shrink-0 text-teal-700 dark:text-teal-400" />
                     <div className="min-w-0">
                       <span className="block text-sm font-bold text-slate-900 dark:text-white">
-                        Porovnání cen ve všech obchodech
+                        {t.allStoresCompareTitle}
                       </span>
                       <span className="block truncate text-xs text-slate-500 dark:text-slate-400">
                         {detail.active_offers.length > 0
-                          ? `Dostupné v ${uniqueChainsCount} řetězcích (${detail.active_offers.length} cenových zónách)`
-                          : 'Žádná aktivní letáková nabídka'}
+                          ? t.availableInStores
+                              .replace('{chains}', String(uniqueChainsCount))
+                              .replace('{zones}', String(detail.active_offers.length))
+                          : t.noActiveFlyerOffer}
                       </span>
                     </div>
                   </div>
@@ -369,7 +375,8 @@ export function ProductDetailModal({
                   <div className="flex shrink-0 items-center gap-2.5">
                     {cheapestOffer && (
                       <span className="rounded-lg bg-emerald-50 px-2.5 py-1 text-xs font-bold tabular-nums text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">
-                        od {formatCzk(getEffectivePrice(cheapestOffer, loyaltyMode))}
+                        {t.fromPricePrefix}
+                        {formatCzk(getEffectivePrice(cheapestOffer, loyaltyMode), lang)}
                       </span>
                     )}
                     <ChevronDown
@@ -383,8 +390,7 @@ export function ProductDetailModal({
                 {isStoresOpen && (
                   <div className="space-y-2 border-t border-slate-200 p-4 dark:border-slate-800">
                     <p className="text-xs text-slate-500 dark:text-slate-400">
-                      Kliknutím na libovolný řádek přepnete zobrazenou cenovou zónu v
-                      grafu výše.
+                      {t.clickRowToSwitchZone}
                     </p>
                     <CrossStoreCompare
                       offers={detail.active_offers}

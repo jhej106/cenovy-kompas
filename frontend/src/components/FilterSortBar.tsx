@@ -11,8 +11,8 @@ import {
 import { useState } from 'react';
 import {
   ALL_CATEGORIES,
-  CATEGORY_LABELS_CZ,
-  SORT_OPTIONS,
+  getCategoryLabel,
+  getSortOptions,
 } from '../constants/categories';
 import {
   getSubcategoryLabel,
@@ -20,6 +20,7 @@ import {
   SUBCATEGORIES_BY_CATEGORY,
   SUBCATEGORY_MAP,
 } from '../constants/subcategories';
+import { useI18n } from '../i18n/I18nContext';
 import type { CategorySlug, ChainId, ChainInfo, SortMode } from '../types';
 
 interface FilterSortBarProps {
@@ -79,7 +80,10 @@ export function FilterSortBar({
   onResetAdvancedFilters,
   totalResultsCount,
 }: FilterSortBarProps) {
+  const { lang, t } = useI18n();
   const [advancedOpen, setAdvancedOpen] = useState(false);
+
+  const sortOptions = getSortOptions(lang);
 
   const activeAdvancedCount =
     (selectedSubcategory !== 'all' ? 1 : 0) +
@@ -99,7 +103,7 @@ export function FilterSortBar({
 
   return (
     <section
-      aria-label="Vyhledávání, věrnostní režim a filtry nabídek"
+      aria-label={t.filterSectionAria}
       className="space-y-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900"
     >
       {/* 1. Řádek: Vyhledávání bez diakritiky + výběr 1 z 5 režimů řazení */}
@@ -111,14 +115,14 @@ export function FilterSortBar({
             type="search"
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
-            placeholder="Hledat zboží či značku bez diakritiky (např. maslo, kava, zmrzlina, pilsner)…"
+            placeholder={t.searchPlaceholder}
             className="w-full rounded-xl border border-slate-300 bg-slate-50/60 py-2 pl-10 pr-8 text-sm text-slate-900 placeholder:text-slate-400 focus:border-teal-600 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white"
           />
           {searchQuery && (
             <button
               type="button"
               onClick={() => onSearchChange('')}
-              aria-label="Vymazat hledání"
+              aria-label={t.clearSearchAria}
               className="absolute right-2.5 top-2.5 text-slate-400 hover:text-slate-600"
             >
               <X className="h-4 w-4" />
@@ -132,12 +136,12 @@ export function FilterSortBar({
             id="select-sort-mode"
             value={sortMode}
             onChange={(e) => onSortChange(e.target.value as SortMode)}
-            aria-label="Řazení nabídek"
+            aria-label={t.sortAria}
             className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700 focus:border-teal-600 focus:outline-none md:w-auto dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
           >
-            {SORT_OPTIONS.map((opt) => (
+            {sortOptions.map((opt) => (
               <option key={opt.value} value={opt.value}>
-                Řadit: {opt.label}
+                {t.sortPrefix} {opt.label}
               </option>
             ))}
           </select>
@@ -160,7 +164,7 @@ export function FilterSortBar({
             }`}
           >
             <CreditCard className="h-3.5 w-3.5" />
-            <span>Mám věrnostní aplikace</span>
+            <span>{t.loyaltyToggleLabel}</span>
             <span
               className={`rounded px-1.5 py-0.5 text-[10px] font-bold ${
                 loyaltyMode
@@ -168,7 +172,7 @@ export function FilterSortBar({
                   : 'bg-slate-200 text-slate-600 dark:bg-slate-700 dark:text-slate-300'
               }`}
             >
-              {loyaltyMode ? 'ZAPNUTO' : 'VYPNUTO'}
+              {loyaltyMode ? t.stateOn : t.stateOff}
             </span>
           </button>
 
@@ -185,7 +189,7 @@ export function FilterSortBar({
             }`}
           >
             <Layers className="h-3.5 w-3.5" />
-            <span>Seskupit stejné produkty</span>
+            <span>{t.groupingToggleLabel}</span>
           </button>
 
           <button
@@ -200,7 +204,7 @@ export function FilterSortBar({
             }`}
           >
             <Filter className="h-3.5 w-3.5" />
-            <span>Pokročilé filtry</span>
+            <span>{t.advancedFiltersBtn}</span>
             {activeAdvancedCount > 0 && (
               <span className="rounded-full bg-teal-700 px-1.5 py-0.5 text-[10px] font-bold text-white">
                 {activeAdvancedCount}
@@ -215,9 +219,9 @@ export function FilterSortBar({
         </div>
 
         <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
-          Zobrazeno:{' '}
+          {t.displayedLabel}{' '}
           <strong className="text-slate-900 dark:text-white">{totalResultsCount}</strong>{' '}
-          {groupingEnabled ? 'produktů' : 'nabídek'}
+          {groupingEnabled ? t.productsWord : t.offersWord}
         </span>
       </div>
 
@@ -232,7 +236,7 @@ export function FilterSortBar({
               : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300'
           }`}
         >
-          Všechny mé obchody
+          {t.allMyStores}
         </button>
         {availableChains.map((c) => (
           <button
@@ -262,7 +266,7 @@ export function FilterSortBar({
             onClick={() => onSelectSubcategory('all')}
             className="ml-1 inline-flex shrink-0 items-center gap-1 rounded-lg bg-teal-700 px-2.5 py-1 text-xs font-semibold text-white hover:bg-teal-800"
           >
-            <span>{getSubcategoryLabel(selectedSubcategory)}</span>
+            <span>{getSubcategoryLabel(selectedSubcategory, lang)}</span>
             <X className="h-3 w-3" />
           </button>
         )}
@@ -279,7 +283,7 @@ export function FilterSortBar({
               : 'text-slate-600 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800'
           }`}
         >
-          Všechny kategorie
+          {t.allCategories}
         </button>
         {ALL_CATEGORIES.map((cat) => (
           <button
@@ -292,7 +296,7 @@ export function FilterSortBar({
                 : 'text-slate-600 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800'
             }`}
           >
-            {CATEGORY_LABELS_CZ[cat]}
+            {getCategoryLabel(cat, lang)}
           </button>
         ))}
       </div>
@@ -308,8 +312,8 @@ export function FilterSortBar({
             <div className="mb-2 flex items-center justify-between gap-2">
               <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                 {selectedCategory === 'all'
-                  ? 'Rychlý výběr podkategorií (nebo zvolte kategorii výše)'
-                  : `Podkategorie v sekci ${CATEGORY_LABELS_CZ[selectedCategory]}`}
+                  ? t.subcatQuickHeader
+                  : `${t.subcatSectionPrefix} ${getCategoryLabel(selectedCategory, lang)}`}
               </span>
               {activeAdvancedCount > 0 && (
                 <button
@@ -318,7 +322,7 @@ export function FilterSortBar({
                   className="inline-flex items-center gap-1 text-[11px] font-semibold text-teal-700 hover:underline dark:text-teal-400"
                 >
                   <RotateCcw className="h-3 w-3" />
-                  <span>Vymazat pokročilé</span>
+                  <span>{t.resetAdvancedBtn}</span>
                 </button>
               )}
             </div>
@@ -335,7 +339,7 @@ export function FilterSortBar({
                         : 'border border-slate-200 bg-white text-slate-700 hover:border-teal-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200'
                     }`}
                   >
-                    Vše v kategorii
+                    {t.allInCategory}
                   </button>
                 )}
                 {visibleSubcategories.map((sub) => {
@@ -357,7 +361,7 @@ export function FilterSortBar({
                           : 'border border-slate-200 bg-white text-slate-700 hover:border-teal-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200'
                       }`}
                     >
-                      <span>{sub.label}</span>
+                      <span>{lang === 'en' ? sub.labelEn : sub.label}</span>
                       <span
                         className={`text-[10px] ${
                           isActive
@@ -373,7 +377,7 @@ export function FilterSortBar({
               </div>
             ) : (
               <p className="text-xs text-slate-500 dark:text-slate-400">
-                Pro tuto kategorii nejsou v aktuálně vybraných obchodech žádné podkategorie.
+                {t.noSubcategories}
               </p>
             )}
           </div>
@@ -381,7 +385,7 @@ export function FilterSortBar({
           {/* Analytické filtry hodnocení a podmínek */}
           <div className="border-t border-slate-200 pt-2.5 dark:border-slate-700/70">
             <p className="mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-              Hodnocení a podmínky akce
+              {t.ratingAndTermsHeader}
             </p>
             <div className="flex flex-wrap items-center gap-1.5">
               <button
@@ -393,7 +397,7 @@ export function FilterSortBar({
                     : 'bg-emerald-50 text-emerald-800 hover:bg-emerald-100 dark:bg-emerald-950/50 dark:text-emerald-300'
                 }`}
               >
-                Jen A a B
+                {t.filterOnlyAB}
               </button>
 
               <button
@@ -405,7 +409,7 @@ export function FilterSortBar({
                     : 'bg-teal-50 text-teal-800 hover:bg-teal-100 dark:bg-teal-950/50 dark:text-teal-300'
                 }`}
               >
-                12M minima
+                {t.filterYearlyLows}
               </button>
 
               <button
@@ -417,7 +421,7 @@ export function FilterSortBar({
                     : 'bg-amber-50 text-amber-900 hover:bg-amber-100 dark:bg-amber-950/50 dark:text-amber-300'
                 }`}
               >
-                Změna gramáže
+                {t.filterShrinkflation}
               </button>
 
               <button
@@ -429,7 +433,7 @@ export function FilterSortBar({
                     : 'bg-slate-200/70 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300'
                 }`}
               >
-                Bez podmínky min. kusů
+                {t.filterNoMinQty}
               </button>
             </div>
           </div>

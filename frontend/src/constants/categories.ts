@@ -7,6 +7,7 @@ export const STORAGE_KEYS = {
   WATCHLIST: 'kompas_watchlist_v1',
   DARK_MODE: 'kompas_dark_mode_v1',
   OPEN_FOOD_FACTS: 'kompas_openfoodfacts_optin_v1',
+  LANGUAGE: 'kompas_language_v1',
 } as const;
 
 export const CATEGORY_LABELS_CZ: Record<CategorySlug, string> = {
@@ -20,6 +21,22 @@ export const CATEGORY_LABELS_CZ: Record<CategorySlug, string> = {
   frozen: 'Mražené',
   other: 'Ostatní',
 };
+
+export const CATEGORY_LABELS_EN: Record<CategorySlug, string> = {
+  dairy: 'Dairy & Cheese',
+  bakery: 'Bakery',
+  beverages: 'Beverages',
+  meat: 'Meat & Deli',
+  produce: 'Fruit & Veg',
+  pantry: 'Pantry & Coffee',
+  drugstore: 'Household & Care',
+  frozen: 'Frozen',
+  other: 'Other',
+};
+
+export function getCategoryLabel(category: CategorySlug, lang: 'cs' | 'en' = 'cs'): string {
+  return lang === 'en' ? CATEGORY_LABELS_EN[category] : CATEGORY_LABELS_CZ[category];
+}
 
 export const ALL_CATEGORIES: CategorySlug[] = [
   'dairy',
@@ -40,3 +57,15 @@ export const SORT_OPTIONS: { value: SortMode; label: string }[] = [
   { value: 'package_price_asc', label: 'Nejnižší cena za balení (Kč)' },
   { value: 'newest_desc', label: 'Nově spuštěné akce (od nejnovějšího letáku)' },
 ];
+
+export const SORT_OPTIONS_EN: { value: SortMode; label: string }[] = [
+  { value: 'rating_desc', label: 'Highest price value score' },
+  { value: 'median_drop_desc', label: 'Biggest drop below 6M median (%)' },
+  { value: 'unit_price_asc', label: 'Lowest unit price (CZK/kg, l, pcs)' },
+  { value: 'package_price_asc', label: 'Lowest package price (CZK)' },
+  { value: 'newest_desc', label: 'Newest promotions (latest flyer first)' },
+];
+
+export function getSortOptions(lang: 'cs' | 'en' = 'cs'): { value: SortMode; label: string }[] {
+  return lang === 'en' ? SORT_OPTIONS_EN : SORT_OPTIONS;
+}

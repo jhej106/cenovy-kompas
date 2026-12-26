@@ -14,7 +14,8 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { CATEGORY_LABELS_CZ } from '../constants/categories';
+import { getCategoryLabel } from '../constants/categories';
+import { useI18n } from '../i18n/I18nContext';
 import type {
   CategorySlug,
   ChainId,
@@ -84,6 +85,7 @@ export function CategoryVisual({
   ean: string | null;
   openFoodFactsEnabled: boolean;
 }) {
+  const { lang } = useI18n();
   const offImageUrl = useOpenFoodFactsImage(ean, openFoodFactsEnabled);
 
   if (openFoodFactsEnabled && offImageUrl) {
@@ -115,7 +117,7 @@ export function CategoryVisual({
 
   return (
     <div
-      title={CATEGORY_LABELS_CZ[category]}
+      title={getCategoryLabel(category, lang)}
       className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-slate-100 dark:bg-slate-800"
     >
       {iconNode}
@@ -142,6 +144,7 @@ export function GroupedOfferCard({
   onToggleWatch,
   onSelectProduct,
 }: GroupedOfferCardProps) {
+  const { lang, t } = useI18n();
   const [storesExpanded, setStoresExpanded] = useState(false);
 
   const best = group.best_offer;
@@ -181,9 +184,7 @@ export function GroupedOfferCard({
               e.stopPropagation();
               onToggleWatch(group.product_id, bestPrice);
             }}
-            aria-label={
-              isWatched ? 'Odebrat z hlídacího seznamu' : 'Přidat do hlídacího seznamu'
-            }
+            aria-label={isWatched ? t.watchRemoveAria : t.watchAddAria}
             className={`rounded-lg p-1.5 transition ${
               isWatched
                 ? 'bg-teal-50 text-teal-700 dark:bg-teal-950/70 dark:text-teal-300'
@@ -203,8 +204,13 @@ export function GroupedOfferCard({
           />
           <div className="min-w-0 flex-1">
             <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
-              {CATEGORY_LABELS_CZ[group.category_slug]} ·{' '}
-              {formatPackageSize(best.package_size, best.package_unit, best.is_per_100g)}
+              {getCategoryLabel(group.category_slug, lang)} ·{' '}
+              {formatPackageSize(
+                best.package_size,
+                best.package_unit,
+                best.is_per_100g,
+                lang
+              )}
             </p>
             <h3 className="mt-0.5 line-clamp-2 text-sm font-bold text-slate-900 group-hover:text-teal-700 dark:text-white dark:group-hover:text-teal-400">
               {group.canonical_name}
@@ -216,24 +222,24 @@ export function GroupedOfferCard({
         <div className="mt-3 flex flex-wrap gap-1.5">
           {best.is_per_100g && (
             <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-300">
-              Cena za 100 g
+              {t.pricePer100g}
             </span>
           )}
           {best.min_quantity > 1 && (
             <span className="rounded-md bg-amber-50 px-2 py-0.5 text-[11px] font-semibold text-amber-900 dark:bg-amber-950/60 dark:text-amber-300">
-              Při koupi {best.min_quantity} ks
+              {t.minQuantityBadge.replace('{qty}', String(best.min_quantity))}
             </span>
           )}
           {(best.loyalty_only || (loyaltyMode && best.loyalty_price_czk !== null)) &&
             bestChain && (
               <span className="rounded-md bg-teal-50 px-2 py-0.5 text-[11px] font-semibold text-teal-800 dark:bg-teal-950/60 dark:text-teal-300">
-                S {bestChain.loyalty_program_name}
+                {t.withLoyaltyPrefix} {bestChain.loyalty_program_name}
               </span>
             )}
           {group.has_shrinkflation && (
             <span className="inline-flex items-center gap-1 rounded-md bg-amber-100/80 px-2 py-0.5 text-[11px] font-semibold text-amber-950 dark:bg-amber-950/70 dark:text-amber-200">
               <Scale className="h-3 w-3" />
-              <span>Změna velikosti balení</span>
+              <span>{t.shrinkflationBadge}</span>
             </span>
           )}
         </div>
@@ -244,24 +250,25 @@ export function GroupedOfferCard({
         <div className="flex items-baseline justify-between gap-2">
           <div>
             <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
-              {bestPerChain.length > 1 ? 'od ' : ''}
+              {bestPerChain.length > 1 ? t.fromPricePrefix : ''}
             </span>
             <span className="text-xl font-extrabold tabular-nums text-slate-900 dark:text-white">
-              {formatCzk(bestPrice)}
+              {formatCzk(bestPrice, lang)}
             </span>
             <p className="text-xs font-semibold tabular-nums text-slate-600 dark:text-slate-300">
-              {formatUnitCzk(bestUnitPrice, group.base_unit)}
+              {formatUnitCzk(bestUnitPrice, group.base_unit, lang)}
             </p>
           </div>
 
           <div className="text-right">
             {dropPct !== null && dropPct > 0 && (
               <span className="inline-flex items-center gap-0.5 text-xs font-bold text-emerald-700 dark:text-emerald-400">
-                <ArrowDownRight className="h-3.5 w-3.5" />-{dropPct} % pod 6M medián
+                <ArrowDownRight className="h-3.5 w-3.5" />-{dropPct}{' '}
+                {t.below6mMedianSuffix}
               </span>
             )}
             <p className="text-[11px] text-slate-500 dark:text-slate-400">
-              {formatValidityUntil(best.valid_to)}
+              {formatValidityUntil(best.valid_to, lang)}
             </p>
           </div>
         </div>
@@ -275,7 +282,9 @@ export function GroupedOfferCard({
             >
               {bestChain?.short_code ?? best.chain_id.slice(0, 2).toUpperCase()}
             </span>
-            <span>Nejlevněji: {bestChain?.name ?? best.chain_id}</span>
+            <span>
+              {t.cheapestPrefix} {bestChain?.name ?? best.chain_id}
+            </span>
           </span>
 
           {bestPerChain.length > 1 && (
@@ -288,7 +297,9 @@ export function GroupedOfferCard({
               }}
               className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-semibold text-teal-700 transition hover:bg-teal-50 dark:text-teal-400 dark:hover:bg-teal-950/50"
             >
-              <span>Všechny obchody ({bestPerChain.length})</span>
+              <span>
+                {t.allStoresBtn} ({bestPerChain.length})
+              </span>
               <ChevronDown
                 className={`h-3.5 w-3.5 transition-transform duration-200 ${
                   storesExpanded ? 'rotate-180' : ''
@@ -320,7 +331,7 @@ export function GroupedOfferCard({
                     {chain?.short_code ?? offer.chain_id.slice(0, 2).toUpperCase()}
                   </span>
                   <span>{chain?.name ?? offer.chain_id}:</span>
-                  <span className="font-bold">{formatCzk(effPrice)}</span>
+                  <span className="font-bold">{formatCzk(effPrice, lang)}</span>
                 </button>
               );
             })}

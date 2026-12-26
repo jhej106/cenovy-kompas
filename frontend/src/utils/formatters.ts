@@ -7,6 +7,23 @@ import type {
 } from '../types';
 
 const CZECH_WEEKDAYS_SHORT = ['Ne', 'Po', 'Út', 'St', 'Čt', 'Pá', 'So'];
+const EN_WEEKDAYS_SHORT = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const EN_MONTHS_SHORT = [
+  'Jan',
+  'Feb',
+  'Mar',
+  'Apr',
+  'May',
+  'Jun',
+  'Jul',
+  'Aug',
+  'Sep',
+  'Oct',
+  'Nov',
+  'Dec',
+];
+
+export type FormatLang = 'cs' | 'en';
 
 /**
  * Načte statický JSON soubor z `public/api/v1/` se zohledněním Vite `BASE_URL`
@@ -23,56 +40,91 @@ export async function fetchApiJson<T>(relativeApiPath: string): Promise<T> {
   return (await response.json()) as T;
 }
 
-export function formatCzk(value: number): string {
+export function formatBaseUnit(baseUnit: string, lang: FormatLang = 'cs'): string {
+  if (lang === 'en' && baseUnit === 'ks') return 'pcs';
+  return baseUnit;
+}
+
+export function formatCzk(value: number, lang: FormatLang = 'cs'): string {
+  if (lang === 'en') {
+    return `${value.toFixed(2)} CZK`;
+  }
   return `${value.toFixed(2).replace('.', ',')} Kč`;
 }
 
-export function formatUnitCzk(value: number, baseUnit: string): string {
-  return `${value.toFixed(2).replace('.', ',')} Kč/${baseUnit}`;
+export function formatUnitCzk(
+  value: number,
+  baseUnit: string,
+  lang: FormatLang = 'cs'
+): string {
+  const unit = formatBaseUnit(baseUnit, lang);
+  if (lang === 'en') {
+    return `${value.toFixed(2)} CZK/${unit}`;
+  }
+  return `${value.toFixed(2).replace('.', ',')} Kč/${unit}`;
 }
 
 export function formatPackageSize(
   size: number,
   unit: PackageUnit,
-  isPer100g = false
+  isPer100g = false,
+  lang: FormatLang = 'cs'
 ): string {
   if (isPer100g) {
-    return '100 g (pult)';
+    return lang === 'en' ? '100 g (deli)' : '100 g (pult)';
   }
+  const sep = lang === 'en' ? '.' : ',';
+  const displayUnit = lang === 'en' && unit === 'ks' ? 'pcs' : unit;
   if (unit === 'g' && size >= 1000 && size % 250 === 0) {
     const kg = size / 1000;
-    return `${String(kg).replace('.', ',')} kg`;
+    return `${String(kg).replace('.', sep)} kg`;
   }
   if (unit === 'ml' && size >= 1000) {
     const liters = size / 1000;
     const formatted = Number.isInteger(liters)
       ? String(liters)
-      : liters.toFixed(2).replace(/0+$/, '').replace(/\.$/, '').replace('.', ',');
+      : liters.toFixed(2).replace(/0+$/, '').replace(/\.$/, '').replace('.', sep);
     return `${formatted} l`;
   }
-  const rounded = Number.isInteger(size) ? String(size) : size.toFixed(1).replace('.', ',');
-  return `${rounded} ${unit}`;
+  const rounded = Number.isInteger(size) ? String(size) : size.toFixed(1).replace('.', sep);
+  return `${rounded} ${displayUnit}`;
 }
 
-export function formatValidityUntil(validTo: string | null): string {
+export function formatValidityUntil(
+  validTo: string | null,
+  lang: FormatLang = 'cs'
+): string {
   if (!validTo) {
-    return 'Platí aktuálně';
+    return lang === 'en' ? 'Currently active' : 'Platí aktuálně';
   }
   const parts = validTo.slice(0, 10).split('-').map(Number);
   if (parts.length !== 3 || parts.some(Number.isNaN)) {
-    return `Do ${validTo}`;
+    return lang === 'en' ? `Until ${validTo}` : `Do ${validTo}`;
   }
   const dt = new Date(parts[0], parts[1] - 1, parts[2]);
+  if (lang === 'en') {
+    const wd = EN_WEEKDAYS_SHORT[dt.getDay()];
+    const mon = EN_MONTHS_SHORT[parts[1] - 1] ?? String(parts[1]);
+    return `Until ${wd}, ${mon} ${parts[2]}`;
+  }
   const wd = CZECH_WEEKDAYS_SHORT[dt.getDay()];
   return `Do ${wd} ${parts[2]}. ${parts[1]}.`;
 }
 
-export function formatDateShortCz(isoDate: string): string {
+export function formatDateShort(isoDate: string, lang: FormatLang = 'cs'): string {
   const parts = isoDate.slice(0, 10).split('-').map(Number);
   if (parts.length !== 3 || parts.some(Number.isNaN)) {
     return isoDate;
   }
+  if (lang === 'en') {
+    const mon = EN_MONTHS_SHORT[parts[1] - 1] ?? String(parts[1]);
+    return `${mon} ${parts[2]}, ${parts[0]}`;
+  }
   return `${parts[2]}. ${parts[1]}. ${parts[0]}`;
+}
+
+export function formatDateShortCz(isoDate: string): string {
+  return formatDateShort(isoDate, 'cs');
 }
 
 export function normalizeCzechSearch(text: string): string {

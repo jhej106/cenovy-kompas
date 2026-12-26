@@ -1,6 +1,7 @@
 import { Bookmark, Compass, MapPin, Moon, Settings, Sun } from 'lucide-react';
+import { useI18n } from '../i18n/I18nContext';
 import type { ApiMeta } from '../types';
-import { formatDateShortCz } from '../utils/formatters';
+import { formatDateShort } from '../utils/formatters';
 
 interface HeaderProps {
   meta: ApiMeta | null;
@@ -29,6 +30,8 @@ export function Header({
   onOpenBranchModal,
   onOpenLegalModal,
 }: HeaderProps) {
+  const { lang, toggleLang, t } = useI18n();
+
   return (
     <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/95 backdrop-blur dark:border-slate-800 dark:bg-slate-900/95">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
@@ -40,18 +43,18 @@ export function Header({
           <div>
             <div className="flex items-center gap-2">
               <h1 className="text-lg font-bold tracking-tight text-slate-900 dark:text-white">
-                Cenový Kompas
+                {t.appTitle}
               </h1>
               {meta && (
                 <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-300">
-                  {meta.data_mode === 'demo' ? 'Demo data (5 řetězců)' : 'Aktuální letáky'}
+                  {meta.data_mode === 'demo' ? t.badgeDemo : t.badgeLive}
                 </span>
               )}
             </div>
             <p className="text-xs text-slate-500 dark:text-slate-400">
               {meta
-                ? `Kontrola letáků: ${formatDateShortCz(meta.as_of_date)} · 100% matematické srovnání`
-                : 'Načítám přehled cen z vybraných obchodů…'}
+                ? `${t.headerSubtitleCheck} ${formatDateShort(meta.as_of_date, lang)} · ${t.headerSubtitleMath}`
+                : t.headerSubtitleLoading}
             </p>
           </div>
         </div>
@@ -66,16 +69,27 @@ export function Header({
           >
             <MapPin className="h-3.5 w-3.5 text-teal-700 dark:text-teal-400" />
             <span>
-              Prodejny ({selectedBranchesCount} · {activeChainsCount}/5 řetězců)
+              {t.storesBtn} ({selectedBranchesCount} · {activeChainsCount}/5 {t.chainsWord})
             </span>
+          </button>
+
+          <button
+            id="btn-toggle-language"
+            type="button"
+            onClick={toggleLang}
+            title={t.switchLangTitle}
+            aria-label={t.switchLangTitle}
+            className="inline-flex h-8 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 px-2 text-[11px] font-bold tracking-wide text-slate-700 transition hover:border-teal-600 hover:text-teal-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-teal-500"
+          >
+            {lang === 'cs' ? 'EN' : 'CZ'}
           </button>
 
           <button
             id="btn-toggle-dark-mode"
             type="button"
             onClick={onToggleDarkMode}
-            title={darkMode ? 'Přepnout na světlý režim' : 'Přepnout na tmavý režim'}
-            aria-label={darkMode ? 'Přepnout na světlý režim' : 'Přepnout na tmavý režim'}
+            title={darkMode ? t.switchToLight : t.switchToDark}
+            aria-label={darkMode ? t.switchToLight : t.switchToDark}
             className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-slate-600 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
           >
             {darkMode ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
@@ -85,8 +99,8 @@ export function Header({
             id="btn-open-settings"
             type="button"
             onClick={() => onOpenLegalModal('privacy')}
-            title="Nastavení soukromí, záloha a metodika"
-            aria-label="Nastavení soukromí, záloha a metodika"
+            title={t.openSettingsTitle}
+            aria-label={t.openSettingsTitle}
             className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-slate-600 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
           >
             <Settings className="h-4 w-4" />
@@ -106,7 +120,7 @@ export function Header({
               : 'border-transparent text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
           }`}
         >
-          Akční nabídky
+          {t.tabOffers}
         </button>
 
         <button
@@ -120,10 +134,12 @@ export function Header({
           }`}
         >
           <Bookmark className="h-3.5 w-3.5" />
-          <span>Hlídací seznam ({watchlistCount})</span>
+          <span>
+            {t.tabWatchlist} ({watchlistCount})
+          </span>
           {watchlistHitsCount > 0 && (
             <span className="rounded-full bg-emerald-600 px-1.5 py-0.5 text-[10px] font-bold text-white">
-              {watchlistHitsCount} pod cílem
+              {watchlistHitsCount} {t.belowTargetBadge}
             </span>
           )}
         </button>

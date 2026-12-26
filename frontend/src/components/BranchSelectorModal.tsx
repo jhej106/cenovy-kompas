@@ -1,5 +1,6 @@
 import { Check, ChevronDown, ChevronUp, Search, X } from 'lucide-react';
 import { useMemo, useState } from 'react';
+import { useI18n } from '../i18n/I18nContext';
 import type { BranchInfo, ChainId, ChainInfo, PriceZoneInfo } from '../types';
 import { normalizeCzechSearch } from '../utils/formatters';
 
@@ -28,6 +29,7 @@ export function BranchSelectorModal({
   onToggleWholeChain,
   onSelectAll,
 }: BranchSelectorModalProps) {
+  const { t } = useI18n();
   const [searchQuery, setSearchQuery] = useState('');
   const [expandedChainId, setExpandedChainId] = useState<ChainId | null>('albert');
 
@@ -57,11 +59,11 @@ export function BranchSelectorModal({
               id="branch-modal-title"
               className="text-base font-bold text-slate-900 dark:text-white"
             >
-              Výběr obchodních řetězců a poboček
+              {t.branchModalTitle}
             </h2>
             <p className="text-xs text-slate-500 dark:text-slate-400">
-              Aplikace stahuje pouze ceníky cenových zón vašich vybraných prodejen (
-              {activeZoneIds.length} aktivních zón).
+              {t.branchModalSubtitlePrefix} ({activeZoneIds.length}{' '}
+              {t.branchModalActiveZones}).
             </p>
           </div>
           <button
@@ -69,7 +71,7 @@ export function BranchSelectorModal({
             type="button"
             onClick={onClose}
             className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800"
-            aria-label="Zavřít výběr poboček"
+            aria-label={t.branchModalCloseAria}
           >
             <X className="h-5 w-5" />
           </button>
@@ -84,7 +86,7 @@ export function BranchSelectorModal({
               type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Hledat město nebo ulici (např. Praha, Brno, Ostrava, Plzeň…)"
+              placeholder={t.branchSearchPlaceholder}
               className="w-full rounded-lg border border-slate-300 bg-white py-1.5 pl-9 pr-3 text-sm text-slate-900 focus:border-teal-600 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white"
             />
           </div>
@@ -93,7 +95,7 @@ export function BranchSelectorModal({
             onClick={onSelectAll}
             className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:border-teal-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
           >
-            Vybrat všech 5 řetězců
+            {t.branchSelectAll}
           </button>
         </div>
 
@@ -144,11 +146,12 @@ export function BranchSelectorModal({
                           {chain.name}
                         </span>
                         <span className="text-xs text-slate-500 dark:text-slate-400">
-                          ({selectedInChain.length}/{chainBranches.length} poboček)
+                          ({selectedInChain.length}/{chainBranches.length}{' '}
+                          {t.branchCountSuffix})
                         </span>
                       </div>
                       <p className="text-xs text-slate-500 dark:text-slate-400">
-                        Věrnostní program: {chain.loyalty_program_name}
+                        {t.loyaltyProgramPrefix} {chain.loyalty_program_name}
                       </p>
                     </div>
                   </button>
@@ -163,7 +166,7 @@ export function BranchSelectorModal({
                           : 'border border-slate-300 bg-slate-50 text-slate-700 hover:border-teal-600 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200'
                       }`}
                     >
-                      {allInChainSelected ? 'Vybrán celý' : 'Vybrat řetězec'}
+                      {allInChainSelected ? t.chainSelectedAll : t.chainSelectBtn}
                     </button>
                     <button
                       type="button"
@@ -171,7 +174,7 @@ export function BranchSelectorModal({
                         setExpandedChainId(isExpanded && !normQuery ? null : chain.id)
                       }
                       className="p-1 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
-                      aria-label={`Rozbalit pobočky ${chain.name}`}
+                      aria-label={`${t.expandBranchesAria} ${chain.name}`}
                     >
                       {isExpanded ? (
                         <ChevronUp className="h-4 w-4" />
@@ -230,10 +233,14 @@ export function BranchSelectorModal({
         <div className="flex items-center justify-between gap-2 border-t border-slate-200 bg-slate-50 px-5 py-3 dark:border-slate-800 dark:bg-slate-900">
           <div className="flex flex-col">
             <span className="text-xs text-slate-600 dark:text-slate-400">
-              Vybráno {selectedBranchIds.length} poboček ({activeZoneIds.length} cenových zón)
+              {t.branchFooterSummary.replace(
+                '{branches}',
+                String(selectedBranchIds.length)
+              )}{' '}
+              ({t.branchFooterZones.replace('{zones}', String(activeZoneIds.length))})
             </span>
             <span className="text-[10px] tracking-wide text-slate-400/80 dark:text-slate-500/80">
-              Cenový Kompas v1.2.1 · by jhej106
+              Cenový Kompas v1.3.0 · by jhej106
             </span>
           </div>
           <button
@@ -242,7 +249,7 @@ export function BranchSelectorModal({
             onClick={onClose}
             className="rounded-lg bg-teal-700 px-4 py-2 text-xs font-bold text-white shadow-sm hover:bg-teal-800"
           >
-            Hotovo – zobrazit nabídky
+            {t.branchConfirmBtn}
           </button>
         </div>
       </div>

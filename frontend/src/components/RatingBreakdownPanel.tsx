@@ -1,4 +1,9 @@
 import { BookOpen, Info } from 'lucide-react';
+import { useI18n } from '../i18n/I18nContext';
+import {
+  getLocalizedGradeLabel,
+  getLocalizedRatingExplanations,
+} from '../i18n/translations';
 import type { BaseUnit, RatingResult } from '../types';
 import { formatUnitCzk } from '../utils/formatters';
 import { RatingBadge } from './RatingBadge';
@@ -14,7 +19,9 @@ export function RatingBreakdownPanel({
   baseUnit,
   onOpenMethodology,
 }: RatingBreakdownPanelProps) {
+  const { lang, t } = useI18n();
   const comp = rating.components;
+  const explanations = getLocalizedRatingExplanations(rating, baseUnit, lang);
 
   return (
     <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-800/40">
@@ -22,7 +29,7 @@ export function RatingBreakdownPanel({
         <div className="flex items-center gap-2.5">
           <RatingBadge rating={rating} />
           <span className="text-xs font-semibold text-slate-700 dark:text-slate-200">
-            {rating.label_cz}
+            {getLocalizedGradeLabel(rating, lang)}
           </span>
         </div>
 
@@ -32,13 +39,13 @@ export function RatingBreakdownPanel({
           className="inline-flex items-center gap-1 text-xs font-semibold text-teal-700 hover:underline dark:text-teal-400"
         >
           <BookOpen className="h-3.5 w-3.5" />
-          <span>Metodika výpočtu</span>
+          <span>{t.methodologyBtn}</span>
         </button>
       </div>
 
       {/* Faktické věty s přesnými čísly */}
       <ul className="mt-3 space-y-1 text-xs text-slate-700 dark:text-slate-300">
-        {rating.explanations.map((sentence, idx) => (
+        {explanations.map((sentence, idx) => (
           <li key={idx} className="flex items-start gap-1.5">
             <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-teal-600" />
             <span>{sentence}</span>
@@ -50,38 +57,37 @@ export function RatingBreakdownPanel({
       {comp && (
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
           <MetricBar
-            label="1. Pokles pod 180d medián (váha 45 %)"
+            label={t.metric1Label}
             score={comp.median_score}
-            sublabel={`180d medián: ${formatUnitCzk(comp.median_180d_unit_price_czk, baseUnit)}`}
+            sublabel={`${t.metric1SubPrefix} ${formatUnitCzk(comp.median_180d_unit_price_czk, baseUnit, lang)}`}
           />
           <MetricBar
-            label="2. Vzácnost ceny za 26 týdnů (váha 25 %)"
+            label={t.metric2Label}
             score={comp.rarity_score}
-            sublabel={`Výskyt v letácích: ${Math.round(comp.promo_weeks_ratio_26w * 26)} z 26 týdnů`}
+            sublabel={`${t.metric2SubPrefix} ${Math.round(comp.promo_weeks_ratio_26w * 26)} ${t.metric2SubMid}`}
           />
           <MetricBar
-            label="3. Roční historický percentil (váha 20 %)"
+            label={t.metric3Label}
             score={comp.percentile_score}
-            sublabel={`12M minimum: ${formatUnitCzk(comp.min_365d_unit_price_czk, baseUnit)}`}
+            sublabel={`${t.metric3SubPrefix} ${formatUnitCzk(comp.min_365d_unit_price_czk, baseUnit, lang)}`}
           />
           {comp.market_score !== null ? (
             <MetricBar
-              label="4. Srovnání s ostatními řetězci (váha 10 %)"
+              label={t.metric4Label}
               score={comp.market_score}
               sublabel={
                 comp.other_chains_median_unit_price_czk
-                  ? `Medián jinde: ${formatUnitCzk(comp.other_chains_median_unit_price_czk, baseUnit)}`
-                  : 'Srovnání aktivních nabídek'
+                  ? `${t.metric4SubPrefix} ${formatUnitCzk(comp.other_chains_median_unit_price_czk, baseUnit, lang)}`
+                  : t.metric4SubFallback
               }
             />
           ) : (
             <div className="rounded-lg border border-slate-200 bg-white p-2.5 text-xs dark:border-slate-700 dark:bg-slate-900">
               <p className="font-semibold text-slate-700 dark:text-slate-300">
-                4. Srovnání s ostatními řetězci
+                {t.metric4TitleNoWeight}
               </p>
               <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">
-                Produkt není tento týden v letáku jiného řetězce – zbylé 3 váhy byly
-                proporcionálně přeškálovány na 100 %.
+                {t.metric4NoCompetitorNote}
               </p>
             </div>
           )}
@@ -91,10 +97,7 @@ export function RatingBreakdownPanel({
       {comp?.sanity_cap_applied && (
         <p className="mt-3 flex items-center gap-1.5 rounded-lg bg-amber-50 px-3 py-1.5 text-[11px] font-medium text-amber-950 dark:bg-amber-950/50 dark:text-amber-200">
           <Info className="h-3.5 w-3.5 shrink-0" />
-          <span>
-            Aktivní ochranný strop (Sanity Cap): cena není nižší než 180denní medián,
-            skóre je proto omezeno na max. 35 bodů.
-          </span>
+          <span>{t.sanityCapNotice}</span>
         </p>
       )}
     </div>
