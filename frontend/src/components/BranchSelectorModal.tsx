@@ -389,13 +389,13 @@ export function BranchSelectorModal({
                 role="tab"
                 aria-selected={activeTab === 'city'}
                 onClick={() => setActiveTab('city')}
-                className={`inline-flex items-center justify-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold transition ${
+                className={`inline-flex items-center justify-center gap-1 whitespace-nowrap rounded-lg px-1.5 py-1.5 text-[11px] font-semibold transition sm:gap-1.5 sm:px-2.5 sm:text-xs ${
                   activeTab === 'city'
                     ? 'bg-white text-neutral-950 shadow-sm dark:bg-neutral-900 dark:text-white'
                     : 'text-neutral-600 hover:text-neutral-900 dark:text-neutral-300 dark:hover:text-white'
                 }`}
               >
-                <MapPin className="h-3.5 w-3.5" />
+                <MapPin className="hidden h-3.5 w-3.5 sm:block" />
                 <span>{t.branchTabByCity}</span>
               </button>
 
@@ -405,13 +405,13 @@ export function BranchSelectorModal({
                 role="tab"
                 aria-selected={activeTab === 'chain'}
                 onClick={() => setActiveTab('chain')}
-                className={`inline-flex items-center justify-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold transition ${
+                className={`inline-flex items-center justify-center gap-1 whitespace-nowrap rounded-lg px-1.5 py-1.5 text-[11px] font-semibold transition sm:gap-1.5 sm:px-2.5 sm:text-xs ${
                   activeTab === 'chain'
                     ? 'bg-white text-neutral-950 shadow-sm dark:bg-neutral-900 dark:text-white'
                     : 'text-neutral-600 hover:text-neutral-900 dark:text-neutral-300 dark:hover:text-white'
                 }`}
               >
-                <Store className="h-3.5 w-3.5" />
+                <Store className="hidden h-3.5 w-3.5 sm:block" />
                 <span>{t.branchTabByChain}</span>
               </button>
 
@@ -421,7 +421,7 @@ export function BranchSelectorModal({
                 role="tab"
                 aria-selected={activeTab === 'selected'}
                 onClick={() => setActiveTab('selected')}
-                className={`inline-flex items-center justify-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold transition ${
+                className={`inline-flex items-center justify-center gap-1 whitespace-nowrap rounded-lg px-1.5 py-1.5 text-[11px] font-semibold transition sm:gap-1.5 sm:px-2.5 sm:text-xs ${
                   activeTab === 'selected'
                     ? 'bg-white text-neutral-950 shadow-sm dark:bg-neutral-900 dark:text-white'
                     : 'text-neutral-600 hover:text-neutral-900 dark:text-neutral-300 dark:hover:text-white'
@@ -733,7 +733,7 @@ export function BranchSelectorModal({
               ({t.branchFooterZones.replace('{zones}', String(activeZoneIds.length))})
             </span>
             <span className="font-mono text-[10px] tracking-wide text-neutral-400/80 dark:text-neutral-500/80">
-              Cenový Kompas v1.7.0 · by jhej106
+              Cenový Kompas v1.7.1 · by jhej106
             </span>
           </div>
           <button

@@ -18,7 +18,7 @@ interface RoadmapMilestone {
 const ROADMAP_CONTENT = {
   cs: {
     backBtn: 'Zpět na nabídky',
-    eyebrow: 'Roadmapa · v1.7.0',
+    eyebrow: 'Roadmapa · v1.7.1',
     heading: 'Kam směřuje Cenový Kompas',
     subtitle:
       'Minimalistický, nekomerční nástroj pro čistá matematická fakta o cenách potravin. Bez účtů, bez vizuálního smogu a s provozem serverů za 0 Kč.',
@@ -133,7 +133,7 @@ const ROADMAP_CONTENT = {
 
   en: {
     backBtn: 'Back to deals',
-    eyebrow: 'Roadmap · v1.7.0',
+    eyebrow: 'Roadmap · v1.7.1',
     heading: 'Where Cenový Kompas is headed',
     subtitle:
       'A minimalist, non-commercial tool for pure mathematical grocery price facts. Zero accounts, zero visual clutter, and 0 CZK server costs.',
