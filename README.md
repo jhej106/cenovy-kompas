@@ -47,6 +47,10 @@ Při běžném prohlížení akčních letáků vidí zákazník aktuální ceno
 
 ---
 
+Poznámka autora: Tohle je můj první větší studentský projekt, na kterém se za pochodu učím fungování GitHubu, scrapování a vývoj s pomocí AI (vibecoding). Naprostou většinu samotného kódu napsala AI pod mým vedením – já řeším nápad, směřování, testování a to, aby to celé v praxi fungovalo.
+
+---
+
 ## Rychlá orientace v dokumentaci
 
 - **Kompletní příručka k projektu (jak apku používat, upravit „O mně“ i spravovat):** [docs/PROJECT_HANDBOOK_CZ.md](./docs/PROJECT_HANDBOOK_CZ.md)
