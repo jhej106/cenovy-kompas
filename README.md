@@ -67,7 +67,7 @@ Při běžném prohlížení akčních letáků vidí zákazník aktuální ceno
 ## Licence a autor
 
 Zdrojový kód projektu je šířen pod otevřenou licencí [MIT](./LICENSE).
-Projekt tvořím ve volném čase jako student Smíchovské střední (**jhej106**). Aplikace je a zůstane kompletně zdarma a bez reklam – pokud vám pomáhá a chcete přispět na provoz AI tokenů nebo další vývoj, budu moc vděčný za jakoukoliv dobrovolnou podporu přes [Liberapay](https://liberapay.com/jhej106).
+Projekt tvořím ve volném čase jako student Smíchovské střední [(**jhej106**)](https://jhej106.github.io/). Aplikace je a zůstane kompletně zdarma a bez reklam – pokud vám pomáhá a chcete přispět na provoz AI tokenů nebo další vývoj, budu moc vděčný za jakoukoliv dobrovolnou podporu přes [Liberapay](https://liberapay.com/jhej106).
 
 ---
 
