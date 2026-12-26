@@ -22,6 +22,7 @@ import {
   formatPackageSize,
   formatUnitCzk,
   formatValidityUntil,
+  getChainBadgeStyle,
   getEffectivePrice,
   getEffectiveRating,
   getEffectiveUnitPrice,
@@ -126,7 +127,7 @@ function WatchlistRow({
       className={`rounded-2xl border p-4 shadow-sm transition ${
         isBelowTarget
           ? 'border-emerald-500 bg-emerald-50/40 dark:border-emerald-600 dark:bg-emerald-950/20'
-          : 'border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900'
+          : 'border-neutral-200 bg-white dark:border-neutral-800 dark:bg-neutral-900'
       }`}
     >
       <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
@@ -139,7 +140,7 @@ function WatchlistRow({
           />
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+              <span className="text-[11px] font-medium text-neutral-500 dark:text-neutral-400">
                 {getCategoryLabel(categorySlug, lang)}
                 {product
                   ? ` · ${formatPackageSize(
@@ -164,20 +165,20 @@ function WatchlistRow({
               onClick={() =>
                 onSelectProduct(entry.product_id, bestOffer?.price_zone_id ?? null)
               }
-              className="mt-1 inline-flex items-center gap-1.5 text-left text-sm font-bold text-slate-900 hover:text-teal-700 dark:text-white dark:hover:text-teal-400"
+              className="mt-1 inline-flex items-center gap-1.5 text-left text-sm font-bold text-neutral-900 hover:text-neutral-950 dark:text-white dark:hover:text-white"
             >
               <span>{displayName}</span>
-              <ExternalLink className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+              <ExternalLink className="h-3.5 w-3.5 shrink-0 text-neutral-400" />
             </button>
 
             {bestOffer && bestPrice !== null && bestUnitPrice !== null ? (
               <div className="mt-2 space-y-1.5 text-xs">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="font-extrabold tabular-nums text-slate-900 dark:text-white">
+                  <span className="font-extrabold tabular-nums text-neutral-900 dark:text-white">
                     {t.cheapestPrefix} {formatCzk(bestPrice, lang)} (
                     {bestChain?.name ?? bestOffer.chain_id})
                   </span>
-                  <span className="text-slate-500 dark:text-slate-400">
+                  <span className="text-neutral-500 dark:text-neutral-400">
                     · {formatUnitCzk(bestUnitPrice, baseUnit, lang)} ·{' '}
                     {formatValidityUntil(bestOffer.valid_to, lang)}
                   </span>
@@ -186,7 +187,7 @@ function WatchlistRow({
                       type="button"
                       aria-expanded={storesOpen}
                       onClick={() => setStoresOpen((prev) => !prev)}
-                      className="inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[11px] font-semibold text-teal-700 hover:bg-teal-50 dark:text-teal-400 dark:hover:bg-teal-950/50"
+                      className="inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[11px] font-semibold text-neutral-700 hover:bg-neutral-100 dark:text-neutral-300 dark:hover:bg-neutral-800"
                     >
                       <span>
                         {t.allStoresBtn} ({bestPerChain.length})
@@ -211,11 +212,11 @@ function WatchlistRow({
                           onClick={() =>
                             onSelectProduct(entry.product_id, offer.price_zone_id)
                           }
-                          className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] font-semibold tabular-nums text-slate-700 hover:border-teal-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+                          className="inline-flex items-center gap-1 rounded-md border border-neutral-200 bg-neutral-50 px-2 py-0.5 text-[11px] font-semibold tabular-nums text-neutral-700 hover:border-neutral-500 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-200"
                         >
                           <span
-                            className="flex h-3.5 w-3.5 items-center justify-center rounded-full text-[8px] font-bold text-white"
-                            style={{ backgroundColor: chain?.accent_color ?? '#475569' }}
+                            className="flex h-4 w-4 items-center justify-center rounded-full text-[8px] font-bold tracking-tight ring-1 ring-black/10"
+                            style={getChainBadgeStyle(offer.chain_id, chain?.accent_color)}
                           >
                             {chain?.short_code ?? 'OB'}
                           </span>
@@ -230,7 +231,7 @@ function WatchlistRow({
                 )}
               </div>
             ) : (
-              <p className="mt-1.5 text-xs text-slate-500 dark:text-slate-400">
+              <p className="mt-1.5 text-xs text-neutral-500 dark:text-neutral-400">
                 {t.watchlistNoActiveOffer}
               </p>
             )}
@@ -238,11 +239,11 @@ function WatchlistRow({
         </div>
 
         {/* Pravá část: Nastavení cílové ceny a odebrání */}
-        <div className="flex flex-wrap items-center gap-2 border-t border-slate-100 pt-3 md:border-t-0 md:pt-0 dark:border-slate-800">
+        <div className="flex flex-wrap items-center gap-2 border-t border-neutral-100 pt-3 md:border-t-0 md:pt-0 dark:border-neutral-800">
           <form onSubmit={handleSaveTarget} className="flex items-center gap-1.5">
             <label
               htmlFor={`watch-limit-${entry.product_id}`}
-              className="text-xs font-medium text-slate-600 dark:text-slate-300"
+              className="text-xs font-medium text-neutral-600 dark:text-neutral-300"
             >
               {t.watchlistTargetShort}
             </label>
@@ -253,11 +254,11 @@ function WatchlistRow({
               value={limitText}
               onChange={(e) => setLimitText(e.target.value)}
               placeholder={t.targetPricePlaceholder}
-              className="w-24 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold tabular-nums text-slate-900 focus:border-teal-600 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+              className="w-24 rounded-lg border border-neutral-300 bg-white px-2.5 py-1.5 text-xs font-semibold tabular-nums text-neutral-900 focus:border-neutral-500 focus:outline-none dark:border-neutral-700 dark:bg-neutral-800 dark:text-white"
             />
             <button
               type="submit"
-              className="rounded-lg bg-slate-800 px-2.5 py-1.5 text-xs font-semibold text-white hover:bg-slate-900 dark:bg-slate-200 dark:text-slate-900"
+              className="rounded-lg bg-neutral-800 px-2.5 py-1.5 text-xs font-semibold text-white hover:bg-neutral-900 dark:bg-neutral-200 dark:text-neutral-900"
             >
               {savedNotice ? t.watchlistSaved : t.watchlistSave}
             </button>
@@ -268,7 +269,7 @@ function WatchlistRow({
             onClick={() => onRemoveWatch(entry.product_id)}
             title={t.watchRemoveAria}
             aria-label={t.watchRemoveAria}
-            className="rounded-lg border border-slate-200 p-1.5 text-slate-500 hover:border-rose-300 hover:bg-rose-50 hover:text-rose-700 dark:border-slate-700 dark:text-slate-400 dark:hover:border-rose-800 dark:hover:bg-rose-950/40 dark:hover:text-rose-300"
+            className="rounded-lg border border-neutral-200 p-1.5 text-neutral-500 hover:border-rose-300 hover:bg-rose-50 hover:text-rose-700 dark:border-neutral-700 dark:text-neutral-400 dark:hover:border-rose-800 dark:hover:bg-rose-950/40 dark:hover:text-rose-300"
           >
             <Trash2 className="h-4 w-4" />
           </button>
@@ -299,18 +300,18 @@ export function WatchlistView({
 
   if (watchlist.length === 0) {
     return (
-      <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-14 text-center dark:border-slate-700 dark:bg-slate-900">
-        <Bookmark className="mb-3 h-8 w-8 text-teal-700 dark:text-teal-400" />
-        <h2 className="text-base font-bold text-slate-900 dark:text-white">
+      <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-neutral-300 bg-white px-6 py-14 text-center dark:border-neutral-700 dark:bg-neutral-900">
+        <Bookmark className="mb-3 h-8 w-8 text-neutral-900 dark:text-neutral-100" />
+        <h2 className="text-base font-bold text-neutral-900 dark:text-white">
           {t.watchlistEmptyTitle}
         </h2>
-        <p className="mt-1 max-w-md text-xs text-slate-500 dark:text-slate-400">
+        <p className="mt-1 max-w-md text-xs text-neutral-500 dark:text-neutral-400">
           {t.watchlistEmptyDesc}
         </p>
         <button
           type="button"
           onClick={onSwitchToOffers}
-          className="mt-4 rounded-xl bg-teal-700 px-4 py-2 text-xs font-bold text-white hover:bg-teal-800"
+          className="mt-4 rounded-xl bg-neutral-950 px-4 py-2 text-xs font-semibold text-white hover:bg-neutral-800 dark:bg-neutral-100 dark:text-neutral-950 dark:hover:bg-white"
         >
           {t.watchlistBrowseOffersBtn}
         </button>
@@ -330,10 +331,10 @@ export function WatchlistView({
 
   return (
     <section aria-label={t.watchlistSectionAria} className="space-y-3">
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-slate-200 bg-white px-4 py-3 text-xs text-slate-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-neutral-200 bg-white px-4 py-3 text-xs text-neutral-600 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300">
         <span>
           {t.watchlistSummaryPrefix}{' '}
-          <strong className="text-slate-900 dark:text-white">{watchlist.length}</strong>{' '}
+          <strong className="text-neutral-900 dark:text-white">{watchlist.length}</strong>{' '}
           {t.watchlistSummaryMid}{' '}
           <strong>{loyaltyMode ? t.stateOn : t.stateOff}</strong>).
         </span>
@@ -358,7 +359,7 @@ export function WatchlistView({
             className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition ${
               notificationsEnabled
                 ? 'border-emerald-600 bg-emerald-50 text-emerald-800 hover:bg-emerald-100 dark:border-emerald-600 dark:bg-emerald-950/50 dark:text-emerald-300'
-                : 'border-slate-300 bg-slate-50 text-slate-700 hover:border-teal-600 disabled:opacity-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200'
+                : 'border-neutral-300 bg-neutral-50 text-neutral-700 hover:border-neutral-500 disabled:opacity-50 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-200'
             }`}
           >
             {notificationsEnabled ? (

@@ -170,10 +170,10 @@ export function PriceStepChart({
     const chart = chartInstanceRef.current;
     if (!chart) return;
 
-    const textColor = darkMode ? '#cbd5e1' : '#475569';
-    const gridColor = darkMode ? '#1e293b' : '#f1f5f9';
-    const primaryLineColor = darkMode ? '#2dd4bf' : '#0f766e';
-    const medianColor = darkMode ? '#94a3b8' : '#64748b';
+    const textColor = darkMode ? '#a3a3a3' : '#525252';
+    const gridColor = darkMode ? '#222222' : '#efefef';
+    const primaryLineColor = darkMode ? '#f5f5f5' : '#111111';
+    const medianColor = darkMode ? '#737373' : '#8a8a8a';
     const receiptColor = '#d97706';
 
     const markLineData: Record<string, unknown>[] = [];
@@ -181,7 +181,7 @@ export function PriceStepChart({
       markLineData.push({
         yAxis: median180dUnitPrice,
         name: t.chartMedianLabel,
-        lineStyle: { color: medianColor, type: 'dashed', width: 1.5 },
+        lineStyle: { color: medianColor, type: 'dashed', width: 1.4 },
         label: {
           formatter: `${t.chartMedianLabel}: ${formatUnitCzk(median180dUnitPrice, baseUnit, lang)}`,
           color: textColor,
@@ -209,13 +209,13 @@ export function PriceStepChart({
     const unitSuffix = yAxisMode === 'unit' ? `${currency}/${unitLabel}` : currency;
 
     const option: StepChartOption = {
-      animationDuration: 250,
+      animationDuration: 220,
       grid: { left: 58, right: 20, top: 34, bottom: 36 },
       tooltip: {
         trigger: 'axis',
-        backgroundColor: darkMode ? '#0f172a' : '#ffffff',
-        borderColor: darkMode ? '#334155' : '#cbd5e1',
-        textStyle: { color: darkMode ? '#f8fafc' : '#0f172a', fontSize: 12 },
+        backgroundColor: darkMode ? '#141414' : '#ffffff',
+        borderColor: darkMode ? '#2e2e2e' : '#e5e5e5',
+        textStyle: { color: darkMode ? '#f5f5f5' : '#111111', fontSize: 12 },
         formatter: (params: unknown) => {
           const items = Array.isArray(params) ? params : [params];
           if (items.length === 0) return '';
@@ -317,7 +317,7 @@ export function PriceStepChart({
   const currencyShort = lang === 'en' ? 'CZK' : 'Kč';
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900/70">
+    <div className="rounded-xl border border-neutral-200 bg-white p-4 dark:border-neutral-800 dark:bg-[#141414]">
       {/* Ovládací lišta grafu: Zóna + Osa Y + Období */}
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-2">
@@ -326,7 +326,7 @@ export function PriceStepChart({
               value={activeZone}
               onChange={(e) => onSelectZoneId(e.target.value)}
               aria-label={t.chartZoneAria}
-              className="rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+              className="rounded-lg border border-neutral-200 bg-neutral-50 px-2.5 py-1 text-xs font-medium text-neutral-700 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-200"
             >
               {availableZones.map((zId) => (
                 <option key={zId} value={zId}>
@@ -336,14 +336,14 @@ export function PriceStepChart({
             </select>
           )}
 
-          <div className="inline-flex rounded-lg border border-slate-200 bg-slate-100 p-0.5 dark:border-slate-700 dark:bg-slate-800">
+          <div className="inline-flex rounded-lg border border-neutral-200 bg-neutral-100/80 p-0.5 dark:border-neutral-800 dark:bg-neutral-900">
             <button
               type="button"
               onClick={() => setYAxisMode('unit')}
-              className={`rounded-md px-2.5 py-1 text-xs font-semibold transition ${
+              className={`rounded-md px-2.5 py-1 text-xs font-medium transition ${
                 yAxisMode === 'unit'
-                  ? 'bg-white text-slate-900 shadow-sm dark:bg-slate-700 dark:text-white'
-                  : 'text-slate-600 dark:text-slate-400'
+                  ? 'bg-white text-neutral-950 shadow-sm dark:bg-neutral-800 dark:text-white'
+                  : 'text-neutral-500 dark:text-neutral-400'
               }`}
             >
               {t.chartAxisUnit} ({currencyShort}/{formatBaseUnit(baseUnit, lang)})
@@ -351,10 +351,10 @@ export function PriceStepChart({
             <button
               type="button"
               onClick={() => setYAxisMode('package')}
-              className={`rounded-md px-2.5 py-1 text-xs font-semibold transition ${
+              className={`rounded-md px-2.5 py-1 text-xs font-medium transition ${
                 yAxisMode === 'package'
-                  ? 'bg-white text-slate-900 shadow-sm dark:bg-slate-700 dark:text-white'
-                  : 'text-slate-600 dark:text-slate-400'
+                  ? 'bg-white text-neutral-950 shadow-sm dark:bg-neutral-800 dark:text-white'
+                  : 'text-neutral-500 dark:text-neutral-400'
               }`}
             >
               {t.chartAxisPackage}
@@ -362,16 +362,16 @@ export function PriceStepChart({
           </div>
         </div>
 
-        <div className="inline-flex rounded-lg border border-slate-200 bg-slate-100 p-0.5 dark:border-slate-700 dark:bg-slate-800">
+        <div className="inline-flex rounded-lg border border-neutral-200 bg-neutral-100/80 p-0.5 dark:border-neutral-800 dark:bg-neutral-900">
           {(['1M', '3M', '6M', '1R', 'ALL'] as PeriodKey[]).map((key) => (
             <button
               key={key}
               type="button"
               onClick={() => setPeriod(key)}
-              className={`rounded-md px-2 py-1 text-xs font-semibold transition ${
+              className={`rounded-md px-2 py-1 font-mono text-xs font-semibold transition ${
                 period === key
-                  ? 'bg-teal-700 text-white'
-                  : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
+                  ? 'bg-neutral-950 text-white dark:bg-neutral-100 dark:text-neutral-950'
+                  : 'text-neutral-500 hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white'
               }`}
             >
               {key === 'ALL' ? t.chartPeriodAll : key === '1R' ? t.chartPeriod1Y : key}

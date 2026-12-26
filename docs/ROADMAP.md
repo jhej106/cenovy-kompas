@@ -17,13 +17,13 @@ flowchart TD
     v141 --> v15["v1.5 – Výběr poboček podle měst, Matcher v2 a offline režim (Hotovo)"]
     v15 --> v16["v1.6 – Statistiky v O aplikaci, běžné ceny a hlášení chyb (Hotovo)"]
     v16 --> v161["v1.6.1 – Sleek redesign roadmapy a plán UI reworku v1.7 (Hotovo)"]
-    v161 --> v17["v1.7 – Kompletní rework UI (vyvážený design) & každodenní komfort"]
+    v161 --> v17["v1.7 – Nordic Graphite rework UI & každodenní komfort (Hotovo)"]
     v17 --> v18["v1.8 – Přidání řetězce Globus"]
 ```
 
 ---
 
-## Hotovo (`v1.0` až `v1.6.1`)
+## Hotovo (`v1.0` až `v1.7`)
 
 - [x] **`v1.0` – Jádro aplikace pro 5 českých řetězců:** Automatické 2× denní hlídání letáků (Albert, Lidl, Kaufland, Penny, Billa), Vision AI s finanční brzdou pod 80 Kč/měsíc, 5fázový Quality Gate, schůdkové grafy a Rating `A` až `D`.
 - [x] **`v1.1` – Pokročilé filtry (0 Kč) a sekce „O aplikaci“:** Deterministické podkategorie v rozbalovacím šuplíku (*Zmrzlina, Maso a uzeniny, Káva a čaj* atd.) bez nákladů na AI + přehled živých provozních nákladů a odkaz na dobrovolnou podporu přes Liberapay.
@@ -35,22 +35,11 @@ flowchart TD
 - [x] **`v1.5` – Přehlednější výběr poboček podle měst, Matcher v2 a offline režim v obchodě:** Nový výběr poboček bez dlouhého scrollování (*Podle města / Podle řetězce / Moje vybrané*, čipy měst a *„Vybrat vše v městě“*), vylepšené párování stejných produktů napříč řetězci (Matcher v2) a tichý offline režim s rozšířenou PWA mezipamětí pro supermarkety bez mobilního signálu.
 - [x] **`v1.6` – Transparentní statistiky, komunitní běžné ceny a hlášení chyb:** Rozbalovací podrobné statistiky v *O aplikaci* (měsíční historie AI nákladů, počet zpracovaných letáků, zachycené položky Quality Gatem a čerstvost každého z 5 řetězců), nenápadné odkazy *„Nahlásit chybu ceny“* a *„Přidat běžnou cenu z regálu“* v detailu produktu a šablona + GitHub formulář pro komunitní běžné ceny.
 - [x] **`v1.6.1` – Sleek redesign podstránky Roadmapa & plán kompletního reworku UI:** Čistší redakční časová osa bez zbytečných krabiček a příprava konceptu vyváženého, lidsky působícího designu pro `v1.7`.
+- [x] **`v1.7` – Kompletní rework UI (Nordic Graphite) & každodenní komfort:** Monochromatický design *Nordic Graphite* (čistý bílý/uhlový základ, tenké linky, ostrá typografie, barevně rozlišené bubliny 5 řetězců a čtvercové známky `A–D`), přepínač **Karty ↔ Kompaktní řádky**, tiché skrytí kategorií v Nastavení, mobilní Bottom Sheet detail produktu a klávesové zkratky (`/` a `Esc`).
 
 ---
 
 ## Plánované verze
-
-### `v1.7` – Kompletní rework UI (vyvážený, ne-AI design) & každodenní komfort · `0 Kč`
-- [ ] **Nový vizuální směr – vyvážený, klidný a „lidský“ vzhled:**
-  - Odchod od generického „AI“ stylu (těžké modrošedé karty v kartách, všudypřítomné barevné pilulky) směrem k teplejší papírově-uhlové paletě, ostré typografii a přesným tenkým linkám.
-  - Čitelnější hierarchie karet produktů: na první pohled vynikne název, čistá cena, jednotková cena a diskrétní známka `A–D` – ani prázdné, ani přeplácané.
-  - Kompaktnější horní lišta a vyhledávací/filtrovací pruh bez zbytečných pater tlačítek + přirozenější detail produktu na mobilu (bottom sheet).
-- [ ] **Kompaktní řádkový režim (přepínač Karty ↔ Řádky):**
-  - Volitelné ultra-čisté řádkové zobrazení pro rychlé projetí desítek slev na jedné obrazovce mobilu (název, cena, jednotková cena a známka na jednom řádku).
-- [ ] **Skrytí kategorií, které nenakupuji (v Nastavení):**
-  - Možnost tiše skrýt vybrané kategorie či podkategorie (např. *Pro mazlíčky* nebo *Alkohol*), aby byla hlavní stránka ještě klidnější na oko.
-- [ ] **Klávesové zkratky na počítači:**
-  - Nulový vizuální prvek navíc – `/` ihned zaměří vyhledávání, `Esc` zavře otevřené okno detailu nebo nastavení.
 
 ### `v1.8` – Rozšíření o další český řetězec: Globus · `~ +5 až +8 Kč/měsíc`
 - [ ] **Přidání adaptéru pro Globus (`GL`):**

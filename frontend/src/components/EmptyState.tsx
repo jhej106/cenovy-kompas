@@ -15,37 +15,37 @@ export function EmptyState({
   const { t } = useI18n();
 
   return (
-    <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-14 text-center dark:border-slate-700 dark:bg-slate-900">
+    <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-neutral-300 bg-white px-6 py-14 text-center dark:border-neutral-700 dark:bg-neutral-900">
       {noBranchesSelected ? (
         <>
-          <MapPin className="mb-3 h-8 w-8 text-teal-700 dark:text-teal-400" />
-          <h3 className="text-base font-bold text-slate-900 dark:text-white">
+          <MapPin className="mb-3 h-8 w-8 text-neutral-900 dark:text-neutral-100" />
+          <h3 className="text-base font-bold text-neutral-900 dark:text-white">
             {t.emptyNoBranchesTitle}
           </h3>
-          <p className="mt-1 max-w-md text-xs text-slate-500 dark:text-slate-400">
+          <p className="mt-1 max-w-md text-xs text-neutral-500 dark:text-neutral-400">
             {t.emptyNoBranchesDesc}
           </p>
           <button
             type="button"
             onClick={onOpenBranches}
-            className="mt-4 rounded-xl bg-teal-700 px-4 py-2 text-xs font-bold text-white hover:bg-teal-800"
+            className="mt-4 rounded-xl bg-neutral-950 px-4 py-2 text-xs font-semibold text-white hover:bg-neutral-800 dark:bg-neutral-100 dark:text-neutral-950 dark:hover:bg-white"
           >
             {t.emptySelectStoresBtn}
           </button>
         </>
       ) : (
         <>
-          <FilterX className="mb-3 h-8 w-8 text-slate-400" />
-          <h3 className="text-base font-bold text-slate-900 dark:text-white">
+          <FilterX className="mb-3 h-8 w-8 text-neutral-400" />
+          <h3 className="text-base font-bold text-neutral-900 dark:text-white">
             {t.emptyNoResultsTitle}
           </h3>
-          <p className="mt-1 max-w-md text-xs text-slate-500 dark:text-slate-400">
+          <p className="mt-1 max-w-md text-xs text-neutral-500 dark:text-neutral-400">
             {t.emptyNoResultsDesc}
           </p>
           <button
             type="button"
             onClick={onResetFilters}
-            className="mt-4 rounded-xl border border-slate-300 bg-slate-50 px-4 py-2 text-xs font-bold text-slate-700 hover:border-teal-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+            className="mt-4 rounded-xl border border-neutral-300 bg-neutral-50 px-4 py-2 text-xs font-bold text-neutral-700 hover:border-neutral-500 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-200"
           >
             {t.emptyResetFiltersBtn}
           </button>

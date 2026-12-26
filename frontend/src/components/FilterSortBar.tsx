@@ -3,9 +3,10 @@ import {
   CreditCard,
   Filter,
   Layers,
+  LayoutGrid,
+  List,
   RotateCcw,
   Search,
-  SlidersHorizontal,
   X,
 } from 'lucide-react';
 import { useState } from 'react';
@@ -20,14 +21,18 @@ import {
   SUBCATEGORIES_BY_CATEGORY,
   SUBCATEGORY_MAP,
 } from '../constants/subcategories';
+import type { OfferViewMode } from '../hooks/usePreferences';
 import { useI18n } from '../i18n/I18nContext';
 import type { CategorySlug, ChainId, ChainInfo, SortMode } from '../types';
+import { getChainBadgeStyle } from '../utils/formatters';
 
 interface FilterSortBarProps {
   searchQuery: string;
   onSearchChange: (q: string) => void;
   sortMode: SortMode;
   onSortChange: (mode: SortMode) => void;
+  viewMode: OfferViewMode;
+  onChangeViewMode: (mode: OfferViewMode) => void;
   loyaltyMode: boolean;
   onToggleLoyalty: () => void;
   groupingEnabled: boolean;
@@ -37,6 +42,7 @@ interface FilterSortBarProps {
   onSelectChainFilter: (chain: ChainId | 'all') => void;
   selectedCategory: CategorySlug | 'all';
   onSelectCategory: (cat: CategorySlug | 'all') => void;
+  hiddenCategories: CategorySlug[];
   selectedSubcategory: string | 'all';
   onSelectSubcategory: (sub: string | 'all', parentCategory?: CategorySlug) => void;
   subcategoryCounts: Record<string, number>;
@@ -57,6 +63,8 @@ export function FilterSortBar({
   onSearchChange,
   sortMode,
   onSortChange,
+  viewMode,
+  onChangeViewMode,
   loyaltyMode,
   onToggleLoyalty,
   groupingEnabled,
@@ -66,6 +74,7 @@ export function FilterSortBar({
   onSelectChainFilter,
   selectedCategory,
   onSelectCategory,
+  hiddenCategories,
   selectedSubcategory,
   onSelectSubcategory,
   subcategoryCounts,
@@ -84,6 +93,8 @@ export function FilterSortBar({
   const [advancedOpen, setAdvancedOpen] = useState(false);
 
   const sortOptions = getSortOptions(lang);
+  const hiddenSet = new Set(hiddenCategories);
+  const visibleCategories = ALL_CATEGORIES.filter((cat) => !hiddenSet.has(cat));
 
   const activeAdvancedCount =
     (selectedSubcategory !== 'all' ? 1 : 0) +
@@ -95,7 +106,10 @@ export function FilterSortBar({
   const visibleSubcategories =
     selectedCategory === 'all'
       ? POPULAR_SUBCATEGORY_SLUGS.map((slug) => SUBCATEGORY_MAP[slug]).filter(
-          (item) => item && (subcategoryCounts[item.slug] ?? 0) > 0
+          (item) =>
+            item &&
+            !hiddenSet.has(item.parentCategory) &&
+            (subcategoryCounts[item.slug] ?? 0) > 0
         )
       : (SUBCATEGORIES_BY_CATEGORY[selectedCategory] ?? []).filter(
           (item) => (subcategoryCounts[item.slug] ?? 0) > 0
@@ -104,40 +118,136 @@ export function FilterSortBar({
   return (
     <section
       aria-label={t.filterSectionAria}
-      className="space-y-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900"
+      className="space-y-3 rounded-xl border border-neutral-200 bg-white p-3.5 sm:p-4 dark:border-neutral-800 dark:bg-[#141414]"
     >
-      {/* 1. Řádek: Vyhledávání bez diakritiky + výběr 1 z 5 režimů řazení */}
-      <div className="flex flex-col gap-3 md:flex-row">
+      {/* 1. Řádek: Vyhledávání (s nápovědou "/") + Karty/Řádky + Věrnostní + Seskupit + Filtry + Řazení */}
+      <div className="flex flex-col gap-2.5 lg:flex-row lg:items-center">
         <div className="relative flex-1">
-          <Search className="pointer-events-none absolute left-3.5 top-2.5 h-4 w-4 text-slate-400" />
+          <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-neutral-400" />
           <input
             id="input-offer-search"
             type="search"
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
             placeholder={t.searchPlaceholder}
-            className="w-full rounded-xl border border-slate-300 bg-slate-50/60 py-2 pl-10 pr-8 text-sm text-slate-900 placeholder:text-slate-400 focus:border-teal-600 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+            className="w-full rounded-lg border border-neutral-200 bg-[#FAFAFA] py-1.5 pl-9 pr-10 text-sm text-neutral-950 placeholder:text-neutral-400 focus:border-neutral-500 focus:bg-white focus:outline-none dark:border-neutral-800 dark:bg-[#0A0A0A] dark:text-neutral-100 dark:focus:border-neutral-500"
           />
-          {searchQuery && (
+          {searchQuery ? (
             <button
               type="button"
               onClick={() => onSearchChange('')}
               aria-label={t.clearSearchAria}
-              className="absolute right-2.5 top-2.5 text-slate-400 hover:text-slate-600"
+              className="absolute right-2.5 top-2 text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200"
             >
               <X className="h-4 w-4" />
             </button>
+          ) : (
+            <kbd className="pointer-events-none absolute right-2.5 top-1.5 hidden rounded border border-neutral-200 bg-white px-1.5 py-0.5 font-mono text-[10px] text-neutral-400 sm:inline-block dark:border-neutral-700 dark:bg-neutral-900">
+              /
+            </kbd>
           )}
         </div>
 
-        <div className="flex items-center gap-2">
-          <SlidersHorizontal className="hidden h-4 w-4 shrink-0 text-slate-400 sm:block" />
+        <div className="flex flex-wrap items-center gap-1.5">
+          {/* Přepínač zobrazení Karty ↔ Řádky */}
+          <div
+            role="group"
+            aria-label={t.viewModeAria}
+            className="inline-flex rounded-lg border border-neutral-200 bg-neutral-100/80 p-0.5 dark:border-neutral-800 dark:bg-neutral-900"
+          >
+            <button
+              id="btn-view-cards"
+              type="button"
+              aria-pressed={viewMode === 'cards'}
+              onClick={() => onChangeViewMode('cards')}
+              className={`inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium transition ${
+                viewMode === 'cards'
+                  ? 'bg-white text-neutral-950 shadow-sm dark:bg-neutral-800 dark:text-white'
+                  : 'text-neutral-500 hover:text-neutral-800 dark:text-neutral-400 dark:hover:text-neutral-200'
+              }`}
+            >
+              <LayoutGrid className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">{t.viewCardsLabel}</span>
+            </button>
+            <button
+              id="btn-view-rows"
+              type="button"
+              aria-pressed={viewMode === 'rows'}
+              onClick={() => onChangeViewMode('rows')}
+              className={`inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium transition ${
+                viewMode === 'rows'
+                  ? 'bg-white text-neutral-950 shadow-sm dark:bg-neutral-800 dark:text-white'
+                  : 'text-neutral-500 hover:text-neutral-800 dark:text-neutral-400 dark:hover:text-neutral-200'
+              }`}
+            >
+              <List className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">{t.viewRowsLabel}</span>
+            </button>
+          </div>
+
+          <button
+            id="btn-toggle-loyalty-mode"
+            type="button"
+            role="switch"
+            aria-checked={loyaltyMode}
+            onClick={onToggleLoyalty}
+            className={`inline-flex h-8 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-medium transition ${
+              loyaltyMode
+                ? 'border-neutral-950 bg-neutral-950 text-white dark:border-neutral-100 dark:bg-neutral-100 dark:text-neutral-950'
+                : 'border-neutral-200 bg-neutral-50 text-neutral-600 hover:border-neutral-400 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300'
+            }`}
+          >
+            <CreditCard className="h-3.5 w-3.5" />
+            <span>{t.loyaltyToggleLabel}</span>
+          </button>
+
+          <button
+            id="btn-toggle-grouping"
+            type="button"
+            role="switch"
+            aria-checked={groupingEnabled}
+            onClick={onToggleGrouping}
+            className={`inline-flex h-8 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-medium transition ${
+              groupingEnabled
+                ? 'border-neutral-900 bg-neutral-900 text-white dark:border-neutral-200 dark:bg-neutral-200 dark:text-neutral-950'
+                : 'border-neutral-200 bg-neutral-50 text-neutral-600 hover:border-neutral-400 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300'
+            }`}
+          >
+            <Layers className="h-3.5 w-3.5" />
+            <span className="hidden sm:inline">{t.groupingToggleLabel}</span>
+          </button>
+
+          <button
+            id="btn-toggle-advanced-filters"
+            type="button"
+            aria-expanded={advancedOpen}
+            onClick={() => setAdvancedOpen((prev) => !prev)}
+            className={`inline-flex h-8 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-medium transition ${
+              advancedOpen || activeAdvancedCount > 0
+                ? 'border-neutral-900 bg-neutral-100 text-neutral-950 dark:border-neutral-300 dark:bg-neutral-800 dark:text-white'
+                : 'border-neutral-200 bg-neutral-50 text-neutral-600 hover:border-neutral-400 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300'
+            }`}
+          >
+            <Filter className="h-3.5 w-3.5" />
+            <span>{t.advancedFiltersBtn}</span>
+            {activeAdvancedCount > 0 && (
+              <span className="rounded-full bg-neutral-950 px-1.5 py-0.2 font-mono text-[10px] font-bold text-white dark:bg-neutral-100 dark:text-neutral-950">
+                {activeAdvancedCount}
+              </span>
+            )}
+            <ChevronDown
+              className={`h-3.5 w-3.5 transition-transform duration-150 ${
+                advancedOpen ? 'rotate-180' : ''
+              }`}
+            />
+          </button>
+
           <select
             id="select-sort-mode"
             value={sortMode}
             onChange={(e) => onSortChange(e.target.value as SortMode)}
             aria-label={t.sortAria}
-            className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700 focus:border-teal-600 focus:outline-none md:w-auto dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+            className="h-8 rounded-lg border border-neutral-200 bg-white px-2.5 text-xs font-medium text-neutral-700 focus:border-neutral-500 focus:outline-none dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-200"
           >
             {sortOptions.map((opt) => (
               <option key={opt.value} value={opt.value}>
@@ -148,152 +258,82 @@ export function FilterSortBar({
         </div>
       </div>
 
-      {/* 2. Řádek: Věrnostní aplikace, Seskupování a rozbalovací Pokročilé filtry */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-y border-slate-100 py-2.5 dark:border-slate-800">
-        <div className="flex flex-wrap items-center gap-2">
+      {/* 2. Řádek: Řetězce s autentickými barevnými puntíky + počet výsledků */}
+      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-neutral-100 pt-2.5 dark:border-neutral-800/80">
+        <div className="no-scrollbar flex items-center gap-1.5 overflow-x-auto">
           <button
-            id="btn-toggle-loyalty-mode"
             type="button"
-            role="switch"
-            aria-checked={loyaltyMode}
-            onClick={onToggleLoyalty}
-            className={`inline-flex items-center gap-2 rounded-xl border px-3 py-1.5 text-xs font-semibold transition ${
-              loyaltyMode
-                ? 'border-teal-700 bg-teal-700 text-white shadow-sm'
-                : 'border-slate-300 bg-slate-50 text-slate-700 hover:border-slate-400 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300'
+            onClick={() => onSelectChainFilter('all')}
+            className={`shrink-0 rounded-full border px-2.5 py-1 text-xs font-medium transition ${
+              selectedChainFilter === 'all'
+                ? 'border-neutral-950 bg-neutral-950 text-white dark:border-neutral-100 dark:bg-neutral-100 dark:text-neutral-950'
+                : 'border-neutral-200 bg-transparent text-neutral-600 hover:border-neutral-400 dark:border-neutral-800 dark:text-neutral-300'
             }`}
           >
-            <CreditCard className="h-3.5 w-3.5" />
-            <span>{t.loyaltyToggleLabel}</span>
-            <span
-              className={`rounded px-1.5 py-0.5 text-[10px] font-bold ${
-                loyaltyMode
-                  ? 'bg-teal-900/50 text-teal-50'
-                  : 'bg-slate-200 text-slate-600 dark:bg-slate-700 dark:text-slate-300'
-              }`}
+            {t.allMyStores}
+          </button>
+          {availableChains.map((c) => {
+            const badgeStyle = getChainBadgeStyle(c.id, c.accent_color);
+            const active = selectedChainFilter === c.id;
+            return (
+              <button
+                key={c.id}
+                type="button"
+                onClick={() => onSelectChainFilter(active ? 'all' : c.id)}
+                className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium transition ${
+                  active
+                    ? 'border-neutral-950 bg-neutral-950 text-white dark:border-neutral-100 dark:bg-neutral-100 dark:text-neutral-950'
+                    : 'border-neutral-200 bg-transparent text-neutral-700 hover:border-neutral-400 dark:border-neutral-800 dark:text-neutral-300'
+                }`}
+              >
+                <span
+                  className="inline-block h-2 w-2 rounded-full ring-1 ring-black/10"
+                  style={{ backgroundColor: badgeStyle.backgroundColor }}
+                />
+                <span>{c.name}</span>
+              </button>
+            );
+          })}
+
+          {!advancedOpen && selectedSubcategory !== 'all' && (
+            <button
+              type="button"
+              onClick={() => onSelectSubcategory('all')}
+              className="ml-1 inline-flex shrink-0 items-center gap-1 rounded-full bg-neutral-900 px-2.5 py-1 text-xs font-medium text-white dark:bg-neutral-100 dark:text-neutral-950"
             >
-              {loyaltyMode ? t.stateOn : t.stateOff}
-            </span>
-          </button>
-
-          <button
-            id="btn-toggle-grouping"
-            type="button"
-            role="switch"
-            aria-checked={groupingEnabled}
-            onClick={onToggleGrouping}
-            className={`inline-flex items-center gap-2 rounded-xl border px-3 py-1.5 text-xs font-semibold transition ${
-              groupingEnabled
-                ? 'border-slate-800 bg-slate-800 text-white dark:border-slate-200 dark:bg-slate-200 dark:text-slate-900'
-                : 'border-slate-300 bg-slate-50 text-slate-700 hover:border-slate-400 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300'
-            }`}
-          >
-            <Layers className="h-3.5 w-3.5" />
-            <span>{t.groupingToggleLabel}</span>
-          </button>
-
-          <button
-            id="btn-toggle-advanced-filters"
-            type="button"
-            aria-expanded={advancedOpen}
-            onClick={() => setAdvancedOpen((prev) => !prev)}
-            className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition ${
-              advancedOpen || activeAdvancedCount > 0
-                ? 'border-teal-600 bg-teal-50 text-teal-800 dark:border-teal-500 dark:bg-teal-950/50 dark:text-teal-300'
-                : 'border-slate-300 bg-slate-50 text-slate-700 hover:border-slate-400 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300'
-            }`}
-          >
-            <Filter className="h-3.5 w-3.5" />
-            <span>{t.advancedFiltersBtn}</span>
-            {activeAdvancedCount > 0 && (
-              <span className="rounded-full bg-teal-700 px-1.5 py-0.5 text-[10px] font-bold text-white">
-                {activeAdvancedCount}
-              </span>
-            )}
-            <ChevronDown
-              className={`h-3.5 w-3.5 transition-transform duration-200 ${
-                advancedOpen ? 'rotate-180' : ''
-              }`}
-            />
-          </button>
+              <span>{getSubcategoryLabel(selectedSubcategory, lang)}</span>
+              <X className="h-3 w-3" />
+            </button>
+          )}
         </div>
 
-        <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
-          {t.displayedLabel}{' '}
-          <strong className="text-slate-900 dark:text-white">{totalResultsCount}</strong>{' '}
-          {groupingEnabled ? t.productsWord : t.offersWord}
+        <span className="font-mono text-[11px] text-neutral-500 dark:text-neutral-400">
+          {totalResultsCount} {groupingEnabled ? t.productsWord : t.offersWord}
         </span>
       </div>
 
-      {/* 3. Řádek: Čipy obchodních řetězců */}
-      <div className="no-scrollbar flex items-center gap-1.5 overflow-x-auto pb-0.5">
-        <button
-          type="button"
-          onClick={() => onSelectChainFilter('all')}
-          className={`shrink-0 rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
-            selectedChainFilter === 'all'
-              ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900'
-              : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300'
-          }`}
-        >
-          {t.allMyStores}
-        </button>
-        {availableChains.map((c) => (
-          <button
-            key={c.id}
-            type="button"
-            onClick={() =>
-              onSelectChainFilter(selectedChainFilter === c.id ? 'all' : c.id)
-            }
-            className={`inline-flex shrink-0 items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
-              selectedChainFilter === c.id
-                ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900'
-                : 'bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300'
-            }`}
-          >
-            <span
-              className="inline-block h-2 w-2 rounded-full"
-              style={{ backgroundColor: c.accent_color }}
-            />
-            <span>{c.name}</span>
-          </button>
-        ))}
-
-        {/* Aktivní štítek podkategorie, i když je rozbalovací panel zavřený */}
-        {!advancedOpen && selectedSubcategory !== 'all' && (
-          <button
-            type="button"
-            onClick={() => onSelectSubcategory('all')}
-            className="ml-1 inline-flex shrink-0 items-center gap-1 rounded-lg bg-teal-700 px-2.5 py-1 text-xs font-semibold text-white hover:bg-teal-800"
-          >
-            <span>{getSubcategoryLabel(selectedSubcategory, lang)}</span>
-            <X className="h-3 w-3" />
-          </button>
-        )}
-      </div>
-
-      {/* 4. Řádek: Čipy hlavních kategorií potravin */}
-      <div className="no-scrollbar flex items-center gap-1.5 overflow-x-auto">
+      {/* 3. Řádek: Čisté kategorie (bez kategorií, které uživatel skryl v Nastavení) */}
+      <div className="no-scrollbar flex items-center gap-1 overflow-x-auto">
         <button
           type="button"
           onClick={() => onSelectCategory('all')}
-          className={`shrink-0 rounded-lg px-2.5 py-1 text-xs font-medium transition ${
+          className={`shrink-0 rounded-md px-2.5 py-1 text-xs font-medium transition ${
             selectedCategory === 'all'
-              ? 'bg-teal-700 font-semibold text-white'
-              : 'text-slate-600 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800'
+              ? 'bg-neutral-900 text-white dark:bg-neutral-100 dark:text-neutral-950'
+              : 'text-neutral-600 hover:bg-neutral-100 hover:text-neutral-950 dark:text-neutral-400 dark:hover:bg-neutral-800 dark:hover:text-neutral-100'
           }`}
         >
           {t.allCategories}
         </button>
-        {ALL_CATEGORIES.map((cat) => (
+        {visibleCategories.map((cat) => (
           <button
             key={cat}
             type="button"
             onClick={() => onSelectCategory(selectedCategory === cat ? 'all' : cat)}
-            className={`shrink-0 rounded-lg px-2.5 py-1 text-xs font-medium transition ${
+            className={`shrink-0 rounded-md px-2.5 py-1 text-xs font-medium transition ${
               selectedCategory === cat
-                ? 'bg-teal-700 font-semibold text-white'
-                : 'text-slate-600 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800'
+                ? 'bg-neutral-900 text-white dark:bg-neutral-100 dark:text-neutral-950'
+                : 'text-neutral-600 hover:bg-neutral-100 hover:text-neutral-950 dark:text-neutral-400 dark:hover:bg-neutral-800 dark:hover:text-neutral-100'
             }`}
           >
             {getCategoryLabel(cat, lang)}
@@ -301,16 +341,15 @@ export function FilterSortBar({
         ))}
       </div>
 
-      {/* 5. Rozbalovací panel: Pokročilé filtry + Podkategorie (Metoda A) */}
+      {/* Rozbalovací panel: Pokročilé filtry + Podkategorie */}
       {advancedOpen && (
         <div
           id="panel-advanced-filters"
-          className="space-y-3 rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 dark:border-slate-800 dark:bg-slate-800/40"
+          className="space-y-3 rounded-lg border border-neutral-200 bg-[#FAFAFA] p-3.5 dark:border-neutral-800 dark:bg-[#0F0F0F]"
         >
-          {/* Podkategorie (jemné členění např. Mražené -> Zmrzlina / Polotovary) */}
           <div>
             <div className="mb-2 flex items-center justify-between gap-2">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <span className="font-mono text-[10px] font-semibold uppercase tracking-widest text-neutral-400 dark:text-neutral-500">
                 {selectedCategory === 'all'
                   ? t.subcatQuickHeader
                   : `${t.subcatSectionPrefix} ${getCategoryLabel(selectedCategory, lang)}`}
@@ -319,7 +358,7 @@ export function FilterSortBar({
                 <button
                   type="button"
                   onClick={onResetAdvancedFilters}
-                  className="inline-flex items-center gap-1 text-[11px] font-semibold text-teal-700 hover:underline dark:text-teal-400"
+                  className="inline-flex items-center gap-1 text-[11px] font-medium text-neutral-600 hover:text-neutral-950 hover:underline dark:text-neutral-400 dark:hover:text-white"
                 >
                   <RotateCcw className="h-3 w-3" />
                   <span>{t.resetAdvancedBtn}</span>
@@ -329,15 +368,11 @@ export function FilterSortBar({
 
             {visibleSubcategories.length > 0 ? (
               <div className="flex flex-wrap gap-1.5">
-                {selectedCategory !== 'all' && (
+                {selectedSubcategory !== 'all' && (
                   <button
                     type="button"
                     onClick={() => onSelectSubcategory('all')}
-                    className={`rounded-lg px-2.5 py-1 text-xs font-medium transition ${
-                      selectedSubcategory === 'all'
-                        ? 'bg-teal-700 font-semibold text-white'
-                        : 'border border-slate-200 bg-white text-slate-700 hover:border-teal-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200'
-                    }`}
+                    className="rounded-md border border-neutral-300 bg-white px-2.5 py-1 text-xs font-medium text-neutral-700 hover:border-neutral-500 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200"
                   >
                     {t.allInCategory}
                   </button>
@@ -352,21 +387,19 @@ export function FilterSortBar({
                       onClick={() =>
                         onSelectSubcategory(
                           isActive ? 'all' : sub.slug,
-                          isActive ? undefined : sub.parentCategory
+                          sub.parentCategory
                         )
                       }
-                      className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-medium transition ${
+                      className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-medium transition ${
                         isActive
-                          ? 'bg-teal-700 font-semibold text-white shadow-sm'
-                          : 'border border-slate-200 bg-white text-slate-700 hover:border-teal-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200'
+                          ? 'border-neutral-950 bg-neutral-950 text-white dark:border-neutral-100 dark:bg-neutral-100 dark:text-neutral-950'
+                          : 'border-neutral-200 bg-white text-neutral-700 hover:border-neutral-400 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-200'
                       }`}
                     >
-                      <span>{lang === 'en' ? sub.labelEn : sub.label}</span>
+                      <span>{getSubcategoryLabel(sub.slug, lang)}</span>
                       <span
-                        className={`text-[10px] ${
-                          isActive
-                            ? 'text-teal-100'
-                            : 'text-slate-400 dark:text-slate-500'
+                        className={`font-mono text-[10px] ${
+                          isActive ? 'opacity-75' : 'text-neutral-400'
                         }`}
                       >
                         {count}
@@ -376,61 +409,64 @@ export function FilterSortBar({
                 })}
               </div>
             ) : (
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-xs text-neutral-500 dark:text-neutral-400">
                 {t.noSubcategories}
               </p>
             )}
           </div>
 
-          {/* Analytické filtry hodnocení a podmínek */}
-          <div className="border-t border-slate-200 pt-2.5 dark:border-slate-700/70">
-            <p className="mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+          <div className="border-t border-neutral-200/80 pt-3 dark:border-neutral-800">
+            <span className="mb-2 block font-mono text-[10px] font-semibold uppercase tracking-widest text-neutral-400 dark:text-neutral-500">
               {t.ratingAndTermsHeader}
-            </p>
+            </span>
             <div className="flex flex-wrap items-center gap-1.5">
               <button
+                id="filter-only-ab"
                 type="button"
                 onClick={onToggleOnlyGradesAB}
-                className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
+                className={`rounded-md border px-2.5 py-1 text-xs font-medium transition ${
                   onlyGradesAB
-                    ? 'bg-emerald-700 text-white'
-                    : 'bg-emerald-50 text-emerald-800 hover:bg-emerald-100 dark:bg-emerald-950/50 dark:text-emerald-300'
+                    ? 'border-neutral-950 bg-neutral-950 text-white dark:border-neutral-100 dark:bg-neutral-100 dark:text-neutral-950'
+                    : 'border-neutral-200 bg-white text-neutral-700 hover:border-neutral-400 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300'
                 }`}
               >
                 {t.filterOnlyAB}
               </button>
 
               <button
+                id="filter-yearly-lows"
                 type="button"
                 onClick={onToggleOnlyYearlyLows}
-                className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
+                className={`rounded-md border px-2.5 py-1 text-xs font-medium transition ${
                   onlyYearlyLows
-                    ? 'bg-teal-700 text-white'
-                    : 'bg-teal-50 text-teal-800 hover:bg-teal-100 dark:bg-teal-950/50 dark:text-teal-300'
+                    ? 'border-neutral-950 bg-neutral-950 text-white dark:border-neutral-100 dark:bg-neutral-100 dark:text-neutral-950'
+                    : 'border-neutral-200 bg-white text-neutral-700 hover:border-neutral-400 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300'
                 }`}
               >
                 {t.filterYearlyLows}
               </button>
 
               <button
+                id="filter-shrinkflation"
                 type="button"
                 onClick={onToggleOnlyShrinkflation}
-                className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
+                className={`rounded-md border px-2.5 py-1 text-xs font-medium transition ${
                   onlyShrinkflation
-                    ? 'bg-amber-700 text-white'
-                    : 'bg-amber-50 text-amber-900 hover:bg-amber-100 dark:bg-amber-950/50 dark:text-amber-300'
+                    ? 'border-neutral-950 bg-neutral-950 text-white dark:border-neutral-100 dark:bg-neutral-100 dark:text-neutral-950'
+                    : 'border-neutral-200 bg-white text-neutral-700 hover:border-neutral-400 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300'
                 }`}
               >
                 {t.filterShrinkflation}
               </button>
 
               <button
+                id="filter-no-min-qty"
                 type="button"
                 onClick={onToggleOnlySinglePieceNoMin}
-                className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
+                className={`rounded-md border px-2.5 py-1 text-xs font-medium transition ${
                   onlySinglePieceNoMin
-                    ? 'bg-slate-700 text-white'
-                    : 'bg-slate-200/70 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300'
+                    ? 'border-neutral-950 bg-neutral-950 text-white dark:border-neutral-100 dark:bg-neutral-100 dark:text-neutral-950'
+                    : 'border-neutral-200 bg-white text-neutral-700 hover:border-neutral-400 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300'
                 }`}
               >
                 {t.filterNoMinQty}

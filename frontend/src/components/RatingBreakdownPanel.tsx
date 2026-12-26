@@ -24,11 +24,11 @@ export function RatingBreakdownPanel({
   const explanations = getLocalizedRatingExplanations(rating, baseUnit, lang);
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-800/40">
+    <div className="rounded-xl border border-neutral-200 bg-neutral-50/70 p-4 dark:border-neutral-800 dark:bg-neutral-800/40">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2.5">
           <RatingBadge rating={rating} />
-          <span className="text-xs font-semibold text-slate-700 dark:text-slate-200">
+          <span className="text-xs font-semibold text-neutral-700 dark:text-neutral-200">
             {getLocalizedGradeLabel(rating, lang)}
           </span>
         </div>
@@ -36,7 +36,7 @@ export function RatingBreakdownPanel({
         <button
           type="button"
           onClick={onOpenMethodology}
-          className="inline-flex items-center gap-1 text-xs font-semibold text-teal-700 hover:underline dark:text-teal-400"
+          className="inline-flex items-center gap-1 text-xs font-semibold text-neutral-900 hover:underline dark:text-neutral-100"
         >
           <BookOpen className="h-3.5 w-3.5" />
           <span>{t.methodologyBtn}</span>
@@ -44,10 +44,10 @@ export function RatingBreakdownPanel({
       </div>
 
       {/* Faktické věty s přesnými čísly */}
-      <ul className="mt-3 space-y-1 text-xs text-slate-700 dark:text-slate-300">
+      <ul className="mt-3 space-y-1 text-xs text-neutral-700 dark:text-neutral-300">
         {explanations.map((sentence, idx) => (
           <li key={idx} className="flex items-start gap-1.5">
-            <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-teal-600" />
+            <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-neutral-900" />
             <span>{sentence}</span>
           </li>
         ))}
@@ -82,11 +82,11 @@ export function RatingBreakdownPanel({
               }
             />
           ) : (
-            <div className="rounded-lg border border-slate-200 bg-white p-2.5 text-xs dark:border-slate-700 dark:bg-slate-900">
-              <p className="font-semibold text-slate-700 dark:text-slate-300">
+            <div className="rounded-lg border border-neutral-200 bg-white p-2.5 text-xs dark:border-neutral-700 dark:bg-neutral-900">
+              <p className="font-semibold text-neutral-700 dark:text-neutral-300">
                 {t.metric4TitleNoWeight}
               </p>
-              <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">
+              <p className="mt-1 text-[11px] text-neutral-500 dark:text-neutral-400">
                 {t.metric4NoCompetitorNote}
               </p>
             </div>
@@ -115,20 +115,20 @@ function MetricBar({
 }) {
   const clamped = Math.max(0, Math.min(100, Math.round(score)));
   return (
-    <div className="rounded-lg border border-slate-200 bg-white p-2.5 dark:border-slate-700 dark:bg-slate-900">
+    <div className="rounded-lg border border-neutral-200 bg-white p-2.5 dark:border-neutral-700 dark:bg-neutral-900">
       <div className="flex items-center justify-between gap-2 text-xs">
-        <span className="font-semibold text-slate-800 dark:text-slate-200">{label}</span>
-        <span className="font-bold tabular-nums text-teal-700 dark:text-teal-400">
+        <span className="font-semibold text-neutral-800 dark:text-neutral-200">{label}</span>
+        <span className="font-bold tabular-nums text-neutral-900 dark:text-neutral-100">
           {clamped}/100
         </span>
       </div>
-      <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
+      <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-neutral-100 dark:bg-neutral-800">
         <div
-          className="h-full rounded-full bg-teal-600 transition-all"
+          className="h-full rounded-full bg-neutral-900 transition-all"
           style={{ width: `${clamped}%` }}
         />
       </div>
-      <p className="mt-1 text-[11px] tabular-nums text-slate-500 dark:text-slate-400">
+      <p className="mt-1 text-[11px] tabular-nums text-neutral-500 dark:text-neutral-400">
         {sublabel}
       </p>
     </div>

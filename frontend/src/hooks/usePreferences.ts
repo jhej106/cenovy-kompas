@@ -1,5 +1,25 @@
 import { useCallback, useEffect, useState } from 'react';
-import { STORAGE_KEYS } from '../constants/categories';
+import { ALL_CATEGORIES, STORAGE_KEYS } from '../constants/categories';
+import type { CategorySlug } from '../types';
+
+export type OfferViewMode = 'cards' | 'rows';
+
+const VALID_CATEGORY_SET = new Set<string>(ALL_CATEGORIES);
+
+function readStoredHiddenCategories(): CategorySlug[] {
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEYS.HIDDEN_CATEGORIES);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    return parsed.filter(
+      (item): item is CategorySlug =>
+        typeof item === 'string' && VALID_CATEGORY_SET.has(item)
+    );
+  } catch {
+    return [];
+  }
+}
 
 export function usePreferences() {
   const [darkMode, setDarkModeState] = useState<boolean>(() => {
@@ -21,6 +41,20 @@ export function usePreferences() {
       return false;
     }
   });
+
+  const [viewMode, setViewModeState] = useState<OfferViewMode>(() => {
+    try {
+      return window.localStorage.getItem(STORAGE_KEYS.VIEW_MODE) === 'rows'
+        ? 'rows'
+        : 'cards';
+    } catch {
+      return 'cards';
+    }
+  });
+
+  const [hiddenCategories, setHiddenCategoriesState] = useState<CategorySlug[]>(
+    readStoredHiddenCategories
+  );
 
   useEffect(() => {
     const root = document.documentElement;
@@ -44,6 +78,42 @@ export function usePreferences() {
     setOpenFoodFactsState(next);
     try {
       window.localStorage.setItem(STORAGE_KEYS.OPEN_FOOD_FACTS, String(next));
+    } catch {
+      // Ignorováno
+    }
+  }, []);
+
+  const setViewMode = useCallback((next: OfferViewMode) => {
+    setViewModeState(next);
+    try {
+      window.localStorage.setItem(STORAGE_KEYS.VIEW_MODE, next);
+    } catch {
+      // Ignorováno
+    }
+  }, []);
+
+  const toggleHiddenCategory = useCallback((category: CategorySlug) => {
+    setHiddenCategoriesState((prev) => {
+      const exists = prev.includes(category);
+      const next = exists
+        ? prev.filter((item) => item !== category)
+        : [...prev, category];
+      try {
+        window.localStorage.setItem(
+          STORAGE_KEYS.HIDDEN_CATEGORIES,
+          JSON.stringify(next)
+        );
+      } catch {
+        // Ignorováno
+      }
+      return next;
+    });
+  }, []);
+
+  const clearHiddenCategories = useCallback(() => {
+    setHiddenCategoriesState([]);
+    try {
+      window.localStorage.removeItem(STORAGE_KEYS.HIDDEN_CATEGORIES);
     } catch {
       // Ignorováno
     }
@@ -90,6 +160,11 @@ export function usePreferences() {
     toggleDarkMode: () => setDarkMode(!darkMode),
     openFoodFactsEnabled,
     setOpenFoodFactsEnabled,
+    viewMode,
+    setViewMode,
+    hiddenCategories,
+    toggleHiddenCategory,
+    clearHiddenCategories,
     exportUserBackupJson,
     importUserBackupJson,
     wipeAllLocalData,

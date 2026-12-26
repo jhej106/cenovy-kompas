@@ -9,6 +9,8 @@ export const STORAGE_KEYS = {
   OPEN_FOOD_FACTS: 'kompas_openfoodfacts_optin_v1',
   LANGUAGE: 'kompas_language_v1',
   WATCHLIST_NOTIFICATIONS: 'kompas_watchlist_notifications_v1',
+  VIEW_MODE: 'kompas_view_mode_v1',
+  HIDDEN_CATEGORIES: 'kompas_hidden_categories_v1',
 } as const;
 
 export const CATEGORY_LABELS_CZ: Record<CategorySlug, string> = {

@@ -17,10 +17,15 @@ import {
 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { AUTHOR_PROFILE } from '../constants/author';
+import { ALL_CATEGORIES, getCategoryLabel } from '../constants/categories';
 import { useI18n } from '../i18n/I18nContext';
 import { GRADE_LABELS } from '../i18n/translations';
-import type { ApiMeta } from '../types';
-import { formatCzk, formatDateShort } from '../utils/formatters';
+import type { ApiMeta, CategorySlug } from '../types';
+import {
+  formatCzk,
+  formatDateShort,
+  getChainBadgeStyle,
+} from '../utils/formatters';
 
 export type LegalModalTab = 'methodology' | 'legal' | 'privacy';
 
@@ -33,6 +38,9 @@ interface LegalMethodologyModalProps {
   onToggleDarkMode: () => void;
   openFoodFactsEnabled: boolean;
   onSetOpenFoodFactsEnabled: (enabled: boolean) => void;
+  hiddenCategories: CategorySlug[];
+  onToggleHiddenCategory: (category: CategorySlug) => void;
+  onClearHiddenCategories: () => void;
   notificationsSupported: boolean;
   notificationsEnabled: boolean;
   notificationsPermission: NotificationPermission;
@@ -53,6 +61,9 @@ export function LegalMethodologyModal({
   onToggleDarkMode,
   openFoodFactsEnabled,
   onSetOpenFoodFactsEnabled,
+  hiddenCategories,
+  onToggleHiddenCategory,
+  onClearHiddenCategories,
   notificationsSupported,
   notificationsEnabled,
   notificationsPermission,
@@ -120,17 +131,17 @@ export function LegalMethodologyModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/65 p-3 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-neutral-950/65 p-3 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-labelledby="legal-modal-title"
     >
-      <div className="flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl dark:border-slate-800 dark:bg-slate-900">
+      <div className="flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-2xl dark:border-neutral-800 dark:bg-neutral-900">
         {/* Záhlaví */}
-        <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4 dark:border-slate-800">
+        <div className="flex items-center justify-between border-b border-neutral-200 px-5 py-4 dark:border-neutral-800">
           <h2
             id="legal-modal-title"
-            className="text-base font-bold text-slate-900 dark:text-white"
+            className="text-base font-bold text-neutral-900 dark:text-white"
           >
             {t.legalModalTitle}
           </h2>
@@ -139,21 +150,21 @@ export function LegalMethodologyModal({
             type="button"
             onClick={onClose}
             aria-label={t.legalCloseAria}
-            className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800"
+            className="rounded-lg p-1.5 text-neutral-500 hover:bg-neutral-100 dark:text-neutral-400 dark:hover:bg-neutral-800"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
 
         {/* Záložky */}
-        <div className="flex border-b border-slate-200 bg-slate-50/70 px-5 dark:border-slate-800 dark:bg-slate-900/60">
+        <div className="flex border-b border-neutral-200 bg-neutral-50/70 px-5 dark:border-neutral-800 dark:bg-neutral-900/60">
           <button
             type="button"
             onClick={() => setTab('methodology')}
             className={`inline-flex items-center gap-1.5 border-b-2 px-3 py-2.5 text-xs font-bold transition ${
               tab === 'methodology'
-                ? 'border-teal-700 text-teal-700 dark:border-teal-400 dark:text-teal-400'
-                : 'border-transparent text-slate-600 hover:text-slate-900 dark:text-slate-400'
+                ? 'border-neutral-950 text-neutral-950 dark:border-neutral-100 dark:text-neutral-50'
+                : 'border-transparent text-neutral-600 hover:text-neutral-900 dark:text-neutral-400'
             }`}
           >
             <BookOpen className="h-3.5 w-3.5" />
@@ -164,8 +175,8 @@ export function LegalMethodologyModal({
             onClick={() => setTab('legal')}
             className={`inline-flex items-center gap-1.5 border-b-2 px-3 py-2.5 text-xs font-bold transition ${
               tab === 'legal'
-                ? 'border-teal-700 text-teal-700 dark:border-teal-400 dark:text-teal-400'
-                : 'border-transparent text-slate-600 hover:text-slate-900 dark:text-slate-400'
+                ? 'border-neutral-950 text-neutral-950 dark:border-neutral-100 dark:text-neutral-50'
+                : 'border-transparent text-neutral-600 hover:text-neutral-900 dark:text-neutral-400'
             }`}
           >
             <Scale className="h-3.5 w-3.5" />
@@ -176,8 +187,8 @@ export function LegalMethodologyModal({
             onClick={() => setTab('privacy')}
             className={`inline-flex items-center gap-1.5 border-b-2 px-3 py-2.5 text-xs font-bold transition ${
               tab === 'privacy'
-                ? 'border-teal-700 text-teal-700 dark:border-teal-400 dark:text-teal-400'
-                : 'border-transparent text-slate-600 hover:text-slate-900 dark:text-slate-400'
+                ? 'border-neutral-950 text-neutral-950 dark:border-neutral-100 dark:text-neutral-50'
+                : 'border-transparent text-neutral-600 hover:text-neutral-900 dark:text-neutral-400'
             }`}
           >
             <ShieldCheck className="h-3.5 w-3.5" />
@@ -186,7 +197,7 @@ export function LegalMethodologyModal({
         </div>
 
         {/* Obsah */}
-        <div className="flex-1 space-y-4 overflow-y-auto p-5 text-xs leading-relaxed text-slate-700 dark:text-slate-300">
+        <div className="flex-1 space-y-4 overflow-y-auto p-5 text-xs leading-relaxed text-neutral-700 dark:text-neutral-300">
           {tab === 'methodology' && (
             <div className="space-y-4">
               <p>
@@ -197,8 +208,8 @@ export function LegalMethodologyModal({
                 {t.methIntroPost}
               </p>
 
-              <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 dark:border-slate-800 dark:bg-slate-800/50">
-                <h3 className="mb-2 font-bold text-slate-900 dark:text-white">
+              <div className="rounded-xl border border-neutral-200 bg-neutral-50 p-3.5 dark:border-neutral-800 dark:bg-neutral-800/50">
+                <h3 className="mb-2 font-bold text-neutral-900 dark:text-white">
                   {t.meth4ComponentsTitle}
                 </h3>
                 <ul className="list-disc space-y-1.5 pl-4">
@@ -218,8 +229,8 @@ export function LegalMethodologyModal({
               </div>
 
               <div className="grid gap-3 sm:grid-cols-2">
-                <div className="rounded-xl border border-slate-200 p-3 dark:border-slate-800">
-                  <h4 className="font-bold text-slate-900 dark:text-white">
+                <div className="rounded-xl border border-neutral-200 p-3 dark:border-neutral-800">
+                  <h4 className="font-bold text-neutral-900 dark:text-white">
                     {t.methCapTitle}
                   </h4>
                   <p className="mt-1">
@@ -227,8 +238,8 @@ export function LegalMethodologyModal({
                     {t.methCapBodyPost}
                   </p>
                 </div>
-                <div className="rounded-xl border border-slate-200 p-3 dark:border-slate-800">
-                  <h4 className="font-bold text-slate-900 dark:text-white">
+                <div className="rounded-xl border border-neutral-200 p-3 dark:border-neutral-800">
+                  <h4 className="font-bold text-neutral-900 dark:text-white">
                     {t.methShrinkTitle}
                   </h4>
                   <p className="mt-1">
@@ -237,8 +248,8 @@ export function LegalMethodologyModal({
                 </div>
               </div>
 
-              <div className="rounded-xl border border-slate-200 p-3 dark:border-slate-800">
-                <h4 className="mb-1.5 font-bold text-slate-900 dark:text-white">
+              <div className="rounded-xl border border-neutral-200 p-3 dark:border-neutral-800">
+                <h4 className="mb-1.5 font-bold text-neutral-900 dark:text-white">
                   {t.methGradesTitle}
                 </h4>
                 <ul className="space-y-1">
@@ -282,7 +293,7 @@ export function LegalMethodologyModal({
                 {t.legalNoticePost}
               </p>
 
-              <p className="text-[11px] text-slate-500 dark:text-slate-400">
+              <p className="text-[11px] text-neutral-500 dark:text-neutral-400">
                 {t.legalDisclaimerNote}
               </p>
             </div>
@@ -292,8 +303,8 @@ export function LegalMethodologyModal({
             <div className="space-y-4">
               {/* Stav kontroly letáků a rozpočtové brzdy */}
               {meta && (
-                <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 dark:border-slate-800 dark:bg-slate-800/50">
-                  <h3 className="font-bold text-slate-900 dark:text-white">
+                <div className="rounded-xl border border-neutral-200 bg-neutral-50 p-3.5 dark:border-neutral-800 dark:bg-neutral-800/50">
+                  <h3 className="font-bold text-neutral-900 dark:text-white">
                     {t.statusTitle}
                   </h3>
                   <p className="mt-1">
@@ -306,7 +317,7 @@ export function LegalMethodologyModal({
                     · {t.statusActiveOffersLabel}{' '}
                     <strong>{meta.active_offers_count}</strong>
                   </p>
-                  <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
+                  <p className="mt-0.5 text-[11px] text-neutral-500 dark:text-neutral-400">
                     {t.statusBudgetLine} ({meta.budget_month_key}):{' '}
                     {formatCzk(meta.budget_spent_czk, lang)} {t.statusBudgetOf}{' '}
                     {formatCzk(meta.budget_limit_czk, lang)}.
@@ -315,25 +326,25 @@ export function LegalMethodologyModal({
               )}
 
               {/* Přepínače jazyka, vzhledu a Open Food Facts */}
-              <div className="space-y-2.5 rounded-xl border border-slate-200 p-3.5 dark:border-slate-800">
+              <div className="space-y-2.5 rounded-xl border border-neutral-200 p-3.5 dark:border-neutral-800">
                 <div className="flex items-center justify-between gap-4">
                   <div>
-                    <p className="font-bold text-slate-900 dark:text-white">
+                    <p className="font-bold text-neutral-900 dark:text-white">
                       {t.languageSettingTitle}
                     </p>
-                    <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                    <p className="text-[11px] text-neutral-500 dark:text-neutral-400">
                       {t.languageSettingDesc}
                     </p>
                   </div>
-                  <div className="inline-flex shrink-0 rounded-lg border border-slate-200 bg-slate-100 p-0.5 dark:border-slate-700 dark:bg-slate-800">
+                  <div className="inline-flex shrink-0 rounded-lg border border-neutral-200 bg-neutral-100 p-0.5 dark:border-neutral-700 dark:bg-neutral-800">
                     <button
                       id="btn-lang-cs"
                       type="button"
                       onClick={() => setLang('cs')}
                       className={`rounded-md px-2.5 py-1 text-xs font-bold transition ${
                         lang === 'cs'
-                          ? 'bg-teal-700 text-white shadow-sm'
-                          : 'text-slate-600 hover:text-slate-900 dark:text-slate-300'
+                          ? 'bg-neutral-950 text-white dark:bg-neutral-100 dark:text-neutral-950 shadow-sm'
+                          : 'text-neutral-600 hover:text-neutral-900 dark:text-neutral-300'
                       }`}
                     >
                       Čeština (CZ)
@@ -344,8 +355,8 @@ export function LegalMethodologyModal({
                       onClick={() => setLang('en')}
                       className={`rounded-md px-2.5 py-1 text-xs font-bold transition ${
                         lang === 'en'
-                          ? 'bg-teal-700 text-white shadow-sm'
-                          : 'text-slate-600 hover:text-slate-900 dark:text-slate-300'
+                          ? 'bg-neutral-950 text-white dark:bg-neutral-100 dark:text-neutral-950 shadow-sm'
+                          : 'text-neutral-600 hover:text-neutral-900 dark:text-neutral-300'
                       }`}
                     >
                       English (EN)
@@ -353,14 +364,14 @@ export function LegalMethodologyModal({
                   </div>
                 </div>
 
-                <hr className="border-slate-100 dark:border-slate-800" />
+                <hr className="border-neutral-100 dark:border-neutral-800" />
 
                 <div className="flex items-center justify-between gap-4">
                   <div>
-                    <p className="font-bold text-slate-900 dark:text-white">
+                    <p className="font-bold text-neutral-900 dark:text-white">
                       {t.darkModeTitle}
                     </p>
-                    <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                    <p className="text-[11px] text-neutral-500 dark:text-neutral-400">
                       {t.darkModeDesc}
                     </p>
                   </div>
@@ -371,22 +382,22 @@ export function LegalMethodologyModal({
                     onClick={onToggleDarkMode}
                     className={`rounded-lg px-3 py-1.5 text-xs font-bold transition ${
                       darkMode
-                        ? 'bg-teal-700 text-white'
-                        : 'border border-slate-300 bg-slate-100 text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200'
+                        ? 'bg-neutral-950 text-white dark:bg-neutral-100 dark:text-neutral-950'
+                        : 'border border-neutral-300 bg-neutral-100 text-neutral-700 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-200'
                     }`}
                   >
                     {darkMode ? t.stateOn : t.stateOff}
                   </button>
                 </div>
 
-                <hr className="border-slate-100 dark:border-slate-800" />
+                <hr className="border-neutral-100 dark:border-neutral-800" />
 
                 <div className="flex items-center justify-between gap-4">
                   <div>
-                    <p className="font-bold text-slate-900 dark:text-white">
+                    <p className="font-bold text-neutral-900 dark:text-white">
                       {t.offTitle}
                     </p>
-                    <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                    <p className="text-[11px] text-neutral-500 dark:text-neutral-400">
                       {t.offDescPre} <code>world.openfoodfacts.org</code> {t.offDescMid}{' '}
                       <strong>ODbL / CC-BY-SA 3.0</strong>.
                     </p>
@@ -399,22 +410,22 @@ export function LegalMethodologyModal({
                     onClick={() => onSetOpenFoodFactsEnabled(!openFoodFactsEnabled)}
                     className={`shrink-0 rounded-lg px-3 py-1.5 text-xs font-bold transition ${
                       openFoodFactsEnabled
-                        ? 'bg-teal-700 text-white'
-                        : 'border border-slate-300 bg-slate-100 text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200'
+                        ? 'bg-neutral-950 text-white dark:bg-neutral-100 dark:text-neutral-950'
+                        : 'border border-neutral-300 bg-neutral-100 text-neutral-700 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-200'
                     }`}
                   >
                     {openFoodFactsEnabled ? t.stateOn : t.stateOff}
                   </button>
                 </div>
 
-                <hr className="border-slate-100 dark:border-slate-800" />
+                <hr className="border-neutral-100 dark:border-neutral-800" />
 
                 <div className="flex items-center justify-between gap-4">
                   <div>
-                    <p className="font-bold text-slate-900 dark:text-white">
+                    <p className="font-bold text-neutral-900 dark:text-white">
                       {t.notifSettingTitle}
                     </p>
-                    <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                    <p className="text-[11px] text-neutral-500 dark:text-neutral-400">
                       {t.notifSettingDesc}
                     </p>
                     {!notificationsSupported && (
@@ -446,18 +457,61 @@ export function LegalMethodologyModal({
                     }}
                     className={`shrink-0 rounded-lg px-3 py-1.5 text-xs font-bold transition disabled:opacity-50 ${
                       notificationsEnabled
-                        ? 'bg-teal-700 text-white'
-                        : 'border border-slate-300 bg-slate-100 text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200'
+                        ? 'bg-neutral-950 text-white dark:bg-neutral-100 dark:text-neutral-950'
+                        : 'border border-neutral-300 bg-neutral-100 text-neutral-700 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-200'
                     }`}
                   >
                     {notificationsEnabled ? t.stateOn : t.stateOff}
                   </button>
                 </div>
+
+                {/* Skryté kategorie (v1.7 – klidnější hlavní stránka bez věcí, které uživatel nenakupuje) */}
+                <div className="space-y-2 border-t border-neutral-100 pt-3 dark:border-neutral-800">
+                  <div className="flex items-center justify-between gap-2">
+                    <div>
+                      <p className="font-semibold text-neutral-900 dark:text-white">
+                        {t.hiddenCatsTitle}
+                      </p>
+                      <p className="text-[11px] text-neutral-500 dark:text-neutral-400">
+                        {t.hiddenCatsDesc}
+                      </p>
+                    </div>
+                    {hiddenCategories.length > 0 && (
+                      <button
+                        type="button"
+                        onClick={onClearHiddenCategories}
+                        className="shrink-0 text-[11px] font-medium text-neutral-600 underline hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white"
+                      >
+                        {t.hiddenCatsResetBtn}
+                      </button>
+                    )}
+                  </div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {ALL_CATEGORIES.map((cat) => {
+                      const isHidden = hiddenCategories.includes(cat);
+                      return (
+                        <button
+                          key={cat}
+                          type="button"
+                          aria-pressed={isHidden}
+                          onClick={() => onToggleHiddenCategory(cat)}
+                          className={`rounded-md border px-2.5 py-1 text-[11px] font-medium transition ${
+                            isHidden
+                              ? 'border-neutral-900 bg-neutral-900 text-white line-through dark:border-neutral-100 dark:bg-neutral-100 dark:text-neutral-950'
+                              : 'border-neutral-200 bg-neutral-50 text-neutral-700 hover:border-neutral-400 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300'
+                          }`}
+                        >
+                          {getCategoryLabel(cat, lang)}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
               </div>
 
               {/* GDPR & Soukromí */}
-              <div className="rounded-xl border border-slate-200 p-3.5 dark:border-slate-800">
-                <h3 className="font-bold text-slate-900 dark:text-white">
+              <div className="rounded-xl border border-neutral-200 p-3.5 dark:border-neutral-800">
+                <h3 className="font-bold text-neutral-900 dark:text-white">
                   {t.gdprTitle}
                 </h3>
                 <p className="mt-1">
@@ -470,7 +524,7 @@ export function LegalMethodologyModal({
                   <button
                     type="button"
                     onClick={handleDownloadBackup}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:border-teal-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-neutral-300 bg-white px-3 py-1.5 text-xs font-semibold text-neutral-700 hover:border-neutral-500 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-200"
                   >
                     <Download className="h-3.5 w-3.5" />
                     <span>{t.exportBackupBtn}</span>
@@ -486,7 +540,7 @@ export function LegalMethodologyModal({
                   <button
                     type="button"
                     onClick={() => fileInputRef.current?.click()}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:border-teal-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-neutral-300 bg-white px-3 py-1.5 text-xs font-semibold text-neutral-700 hover:border-neutral-500 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-200"
                   >
                     <Upload className="h-3.5 w-3.5" />
                     <span>{t.importBackupBtn}</span>
@@ -534,8 +588,8 @@ export function LegalMethodologyModal({
                     }
                     className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[11px] font-semibold transition ${
                       activeInfoDrawer === 'about_me'
-                        ? 'border-teal-600 bg-teal-50 text-teal-800 dark:border-teal-500 dark:bg-teal-950/50 dark:text-teal-300'
-                        : 'border-slate-200 bg-slate-50 text-slate-600 hover:border-teal-600 hover:text-teal-700 dark:border-slate-800 dark:bg-slate-800/70 dark:text-slate-300 dark:hover:border-teal-500 dark:hover:text-teal-400'
+                        ? 'border-neutral-900 bg-neutral-100 text-neutral-950 dark:border-neutral-300 dark:bg-neutral-800 dark:text-white'
+                        : 'border-neutral-200 bg-neutral-50 text-neutral-600 hover:border-neutral-500 hover:text-neutral-950 dark:border-neutral-800 dark:bg-neutral-800/70 dark:text-neutral-300 dark:hover:border-neutral-400 dark:hover:text-white'
                     }`}
                   >
                     <User className="h-3.5 w-3.5" />
@@ -558,8 +612,8 @@ export function LegalMethodologyModal({
                     }
                     className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[11px] font-semibold transition ${
                       activeInfoDrawer === 'about_app'
-                        ? 'border-teal-600 bg-teal-50 text-teal-800 dark:border-teal-500 dark:bg-teal-950/50 dark:text-teal-300'
-                        : 'border-slate-200 bg-slate-50 text-slate-600 hover:border-teal-600 hover:text-teal-700 dark:border-slate-800 dark:bg-slate-800/70 dark:text-slate-300 dark:hover:border-teal-500 dark:hover:text-teal-400'
+                        ? 'border-neutral-900 bg-neutral-100 text-neutral-950 dark:border-neutral-300 dark:bg-neutral-800 dark:text-white'
+                        : 'border-neutral-200 bg-neutral-50 text-neutral-600 hover:border-neutral-500 hover:text-neutral-950 dark:border-neutral-800 dark:bg-neutral-800/70 dark:text-neutral-300 dark:hover:border-neutral-400 dark:hover:text-white'
                     }`}
                   >
                     <Info className="h-3.5 w-3.5" />
@@ -573,17 +627,17 @@ export function LegalMethodologyModal({
                 </div>
 
                 {activeInfoDrawer === 'about_me' && (
-                  <div className="mt-2.5 space-y-3 rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 dark:border-slate-800 dark:bg-slate-800/40">
+                  <div className="mt-2.5 space-y-3 rounded-xl border border-neutral-200 bg-neutral-50/70 p-3.5 dark:border-neutral-800 dark:bg-neutral-800/40">
                     <div>
-                      <p className="font-bold text-slate-900 dark:text-white">
+                      <p className="font-bold text-neutral-900 dark:text-white">
                         {AUTHOR_PROFILE.name}
                       </p>
-                      <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">
+                      <p className="mt-1 text-xs text-neutral-600 dark:text-neutral-300">
                         {authorBio}
                       </p>
                       {AUTHOR_PROFILE.funFact.trim() !== '' && (
-                        <p className="mt-1.5 text-xs text-slate-700 dark:text-slate-200">
-                          <span className="font-semibold text-teal-700 dark:text-teal-400">
+                        <p className="mt-1.5 text-xs text-neutral-700 dark:text-neutral-200">
+                          <span className="font-semibold text-neutral-900 dark:text-neutral-100">
                             Fun fact:
                           </span>{' '}
                           {AUTHOR_PROFILE.funFact}
@@ -597,7 +651,7 @@ export function LegalMethodologyModal({
                           href={AUTHOR_PROFILE.liberapayUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 rounded-lg bg-amber-500 px-3 py-1.5 text-xs font-bold text-slate-950 shadow-sm transition hover:bg-amber-400"
+                          className="inline-flex items-center gap-1.5 rounded-lg bg-amber-500 px-3 py-1.5 text-xs font-bold text-neutral-950 shadow-sm transition hover:bg-amber-400"
                         >
                           <Heart className="h-3.5 w-3.5 fill-current" />
                           <span>{authorLiberapayLabel}</span>
@@ -611,24 +665,24 @@ export function LegalMethodologyModal({
                           href={item.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-teal-600 hover:text-teal-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-teal-500"
+                          className="inline-flex items-center gap-1.5 rounded-lg border border-neutral-300 bg-white px-3 py-1.5 text-xs font-semibold text-neutral-700 transition hover:border-neutral-500 hover:text-neutral-950 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200 dark:hover:border-neutral-400"
                         >
                           <span>
                             {lang === 'en' && item.labelEn ? item.labelEn : item.label}
                           </span>
-                          <ExternalLink className="h-3 w-3 text-slate-400" />
+                          <ExternalLink className="h-3 w-3 text-neutral-400" />
                         </a>
                       ))}
                     </div>
 
                     <div className="space-y-1">
                       {AUTHOR_PROFILE.liberapayUrl.trim() !== '' && (
-                        <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                        <p className="text-[11px] text-neutral-500 dark:text-neutral-400">
                           {t.voluntarySupportNote}
                         </p>
                       )}
                       {AUTHOR_PROFILE.smallNote.trim() !== '' && (
-                        <p className="text-[10px] tracking-wide text-slate-400 dark:text-slate-500">
+                        <p className="text-[10px] tracking-wide text-neutral-400 dark:text-neutral-500">
                           {AUTHOR_PROFILE.smallNote}
                         </p>
                       )}
@@ -637,36 +691,36 @@ export function LegalMethodologyModal({
                 )}
 
                 {activeInfoDrawer === 'about_app' && (
-                  <div className="mt-2.5 space-y-3 rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 dark:border-slate-800 dark:bg-slate-800/40">
+                  <div className="mt-2.5 space-y-3 rounded-xl border border-neutral-200 bg-neutral-50/70 p-3.5 dark:border-neutral-800 dark:bg-neutral-800/40">
                     <div>
-                      <p className="font-bold text-slate-900 dark:text-white">
+                      <p className="font-bold text-neutral-900 dark:text-white">
                         {t.aboutAppTitle}
                       </p>
-                      <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">
+                      <p className="mt-1 text-xs text-neutral-600 dark:text-neutral-300">
                         {t.aboutAppDesc}
                       </p>
                     </div>
 
                     <div className="grid gap-2 sm:grid-cols-2">
-                      <div className="rounded-lg border border-slate-200 bg-white p-2.5 dark:border-slate-700 dark:bg-slate-900">
-                        <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">
+                      <div className="rounded-lg border border-neutral-200 bg-white p-2.5 dark:border-neutral-700 dark:bg-neutral-900">
+                        <p className="text-[10px] font-semibold uppercase tracking-wide text-neutral-400">
                           {t.aboutAppServersLabel}
                         </p>
                         <p className="mt-0.5 text-sm font-bold text-emerald-700 dark:text-emerald-400">
                           {t.aboutAppServersValue}
                         </p>
-                        <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                        <p className="text-[11px] text-neutral-500 dark:text-neutral-400">
                           GitHub Pages + GitHub Actions
                         </p>
                       </div>
 
-                      <div className="rounded-lg border border-slate-200 bg-white p-2.5 dark:border-slate-700 dark:bg-slate-900">
-                        <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">
+                      <div className="rounded-lg border border-neutral-200 bg-white p-2.5 dark:border-neutral-700 dark:bg-neutral-900">
+                        <p className="text-[10px] font-semibold uppercase tracking-wide text-neutral-400">
                           {t.aboutAppAiLabel} ({meta?.budget_month_key ?? t.aboutAppThisMonth})
                         </p>
-                        <p className="mt-0.5 text-sm font-bold text-slate-900 dark:text-white">
+                        <p className="mt-0.5 text-sm font-bold text-neutral-900 dark:text-white">
                           {meta ? formatCzk(meta.budget_spent_czk, lang) : '—'}
-                          <span className="ml-1 text-xs font-normal text-slate-500">
+                          <span className="ml-1 text-xs font-normal text-neutral-500">
                             {t.aboutAppCapPrefix}{' '}
                             {meta
                               ? formatCzk(meta.budget_limit_czk, lang)
@@ -675,24 +729,24 @@ export function LegalMethodologyModal({
                                 : '80 Kč'}
                           </span>
                         </p>
-                        <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                        <p className="text-[11px] text-neutral-500 dark:text-neutral-400">
                           {t.aboutAppAiSub}
                         </p>
                       </div>
                     </div>
 
                     {meta && (
-                      <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                      <p className="text-[11px] text-neutral-500 dark:text-neutral-400">
                         {t.aboutAppStatsPrefix}{' '}
-                        <strong className="text-slate-700 dark:text-slate-200">
+                        <strong className="text-neutral-700 dark:text-neutral-200">
                           {meta.active_offers_count}
                         </strong>{' '}
                         {t.aboutAppStatsOffers} ·{' '}
-                        <strong className="text-slate-700 dark:text-slate-200">
+                        <strong className="text-neutral-700 dark:text-neutral-200">
                           {meta.products_count}
                         </strong>{' '}
                         {t.aboutAppStatsProducts} ·{' '}
-                        <strong className="text-slate-700 dark:text-slate-200">
+                        <strong className="text-neutral-700 dark:text-neutral-200">
                           {meta.chains_count}
                         </strong>{' '}
                         {t.aboutAppStatsChains} ({meta.branches_count}{' '}
@@ -705,50 +759,50 @@ export function LegalMethodologyModal({
                       (meta.chain_freshness?.length ||
                         meta.monthly_budget_history?.length ||
                         meta.flyers_processed_count !== undefined) && (
-                        <div className="overflow-hidden rounded-lg border border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-900/70">
+                        <div className="overflow-hidden rounded-lg border border-neutral-200 bg-white dark:border-neutral-700 dark:bg-neutral-900/70">
                           <button
                             id="btn-toggle-detailed-stats"
                             type="button"
                             aria-expanded={detailedStatsOpen}
                             onClick={() => setDetailedStatsOpen((prev) => !prev)}
-                            className="flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-[11px] font-semibold text-slate-700 transition hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-slate-800/60"
+                            className="flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-[11px] font-semibold text-neutral-700 transition hover:bg-neutral-50 dark:text-neutral-200 dark:hover:bg-neutral-800/60"
                           >
                             <span className="inline-flex items-center gap-1.5">
-                              <BarChart3 className="h-3.5 w-3.5 text-teal-700 dark:text-teal-400" />
+                              <BarChart3 className="h-3.5 w-3.5 text-neutral-900 dark:text-neutral-100" />
                               <span>{t.aboutAppDetailedStatsBtn}</span>
                             </span>
                             <ChevronDown
-                              className={`h-3.5 w-3.5 text-slate-400 transition-transform duration-200 ${
+                              className={`h-3.5 w-3.5 text-neutral-400 transition-transform duration-200 ${
                                 detailedStatsOpen ? 'rotate-180' : ''
                               }`}
                             />
                           </button>
 
                           {detailedStatsOpen && (
-                            <div className="space-y-3 border-t border-slate-200 p-3 text-xs dark:border-slate-800">
+                            <div className="space-y-3 border-t border-neutral-200 p-3 text-xs dark:border-neutral-800">
                               {/* 3 klíčové provozní ukazatele */}
                               <div className="grid grid-cols-3 gap-2">
-                                <div className="rounded-lg bg-slate-50 p-2 text-center dark:bg-slate-800/60">
-                                  <p className="text-sm font-extrabold tabular-nums text-slate-900 dark:text-white">
+                                <div className="rounded-lg bg-neutral-50 p-2 text-center dark:bg-neutral-800/60">
+                                  <p className="text-sm font-extrabold tabular-nums text-neutral-900 dark:text-white">
                                     {meta.flyers_processed_count ?? 0}
                                   </p>
-                                  <p className="text-[10px] text-slate-500 dark:text-slate-400">
+                                  <p className="text-[10px] text-neutral-500 dark:text-neutral-400">
                                     {t.statsFlyersProcessed}
                                   </p>
                                 </div>
-                                <div className="rounded-lg bg-slate-50 p-2 text-center dark:bg-slate-800/60">
-                                  <p className="text-sm font-extrabold tabular-nums text-teal-800 dark:text-teal-300">
+                                <div className="rounded-lg bg-neutral-50 p-2 text-center dark:bg-neutral-800/60">
+                                  <p className="text-sm font-extrabold tabular-nums text-neutral-900 dark:text-neutral-100">
                                     {meta.quarantine_caught_count ?? 0}
                                   </p>
-                                  <p className="text-[10px] text-slate-500 dark:text-slate-400">
+                                  <p className="text-[10px] text-neutral-500 dark:text-neutral-400">
                                     {t.statsQualityGateCaught}
                                   </p>
                                 </div>
-                                <div className="rounded-lg bg-slate-50 p-2 text-center dark:bg-slate-800/60">
-                                  <p className="text-sm font-extrabold tabular-nums text-slate-900 dark:text-white">
+                                <div className="rounded-lg bg-neutral-50 p-2 text-center dark:bg-neutral-800/60">
+                                  <p className="text-sm font-extrabold tabular-nums text-neutral-900 dark:text-white">
                                     {meta.receipt_prices_count ?? 0}
                                   </p>
-                                  <p className="text-[10px] text-slate-500 dark:text-slate-400">
+                                  <p className="text-[10px] text-neutral-500 dark:text-neutral-400">
                                     {t.statsReceiptPrices}
                                   </p>
                                 </div>
@@ -757,10 +811,10 @@ export function LegalMethodologyModal({
                               {/* Čerstvost letáků pro všech 5 řetězců */}
                               {meta.chain_freshness && meta.chain_freshness.length > 0 && (
                                 <div className="space-y-1.5">
-                                  <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">
+                                  <p className="text-[10px] font-semibold uppercase tracking-wide text-neutral-400">
                                     {t.statsChainFreshnessTitle}
                                   </p>
-                                  <div className="divide-y divide-slate-100 rounded-lg border border-slate-100 dark:divide-slate-800 dark:border-slate-800">
+                                  <div className="divide-y divide-neutral-100 rounded-lg border border-neutral-100 dark:divide-neutral-800 dark:border-neutral-800">
                                     {meta.chain_freshness.map((ch) => (
                                       <div
                                         key={ch.chain_id}
@@ -768,24 +822,27 @@ export function LegalMethodologyModal({
                                       >
                                         <div className="flex items-center gap-2">
                                           <span
-                                            className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[9px] font-bold text-white"
-                                            style={{ backgroundColor: ch.accent_color }}
+                                            className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[9px] font-bold tracking-tight ring-1 ring-black/10"
+                                            style={getChainBadgeStyle(
+                                              ch.chain_id,
+                                              ch.accent_color
+                                            )}
                                           >
                                             {ch.short_code}
                                           </span>
-                                          <span className="font-semibold text-slate-800 dark:text-slate-100">
+                                          <span className="font-semibold text-neutral-800 dark:text-neutral-100">
                                             {ch.name}
                                           </span>
-                                          <span className="text-slate-400">
+                                          <span className="text-neutral-400">
                                             ({ch.flyers_count} {t.statsChainFlyersUnit})
                                           </span>
                                         </div>
-                                        <div className="flex items-center gap-2 text-slate-500 dark:text-slate-400">
-                                          <span className="tabular-nums font-medium text-slate-700 dark:text-slate-300">
+                                        <div className="flex items-center gap-2 text-neutral-500 dark:text-neutral-400">
+                                          <span className="tabular-nums font-medium text-neutral-700 dark:text-neutral-300">
                                             {ch.active_offers_count} {t.statsChainOffersUnit}
                                           </span>
                                           {ch.last_flyer_valid_to && (
-                                            <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] dark:bg-slate-800">
+                                            <span className="rounded bg-neutral-100 px-1.5 py-0.5 text-[10px] dark:bg-neutral-800">
                                               {t.statsChainValidToPrefix}{' '}
                                               {formatDateShort(ch.last_flyer_valid_to, lang)}
                                             </span>
@@ -801,7 +858,7 @@ export function LegalMethodologyModal({
                               {meta.monthly_budget_history &&
                                 meta.monthly_budget_history.length > 0 && (
                                   <div className="space-y-1.5">
-                                    <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">
+                                    <p className="text-[10px] font-semibold uppercase tracking-wide text-neutral-400">
                                       {t.statsMonthlyHistoryTitle}
                                     </p>
                                     <div className="space-y-1.5">
@@ -818,10 +875,10 @@ export function LegalMethodologyModal({
                                             className="space-y-1 text-[11px]"
                                           >
                                             <div className="flex items-center justify-between gap-2">
-                                              <span className="font-mono font-semibold text-slate-700 dark:text-slate-200">
+                                              <span className="font-mono font-semibold text-neutral-700 dark:text-neutral-200">
                                                 {entry.month_key}
                                               </span>
-                                              <span className="tabular-nums text-slate-600 dark:text-slate-300">
+                                              <span className="tabular-nums text-neutral-600 dark:text-neutral-300">
                                                 <strong>
                                                   {formatCzk(entry.spent_czk, lang)}
                                                 </strong>{' '}
@@ -829,9 +886,9 @@ export function LegalMethodologyModal({
                                                 {entry.api_calls} {t.statsMonthlyCallsSuffix}
                                               </span>
                                             </div>
-                                            <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
+                                            <div className="h-1.5 w-full overflow-hidden rounded-full bg-neutral-100 dark:bg-neutral-800">
                                               <div
-                                                className="h-full rounded-full bg-teal-600 dark:bg-teal-500"
+                                                className="h-full rounded-full bg-neutral-900 dark:bg-neutral-200"
                                                 style={{ width: `${Math.max(2, pct)}%` }}
                                               />
                                             </div>
@@ -847,7 +904,7 @@ export function LegalMethodologyModal({
                                   href="https://github.com/jhej106/cenovy-kompas/issues/new?template=regular_price_submission.yml"
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="inline-flex items-center gap-1 text-[11px] font-semibold text-teal-700 hover:underline dark:text-teal-400"
+                                  className="inline-flex items-center gap-1 text-[11px] font-semibold text-neutral-900 hover:underline dark:text-neutral-100"
                                 >
                                   <span>{t.statsAddReceiptLink}</span>
                                   <ExternalLink className="h-3 w-3" />
@@ -858,14 +915,14 @@ export function LegalMethodologyModal({
                         </div>
                       )}
 
-                    <div className="flex flex-wrap items-end justify-between gap-3 border-t border-slate-200 pt-3 dark:border-slate-700/70">
+                    <div className="flex flex-wrap items-end justify-between gap-3 border-t border-neutral-200 pt-3 dark:border-neutral-700/70">
                       <div className="flex flex-col items-start gap-2">
                         {AUTHOR_PROFILE.liberapayUrl.trim() !== '' && (
                           <a
                             href={AUTHOR_PROFILE.liberapayUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 rounded-lg bg-amber-500 px-3 py-1.5 text-xs font-bold text-slate-950 shadow-sm transition hover:bg-amber-400"
+                            className="inline-flex items-center gap-1.5 rounded-lg bg-amber-500 px-3 py-1.5 text-xs font-bold text-neutral-950 shadow-sm transition hover:bg-amber-400"
                           >
                             <Heart className="h-3.5 w-3.5 fill-current" />
                             <span>{t.aboutAppSupportBtn}</span>
@@ -876,14 +933,14 @@ export function LegalMethodologyModal({
                           id="btn-open-roadmap"
                           type="button"
                           onClick={onOpenRoadmap}
-                          className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-teal-600 hover:text-teal-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-teal-500"
+                          className="inline-flex items-center gap-1.5 rounded-lg border border-neutral-300 bg-white px-3 py-1.5 text-xs font-semibold text-neutral-700 transition hover:border-neutral-500 hover:text-neutral-950 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200 dark:hover:border-neutral-400"
                         >
-                          <MapIcon className="h-3.5 w-3.5 text-teal-700 dark:text-teal-400" />
+                          <MapIcon className="h-3.5 w-3.5 text-neutral-900 dark:text-neutral-100" />
                           <span>{t.aboutAppRoadmapBtn}</span>
                         </button>
                       </div>
-                      <span className="text-[10px] tracking-wide text-slate-400 dark:text-slate-500">
-                        Cenový Kompas v1.6.1 · by jhej106
+                      <span className="font-mono text-[10px] tracking-wide text-neutral-400 dark:text-neutral-500">
+                        Cenový Kompas v1.7.0 · by jhej106
                       </span>
                     </div>
                   </div>

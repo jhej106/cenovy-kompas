@@ -17,8 +17,8 @@ export default defineConfig({
         short_name: 'Cenový Kompas',
         description:
           'Otevřená, nekomerční aplikace pro matematické porovnání letákových cen potravin v ČR.',
-        theme_color: '#0f766e',
-        background_color: '#f8fafc',
+        theme_color: '#111111',
+        background_color: '#fafafa',
         display: 'standalone',
         lang: 'cs',
         start_url: basePath,

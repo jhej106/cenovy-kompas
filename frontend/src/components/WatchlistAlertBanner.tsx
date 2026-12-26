@@ -53,13 +53,13 @@ export function WatchlistAlertBanner({
                 onClick={() =>
                   onSelectProduct(hit.product_id, hit.preferred_zone_id)
                 }
-                className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-300 bg-white px-2.5 py-1 text-[11px] font-semibold text-emerald-950 transition hover:border-emerald-600 dark:border-emerald-800 dark:bg-slate-900 dark:text-emerald-200"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-300 bg-white px-2.5 py-1 text-[11px] font-semibold text-emerald-950 transition hover:border-emerald-600 dark:border-emerald-800 dark:bg-neutral-900 dark:text-emerald-200"
               >
                 <span className="max-w-[180px] truncate">{hit.canonical_name}</span>
                 <span className="font-bold tabular-nums text-emerald-700 dark:text-emerald-400">
                   {formatCzk(hit.best_price_czk, lang)}
                 </span>
-                <span className="text-[10px] text-slate-500 dark:text-slate-400">
+                <span className="text-[10px] text-neutral-500 dark:text-neutral-400">
                   ({hit.chain_name})
                 </span>
               </button>

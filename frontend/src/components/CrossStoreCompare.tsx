@@ -5,6 +5,7 @@ import {
   formatPackageSize,
   formatUnitCzk,
   formatValidityUntil,
+  getChainBadgeStyle,
   getEffectiveRating,
   getEffectiveUnitPrice,
 } from '../utils/formatters';
@@ -31,7 +32,7 @@ export function CrossStoreCompare({
 
   if (offers.length === 0) {
     return (
-      <p className="text-xs text-slate-500 dark:text-slate-400">{t.compareEmpty}</p>
+      <p className="text-xs text-neutral-500 dark:text-neutral-400">{t.compareEmpty}</p>
     );
   }
 
@@ -42,10 +43,10 @@ export function CrossStoreCompare({
   const minUnit = getEffectiveUnitPrice(sorted[0], loyaltyMode);
 
   return (
-    <div className="overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800">
+    <div className="overflow-hidden rounded-xl border border-neutral-200 dark:border-neutral-800">
       <div className="overflow-x-auto">
         <table className="w-full text-left text-xs">
-          <thead className="border-b border-slate-200 bg-slate-50 text-[11px] font-semibold uppercase text-slate-500 dark:border-slate-800 dark:bg-slate-800/70 dark:text-slate-400">
+          <thead className="border-b border-neutral-200 bg-neutral-50 text-[10px] font-semibold uppercase tracking-wider text-neutral-500 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-400">
             <tr>
               <th className="px-3 py-2.5">{t.compareColStore}</th>
               <th className="px-3 py-2.5">{t.compareColPackage}</th>
@@ -55,10 +56,11 @@ export function CrossStoreCompare({
               <th className="px-3 py-2.5">{t.compareColRating}</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-100 bg-white dark:divide-slate-800 dark:bg-slate-900">
+          <tbody className="divide-y divide-neutral-100 bg-white dark:divide-neutral-800 dark:bg-[#141414]">
             {sorted.map((offer) => {
               const chain = chainsMap.get(offer.chain_id);
               const zone = zonesMap.get(offer.price_zone_id);
+              const badgeStyle = getChainBadgeStyle(offer.chain_id, chain?.accent_color);
               const effUnit = getEffectiveUnitPrice(offer, loyaltyMode);
               const isCheapest = Math.abs(effUnit - minUnit) < 0.01;
               const isUserZone = activeSet.has(offer.price_zone_id);
@@ -67,35 +69,35 @@ export function CrossStoreCompare({
                 <tr
                   key={offer.offer_id}
                   onClick={() => onSelectZoneForChart(offer.price_zone_id)}
-                  className={`cursor-pointer transition hover:bg-slate-50 dark:hover:bg-slate-800/60 ${
+                  className={`cursor-pointer transition hover:bg-neutral-50 dark:hover:bg-neutral-900/70 ${
                     isCheapest ? 'bg-emerald-50/40 dark:bg-emerald-950/20' : ''
                   }`}
                 >
                   <td className="px-3 py-2.5">
                     <div className="flex items-center gap-2">
                       <span
-                        className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[9px] font-bold text-white"
-                        style={{ backgroundColor: chain?.accent_color ?? '#475569' }}
+                        className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[9px] font-bold tracking-tight ring-1 ring-black/10"
+                        style={badgeStyle}
                       >
                         {chain?.short_code ?? 'OB'}
                       </span>
                       <div>
-                        <span className="font-bold text-slate-900 dark:text-white">
+                        <span className="font-semibold text-neutral-950 dark:text-neutral-100">
                           {chain?.name ?? offer.chain_id}
                         </span>
                         {isUserZone && (
-                          <span className="ml-1.5 rounded bg-slate-200 px-1.5 py-0.5 text-[10px] font-semibold text-slate-700 dark:bg-slate-700 dark:text-slate-200">
+                          <span className="ml-1.5 rounded bg-neutral-200 px-1.5 py-0.5 text-[10px] font-medium text-neutral-700 dark:bg-neutral-800 dark:text-neutral-300">
                             {t.yourStoreBadge}
                           </span>
                         )}
-                        <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                        <p className="text-[11px] text-neutral-500 dark:text-neutral-400">
                           {zone?.zone_name ?? offer.price_zone_id} ·{' '}
                           {formatValidityUntil(offer.valid_to, lang)}
                         </p>
                       </div>
                     </div>
                   </td>
-                  <td className="px-3 py-2.5 tabular-nums text-slate-700 dark:text-slate-300">
+                  <td className="px-3 py-2.5 font-mono tabular-nums text-neutral-700 dark:text-neutral-300">
                     {formatPackageSize(
                       offer.package_size,
                       offer.package_unit,
@@ -103,23 +105,23 @@ export function CrossStoreCompare({
                       lang
                     )}
                     {offer.min_quantity > 1 && (
-                      <span className="block text-[10px] font-semibold text-amber-700 dark:text-amber-400">
+                      <span className="block font-sans text-[10px] font-medium text-amber-700 dark:text-amber-400">
                         {t.buyMinQtySmall.replace('{qty}', String(offer.min_quantity))}
                       </span>
                     )}
                   </td>
-                  <td className="px-3 py-2.5 font-semibold tabular-nums text-slate-800 dark:text-slate-200">
+                  <td className="px-3 py-2.5 font-mono font-semibold tabular-nums text-neutral-800 dark:text-neutral-200">
                     {offer.loyalty_only ? t.cardOnlyText : formatCzk(offer.price_czk, lang)}
                   </td>
-                  <td className="px-3 py-2.5 font-semibold tabular-nums text-teal-700 dark:text-teal-400">
+                  <td className="px-3 py-2.5 font-mono font-semibold tabular-nums text-neutral-950 dark:text-white">
                     {offer.loyalty_price_czk !== null
                       ? formatCzk(offer.loyalty_price_czk, lang)
                       : '—'}
                   </td>
-                  <td className="px-3 py-2.5 font-bold tabular-nums text-slate-900 dark:text-white">
+                  <td className="px-3 py-2.5 font-mono font-bold tabular-nums text-neutral-950 dark:text-white">
                     {formatUnitCzk(effUnit, offer.base_unit, lang)}
                     {isCheapest && sorted.length > 1 && (
-                      <span className="ml-1.5 rounded bg-emerald-700 px-1.5 py-0.5 text-[10px] font-bold text-white">
+                      <span className="ml-1.5 rounded bg-emerald-700 px-1.5 py-0.5 font-sans text-[10px] font-semibold text-white">
                         {t.lowestBadge}
                       </span>
                     )}
@@ -127,7 +129,7 @@ export function CrossStoreCompare({
                   <td className="px-3 py-2.5">
                     <RatingBadge
                       rating={getEffectiveRating(offer, loyaltyMode)}
-                      compact
+                      square
                     />
                   </td>
                 </tr>

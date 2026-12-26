@@ -227,17 +227,22 @@ export function ProductDetailModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/65 p-3 backdrop-blur-sm"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+      className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 p-0 backdrop-blur-sm sm:items-center sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="product-detail-title"
     >
-      <div className="flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl dark:border-slate-800 dark:bg-slate-900">
+      <div className="flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-t-2xl border border-neutral-200 bg-white shadow-2xl sm:rounded-2xl dark:border-neutral-800 dark:bg-[#141414]">
+        {/* Mobilní úchopový indikátor (Bottom Sheet) */}
+        <div className="mx-auto mt-2.5 h-1 w-10 rounded-full bg-neutral-300 sm:hidden dark:bg-neutral-700" />
         {/* Záhlaví detailu */}
-        <div className="flex items-start justify-between gap-4 border-b border-slate-200 px-5 py-4 dark:border-slate-800">
+        <div className="flex items-start justify-between gap-4 border-b border-neutral-200 px-5 py-4 dark:border-neutral-800">
           <div>
             {detail && (
-              <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
+              <p className="font-mono text-[11px] text-neutral-500 dark:text-neutral-400">
                 {getCategoryLabel(detail.product.category_slug, lang)}
                 {detail.product.brand ? ` · ${detail.product.brand}` : ''}
                 {detail.product.ean_primary ? ` · EAN ${detail.product.ean_primary}` : ''}
@@ -245,7 +250,7 @@ export function ProductDetailModal({
             )}
             <h2
               id="product-detail-title"
-              className="text-lg font-bold text-slate-900 dark:text-white"
+              className="mt-0.5 text-lg font-bold tracking-tight text-neutral-950 dark:text-neutral-50"
             >
               {detail?.product.canonical_name ?? t.detailLoadingTitle}
             </h2>
@@ -257,10 +262,10 @@ export function ProductDetailModal({
                 id="btn-share-product"
                 type="button"
                 onClick={handleShareProduct}
-                className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition ${
+                className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition ${
                   shareCopied
                     ? 'border-emerald-600 bg-emerald-50 text-emerald-800 dark:border-emerald-500 dark:bg-emerald-950/60 dark:text-emerald-300'
-                    : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-teal-600 hover:text-teal-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200'
+                    : 'border-neutral-200 bg-neutral-50 text-neutral-700 hover:border-neutral-400 hover:text-neutral-950 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-200'
                 }`}
               >
                 {shareCopied ? (
@@ -276,7 +281,7 @@ export function ProductDetailModal({
               type="button"
               onClick={onClose}
               aria-label={t.detailCloseAria}
-              className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800"
+              className="rounded-lg p-1.5 text-neutral-500 hover:bg-neutral-100 hover:text-neutral-950 dark:text-neutral-400 dark:hover:bg-neutral-800 dark:hover:text-white"
             >
               <X className="h-5 w-5" />
             </button>
@@ -286,8 +291,8 @@ export function ProductDetailModal({
         {/* Tělo modálu */}
         <div className="flex-1 space-y-4 overflow-y-auto p-5">
           {loading && (
-            <div className="flex items-center justify-center py-14 text-sm text-slate-500">
-              <Loader2 className="mr-2 h-5 w-5 animate-spin text-teal-700" />
+            <div className="flex items-center justify-center py-14 text-sm text-neutral-500">
+              <Loader2 className="mr-2 h-5 w-5 animate-spin text-neutral-900 dark:text-neutral-100" />
               <span>{t.detailLoadingHistory}</span>
             </div>
           )}
@@ -301,14 +306,14 @@ export function ProductDetailModal({
           {detail && !loading && (
             <>
               {/* Stručný přehled nejlepší ceny + Hlídání cílové ceny (Watchlist) */}
-              <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3.5 dark:border-slate-800 dark:bg-slate-800/50">
+              <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-neutral-200 bg-neutral-50 p-3.5 dark:border-neutral-800 dark:bg-neutral-800/50">
                 <div className="flex flex-wrap items-center gap-3">
                   {highlightedOffer && (
                     <div className="flex items-baseline gap-2 pr-2">
-                      <span className="text-lg font-extrabold tabular-nums text-slate-900 dark:text-white">
+                      <span className="text-lg font-extrabold tabular-nums text-neutral-900 dark:text-white">
                         {formatCzk(getEffectivePrice(highlightedOffer, loyaltyMode), lang)}
                       </span>
-                      <span className="text-xs font-semibold tabular-nums text-slate-500 dark:text-slate-400">
+                      <span className="text-xs font-semibold tabular-nums text-neutral-500 dark:text-neutral-400">
                         (
                         {formatUnitCzk(
                           getEffectiveUnitPrice(highlightedOffer, loyaltyMode),
@@ -332,8 +337,8 @@ export function ProductDetailModal({
                     }
                     className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition ${
                       watchEntry
-                        ? 'bg-teal-700 text-white'
-                        : 'border border-slate-300 bg-white text-slate-700 hover:border-teal-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200'
+                        ? 'bg-neutral-950 text-white dark:bg-neutral-100 dark:text-neutral-950'
+                        : 'border border-neutral-300 bg-white text-neutral-700 hover:border-neutral-500 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200'
                     }`}
                   >
                     <Bookmark
@@ -356,7 +361,7 @@ export function ProductDetailModal({
                 >
                   <label
                     htmlFor="input-target-price"
-                    className="font-medium text-slate-600 dark:text-slate-300"
+                    className="font-medium text-neutral-600 dark:text-neutral-300"
                   >
                     {t.targetPriceLabel}
                   </label>
@@ -371,11 +376,11 @@ export function ProductDetailModal({
                         ? formatCzk(getEffectivePrice(highlightedOffer, loyaltyMode), lang)
                         : t.targetPricePlaceholder
                     }
-                    className="w-24 rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs font-semibold tabular-nums text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+                    className="w-24 rounded-lg border border-neutral-300 bg-white px-2.5 py-1 text-xs font-semibold tabular-nums text-neutral-900 dark:border-neutral-700 dark:bg-neutral-900 dark:text-white"
                   />
                   <button
                     type="submit"
-                    className="rounded-lg bg-slate-800 px-3 py-1 text-xs font-semibold text-white hover:bg-slate-900 dark:bg-slate-200 dark:text-slate-900"
+                    className="rounded-lg bg-neutral-800 px-3 py-1 text-xs font-semibold text-white hover:bg-neutral-900 dark:bg-neutral-200 dark:text-neutral-900"
                   >
                     {t.saveLimitBtn}
                   </button>
@@ -387,7 +392,7 @@ export function ProductDetailModal({
 
               {/* Schůdkový graf Apache ECharts */}
               <div>
-                <h3 className="mb-2 text-sm font-bold text-slate-900 dark:text-white">
+                <h3 className="mb-2 text-sm font-bold text-neutral-900 dark:text-white">
                   {t.chartHeading}
                 </h3>
                 <PriceStepChart
@@ -408,21 +413,21 @@ export function ProductDetailModal({
 
               {/* 1. VÝBALNÝ ROZKLIK: Matematický rozbor 4 složek ratingu */}
               {activeRating && (
-                <div className="overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900/70">
+                <div className="overflow-hidden rounded-xl border border-neutral-200 bg-white dark:border-neutral-800 dark:bg-neutral-900/70">
                   <button
                     id="btn-toggle-rating-breakdown"
                     type="button"
                     aria-expanded={isBreakdownOpen}
                     onClick={() => setIsBreakdownOpen((prev) => !prev)}
-                    className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition hover:bg-slate-50 dark:hover:bg-slate-800/60"
+                    className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition hover:bg-neutral-50 dark:hover:bg-neutral-800/60"
                   >
                     <div className="flex min-w-0 items-center gap-2.5">
-                      <BarChart3 className="h-4 w-4 shrink-0 text-teal-700 dark:text-teal-400" />
+                      <BarChart3 className="h-4 w-4 shrink-0 text-neutral-900 dark:text-neutral-100" />
                       <div className="min-w-0">
-                        <span className="block text-sm font-bold text-slate-900 dark:text-white">
+                        <span className="block text-sm font-bold text-neutral-900 dark:text-white">
                           {t.breakdownTitle}
                         </span>
-                        <span className="block truncate text-xs text-slate-500 dark:text-slate-400">
+                        <span className="block truncate text-xs text-neutral-500 dark:text-neutral-400">
                           {zonesMap.get(highlightedOffer?.price_zone_id ?? '')
                             ?.zone_name ?? chartZoneId}{' '}
                           · {getLocalizedGradeLabel(activeRating, lang)}
@@ -433,7 +438,7 @@ export function ProductDetailModal({
                     <div className="flex shrink-0 items-center gap-2.5">
                       <RatingBadge rating={activeRating} compact />
                       <ChevronDown
-                        className={`h-4 w-4 text-slate-400 transition-transform duration-200 ${
+                        className={`h-4 w-4 text-neutral-400 transition-transform duration-200 ${
                           isBreakdownOpen ? 'rotate-180' : ''
                         }`}
                       />
@@ -441,7 +446,7 @@ export function ProductDetailModal({
                   </button>
 
                   {isBreakdownOpen && (
-                    <div className="border-t border-slate-200 p-4 dark:border-slate-800">
+                    <div className="border-t border-neutral-200 p-4 dark:border-neutral-800">
                       <RatingBreakdownPanel
                         rating={activeRating}
                         baseUnit={detail.product.base_unit}
@@ -453,21 +458,21 @@ export function ProductDetailModal({
               )}
 
               {/* 2. VÝBALNÝ ROZKLIK: Srovnání cen ve všech obchodech a cenových zónách */}
-              <div className="overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900/70">
+              <div className="overflow-hidden rounded-xl border border-neutral-200 bg-white dark:border-neutral-800 dark:bg-neutral-900/70">
                 <button
                   id="btn-toggle-all-stores"
                   type="button"
                   aria-expanded={isStoresOpen}
                   onClick={() => setIsStoresOpen((prev) => !prev)}
-                  className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition hover:bg-slate-50 dark:hover:bg-slate-800/60"
+                  className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition hover:bg-neutral-50 dark:hover:bg-neutral-800/60"
                 >
                   <div className="flex min-w-0 items-center gap-2.5">
-                    <Store className="h-4 w-4 shrink-0 text-teal-700 dark:text-teal-400" />
+                    <Store className="h-4 w-4 shrink-0 text-neutral-900 dark:text-neutral-100" />
                     <div className="min-w-0">
-                      <span className="block text-sm font-bold text-slate-900 dark:text-white">
+                      <span className="block text-sm font-bold text-neutral-900 dark:text-white">
                         {t.allStoresCompareTitle}
                       </span>
-                      <span className="block truncate text-xs text-slate-500 dark:text-slate-400">
+                      <span className="block truncate text-xs text-neutral-500 dark:text-neutral-400">
                         {detail.active_offers.length > 0
                           ? t.availableInStores
                               .replace('{chains}', String(uniqueChainsCount))
@@ -485,7 +490,7 @@ export function ProductDetailModal({
                       </span>
                     )}
                     <ChevronDown
-                      className={`h-4 w-4 text-slate-400 transition-transform duration-200 ${
+                      className={`h-4 w-4 text-neutral-400 transition-transform duration-200 ${
                         isStoresOpen ? 'rotate-180' : ''
                       }`}
                     />
@@ -493,8 +498,8 @@ export function ProductDetailModal({
                 </button>
 
                 {isStoresOpen && (
-                  <div className="space-y-2 border-t border-slate-200 p-4 dark:border-slate-800">
-                    <p className="text-xs text-slate-500 dark:text-slate-400">
+                  <div className="space-y-2 border-t border-neutral-200 p-4 dark:border-neutral-800">
+                    <p className="text-xs text-neutral-500 dark:text-neutral-400">
                       {t.clickRowToSwitchZone}
                     </p>
                     <CrossStoreCompare
@@ -510,13 +515,13 @@ export function ProductDetailModal({
               </div>
 
               {/* Nenápadná patička detailu: nahlášení chyby ceny + přidání běžné ceny z regálu */}
-              <div className="flex flex-wrap items-center justify-end gap-x-4 gap-y-1.5 border-t border-slate-100 pt-2.5 text-[11px] text-slate-400 dark:border-slate-800/80 dark:text-slate-500">
+              <div className="flex flex-wrap items-center justify-end gap-x-4 gap-y-1.5 border-t border-neutral-100 pt-2.5 text-[11px] text-neutral-400 dark:border-neutral-800/80 dark:text-neutral-500">
                 <a
                   id="link-submit-regular-price"
                   href={submitRegularPriceUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 transition hover:text-teal-700 hover:underline dark:hover:text-teal-400"
+                  className="inline-flex items-center gap-1 transition hover:text-neutral-950 hover:underline dark:hover:text-white"
                 >
                   <ReceiptText className="h-3 w-3" />
                   <span>{t.submitRegularPriceLink}</span>
@@ -526,7 +531,7 @@ export function ProductDetailModal({
                   href={reportErrorUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 transition hover:text-slate-700 hover:underline dark:hover:text-slate-300"
+                  className="inline-flex items-center gap-1 transition hover:text-neutral-700 hover:underline dark:hover:text-neutral-300"
                 >
                   <Flag className="h-3 w-3" />
                   <span>{t.reportPriceErrorLink}</span>

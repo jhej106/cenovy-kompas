@@ -18,7 +18,7 @@ interface RoadmapMilestone {
 const ROADMAP_CONTENT = {
   cs: {
     backBtn: 'Zpět na nabídky',
-    eyebrow: 'Roadmapa · v1.6.1',
+    eyebrow: 'Roadmapa · v1.7.0',
     heading: 'Kam směřuje Cenový Kompas',
     subtitle:
       'Minimalistický, nekomerční nástroj pro čistá matematická fakta o cenách potravin. Bez účtů, bez vizuálního smogu a s provozem serverů za 0 Kč.',
@@ -34,23 +34,10 @@ const ROADMAP_CONTENT = {
     sectionNever: 'Co sem záměrně nedáme',
     planned: [
       {
-        version: 'v1.7',
-        title: 'Kompletní rework UI (vyvážený design) & každodenní komfort',
-        cost: '0 Kč',
-        highlight: true,
-        summary:
-          'Zcela přepracované, klidné rozhraní bez generického „AI“ vzhledu – vyvážené na oko, čitelnější ceny a rychlejší orientace v obchodě.',
-        items: [
-          'Nová teplejší barevná paleta (papír / uhel), ostrá typografie a méně vnořených rámečků i barevných pilulek.',
-          'Vyvážená karta produktu: jasná hierarchie název → cena → jednotková cena → diskrétní známka A–D.',
-          'Volitelný kompaktní řádkový režim (Karty ↔ Řádky) a přirozenější detail produktu na mobilu.',
-          'Tiché skrytí nepoužívaných kategorií v Nastavení + klávesové zkratky na počítači („/“ a „Esc“).',
-        ],
-      },
-      {
         version: 'v1.8',
         title: 'Rozšíření o další český řetězec: Globus',
         cost: '~ +5 až +8 Kč/měs.',
+        highlight: true,
         summary:
           'Šestý český řetězec při zachování nízkých nákladů hluboko pod měsíčním stropem 80 Kč.',
         items: [
@@ -59,6 +46,14 @@ const ROADMAP_CONTENT = {
       },
     ] as RoadmapMilestone[],
     done: [
+      {
+        version: 'v1.7',
+        title: 'Nordic Graphite rework UI & každodenní komfort',
+        cost: '0 Kč',
+        items: [
+          'Kompletní monochromatický design Nordic Graphite s autentickými barvami 5 řetězců, přepínač Karty ↔ Řádky, tiché skrytí kategorií, mobilní bottom sheet a klávesové zkratky (/ a Esc).',
+        ],
+      },
       {
         version: 'v1.6.1',
         title: 'Sleek redesign roadmapy & plán UI reworku',
@@ -138,7 +133,7 @@ const ROADMAP_CONTENT = {
 
   en: {
     backBtn: 'Back to deals',
-    eyebrow: 'Roadmap · v1.6.1',
+    eyebrow: 'Roadmap · v1.7.0',
     heading: 'Where Cenový Kompas is headed',
     subtitle:
       'A minimalist, non-commercial tool for pure mathematical grocery price facts. Zero accounts, zero visual clutter, and 0 CZK server costs.',
@@ -154,23 +149,10 @@ const ROADMAP_CONTENT = {
     sectionNever: 'Firmly out of scope',
     planned: [
       {
-        version: 'v1.7',
-        title: 'Complete UI rework (balanced human craft) & everyday comfort',
-        cost: '0 CZK',
-        highlight: true,
-        summary:
-          'A full visual redesign moving away from generic "AI-template" styling toward a calm, balanced, sharp everyday interface.',
-        items: [
-          'Warmer paper & charcoal palette, deliberate typography, and far fewer nested boxes or noisy pill badges.',
-          'Balanced product cards with clear visual hierarchy: name → price → unit price → subtle A–D rating.',
-          'Optional compact row mode (Cards ↔ Rows) and a cleaner mobile bottom-sheet detail view.',
-          'Quietly hide unused categories in Settings + desktop keyboard shortcuts ("/" and "Esc").',
-        ],
-      },
-      {
         version: 'v1.8',
         title: 'Adding a 6th Czech chain: Globus',
         cost: '~ +5 to +8 CZK/mo',
+        highlight: true,
         summary:
           'Expanding coverage while keeping monthly Vision AI spend well below the 80 CZK cap.',
         items: [
@@ -179,6 +161,14 @@ const ROADMAP_CONTENT = {
       },
     ] as RoadmapMilestone[],
     done: [
+      {
+        version: 'v1.7',
+        title: 'Nordic Graphite UI rework & everyday comfort',
+        cost: '0 CZK',
+        items: [
+          'Complete monochrome Nordic Graphite design with authentic store-color initials badges, Cards ↔ Rows switch, quiet hidden categories, mobile bottom sheet, and keyboard shortcuts (/ and Esc).',
+        ],
+      },
       {
         version: 'v1.6.1',
         title: 'Sleek roadmap redesign & v1.7 UI rework plan',
@@ -271,15 +261,15 @@ export function RoadmapPage({ onBack }: RoadmapPageProps) {
       className="mx-auto max-w-3xl space-y-10 pb-8 pt-1"
     >
       {/* Otevřená redakční hlavička bez těžké vnější krabice */}
-      <header className="space-y-5 border-b border-slate-200/90 pb-7 dark:border-slate-800/90">
+      <header className="space-y-5 border-b border-neutral-200/90 pb-7 dark:border-neutral-800/90">
         <div className="flex items-center justify-between gap-4">
           <button
             id="btn-roadmap-back"
             type="button"
             onClick={onBack}
-            className="group inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 transition hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
+            className="group inline-flex items-center gap-1.5 text-xs font-medium text-neutral-500 transition hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white"
           >
-            <ArrowLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-0.5" />
+            <ArrowLeft className="h-3.5 w-3.5 transition-transform group-hover:-tranneutral-x-0.5" />
             <span>{c.backBtn}</span>
           </button>
 
@@ -287,7 +277,7 @@ export function RoadmapPage({ onBack }: RoadmapPageProps) {
             href="https://github.com/jhej106/cenovy-kompas/blob/main/docs/ROADMAP.md"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 font-mono text-[11px] text-slate-500 transition hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
+            className="inline-flex items-center gap-1 font-mono text-[11px] text-neutral-500 transition hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white"
           >
             <span>{c.githubLink}</span>
             <ArrowUpRight className="h-3.5 w-3.5" />
@@ -295,13 +285,13 @@ export function RoadmapPage({ onBack }: RoadmapPageProps) {
         </div>
 
         <div className="space-y-2">
-          <p className="font-mono text-[11px] font-medium uppercase tracking-widest text-teal-700 dark:text-teal-400">
+          <p className="font-mono text-[11px] font-medium uppercase tracking-widest text-neutral-900 dark:text-neutral-100">
             {c.eyebrow}
           </p>
-          <h2 className="text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl dark:text-white">
+          <h2 className="text-2xl font-bold tracking-tight text-neutral-950 sm:text-3xl dark:text-white">
             {c.heading}
           </h2>
-          <p className="max-w-2xl text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+          <p className="max-w-2xl text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
             {c.subtitle}
           </p>
         </div>
@@ -310,69 +300,69 @@ export function RoadmapPage({ onBack }: RoadmapPageProps) {
       {/* Plánované milníky na čisté svislé časové ose */}
       <div className="space-y-5">
         <div className="flex items-center justify-between">
-          <h3 className="text-xs font-semibold uppercase tracking-widest text-slate-400 dark:text-slate-500">
+          <h3 className="text-xs font-semibold uppercase tracking-widest text-neutral-400 dark:text-neutral-500">
             {c.sectionNext}
           </h3>
         </div>
 
-        <div className="relative space-y-6 before:absolute before:bottom-3 before:left-[7px] before:top-2 before:w-px before:bg-slate-200 dark:before:bg-slate-800">
+        <div className="relative space-y-6 before:absolute before:bottom-3 before:left-[7px] before:top-2 before:w-px before:bg-neutral-200 dark:before:bg-neutral-800">
           {c.planned.map((m) => (
             <article key={m.version} className="relative pl-7">
               {/* Uzel na časové ose */}
               <span
                 className={`absolute left-0 top-1.5 flex h-[15px] w-[15px] items-center justify-center rounded-full border-2 ${
                   m.highlight
-                    ? 'border-teal-600 bg-white dark:border-teal-400 dark:bg-slate-950'
-                    : 'border-slate-300 bg-slate-50 dark:border-slate-700 dark:bg-slate-950'
+                    ? 'border-neutral-900 bg-white dark:border-neutral-100 dark:bg-[#0A0A0A]'
+                    : 'border-neutral-300 bg-neutral-50 dark:border-neutral-700 dark:bg-neutral-950'
                 }`}
               >
                 {m.highlight && (
-                  <span className="h-1.5 w-1.5 rounded-full bg-teal-600 dark:bg-teal-400" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-neutral-900 dark:bg-neutral-100" />
                 )}
               </span>
 
               <div
                 className={`rounded-xl border p-4 sm:p-5 transition ${
                   m.highlight
-                    ? 'border-slate-300/90 bg-white dark:border-slate-700/90 dark:bg-slate-900/90'
-                    : 'border-slate-200/80 bg-white/60 dark:border-slate-800/80 dark:bg-slate-900/40'
+                    ? 'border-neutral-300/90 bg-white dark:border-neutral-700/90 dark:bg-neutral-900/90'
+                    : 'border-neutral-200/80 bg-white/60 dark:border-neutral-800/80 dark:bg-neutral-900/40'
                 }`}
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2.5">
-                    <span className="font-mono text-xs font-bold text-slate-900 dark:text-white">
+                    <span className="font-mono text-xs font-bold text-neutral-900 dark:text-white">
                       {m.version}
                     </span>
-                    <span className="text-slate-300 dark:text-slate-700">/</span>
-                    <span className="font-mono text-[11px] text-slate-500 dark:text-slate-400">
+                    <span className="text-neutral-300 dark:text-neutral-700">/</span>
+                    <span className="font-mono text-[11px] text-neutral-500 dark:text-neutral-400">
                       {m.cost}
                     </span>
                   </div>
                   <span
                     className={`font-mono text-[10px] font-semibold uppercase tracking-wider ${
                       m.highlight
-                        ? 'text-teal-700 dark:text-teal-400'
-                        : 'text-slate-400 dark:text-slate-500'
+                        ? 'text-neutral-900 dark:text-neutral-100'
+                        : 'text-neutral-400 dark:text-neutral-500'
                     }`}
                   >
                     {m.highlight ? c.nextTag : c.plannedTag}
                   </span>
                 </div>
 
-                <h4 className="mt-2 text-base font-semibold tracking-tight text-slate-950 dark:text-white">
+                <h4 className="mt-2 text-base font-semibold tracking-tight text-neutral-950 dark:text-white">
                   {m.title}
                 </h4>
 
                 {m.summary && (
-                  <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+                  <p className="mt-1 text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">
                     {m.summary}
                   </p>
                 )}
 
-                <ul className="mt-3.5 space-y-2 border-t border-slate-100 pt-3.5 text-xs leading-relaxed text-slate-700 dark:border-slate-800/80 dark:text-slate-300">
+                <ul className="mt-3.5 space-y-2 border-t border-neutral-100 pt-3.5 text-xs leading-relaxed text-neutral-700 dark:border-neutral-800/80 dark:text-neutral-300">
                   {m.items.map((item, idx) => (
                     <li key={idx} className="flex items-start gap-2.5">
-                      <span className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-slate-400 dark:bg-slate-500" />
+                      <span className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-neutral-400 dark:bg-neutral-500" />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -385,32 +375,32 @@ export function RoadmapPage({ onBack }: RoadmapPageProps) {
 
       {/* Kompaktní changelog hotových verzí oddělený jemnými linkami */}
       <div className="space-y-4">
-        <div className="flex items-baseline justify-between border-b border-slate-200/90 pb-2.5 dark:border-slate-800/90">
-          <h3 className="text-xs font-semibold uppercase tracking-widest text-slate-400 dark:text-slate-500">
+        <div className="flex items-baseline justify-between border-b border-neutral-200/90 pb-2.5 dark:border-neutral-800/90">
+          <h3 className="text-xs font-semibold uppercase tracking-widest text-neutral-400 dark:text-neutral-500">
             {c.sectionShipped}
           </h3>
-          <span className="font-mono text-[11px] text-slate-400 dark:text-slate-500">
+          <span className="font-mono text-[11px] text-neutral-400 dark:text-neutral-500">
             {c.done.length} {c.shippedCountSuffix}
           </span>
         </div>
 
-        <div className="divide-y divide-slate-200/70 dark:divide-slate-800/70">
+        <div className="divide-y divide-neutral-200/70 dark:divide-neutral-800/70">
           {visibleDone.map((m) => (
             <div
               key={m.version}
               className="grid gap-1.5 py-3.5 sm:grid-cols-[88px_1fr] sm:gap-4"
             >
               <div className="flex items-center gap-1.5 sm:items-start sm:pt-0.5">
-                <Check className="h-3.5 w-3.5 shrink-0 text-teal-600 dark:text-teal-400" />
-                <span className="font-mono text-xs font-semibold text-slate-700 dark:text-slate-300">
+                <Check className="h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" />
+                <span className="font-mono text-xs font-semibold text-neutral-700 dark:text-neutral-300">
                   {m.version}
                 </span>
               </div>
               <div className="space-y-1">
-                <h4 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+                <h4 className="text-sm font-semibold text-neutral-900 dark:text-neutral-100">
                   {m.title}
                 </h4>
-                <p className="text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+                <p className="text-xs leading-relaxed text-neutral-500 dark:text-neutral-400">
                   {m.items[0]}
                 </p>
               </div>
@@ -423,7 +413,7 @@ export function RoadmapPage({ onBack }: RoadmapPageProps) {
             id="btn-toggle-older-releases"
             type="button"
             onClick={() => setShowAllShipped((v) => !v)}
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 transition hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-neutral-500 transition hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white"
           >
             <span>
               {showAllShipped
@@ -440,15 +430,15 @@ export function RoadmapPage({ onBack }: RoadmapPageProps) {
       </div>
 
       {/* Klidná dvousloupcová patička zásad a budoucích úvah bez barevných boxů */}
-      <div className="grid gap-8 border-t border-slate-200/90 pt-7 sm:grid-cols-2 dark:border-slate-800/90">
+      <div className="grid gap-8 border-t border-neutral-200/90 pt-7 sm:grid-cols-2 dark:border-neutral-800/90">
         <div className="space-y-2.5">
-          <h3 className="text-xs font-semibold uppercase tracking-widest text-slate-400 dark:text-slate-500">
+          <h3 className="text-xs font-semibold uppercase tracking-widest text-neutral-400 dark:text-neutral-500">
             {c.sectionSomeday}
           </h3>
-          <ul className="space-y-2 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+          <ul className="space-y-2 text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">
             {c.someday.map((item, idx) => (
               <li key={idx} className="flex items-start gap-2.5">
-                <span className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-slate-300 dark:bg-slate-600" />
+                <span className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-neutral-300 dark:bg-neutral-600" />
                 <span>{item}</span>
               </li>
             ))}
@@ -456,13 +446,13 @@ export function RoadmapPage({ onBack }: RoadmapPageProps) {
         </div>
 
         <div className="space-y-2.5">
-          <h3 className="text-xs font-semibold uppercase tracking-widest text-slate-400 dark:text-slate-500">
+          <h3 className="text-xs font-semibold uppercase tracking-widest text-neutral-400 dark:text-neutral-500">
             {c.sectionNever}
           </h3>
-          <ul className="space-y-2 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+          <ul className="space-y-2 text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">
             {c.never.map((item, idx) => (
               <li key={idx} className="flex items-start gap-2.5">
-                <span className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-slate-400 dark:bg-slate-500" />
+                <span className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-neutral-400 dark:bg-neutral-500" />
                 <span>{item}</span>
               </li>
             ))}

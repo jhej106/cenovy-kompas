@@ -1,10 +1,37 @@
 import type {
+  ChainId,
   GroupedProductOffer,
   OfferItem,
   PackageUnit,
   RatingResult,
   SortMode,
 } from '../types';
+
+/**
+ * Barvy kruhových štítků s iniciálami 5 řetězců (bez cizích log):
+ * Albert (svěží modrá), Lidl (tmavě modrá + žlutá), Kaufland (karmínově červená + bílá),
+ * Penny (jasná teplejší červená + žlutá), Billa (žlutá + ostrý černý text).
+ */
+const CHAIN_BADGE_PALETTE: Record<
+  ChainId,
+  { backgroundColor: string; color: string }
+> = {
+  albert: { backgroundColor: '#0284c7', color: '#ffffff' },
+  lidl: { backgroundColor: '#1e3a8a', color: '#fde047' },
+  kaufland: { backgroundColor: '#b91c1c', color: '#ffffff' },
+  penny: { backgroundColor: '#e03e2d', color: '#fef08a' },
+  billa: { backgroundColor: '#facc15', color: '#111111' },
+};
+
+export function getChainBadgeStyle(
+  chainId: ChainId | string | undefined,
+  fallbackBg = '#525252'
+): { backgroundColor: string; color: string } {
+  if (chainId && chainId in CHAIN_BADGE_PALETTE) {
+    return CHAIN_BADGE_PALETTE[chainId as ChainId];
+  }
+  return { backgroundColor: fallbackBg, color: '#ffffff' };
+}
 
 const CZECH_WEEKDAYS_SHORT = ['Ne', 'Po', 'Út', 'St', 'Čt', 'Pá', 'So'];
 const EN_WEEKDAYS_SHORT = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];

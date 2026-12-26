@@ -1,4 +1,4 @@
-import { Bookmark, Compass, MapPin, Moon, Settings, Sun } from 'lucide-react';
+import { Bookmark, MapPin, Moon, Settings, Sun } from 'lucide-react';
 import { useI18n } from '../i18n/I18nContext';
 import type { ApiMeta } from '../types';
 import { formatDateShort } from '../utils/formatters';
@@ -33,43 +33,49 @@ export function Header({
   const { lang, toggleLang, t } = useI18n();
 
   return (
-    <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/95 backdrop-blur dark:border-slate-800 dark:bg-slate-900/95">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
-        {/* Značka aplikace a čas poslední kontroly */}
-        <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-teal-700 text-white shadow-sm">
-            <Compass className="h-5 w-5" aria-hidden="true" />
-          </div>
-          <div>
+    <header className="sticky top-0 z-30 border-b border-neutral-200/90 bg-white/95 backdrop-blur dark:border-neutral-800/90 dark:bg-[#141414]/95">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
+        {/* Monochromatická značka + název + nenápadný status */}
+        <button
+          type="button"
+          onClick={() => onTabChange('offers')}
+          className="flex min-w-0 items-center gap-2.5 text-left"
+        >
+          <span
+            aria-hidden="true"
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-neutral-950 font-mono text-xs font-bold tracking-tight text-white dark:bg-neutral-100 dark:text-neutral-950"
+          >
+            CK
+          </span>
+          <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <h1 className="text-lg font-bold tracking-tight text-slate-900 dark:text-white">
+              <h1 className="truncate text-sm font-bold tracking-tight text-neutral-950 sm:text-base dark:text-neutral-50">
                 {t.appTitle}
               </h1>
               {meta && (
-                <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-300">
-                  {meta.data_mode === 'demo' ? t.badgeDemo : t.badgeLive}
+                <span className="hidden items-center gap-1.5 font-mono text-[11px] text-neutral-500 sm:inline-flex dark:text-neutral-400">
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                  <span>{formatDateShort(meta.as_of_date, lang)}</span>
                 </span>
               )}
             </div>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
-              {meta
-                ? `${t.headerSubtitleCheck} ${formatDateShort(meta.as_of_date, lang)} · ${t.headerSubtitleMath}`
-                : t.headerSubtitleLoading}
-            </p>
           </div>
-        </div>
+        </button>
 
-        {/* Akční tlačítka vpravo */}
-        <div className="flex items-center gap-2">
+        {/* Klidná akční lišta vpravo */}
+        <div className="flex items-center gap-1.5 sm:gap-2">
           <button
             id="btn-open-branch-selector"
             type="button"
             onClick={onOpenBranchModal}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 shadow-sm transition hover:border-teal-600 hover:text-teal-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-teal-500"
+            className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-neutral-200 bg-neutral-50 px-2.5 text-xs font-medium text-neutral-800 transition hover:border-neutral-400 hover:bg-white dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-200 dark:hover:border-neutral-600"
           >
-            <MapPin className="h-3.5 w-3.5 text-teal-700 dark:text-teal-400" />
-            <span>
-              {t.storesBtn} ({selectedBranchesCount} · {activeChainsCount}/5 {t.chainsWord})
+            <MapPin className="h-3.5 w-3.5 text-neutral-500 dark:text-neutral-400" />
+            <span className="hidden sm:inline">
+              {t.storesBtn} ({selectedBranchesCount} · {activeChainsCount}/5)
+            </span>
+            <span className="sm:hidden">
+              {selectedBranchesCount} ({activeChainsCount}/5)
             </span>
           </button>
 
@@ -79,7 +85,7 @@ export function Header({
             onClick={toggleLang}
             title={t.switchLangTitle}
             aria-label={t.switchLangTitle}
-            className="inline-flex h-8 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 px-2 text-[11px] font-bold tracking-wide text-slate-700 transition hover:border-teal-600 hover:text-teal-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-teal-500"
+            className="inline-flex h-8 items-center justify-center rounded-lg border border-neutral-200 bg-transparent px-2 font-mono text-[11px] font-semibold text-neutral-600 transition hover:border-neutral-400 hover:text-neutral-950 dark:border-neutral-800 dark:text-neutral-300 dark:hover:border-neutral-600 dark:hover:text-white"
           >
             {lang === 'cs' ? 'EN' : 'CZ'}
           </button>
@@ -90,7 +96,7 @@ export function Header({
             onClick={onToggleDarkMode}
             title={darkMode ? t.switchToLight : t.switchToDark}
             aria-label={darkMode ? t.switchToLight : t.switchToDark}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-slate-600 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-neutral-200 bg-transparent text-neutral-600 transition hover:border-neutral-400 hover:text-neutral-950 dark:border-neutral-800 dark:text-neutral-300 dark:hover:border-neutral-600 dark:hover:text-white"
           >
             {darkMode ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
           </button>
@@ -101,23 +107,23 @@ export function Header({
             onClick={() => onOpenLegalModal('privacy')}
             title={t.openSettingsTitle}
             aria-label={t.openSettingsTitle}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-slate-600 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-neutral-200 bg-transparent text-neutral-600 transition hover:border-neutral-400 hover:text-neutral-950 dark:border-neutral-800 dark:text-neutral-300 dark:hover:border-neutral-600 dark:hover:text-white"
           >
             <Settings className="h-4 w-4" />
           </button>
         </div>
       </div>
 
-      {/* Přepínač hlavních pohledů: Nabídky vs. Watchlist */}
-      <div className="mx-auto flex max-w-6xl gap-6 border-t border-slate-100 px-4 dark:border-slate-800/80">
+      {/* Čistá navigace: Nabídky vs. Hlídací seznam */}
+      <div className="mx-auto flex max-w-6xl gap-6 border-t border-neutral-100 px-4 dark:border-neutral-800/80">
         <button
           id="tab-offers"
           type="button"
           onClick={() => onTabChange('offers')}
-          className={`border-b-2 py-2.5 text-sm font-semibold transition ${
+          className={`border-b-2 py-2 text-xs font-semibold tracking-tight transition sm:text-sm ${
             activeTab === 'offers'
-              ? 'border-teal-700 text-teal-700 dark:border-teal-400 dark:text-teal-400'
-              : 'border-transparent text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
+              ? 'border-neutral-950 text-neutral-950 dark:border-neutral-100 dark:text-neutral-50'
+              : 'border-transparent text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-200'
           }`}
         >
           {t.tabOffers}
@@ -127,19 +133,20 @@ export function Header({
           id="tab-watchlist"
           type="button"
           onClick={() => onTabChange('watchlist')}
-          className={`inline-flex items-center gap-1.5 border-b-2 py-2.5 text-sm font-semibold transition ${
+          className={`inline-flex items-center gap-1.5 border-b-2 py-2 text-xs font-semibold tracking-tight transition sm:text-sm ${
             activeTab === 'watchlist'
-              ? 'border-teal-700 text-teal-700 dark:border-teal-400 dark:text-teal-400'
-              : 'border-transparent text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
+              ? 'border-neutral-950 text-neutral-950 dark:border-neutral-100 dark:text-neutral-50'
+              : 'border-transparent text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-200'
           }`}
         >
           <Bookmark className="h-3.5 w-3.5" />
           <span>
-            {t.tabWatchlist} ({watchlistCount})
+            {t.tabWatchlist}{' '}
+            <span className="font-mono text-[11px] opacity-70">({watchlistCount})</span>
           </span>
           {watchlistHitsCount > 0 && (
-            <span className="rounded-full bg-emerald-600 px-1.5 py-0.5 text-[10px] font-bold text-white">
-              {watchlistHitsCount} {t.belowTargetBadge}
+            <span className="rounded-full bg-emerald-600 px-1.5 py-0.5 font-mono text-[10px] font-bold text-white">
+              {watchlistHitsCount}
             </span>
           )}
         </button>

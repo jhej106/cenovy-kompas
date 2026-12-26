@@ -2,6 +2,7 @@ import Fuse from 'fuse.js';
 import { AlertCircle, Loader2, WifiOff } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { BranchSelectorModal } from './components/BranchSelectorModal';
+import { CompactOfferRow } from './components/CompactOfferRow';
 import { EmptyState } from './components/EmptyState';
 import { FilterSortBar } from './components/FilterSortBar';
 import { GroupedOfferCard } from './components/GroupedOfferCard';
@@ -150,6 +151,11 @@ export function App() {
     toggleDarkMode,
     openFoodFactsEnabled,
     setOpenFoodFactsEnabled,
+    viewMode,
+    setViewMode,
+    hiddenCategories,
+    toggleHiddenCategory,
+    clearHiddenCategories,
     exportUserBackupJson,
     importUserBackupJson,
     wipeAllLocalData,
@@ -332,6 +338,53 @@ export function App() {
     void notifyHits(watchlistHits, meta.as_of_date, lang);
   }, [lang, meta, notifyHits, watchlistHits]);
 
+  // Klávesové zkratky na počítači: "/" zaměří hledání, "Esc" zavře otevřené okno
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        if (detailTarget) {
+          setDetailTarget(null);
+        } else if (branchModalOpen) {
+          setBranchModalOpen(false);
+        } else if (legalModalOpen) {
+          setLegalModalOpen(false);
+        } else if (activeTab === 'roadmap') {
+          setActiveTab('offers');
+        }
+        return;
+      }
+
+      if (
+        e.key === '/' &&
+        !e.ctrlKey &&
+        !e.metaKey &&
+        !e.altKey &&
+        !detailTarget &&
+        !branchModalOpen &&
+        !legalModalOpen
+      ) {
+        const tag = (e.target as HTMLElement | null)?.tagName ?? '';
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+        e.preventDefault();
+        if (activeTab !== 'offers') setActiveTab('offers');
+        const input = document.getElementById('input-offer-search') as HTMLInputElement | null;
+        input?.focus();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [activeTab, branchModalOpen, detailTarget, legalModalOpen]);
+
+  const hiddenCategorySet = useMemo(() => new Set(hiddenCategories), [hiddenCategories]);
+
+  // Pokud uživatel v Nastavení skryje právě vybranou kategorii, vrátíme filtr na „Vše“
+  useEffect(() => {
+    if (selectedCategory !== 'all' && hiddenCategorySet.has(selectedCategory)) {
+      setSelectedCategory('all');
+      setSelectedSubcategory('all');
+    }
+  }, [hiddenCategorySet, selectedCategory]);
+
   // Fuzzy vyhledávání bez diakritiky s tolerancí překlepů (Fuse.js)
   const searchableIndex = useMemo(() => {
     const items: SearchableOffer[] = activeOffers.map((offer) => ({
@@ -356,6 +409,9 @@ export function App() {
     const counts: Record<string, number> = {};
     const seenBySub = new Map<string, Set<string>>();
     for (const offer of activeOffers) {
+      if (hiddenCategorySet.has(offer.category_slug)) {
+        continue;
+      }
       if (selectedChainFilter !== 'all' && offer.chain_id !== selectedChainFilter) {
         continue;
       }
@@ -376,7 +432,7 @@ export function App() {
       counts[sub] = (counts[sub] ?? 0) + 1;
     }
     return counts;
-  }, [activeOffers, groupingEnabled, selectedCategory, selectedChainFilter]);
+  }, [activeOffers, groupingEnabled, hiddenCategorySet, selectedCategory, selectedChainFilter]);
 
   const filteredOffers = useMemo(() => {
     const normQ = normalizeCzechSearch(searchQuery);
@@ -407,6 +463,9 @@ export function App() {
     }
 
     return candidateOffers.filter((offer) => {
+      if (hiddenCategorySet.has(offer.category_slug)) {
+        return false;
+      }
       if (selectedChainFilter !== 'all' && offer.chain_id !== selectedChainFilter) {
         return false;
       }
@@ -436,6 +495,7 @@ export function App() {
     });
   }, [
     activeOffers,
+    hiddenCategorySet,
     loyaltyMode,
     onlyGradesAB,
     onlyShrinkflation,
@@ -500,7 +560,7 @@ export function App() {
     : sortedSingleOffers.length;
 
   return (
-    <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+    <div className="flex min-h-screen flex-col bg-[#FAFAFA] text-neutral-950 dark:bg-[#0A0A0A] dark:text-neutral-100">
       <Header
         meta={meta}
         activeTab={activeTab}
@@ -538,7 +598,7 @@ export function App() {
 
       <main className="mx-auto w-full max-w-6xl flex-1 space-y-4 px-4 py-5">
         {fatalError && (
-          <div className="flex items-start gap-2.5 rounded-2xl border border-rose-200 bg-rose-50 p-4 text-xs text-rose-900 dark:border-rose-900/60 dark:bg-rose-950/40 dark:text-rose-200">
+          <div className="flex items-start gap-2.5 rounded-xl border border-rose-200 bg-rose-50 p-4 text-xs text-rose-900 dark:border-rose-900/60 dark:bg-rose-950/40 dark:text-rose-200">
             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
             <div>
               <p className="font-bold">{t.loadErrorTitle}</p>
@@ -550,8 +610,8 @@ export function App() {
         {activeTab === 'roadmap' ? (
           <RoadmapPage onBack={() => setActiveTab('offers')} />
         ) : initialLoading ? (
-          <div className="flex items-center justify-center py-20 text-sm text-slate-500">
-            <Loader2 className="mr-2 h-5 w-5 animate-spin text-teal-700" />
+          <div className="flex items-center justify-center py-20 text-sm text-neutral-500">
+            <Loader2 className="mr-2 h-5 w-5 animate-spin text-neutral-900 dark:text-neutral-100" />
             <span>{t.initialLoading}</span>
           </div>
         ) : activeTab === 'watchlist' ? (
@@ -592,6 +652,8 @@ export function App() {
               onSearchChange={setSearchQuery}
               sortMode={sortMode}
               onSortChange={setSortMode}
+              viewMode={viewMode}
+              onChangeViewMode={setViewMode}
               loyaltyMode={loyaltyMode}
               onToggleLoyalty={toggleLoyaltyMode}
               groupingEnabled={groupingEnabled}
@@ -601,6 +663,7 @@ export function App() {
               onSelectChainFilter={setSelectedChainFilter}
               selectedCategory={selectedCategory}
               onSelectCategory={handleSelectCategory}
+              hiddenCategories={hiddenCategories}
               selectedSubcategory={selectedSubcategory}
               onSelectSubcategory={handleSelectSubcategory}
               subcategoryCounts={subcategoryCounts}
@@ -617,8 +680,8 @@ export function App() {
             />
 
             {zonesLoading && (
-              <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
-                <Loader2 className="h-3.5 w-3.5 animate-spin text-teal-700" />
+              <div className="flex items-center gap-2 text-xs text-neutral-500 dark:text-neutral-400">
+                <Loader2 className="h-3.5 w-3.5 animate-spin text-neutral-900 dark:text-neutral-100" />
                 <span>{t.updatingZones}</span>
               </div>
             )}
@@ -629,10 +692,53 @@ export function App() {
                 onResetFilters={resetAllFilters}
                 onOpenBranches={() => setBranchModalOpen(true)}
               />
+            ) : viewMode === 'rows' ? (
+              <section
+                aria-label={groupingEnabled ? t.ariaGroupedOffers : t.ariaSingleOffers}
+                className="divide-y divide-neutral-200/80 overflow-hidden rounded-xl border border-neutral-200 bg-white dark:divide-neutral-800 dark:border-neutral-800 dark:bg-[#141414]"
+              >
+                {groupingEnabled
+                  ? groupedOffers.map((group) => {
+                      const extraChains = Array.from(
+                        new Set(group.offers.map((o) => o.chain_id))
+                      ).filter((cid) => cid !== group.best_offer.chain_id);
+                      return (
+                        <CompactOfferRow
+                          key={group.product_id}
+                          offer={group.best_offer}
+                          extraChains={extraChains}
+                          chainsMap={chainsMap}
+                          loyaltyMode={loyaltyMode}
+                          isWatched={isWatched(group.product_id)}
+                          onToggleWatch={(prodId, suggested) =>
+                            toggleWatch(prodId, suggested)
+                          }
+                          onSelectProduct={(productId, preferredZoneId) =>
+                            setDetailTarget({ productId, preferredZoneId })
+                          }
+                        />
+                      );
+                    })
+                  : sortedSingleOffers.map((offer) => (
+                      <CompactOfferRow
+                        key={offer.offer_id}
+                        offer={offer}
+                        chainsMap={chainsMap}
+                        loyaltyMode={loyaltyMode}
+                        isWatched={isWatched(offer.product_id)}
+                        onToggleWatch={(prodId, suggested) =>
+                          toggleWatch(prodId, suggested)
+                        }
+                        onSelectProduct={(productId, preferredZoneId) =>
+                          setDetailTarget({ productId, preferredZoneId })
+                        }
+                      />
+                    ))}
+              </section>
             ) : groupingEnabled ? (
               <section
                 aria-label={t.ariaGroupedOffers}
-                className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
+                className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3"
               >
                 {groupedOffers.map((group) => (
                   <GroupedOfferCard
@@ -654,7 +760,7 @@ export function App() {
             ) : (
               <section
                 aria-label={t.ariaSingleOffers}
-                className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
+                className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3"
               >
                 {sortedSingleOffers.map((offer) => (
                   <SingleOfferCard
@@ -680,37 +786,38 @@ export function App() {
       </main>
 
       {/* Patička s právními informacemi a otevřenou metodikou */}
-      <footer className="mt-10 border-t border-slate-200 bg-white px-4 py-6 text-xs text-slate-500 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400">
+      <footer className="mt-10 border-t border-neutral-200 bg-white px-4 py-6 text-xs text-neutral-500 dark:border-neutral-800 dark:bg-[#141414] dark:text-neutral-400">
         <div className="mx-auto flex max-w-6xl flex-col justify-between gap-3 sm:flex-row sm:items-center">
           <p>
-            <strong>{t.appTitle}</strong> · {t.footerDesc}
+            <strong className="text-neutral-800 dark:text-neutral-200">{t.appTitle}</strong> ·{' '}
+            {t.footerDesc}
           </p>
-          <div className="flex flex-wrap items-center gap-4 font-semibold text-slate-600 dark:text-slate-300">
+          <div className="flex flex-wrap items-center gap-4 font-medium text-neutral-600 dark:text-neutral-300">
             <button
               type="button"
               onClick={() => openLegalModal('methodology')}
-              className="hover:text-teal-700 hover:underline dark:hover:text-teal-400"
+              className="hover:text-neutral-950 hover:underline dark:hover:text-white"
             >
               {t.footerMethodology}
             </button>
             <button
               type="button"
               onClick={() => openLegalModal('legal')}
-              className="hover:text-teal-700 hover:underline dark:hover:text-teal-400"
+              className="hover:text-neutral-950 hover:underline dark:hover:text-white"
             >
               {t.footerLegal}
             </button>
             <button
               type="button"
               onClick={() => openLegalModal('privacy')}
-              className="hover:text-teal-700 hover:underline dark:hover:text-teal-400"
+              className="hover:text-neutral-950 hover:underline dark:hover:text-white"
             >
               {t.footerPrivacy}
             </button>
           </div>
         </div>
         <div className="mx-auto mt-3 flex max-w-6xl justify-end">
-          <span className="text-[10px] tracking-wide text-slate-400/75 dark:text-slate-600">
+          <span className="font-mono text-[10px] tracking-wide text-neutral-400/80 dark:text-neutral-600">
             by jhej106
           </span>
         </div>
@@ -763,6 +870,9 @@ export function App() {
         onToggleDarkMode={toggleDarkMode}
         openFoodFactsEnabled={openFoodFactsEnabled}
         onSetOpenFoodFactsEnabled={setOpenFoodFactsEnabled}
+        hiddenCategories={hiddenCategories}
+        onToggleHiddenCategory={toggleHiddenCategory}
+        onClearHiddenCategories={clearHiddenCategories}
         notificationsSupported={notificationsSupported}
         notificationsEnabled={notificationsEnabled}
         notificationsPermission={notificationsPermission}

@@ -404,6 +404,16 @@ export interface TranslationDict {
   statsAddReceiptLink: string;
   reportPriceErrorLink: string;
   submitRegularPriceLink: string;
+
+  // v1.7.0 – Nordic Graphite UI, compact rows, hidden categories & shortcuts
+  viewCardsLabel: string;
+  viewRowsLabel: string;
+  viewModeAria: string;
+  hiddenCatsTitle: string;
+  hiddenCatsDesc: string;
+  hiddenCatsResetBtn: string;
+  hiddenCatsBannerNote: string;
+  storesShortWord: string;
 }
 
 export const TRANSLATIONS: Record<Language, TranslationDict> = {
@@ -740,6 +750,16 @@ export const TRANSLATIONS: Record<Language, TranslationDict> = {
     statsAddReceiptLink: 'Přidat běžnou regálovou cenu z účtenky',
     reportPriceErrorLink: 'Nahlásit chybu ceny',
     submitRegularPriceLink: 'Přidat běžnou cenu z regálu',
+
+    viewCardsLabel: 'Karty',
+    viewRowsLabel: 'Řádky',
+    viewModeAria: 'Režim zobrazení produktů',
+    hiddenCatsTitle: 'Skryté kategorie (klidnější hlavní stránka)',
+    hiddenCatsDesc:
+      'Kategorie, které nenakupujete, můžete tiše skrýt z nabídek i z horní lišty filtrů.',
+    hiddenCatsResetBtn: 'Zobrazit vše',
+    hiddenCatsBannerNote: 'Skryté kategorie ({count})',
+    storesShortWord: 'obchodů',
   },
 
   en: {
@@ -1075,5 +1095,15 @@ export const TRANSLATIONS: Record<Language, TranslationDict> = {
     statsAddReceiptLink: 'Submit a regular shelf price from a receipt',
     reportPriceErrorLink: 'Report price error',
     submitRegularPriceLink: 'Submit regular shelf price',
+
+    viewCardsLabel: 'Cards',
+    viewRowsLabel: 'Rows',
+    viewModeAria: 'Product display layout',
+    hiddenCatsTitle: 'Hidden categories (calmer feed)',
+    hiddenCatsDesc:
+      'Quietly hide categories you never shop for from both offers and the top filter strip.',
+    hiddenCatsResetBtn: 'Show all',
+    hiddenCatsBannerNote: 'Hidden categories ({count})',
+    storesShortWord: 'stores',
   },
 };
