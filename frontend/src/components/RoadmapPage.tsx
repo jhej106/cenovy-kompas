@@ -18,7 +18,7 @@ interface RoadmapMilestone {
 const ROADMAP_CONTENT = {
   cs: {
     backBtn: 'Zpět na nabídky',
-    eyebrow: 'Roadmapa · v1.7.2',
+    eyebrow: 'Roadmapa · v1.7.3',
     heading: 'Kam směřuje Cenový Kompas',
     subtitle:
       'Minimalistický, nekomerční nástroj pro čistá matematická fakta o cenách potravin. Bez účtů, bez vizuálního smogu a s provozem serverů za 0 Kč.',
@@ -44,14 +44,24 @@ const ROADMAP_CONTENT = {
           'Plná integrace letáků Globusu včetně věrnostního programu Můj Globus, respektování robots.txt a pravidla Zero-Retention.',
         ],
       },
+      {
+        version: 'v1.9',
+        title: 'Matcher v3 – přesnější párování produktů',
+        cost: '0 Kč',
+        summary:
+          'Zásadní zpřesnění slučování stejného zboží mezi letáky různých obchodů bez chybných sloučení i bez duplicit.',
+        items: [
+          'Přísnější rozlišení variant (příchutě, procenta tuku, druhy masa, privátní značky, balení) a bezpečné zpětné vyčištění databáze za 0 Kč.',
+        ],
+      },
     ] as RoadmapMilestone[],
     done: [
       {
         version: 'v1.7',
-        title: 'Nordic Graphite rework UI & každodenní komfort',
+        title: 'Nordic Graphite rework UI, nové logo & mobilní doladění',
         cost: '0 Kč',
         items: [
-          'Kompletní monochromatický design Nordic Graphite s autentickými barvami 5 řetězců, přepínač Karty ↔ Řádky, tiché skrytí kategorií, mobilní bottom sheet a klávesové zkratky (/ a Esc).',
+          'Kompletní monochromatický design Nordic Graphite, nové černobílé logo a PWA ikony, autentické barvy 5 řetězců, přepínač Karty ↔ Řádky, tiché skrytí kategorií, mobilní bottom sheet a klávesové zkratky (/ a Esc).',
         ],
       },
       {
@@ -133,7 +143,7 @@ const ROADMAP_CONTENT = {
 
   en: {
     backBtn: 'Back to deals',
-    eyebrow: 'Roadmap · v1.7.2',
+    eyebrow: 'Roadmap · v1.7.3',
     heading: 'Where Cenový Kompas is headed',
     subtitle:
       'A minimalist, non-commercial tool for pure mathematical grocery price facts. Zero accounts, zero visual clutter, and 0 CZK server costs.',
@@ -159,14 +169,24 @@ const ROADMAP_CONTENT = {
           'Full Globus flyer integration including Můj Globus loyalty prices, robots.txt compliance, and Zero-Retention processing.',
         ],
       },
+      {
+        version: 'v1.9',
+        title: 'Matcher v3 – higher-precision product matching',
+        cost: '0 CZK',
+        summary:
+          'Major accuracy upgrade for grouping identical groceries across chains with fewer wrong merges and fewer missed duplicates.',
+        items: [
+          'Stricter variant awareness (flavors, fat percentage, cuts, private labels, pack formats) plus safe zero-cost database cleanup.',
+        ],
+      },
     ] as RoadmapMilestone[],
     done: [
       {
         version: 'v1.7',
-        title: 'Nordic Graphite UI rework & everyday comfort',
+        title: 'Nordic Graphite UI rework, new logo & mobile polish',
         cost: '0 CZK',
         items: [
-          'Complete monochrome Nordic Graphite design with authentic store-color initials badges, Cards ↔ Rows switch, quiet hidden categories, mobile bottom sheet, and keyboard shortcuts (/ and Esc).',
+          'Complete monochrome Nordic Graphite design, new black-and-white logo and PWA icons, authentic store-color initials badges, Cards ↔ Rows switch, quiet hidden categories, mobile bottom sheet, and keyboard shortcuts (/ and Esc).',
         ],
       },
       {

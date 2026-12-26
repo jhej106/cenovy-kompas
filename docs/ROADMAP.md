@@ -19,6 +19,7 @@ flowchart TD
     v16 --> v161["v1.6.1 – Sleek redesign roadmapy a plán UI reworku v1.7 (Hotovo)"]
     v161 --> v17["v1.7 – Nordic Graphite rework UI & každodenní komfort (Hotovo)"]
     v17 --> v18["v1.8 – Přidání řetězce Globus"]
+    v18 --> v19["v1.9 – Matcher v3 (přesnější párování produktů)"]
 ```
 
 ---
@@ -35,7 +36,7 @@ flowchart TD
 - [x] **`v1.5` – Přehlednější výběr poboček podle měst, Matcher v2 a offline režim v obchodě:** Nový výběr poboček bez dlouhého scrollování (*Podle města / Podle řetězce / Moje vybrané*, čipy měst a *„Vybrat vše v městě“*), vylepšené párování stejných produktů napříč řetězci (Matcher v2) a tichý offline režim s rozšířenou PWA mezipamětí pro supermarkety bez mobilního signálu.
 - [x] **`v1.6` – Transparentní statistiky, komunitní běžné ceny a hlášení chyb:** Rozbalovací podrobné statistiky v *O aplikaci* (měsíční historie AI nákladů, počet zpracovaných letáků, zachycené položky Quality Gatem a čerstvost každého z 5 řetězců), nenápadné odkazy *„Nahlásit chybu ceny“* a *„Přidat běžnou cenu z regálu“* v detailu produktu a šablona + GitHub formulář pro komunitní běžné ceny.
 - [x] **`v1.6.1` – Sleek redesign podstránky Roadmapa & plán kompletního reworku UI:** Čistší redakční časová osa bez zbytečných krabiček a příprava konceptu vyváženého, lidsky působícího designu pro `v1.7`.
-- [x] **`v1.7` – Kompletní rework UI (Nordic Graphite) & každodenní komfort:** Monochromatický design *Nordic Graphite* (čistý bílý/uhlový základ, tenké linky, ostrá typografie, barevně rozlišené bubliny 5 řetězců a čtvercové známky `A–D`), přepínač **Karty ↔ Kompaktní řádky**, tiché skrytí kategorií v Nastavení, mobilní Bottom Sheet detail produktu a klávesové zkratky (`/` a `Esc`).
+- [x] **`v1.7` – Kompletní rework UI (Nordic Graphite), logo & mobilní doladění:** Monochromatický design *Nordic Graphite* (čistý bílý/uhlový základ, tenké linky, ostrá typografie, barevně rozlišené bubliny 5 řetězců a čtvercové známky `A–D`), nové černobílé logo + favicon/PWA ikony, přepínač **Karty ↔ Kompaktní řádky**, tiché skrytí kategorií v Nastavení, mobilní Bottom Sheet detail produktu a klávesové zkratky (`/` a `Esc`).
 
 ---
 
@@ -44,6 +45,11 @@ flowchart TD
 ### `v1.8` – Rozšíření o další český řetězec: Globus · `~ +5 až +8 Kč/měsíc`
 - [ ] **Přidání adaptéru pro Globus (`GL`):**
   - Plná integrace letáků Globusu včetně respektování `robots.txt`, Zero-Retention PDF zpracování a věrnostního programu *Můj Globus* (stále hluboko pod měsíčním limitem 80 Kč).
+
+### `v1.9` – Matcher v3 (přesnější párování produktů napříč řetězci) · `0 Kč`
+- [ ] **Zásadní zpřesnění slučování produktů mezi letáky různých obchodů:**
+  - Přísnější rozlišení variant (příchutě, procenta tuku, druhy masa, privátní značky a typy balení), aby nedocházelo ani k chybným sloučením, ani ke zbytečným duplicitám.
+  - Rozšíření sady testů na reálných chytácích z českých letáků a bezpečné zpětné vyčištění databáze bez nákladů na AI.
 
 ---
 

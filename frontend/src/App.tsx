@@ -560,7 +560,7 @@ export function App() {
     : sortedSingleOffers.length;
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#FAFAFA] text-neutral-950 dark:bg-[#0A0A0A] dark:text-neutral-100">
+    <div className="flex min-h-screen flex-col overflow-x-clip bg-[#FAFAFA] text-neutral-950 dark:bg-[#0A0A0A] dark:text-neutral-100">
       <Header
         meta={meta}
         activeTab={activeTab}
@@ -738,7 +738,7 @@ export function App() {
             ) : groupingEnabled ? (
               <section
                 aria-label={t.ariaGroupedOffers}
-                className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3"
+                className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3"
               >
                 {groupedOffers.map((group) => (
                   <GroupedOfferCard
@@ -760,7 +760,7 @@ export function App() {
             ) : (
               <section
                 aria-label={t.ariaSingleOffers}
-                className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3"
+                className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3"
               >
                 {sortedSingleOffers.map((offer) => (
                   <SingleOfferCard

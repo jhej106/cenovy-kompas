@@ -4,6 +4,7 @@ import {
   Bookmark,
   ChevronDown,
   Coffee,
+  CreditCard,
   Croissant,
   CupSoda,
   Milk,
@@ -168,7 +169,13 @@ export function GroupedOfferCard({
       ? Math.round(((med180 - bestUnitPrice) / med180) * 100)
       : null;
 
-  // Klidný textový mikro-řádek podmínek místo mnoha barevných pilulek
+  const loyaltyProgramLabel =
+    (best.loyalty_only || (loyaltyMode && best.loyalty_price_czk !== null)) &&
+    bestChain?.loyalty_program_name
+      ? bestChain.loyalty_program_name
+      : null;
+
+  // Klidný textový mikro-řádek podmínek (čistá matematika + podmínky balení, bez přetékání)
   const microNotes: string[] = [];
   if (bestRating.is_yearly_low) microNotes.push(t.yearlyLowBadge);
   if (dropPct !== null && dropPct > 0) {
@@ -177,12 +184,6 @@ export function GroupedOfferCard({
   if (best.is_per_100g) microNotes.push(t.pricePer100g);
   if (best.min_quantity > 1) {
     microNotes.push(t.minQuantityBadge.replace('{qty}', String(best.min_quantity)));
-  }
-  if (
-    (best.loyalty_only || (loyaltyMode && best.loyalty_price_czk !== null)) &&
-    bestChain
-  ) {
-    microNotes.push(`${t.withLoyaltyPrefix} ${bestChain.loyalty_program_name}`);
   }
   if (best.shrinkflation) {
     microNotes.push(
@@ -200,9 +201,9 @@ export function GroupedOfferCard({
   return (
     <article
       onClick={() => onSelectProduct(group.product_id, best.price_zone_id)}
-      className="group relative flex cursor-pointer flex-col justify-between rounded-xl border border-neutral-200 bg-white p-4 transition duration-150 hover:-translate-y-0.5 hover:border-neutral-400 dark:border-neutral-800 dark:bg-[#141414] dark:hover:border-neutral-600"
+      className="group relative flex min-w-0 cursor-pointer flex-col justify-between overflow-hidden rounded-xl border border-neutral-200 bg-white p-4 transition duration-150 hover:-translate-y-0.5 hover:border-neutral-400 dark:border-neutral-800 dark:bg-[#141414] dark:hover:border-neutral-600"
     >
-      <div>
+      <div className="min-w-0">
         {/* 1. Úroveň: Kategorie + gramáž vlevo, nenápadná záložka vpravo */}
         <div className="flex items-center justify-between gap-2 text-[11px] text-neutral-500 dark:text-neutral-400">
           <span className="truncate">
@@ -244,9 +245,9 @@ export function GroupedOfferCard({
           </h3>
         </div>
 
-        {/* 3. Úroveň: Velká cena + mono jednotková cena vlevo, ostrý čtvereček Rating vpravo */}
+        {/* 3. Úroveň: Velká cena + mono jednotková cena (+ věrnostní štítek) vlevo, čtvereček Rating vpravo */}
         <div className="mt-3.5 flex items-end justify-between gap-2">
-          <div>
+          <div className="min-w-0">
             <div className="flex items-baseline gap-1">
               {bestPerChain.length > 1 && (
                 <span className="text-xs font-normal text-neutral-500 dark:text-neutral-400">
@@ -257,12 +258,23 @@ export function GroupedOfferCard({
                 {formatCzk(bestPrice, lang)}
               </span>
             </div>
-            <p className="mt-0.5 font-mono text-xs tabular-nums text-neutral-500 dark:text-neutral-400">
-              {formatUnitCzk(bestUnitPrice, group.base_unit, lang)}
-            </p>
+            <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1">
+              <p className="font-mono text-xs tabular-nums text-neutral-500 dark:text-neutral-400">
+                {formatUnitCzk(bestUnitPrice, group.base_unit, lang)}
+              </p>
+              {loyaltyProgramLabel && (
+                <span
+                  title={`${t.withLoyaltyPrefix} ${loyaltyProgramLabel}`}
+                  className="inline-flex max-w-full items-center gap-1 rounded border border-neutral-200 bg-neutral-100/80 px-1.5 py-0.5 text-[10px] font-medium leading-none text-neutral-700 dark:border-neutral-700/80 dark:bg-neutral-800/80 dark:text-neutral-300"
+                >
+                  <CreditCard className="h-2.5 w-2.5 shrink-0" />
+                  <span className="truncate">{loyaltyProgramLabel}</span>
+                </span>
+              )}
+            </div>
           </div>
 
-          <div className="flex flex-col items-end">
+          <div className="flex shrink-0 flex-col items-end">
             <RatingBadge rating={bestRating} square />
             {bestRating.score !== null && (
               <span className="mt-0.5 font-mono text-[10px] tabular-nums text-neutral-400 dark:text-neutral-500">
@@ -274,10 +286,10 @@ export function GroupedOfferCard({
       </div>
 
       {/* Spodní oddělený mikro-řádek podmínek + autentické barevné štítky obchodů */}
-      <div className="mt-3.5 space-y-2 border-t border-neutral-100 pt-2.5 dark:border-neutral-800/80">
+      <div className="mt-3.5 min-w-0 space-y-2 border-t border-neutral-100 pt-2.5 dark:border-neutral-800/80">
         {microNotes.length > 0 && (
           <p
-            className={`truncate text-[11px] ${
+            className={`text-[11px] leading-snug ${
               bestRating.is_yearly_low
                 ? 'font-medium text-emerald-700 dark:text-emerald-400'
                 : 'text-neutral-500 dark:text-neutral-400'

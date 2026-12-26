@@ -183,9 +183,14 @@ export function PriceStepChart({
         name: t.chartMedianLabel,
         lineStyle: { color: medianColor, type: 'dashed', width: 1.4 },
         label: {
+          position: 'insideEndTop',
+          distance: 4,
           formatter: `${t.chartMedianLabel}: ${formatUnitCzk(median180dUnitPrice, baseUnit, lang)}`,
           color: textColor,
-          fontSize: 11,
+          fontSize: 10,
+          backgroundColor: darkMode ? 'rgba(20, 20, 20, 0.88)' : 'rgba(255, 255, 255, 0.90)',
+          padding: [2, 5],
+          borderRadius: 4,
         },
       });
     }
@@ -197,6 +202,7 @@ export function PriceStepChart({
         name: t.chartShrinkLabel,
         lineStyle: { color: '#b45309', type: 'dotted', width: 1.5 },
         label: {
+          position: 'insideStartTop',
           formatter: `${sh.old_package_size} -> ${sh.new_package_size} ${shUnit}`,
           color: darkMode ? '#fcd34d' : '#92400e',
           fontSize: 10,
@@ -210,9 +216,10 @@ export function PriceStepChart({
 
     const option: StepChartOption = {
       animationDuration: 220,
-      grid: { left: 58, right: 20, top: 34, bottom: 36 },
+      grid: { left: 64, right: 14, top: 16, bottom: 26 },
       tooltip: {
         trigger: 'axis',
+        confine: true,
         backgroundColor: darkMode ? '#141414' : '#ffffff',
         borderColor: darkMode ? '#2e2e2e' : '#e5e5e5',
         textStyle: { color: darkMode ? '#f5f5f5' : '#111111', fontSize: 12 },
@@ -239,16 +246,14 @@ export function PriceStepChart({
           return `<div style="font-weight:700;margin-bottom:4px;">${dateLabel}</div>${lines.join('')}`;
         },
       },
-      legend: {
-        top: 0,
-        right: 0,
-        textStyle: { color: textColor, fontSize: 11 },
-      },
+      // Legenda je vykreslena jako nativní responzivní HTML nad grafem, takže se na mobilu nikdy nepřekrývá s body ani osou Y
+      legend: { show: false },
       xAxis: {
         type: 'time',
         axisLabel: {
           color: textColor,
           fontSize: 11,
+          hideOverlap: true,
           formatter: lang === 'en' ? '{M}/{d}' : '{d}. {M}.',
         },
         axisLine: { lineStyle: { color: gridColor } },
@@ -257,6 +262,7 @@ export function PriceStepChart({
       yAxis: {
         type: 'value',
         scale: true,
+        boundaryGap: ['8%', '14%'],
         axisLabel: {
           color: textColor,
           fontSize: 11,
@@ -271,10 +277,10 @@ export function PriceStepChart({
           step: 'end',
           showSymbol: true,
           symbolSize: 6,
-          lineStyle: { width: 2.5, color: primaryLineColor },
+          lineStyle: { width: 2.2, color: primaryLineColor },
           itemStyle: { color: primaryLineColor },
           areaStyle: {
-            color: darkMode ? 'rgba(45, 212, 191, 0.08)' : 'rgba(15, 118, 110, 0.08)',
+            color: darkMode ? 'rgba(245, 245, 245, 0.06)' : 'rgba(17, 17, 17, 0.05)',
           },
           data: filteredData.stepPoints,
           markLine:
@@ -326,7 +332,7 @@ export function PriceStepChart({
               value={activeZone}
               onChange={(e) => onSelectZoneId(e.target.value)}
               aria-label={t.chartZoneAria}
-              className="rounded-lg border border-neutral-200 bg-neutral-50 px-2.5 py-1 text-xs font-medium text-neutral-700 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-200"
+              className="max-w-full rounded-lg border border-neutral-200 bg-neutral-50 px-2.5 py-1 text-xs font-medium text-neutral-700 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-200"
             >
               {availableZones.map((zId) => (
                 <option key={zId} value={zId}>
@@ -380,9 +386,39 @@ export function PriceStepChart({
         </div>
       </div>
 
+      {/* Responzivní legenda mimo plátno grafu – nikdy nepřekrývá body ani osu Y */}
+      <div className="mb-2 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] text-neutral-600 dark:text-neutral-400">
+        <span className="inline-flex items-center gap-1.5">
+          <span className="relative flex h-2.5 w-4 items-center justify-center">
+            <span className="h-0.5 w-full bg-neutral-950 dark:bg-neutral-100" />
+            <span className="absolute h-2 w-2 rounded-full border-[1.5px] border-neutral-950 bg-white dark:border-neutral-100 dark:bg-[#141414]" />
+          </span>
+          <span>{loyaltyMode ? t.chartSeriesFlyerLoyalty : t.chartSeriesFlyer}</span>
+        </span>
+
+        {filteredData.receiptPoints.length > 0 && (
+          <span className="inline-flex items-center gap-1.5">
+            <span className="inline-block h-2.5 w-2.5 rotate-45 bg-amber-600" />
+            <span>{t.chartSeriesReceipt}</span>
+          </span>
+        )}
+
+        {yAxisMode === 'unit' && median180dUnitPrice && median180dUnitPrice > 0 && (
+          <span className="inline-flex items-center gap-1.5">
+            <span className="inline-block w-4 border-t-[1.5px] border-dashed border-neutral-400 dark:border-neutral-500" />
+            <span>
+              {t.chartMedianLabel}:{' '}
+              <span className="font-mono">
+                {formatUnitCzk(median180dUnitPrice, baseUnit, lang)}
+              </span>
+            </span>
+          </span>
+        )}
+      </div>
+
       <div
         ref={chartContainerRef}
-        className="h-64 w-full"
+        className="h-60 w-full sm:h-64"
         aria-label={t.chartContainerAria}
       />
     </div>

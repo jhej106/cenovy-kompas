@@ -1,4 +1,4 @@
-import { Bookmark } from 'lucide-react';
+import { Bookmark, CreditCard } from 'lucide-react';
 import { getCategoryLabel } from '../constants/categories';
 import { useI18n } from '../i18n/I18nContext';
 import type { ChainInfo, OfferItem, PriceZoneInfo } from '../types';
@@ -46,6 +46,12 @@ export function SingleOfferCard({
   const dropPct =
     med180 && med180 > effUnit ? Math.round(((med180 - effUnit) / med180) * 100) : null;
 
+  const loyaltyProgramLabel =
+    (offer.loyalty_only || (loyaltyMode && offer.loyalty_price_czk !== null)) &&
+    chain?.loyalty_program_name
+      ? chain.loyalty_program_name
+      : null;
+
   const microNotes: string[] = [];
   if (effRating.is_yearly_low) microNotes.push(t.yearlyLowBadge);
   if (dropPct !== null && dropPct > 0) {
@@ -54,9 +60,6 @@ export function SingleOfferCard({
   if (offer.is_per_100g) microNotes.push(t.pricePer100g);
   if (offer.min_quantity > 1) {
     microNotes.push(t.minQuantityBadge.replace('{qty}', String(offer.min_quantity)));
-  }
-  if ((offer.loyalty_only || (loyaltyMode && offer.loyalty_price_czk !== null)) && chain) {
-    microNotes.push(`${t.withLoyaltyPrefix} ${chain.loyalty_program_name}`);
   }
   if (offer.shrinkflation) {
     microNotes.push(
@@ -74,9 +77,9 @@ export function SingleOfferCard({
   return (
     <article
       onClick={() => onSelectProduct(offer.product_id, offer.price_zone_id)}
-      className="group flex cursor-pointer flex-col justify-between rounded-xl border border-neutral-200 bg-white p-4 transition duration-150 hover:-translate-y-0.5 hover:border-neutral-400 dark:border-neutral-800 dark:bg-[#141414] dark:hover:border-neutral-600"
+      className="group flex min-w-0 cursor-pointer flex-col justify-between overflow-hidden rounded-xl border border-neutral-200 bg-white p-4 transition duration-150 hover:-translate-y-0.5 hover:border-neutral-400 dark:border-neutral-800 dark:bg-[#141414] dark:hover:border-neutral-600"
     >
-      <div>
+      <div className="min-w-0">
         <div className="flex items-center justify-between gap-2 text-[11px] text-neutral-500 dark:text-neutral-400">
           <span className="truncate">
             {getCategoryLabel(offer.category_slug, lang)}
@@ -115,16 +118,27 @@ export function SingleOfferCard({
         </div>
 
         <div className="mt-3.5 flex items-end justify-between gap-2">
-          <div>
+          <div className="min-w-0">
             <span className="text-xl font-bold tracking-tight tabular-nums text-neutral-950 dark:text-white">
               {formatCzk(effPrice, lang)}
             </span>
-            <p className="mt-0.5 font-mono text-xs tabular-nums text-neutral-500 dark:text-neutral-400">
-              {formatUnitCzk(effUnit, offer.base_unit, lang)}
-            </p>
+            <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1">
+              <p className="font-mono text-xs tabular-nums text-neutral-500 dark:text-neutral-400">
+                {formatUnitCzk(effUnit, offer.base_unit, lang)}
+              </p>
+              {loyaltyProgramLabel && (
+                <span
+                  title={`${t.withLoyaltyPrefix} ${loyaltyProgramLabel}`}
+                  className="inline-flex max-w-full items-center gap-1 rounded border border-neutral-200 bg-neutral-100/80 px-1.5 py-0.5 text-[10px] font-medium leading-none text-neutral-700 dark:border-neutral-700/80 dark:bg-neutral-800/80 dark:text-neutral-300"
+                >
+                  <CreditCard className="h-2.5 w-2.5 shrink-0" />
+                  <span className="truncate">{loyaltyProgramLabel}</span>
+                </span>
+              )}
+            </div>
           </div>
 
-          <div className="flex flex-col items-end">
+          <div className="flex shrink-0 flex-col items-end">
             <RatingBadge rating={effRating} square />
             {effRating.score !== null && (
               <span className="mt-0.5 font-mono text-[10px] tabular-nums text-neutral-400 dark:text-neutral-500">
@@ -135,10 +149,10 @@ export function SingleOfferCard({
         </div>
       </div>
 
-      <div className="mt-3.5 space-y-2 border-t border-neutral-100 pt-2.5 dark:border-neutral-800/80">
+      <div className="mt-3.5 min-w-0 space-y-2 border-t border-neutral-100 pt-2.5 dark:border-neutral-800/80">
         {microNotes.length > 0 && (
           <p
-            className={`truncate text-[11px] ${
+            className={`text-[11px] leading-snug ${
               effRating.is_yearly_low
                 ? 'font-medium text-emerald-700 dark:text-emerald-400'
                 : 'text-neutral-500 dark:text-neutral-400'
