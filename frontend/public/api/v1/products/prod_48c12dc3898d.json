@@ -55,7 +55,7 @@
   },
   "active_offers": [
     {
-      "offer_id": "penny_national:prod_48c12dc3898d:6517",
+      "offer_id": "penny_national:prod_48c12dc3898d:6623",
       "product_id": "prod_48c12dc3898d",
       "canonical_name": "Rybi filé Nowaco",
       "brand": "Nowaco",
@@ -64,18 +64,18 @@
       "ean_primary": null,
       "chain_id": "penny",
       "price_zone_id": "penny_national",
-      "price_czk": 49.9,
+      "price_czk": 69.9,
       "loyalty_price_czk": null,
       "loyalty_only": false,
-      "unit_price_czk": 166.33,
+      "unit_price_czk": 233.0,
       "loyalty_unit_price_czk": null,
       "package_size": 300.0,
       "package_unit": "g",
       "base_unit": "kg",
       "is_per_100g": false,
       "min_quantity": 1,
-      "valid_from": "2026-12-21",
-      "valid_to": "2026-12-26",
+      "valid_from": "2026-12-27",
+      "valid_to": "2027-01-02",
       "last_verified_at": "2026-12-25T22:44:52+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
@@ -85,7 +85,7 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "loyalty_rating": {
@@ -96,7 +96,7 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "shrinkflation": null

@@ -9,7 +9,7 @@
     "current_package_unit": "ks",
     "base_unit": "ks",
     "created_at": "2026-12-25T22:36:31+00:00",
-    "updated_at": "2026-12-25T22:44:52+00:00"
+    "updated_at": "2026-12-28T13:33:08+00:00"
   },
   "history_by_zone": {
     "lidl_national": [
@@ -53,19 +53,103 @@
         "valid_to": "2026-12-27",
         "last_verified_at": "2026-12-25T22:44:52+00:00"
       }
+    ],
+    "kaufland_praha": [
+      {
+        "id": 7004,
+        "product_id": "prod_31c5fb09ecc7",
+        "price_zone_id": "kaufland_praha",
+        "flyer_id": 33,
+        "price_czk": 24.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 24.9,
+        "loyalty_unit_price_czk": null,
+        "package_size": 1.0,
+        "package_unit": "ks",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-28",
+        "valid_to": "2027-01-05",
+        "last_verified_at": "2026-12-28T13:33:08+00:00"
+      }
+    ],
+    "kaufland_stredni_cechy": [
+      {
+        "id": 7506,
+        "product_id": "prod_31c5fb09ecc7",
+        "price_zone_id": "kaufland_stredni_cechy",
+        "flyer_id": 34,
+        "price_czk": 24.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 24.9,
+        "loyalty_unit_price_czk": null,
+        "package_size": 1.0,
+        "package_unit": "ks",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-28",
+        "valid_to": "2027-01-05",
+        "last_verified_at": "2026-12-28T13:33:08+00:00"
+      }
+    ],
+    "kaufland_morava": [
+      {
+        "id": 8008,
+        "product_id": "prod_31c5fb09ecc7",
+        "price_zone_id": "kaufland_morava",
+        "flyer_id": 35,
+        "price_czk": 24.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 24.9,
+        "loyalty_unit_price_czk": null,
+        "package_size": 1.0,
+        "package_unit": "ks",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-28",
+        "valid_to": "2027-01-05",
+        "last_verified_at": "2026-12-28T13:33:08+00:00"
+      }
+    ],
+    "kaufland_zapad": [
+      {
+        "id": 8510,
+        "product_id": "prod_31c5fb09ecc7",
+        "price_zone_id": "kaufland_zapad",
+        "flyer_id": 36,
+        "price_czk": 24.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 24.9,
+        "loyalty_unit_price_czk": null,
+        "package_size": 1.0,
+        "package_unit": "ks",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-28",
+        "valid_to": "2027-01-05",
+        "last_verified_at": "2026-12-28T13:33:08+00:00"
+      }
     ]
   },
   "active_offers": [
     {
-      "offer_id": "penny_national:prod_31c5fb09ecc7:6236",
+      "offer_id": "kaufland_morava:prod_31c5fb09ecc7:8008",
       "product_id": "prod_31c5fb09ecc7",
       "canonical_name": "Mango",
       "brand": null,
       "category_slug": "produce",
       "subcategory_slug": "fruit",
       "ean_primary": null,
-      "chain_id": "penny",
-      "price_zone_id": "penny_national",
+      "chain_id": "kaufland",
+      "price_zone_id": "kaufland_morava",
       "price_czk": 24.9,
       "loyalty_price_czk": null,
       "loyalty_only": false,
@@ -76,9 +160,150 @@
       "base_unit": "ks",
       "is_per_100g": false,
       "min_quantity": 1,
-      "valid_from": "2026-12-21",
-      "valid_to": "2026-12-27",
-      "last_verified_at": "2026-12-25T22:44:52+00:00",
+      "valid_from": "2026-12-28",
+      "valid_to": "2027-01-05",
+      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
+      "offer_id": "kaufland_praha:prod_31c5fb09ecc7:7004",
+      "product_id": "prod_31c5fb09ecc7",
+      "canonical_name": "Mango",
+      "brand": null,
+      "category_slug": "produce",
+      "subcategory_slug": "fruit",
+      "ean_primary": null,
+      "chain_id": "kaufland",
+      "price_zone_id": "kaufland_praha",
+      "price_czk": 24.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 24.9,
+      "loyalty_unit_price_czk": null,
+      "package_size": 1.0,
+      "package_unit": "ks",
+      "base_unit": "ks",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-28",
+      "valid_to": "2027-01-05",
+      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
+      "offer_id": "kaufland_stredni_cechy:prod_31c5fb09ecc7:7506",
+      "product_id": "prod_31c5fb09ecc7",
+      "canonical_name": "Mango",
+      "brand": null,
+      "category_slug": "produce",
+      "subcategory_slug": "fruit",
+      "ean_primary": null,
+      "chain_id": "kaufland",
+      "price_zone_id": "kaufland_stredni_cechy",
+      "price_czk": 24.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 24.9,
+      "loyalty_unit_price_czk": null,
+      "package_size": 1.0,
+      "package_unit": "ks",
+      "base_unit": "ks",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-28",
+      "valid_to": "2027-01-05",
+      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
+      "offer_id": "kaufland_zapad:prod_31c5fb09ecc7:8510",
+      "product_id": "prod_31c5fb09ecc7",
+      "canonical_name": "Mango",
+      "brand": null,
+      "category_slug": "produce",
+      "subcategory_slug": "fruit",
+      "ean_primary": null,
+      "chain_id": "kaufland",
+      "price_zone_id": "kaufland_zapad",
+      "price_czk": 24.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 24.9,
+      "loyalty_unit_price_czk": null,
+      "package_size": 1.0,
+      "package_unit": "ks",
+      "base_unit": "ks",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-28",
+      "valid_to": "2027-01-05",
+      "last_verified_at": "2026-12-28T13:33:08+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,

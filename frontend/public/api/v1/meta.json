@@ -1,26 +1,26 @@
 {
   "api_version": "v1",
-  "generated_at": "2026-12-26T12:10:26+00:00",
-  "as_of_date": "2026-12-26",
+  "generated_at": "2026-12-28T13:38:10+00:00",
+  "as_of_date": "2026-12-28",
   "data_mode": "live",
   "chains_count": 5,
   "zones_count": 10,
   "branches_count": 101,
-  "products_count": 2628,
-  "active_offers_count": 3705,
+  "products_count": 3033,
+  "active_offers_count": 5166,
   "budget_month_key": "2026-12",
-  "budget_spent_czk": 24.67,
+  "budget_spent_czk": 29.27,
   "budget_limit_czk": 80.0,
-  "flyers_processed_count": 31,
-  "quarantine_caught_count": 174,
+  "flyers_processed_count": 36,
+  "quarantine_caught_count": 225,
   "receipt_prices_count": 154,
   "monthly_budget_history": [
     {
       "month_key": "2026-12",
-      "spent_czk": 24.67,
-      "input_tokens": 831303,
-      "output_tokens": 532665,
-      "api_calls": 304
+      "spent_czk": 29.27,
+      "input_tokens": 994631,
+      "output_tokens": 630691,
+      "api_calls": 360
     }
   ],
   "chain_freshness": [
@@ -30,7 +30,7 @@
       "short_code": "AL",
       "accent_color": "#0284c7",
       "flyers_count": 14,
-      "active_offers_count": 1262,
+      "active_offers_count": 2209,
       "last_flyer_valid_from": "2026-12-27",
       "last_flyer_valid_to": "2027-01-03",
       "last_processed_at": "2026-12-25T21:55:31+00:00"
@@ -40,22 +40,22 @@
       "name": "Lidl",
       "short_code": "LI",
       "accent_color": "#1e3a8a",
-      "flyers_count": 3,
-      "active_offers_count": 8,
+      "flyers_count": 4,
+      "active_offers_count": 193,
       "last_flyer_valid_from": "2026-12-28",
       "last_flyer_valid_to": "2026-12-31",
-      "last_processed_at": "2026-12-25T22:35:06+00:00"
+      "last_processed_at": "2026-12-28T13:33:08+00:00"
     },
     {
       "chain_id": "kaufland",
       "name": "Kaufland",
       "short_code": "KA",
       "accent_color": "#b91c1c",
-      "flyers_count": 8,
-      "active_offers_count": 1794,
-      "last_flyer_valid_from": "2026-12-23",
-      "last_flyer_valid_to": "2026-12-30",
-      "last_processed_at": "2026-12-25T22:35:06+00:00"
+      "flyers_count": 12,
+      "active_offers_count": 2026,
+      "last_flyer_valid_from": "2026-12-28",
+      "last_flyer_valid_to": "2027-01-05",
+      "last_processed_at": "2026-12-28T13:33:08+00:00"
     },
     {
       "chain_id": "penny",
@@ -63,7 +63,7 @@
       "short_code": "PE",
       "accent_color": "#e03e2d",
       "flyers_count": 3,
-      "active_offers_count": 344,
+      "active_offers_count": 441,
       "last_flyer_valid_from": "2026-12-27",
       "last_flyer_valid_to": "2027-01-02",
       "last_processed_at": "2026-12-25T22:44:52+00:00"

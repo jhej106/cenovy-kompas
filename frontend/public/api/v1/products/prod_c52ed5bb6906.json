@@ -36,7 +36,7 @@
         "id": 4237,
         "product_id": "prod_c52ed5bb6906",
         "price_zone_id": "lidl_national",
-        "flyer_id": 25,
+        "flyer_id": 32,
         "price_czk": 31.9,
         "loyalty_price_czk": null,
         "unit_price_czk": 15.95,
@@ -49,7 +49,7 @@
         "price_type": "flyer_promo",
         "valid_from": "2026-12-28",
         "valid_to": "2026-12-31",
-        "last_verified_at": "2026-12-25T22:35:06+00:00"
+        "last_verified_at": "2026-12-28T13:33:08+00:00"
       },
       {
         "id": 4417,
@@ -72,6 +72,78 @@
       }
     ]
   },
-  "active_offers": [],
+  "active_offers": [
+    {
+      "offer_id": "lidl_national:prod_c52ed5bb6906:4237",
+      "product_id": "prod_c52ed5bb6906",
+      "canonical_name": "Coca Cola Regular/Zero",
+      "brand": "Coca-Cola",
+      "category_slug": "beverages",
+      "subcategory_slug": "soft_drinks",
+      "ean_primary": null,
+      "chain_id": "lidl",
+      "price_zone_id": "lidl_national",
+      "price_czk": 31.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 15.95,
+      "loyalty_unit_price_czk": null,
+      "package_size": 2000.0,
+      "package_unit": "ml",
+      "base_unit": "l",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-28",
+      "valid_to": "2026-12-31",
+      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "standard_rating": {
+        "grade": "D",
+        "score": 31.5,
+        "label_cz": "Běžná nebo vyšší cena oproti 6měsíčnímu mediánu",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": {
+          "median_score": 0.0,
+          "rarity_score": 100.0,
+          "percentile_score": 16.7,
+          "market_score": null,
+          "median_180d_unit_price_czk": 12.84,
+          "regular_receipt_median_unit_price_czk": null,
+          "promo_weeks_ratio_26w": 0.0769,
+          "min_365d_unit_price_czk": 12.84,
+          "other_chains_median_unit_price_czk": null,
+          "sanity_cap_applied": false
+        },
+        "explanations": [
+          "Jednotková cena 15,95 Kč/l je o 24,2 % vyšší než 180denní medián (12,84 Kč/l).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 2 z 26 týdnů."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "D",
+        "score": 31.5,
+        "label_cz": "Běžná nebo vyšší cena oproti 6měsíčnímu mediánu",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": {
+          "median_score": 0.0,
+          "rarity_score": 100.0,
+          "percentile_score": 16.7,
+          "market_score": null,
+          "median_180d_unit_price_czk": 12.84,
+          "regular_receipt_median_unit_price_czk": null,
+          "promo_weeks_ratio_26w": 0.0769,
+          "min_365d_unit_price_czk": 12.84,
+          "other_chains_median_unit_price_czk": null,
+          "sanity_cap_applied": false
+        },
+        "explanations": [
+          "Jednotková cena 15,95 Kč/l je o 24,2 % vyšší než 180denní medián (12,84 Kč/l).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 2 z 26 týdnů."
+        ]
+      },
+      "shrinkflation": null
+    }
+  ],
   "shrinkflation_events": []
 }

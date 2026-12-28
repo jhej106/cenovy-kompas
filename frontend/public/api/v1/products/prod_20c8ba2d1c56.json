@@ -1757,49 +1757,49 @@
       "last_verified_at": "2026-12-25T08:53:39+00:00",
       "standard_rating": {
         "grade": "C",
-        "score": 40.3,
+        "score": 47.6,
         "label_cz": "Často se opakující letáková cena",
         "is_yearly_low": false,
         "history_mode": "combined",
         "components": {
           "median_score": 11.0,
-          "rarity_score": 60.7,
-          "percentile_score": 74.1,
+          "rarity_score": 91.1,
+          "percentile_score": 72.7,
           "market_score": 53.0,
           "median_180d_unit_price_czk": 25.9,
           "regular_receipt_median_unit_price_czk": 38.9,
-          "promo_weeks_ratio_26w": 0.2692,
+          "promo_weeks_ratio_26w": 0.1538,
           "min_365d_unit_price_czk": 23.9,
           "other_chains_median_unit_price_czk": 25.9,
           "sanity_cap_applied": false
         },
         "explanations": [
           "Jednotková cena 24,90 Kč/kg je o 3,9 % nižší než 180denní medián (25,90 Kč/kg).",
-          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 7 z 26 týdnů.",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 4 z 26 týdnů.",
           "Oproti evidované běžné regálové ceně z účtenek (38,90 Kč/kg) je cena nižší o 36,0 %."
         ]
       },
       "loyalty_rating": {
         "grade": "C",
-        "score": 46.2,
+        "score": 53.5,
         "label_cz": "Často se opakující letáková cena",
         "is_yearly_low": true,
         "history_mode": "combined",
         "components": {
           "median_score": 23.9,
-          "rarity_score": 60.7,
-          "percentile_score": 74.1,
+          "rarity_score": 91.1,
+          "percentile_score": 72.7,
           "market_score": 54.1,
           "median_180d_unit_price_czk": 23.9,
           "regular_receipt_median_unit_price_czk": 38.9,
-          "promo_weeks_ratio_26w": 0.2692,
+          "promo_weeks_ratio_26w": 0.1538,
           "min_365d_unit_price_czk": 21.9,
           "other_chains_median_unit_price_czk": 22.9,
           "sanity_cap_applied": false
         },
         "explanations": [
           "Jednotková cena 21,90 Kč/kg je o 8,4 % nižší než 180denní medián (23,90 Kč/kg).",
-          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 7 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců.",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 4 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců.",
           "Oproti evidované běžné regálové ceně z účtenek (38,90 Kč/kg) je cena nižší o 43,7 %."
         ]
       },
@@ -1830,49 +1830,49 @@
       "last_verified_at": "2026-12-25T08:53:39+00:00",
       "standard_rating": {
         "grade": "D",
-        "score": 24.4,
+        "score": 34.3,
         "label_cz": "Běžná nebo vyšší cena oproti 6měsíčnímu mediánu",
         "is_yearly_low": false,
         "history_mode": "combined",
         "components": {
           "median_score": 10.8,
-          "rarity_score": 10.1,
-          "percentile_score": 60.6,
+          "rarity_score": 50.6,
+          "percentile_score": 59.7,
           "market_score": 48.7,
           "median_180d_unit_price_czk": 26.4,
           "regular_receipt_median_unit_price_czk": 39.4,
-          "promo_weeks_ratio_26w": 0.4615,
+          "promo_weeks_ratio_26w": 0.3077,
           "min_365d_unit_price_czk": 24.4,
           "other_chains_median_unit_price_czk": 25.9,
           "sanity_cap_applied": false
         },
         "explanations": [
           "Jednotková cena 25,40 Kč/kg je o 3,8 % nižší než 180denní medián (26,40 Kč/kg).",
-          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 12 z 26 týdnů.",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 8 z 26 týdnů.",
           "Oproti evidované běžné regálové ceně z účtenek (39,40 Kč/kg) je cena nižší o 35,5 %."
         ]
       },
       "loyalty_rating": {
-        "grade": "D",
-        "score": 30.1,
-        "label_cz": "Běžná nebo vyšší cena oproti 6měsíčnímu mediánu",
+        "grade": "C",
+        "score": 40.1,
+        "label_cz": "Často se opakující letáková cena",
         "is_yearly_low": true,
         "history_mode": "combined",
         "components": {
           "median_score": 23.4,
-          "rarity_score": 10.1,
-          "percentile_score": 60.6,
+          "rarity_score": 50.6,
+          "percentile_score": 59.7,
           "market_score": 49.3,
           "median_180d_unit_price_czk": 24.4,
           "regular_receipt_median_unit_price_czk": 39.4,
-          "promo_weeks_ratio_26w": 0.4615,
+          "promo_weeks_ratio_26w": 0.3077,
           "min_365d_unit_price_czk": 22.4,
           "other_chains_median_unit_price_czk": 22.9,
           "sanity_cap_applied": false
         },
         "explanations": [
           "Jednotková cena 22,40 Kč/kg je o 8,2 % nižší než 180denní medián (24,40 Kč/kg).",
-          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 12 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců.",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 8 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců.",
           "Oproti evidované běžné regálové ceně z účtenek (39,40 Kč/kg) je cena nižší o 43,1 %."
         ]
       },
@@ -1902,50 +1902,50 @@
       "valid_to": "2026-12-30",
       "last_verified_at": "2026-12-25T08:53:39+00:00",
       "standard_rating": {
-        "grade": "D",
-        "score": 25.3,
-        "label_cz": "Běžná nebo vyšší cena oproti 6měsíčnímu mediánu",
+        "grade": "C",
+        "score": 37.7,
+        "label_cz": "Často se opakující letáková cena",
         "is_yearly_low": false,
         "history_mode": "combined",
         "components": {
           "median_score": 10.6,
-          "rarity_score": 10.1,
-          "percentile_score": 69.7,
+          "rarity_score": 60.7,
+          "percentile_score": 68.7,
           "market_score": 40.1,
           "median_180d_unit_price_czk": 26.9,
           "regular_receipt_median_unit_price_czk": 39.9,
-          "promo_weeks_ratio_26w": 0.4615,
+          "promo_weeks_ratio_26w": 0.2692,
           "min_365d_unit_price_czk": 24.9,
           "other_chains_median_unit_price_czk": 25.4,
           "sanity_cap_applied": false
         },
         "explanations": [
           "Jednotková cena 25,90 Kč/kg je o 3,7 % nižší než 180denní medián (26,90 Kč/kg).",
-          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 12 z 26 týdnů.",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 7 z 26 týdnů.",
           "Oproti evidované běžné regálové ceně z účtenek (39,90 Kč/kg) je cena nižší o 35,1 %."
         ]
       },
       "loyalty_rating": {
-        "grade": "D",
-        "score": 30.7,
-        "label_cz": "Běžná nebo vyšší cena oproti 6měsíčnímu mediánu",
+        "grade": "C",
+        "score": 43.2,
+        "label_cz": "Často se opakující letáková cena",
         "is_yearly_low": true,
         "history_mode": "combined",
         "components": {
           "median_score": 22.9,
-          "rarity_score": 10.1,
-          "percentile_score": 69.7,
+          "rarity_score": 60.7,
+          "percentile_score": 68.7,
           "market_score": 39.5,
           "median_180d_unit_price_czk": 24.9,
           "regular_receipt_median_unit_price_czk": 39.9,
-          "promo_weeks_ratio_26w": 0.4615,
+          "promo_weeks_ratio_26w": 0.2692,
           "min_365d_unit_price_czk": 22.9,
           "other_chains_median_unit_price_czk": 22.4,
           "sanity_cap_applied": false
         },
         "explanations": [
           "Jednotková cena 22,90 Kč/kg je o 8,0 % nižší než 180denní medián (24,90 Kč/kg).",
-          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 12 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců.",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 7 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců.",
           "Oproti evidované běžné regálové ceně z účtenek (39,90 Kč/kg) je cena nižší o 42,6 %."
         ]
       },
@@ -1975,50 +1975,50 @@
       "valid_to": "2026-12-30",
       "last_verified_at": "2026-12-25T08:53:39+00:00",
       "standard_rating": {
-        "grade": "D",
-        "score": 34.5,
-        "label_cz": "Běžná nebo vyšší cena oproti 6měsíčnímu mediánu",
+        "grade": "C",
+        "score": 41.9,
+        "label_cz": "Často se opakující letáková cena",
         "is_yearly_low": false,
         "history_mode": "combined",
         "components": {
           "median_score": 19.8,
-          "rarity_score": 40.5,
-          "percentile_score": 61.7,
+          "rarity_score": 70.8,
+          "percentile_score": 60.7,
           "market_score": 31.3,
           "median_180d_unit_price_czk": 28.9,
           "regular_receipt_median_unit_price_czk": 40.9,
-          "promo_weeks_ratio_26w": 0.3462,
+          "promo_weeks_ratio_26w": 0.2308,
           "min_365d_unit_price_czk": 25.9,
           "other_chains_median_unit_price_czk": 25.4,
           "sanity_cap_applied": false
         },
         "explanations": [
           "Jednotková cena 26,90 Kč/kg je o 6,9 % nižší než 180denní medián (28,90 Kč/kg).",
-          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 9 z 26 týdnů.",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 6 z 26 týdnů.",
           "Oproti evidované běžné regálové ceně z účtenek (40,90 Kč/kg) je cena nižší o 34,2 %."
         ]
       },
       "loyalty_rating": {
         "grade": "C",
-        "score": 39.7,
+        "score": 47.1,
         "label_cz": "Často se opakující letáková cena",
         "is_yearly_low": true,
         "history_mode": "combined",
         "components": {
           "median_score": 31.9,
-          "rarity_score": 40.5,
-          "percentile_score": 61.7,
+          "rarity_score": 70.8,
+          "percentile_score": 60.7,
           "market_score": 29.6,
           "median_180d_unit_price_czk": 26.9,
           "regular_receipt_median_unit_price_czk": 40.9,
-          "promo_weeks_ratio_26w": 0.3462,
+          "promo_weeks_ratio_26w": 0.2308,
           "min_365d_unit_price_czk": 23.9,
           "other_chains_median_unit_price_czk": 22.4,
           "sanity_cap_applied": false
         },
         "explanations": [
           "Jednotková cena 23,90 Kč/kg je o 11,2 % nižší než 180denní medián (26,90 Kč/kg).",
-          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 9 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců.",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 6 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců.",
           "Oproti evidované běžné regálové ceně z účtenek (40,90 Kč/kg) je cena nižší o 41,6 %."
         ]
       },

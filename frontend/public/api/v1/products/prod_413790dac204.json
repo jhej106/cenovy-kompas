@@ -55,6 +55,101 @@
       }
     ]
   },
-  "active_offers": [],
+  "active_offers": [
+    {
+      "offer_id": "albert_hypermarket:prod_413790dac204:1632",
+      "product_id": "prod_413790dac204",
+      "canonical_name": "Viva Paštika",
+      "brand": "Viva",
+      "category_slug": "pantry",
+      "subcategory_slug": "pantry_other",
+      "ean_primary": null,
+      "chain_id": "albert",
+      "price_zone_id": "albert_hypermarket",
+      "price_czk": 17.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 149.17,
+      "loyalty_unit_price_czk": null,
+      "package_size": 120.0,
+      "package_unit": "g",
+      "base_unit": "kg",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-27",
+      "valid_to": "2027-01-03",
+      "last_verified_at": "2026-12-25T21:18:50+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
+      "offer_id": "albert_supermarket:prod_413790dac204:2063",
+      "product_id": "prod_413790dac204",
+      "canonical_name": "Viva Paštika",
+      "brand": "Viva",
+      "category_slug": "pantry",
+      "subcategory_slug": "pantry_other",
+      "ean_primary": null,
+      "chain_id": "albert",
+      "price_zone_id": "albert_supermarket",
+      "price_czk": 17.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 149.17,
+      "loyalty_unit_price_czk": null,
+      "package_size": 120.0,
+      "package_unit": "g",
+      "base_unit": "kg",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-27",
+      "valid_to": "2027-01-03",
+      "last_verified_at": "2026-12-25T21:18:50+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    }
+  ],
   "shrinkflation_events": []
 }

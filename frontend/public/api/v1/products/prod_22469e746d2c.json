@@ -17,7 +17,7 @@
         "id": 4414,
         "product_id": "prod_22469e746d2c",
         "price_zone_id": "lidl_national",
-        "flyer_id": 25,
+        "flyer_id": 32,
         "price_czk": 19.9,
         "loyalty_price_czk": null,
         "unit_price_czk": 4.97,
@@ -30,10 +30,58 @@
         "price_type": "flyer_promo",
         "valid_from": "2026-12-28",
         "valid_to": "2026-12-31",
-        "last_verified_at": "2026-12-25T22:35:06+00:00"
+        "last_verified_at": "2026-12-28T13:33:08+00:00"
       }
     ]
   },
-  "active_offers": [],
+  "active_offers": [
+    {
+      "offer_id": "lidl_national:prod_22469e746d2c:4414",
+      "product_id": "prod_22469e746d2c",
+      "canonical_name": "FLORALYS Toaletní papír",
+      "brand": "Floralys",
+      "category_slug": "drugstore",
+      "subcategory_slug": "paper_goods",
+      "ean_primary": null,
+      "chain_id": "lidl",
+      "price_zone_id": "lidl_national",
+      "price_czk": 19.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 4.97,
+      "loyalty_unit_price_czk": null,
+      "package_size": 4.0,
+      "package_unit": "ks",
+      "base_unit": "ks",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-28",
+      "valid_to": "2026-12-31",
+      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    }
+  ],
   "shrinkflation_events": []
 }

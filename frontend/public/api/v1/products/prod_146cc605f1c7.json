@@ -116,6 +116,100 @@
   },
   "active_offers": [
     {
+      "offer_id": "albert_hypermarket:prod_146cc605f1c7:1287",
+      "product_id": "prod_146cc605f1c7",
+      "canonical_name": "Finlandia Vodka",
+      "brand": "Finlandia",
+      "category_slug": "beverages",
+      "subcategory_slug": "spirits",
+      "ean_primary": null,
+      "chain_id": "albert",
+      "price_zone_id": "albert_hypermarket",
+      "price_czk": 299.0,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 427.14,
+      "loyalty_unit_price_czk": null,
+      "package_size": 700.0,
+      "package_unit": "ml",
+      "base_unit": "l",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-27",
+      "valid_to": "2027-01-03",
+      "last_verified_at": "2026-12-25T21:18:50+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
+      "offer_id": "albert_supermarket:prod_146cc605f1c7:1719",
+      "product_id": "prod_146cc605f1c7",
+      "canonical_name": "Finlandia Vodka",
+      "brand": "Finlandia",
+      "category_slug": "beverages",
+      "subcategory_slug": "spirits",
+      "ean_primary": null,
+      "chain_id": "albert",
+      "price_zone_id": "albert_supermarket",
+      "price_czk": 299.0,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 427.14,
+      "loyalty_unit_price_czk": null,
+      "package_size": 700.0,
+      "package_unit": "ml",
+      "base_unit": "l",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-27",
+      "valid_to": "2027-01-03",
+      "last_verified_at": "2026-12-25T21:18:50+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
       "offer_id": "billa_standard:prod_146cc605f1c7:3793",
       "product_id": "prod_146cc605f1c7",
       "canonical_name": "Finlandia Vodka",
@@ -129,100 +223,6 @@
       "loyalty_price_czk": null,
       "loyalty_only": false,
       "unit_price_czk": 428.43,
-      "loyalty_unit_price_czk": null,
-      "package_size": 700.0,
-      "package_unit": "ml",
-      "base_unit": "l",
-      "is_per_100g": false,
-      "min_quantity": 1,
-      "valid_from": "2026-12-23",
-      "valid_to": "2026-12-29",
-      "last_verified_at": "2026-12-25T21:55:31+00:00",
-      "standard_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "loyalty_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "shrinkflation": null
-    },
-    {
-      "offer_id": "albert_hypermarket:prod_146cc605f1c7:2399",
-      "product_id": "prod_146cc605f1c7",
-      "canonical_name": "Finlandia Vodka",
-      "brand": "Finlandia",
-      "category_slug": "beverages",
-      "subcategory_slug": "spirits",
-      "ean_primary": null,
-      "chain_id": "albert",
-      "price_zone_id": "albert_hypermarket",
-      "price_czk": 329.0,
-      "loyalty_price_czk": null,
-      "loyalty_only": false,
-      "unit_price_czk": 470.0,
-      "loyalty_unit_price_czk": null,
-      "package_size": 700.0,
-      "package_unit": "ml",
-      "base_unit": "l",
-      "is_per_100g": false,
-      "min_quantity": 1,
-      "valid_from": "2026-12-23",
-      "valid_to": "2026-12-29",
-      "last_verified_at": "2026-12-25T21:55:31+00:00",
-      "standard_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "loyalty_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "shrinkflation": null
-    },
-    {
-      "offer_id": "albert_supermarket:prod_146cc605f1c7:2738",
-      "product_id": "prod_146cc605f1c7",
-      "canonical_name": "Finlandia Vodka",
-      "brand": "Finlandia",
-      "category_slug": "beverages",
-      "subcategory_slug": "spirits",
-      "ean_primary": null,
-      "chain_id": "albert",
-      "price_zone_id": "albert_supermarket",
-      "price_czk": 329.0,
-      "loyalty_price_czk": null,
-      "loyalty_only": false,
-      "unit_price_czk": 470.0,
       "loyalty_unit_price_czk": null,
       "package_size": 700.0,
       "package_unit": "ml",

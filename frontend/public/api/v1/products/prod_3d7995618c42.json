@@ -97,7 +97,7 @@
         "id": 4347,
         "product_id": "prod_3d7995618c42",
         "price_zone_id": "lidl_national",
-        "flyer_id": 25,
+        "flyer_id": 32,
         "price_czk": 19.9,
         "loyalty_price_czk": null,
         "unit_price_czk": 60.3,
@@ -110,13 +110,13 @@
         "price_type": "flyer_promo",
         "valid_from": "2026-12-28",
         "valid_to": "2026-12-31",
-        "last_verified_at": "2026-12-25T22:35:06+00:00"
+        "last_verified_at": "2026-12-28T13:33:08+00:00"
       }
     ]
   },
   "active_offers": [
     {
-      "offer_id": "albert_hypermarket:prod_3d7995618c42:3508",
+      "offer_id": "albert_hypermarket:prod_3d7995618c42:1335",
       "product_id": "prod_3d7995618c42",
       "canonical_name": "Frisco",
       "brand": "Frisco",
@@ -125,19 +125,19 @@
       "ean_primary": null,
       "chain_id": "albert",
       "price_zone_id": "albert_hypermarket",
-      "price_czk": 18.9,
+      "price_czk": 16.9,
       "loyalty_price_czk": null,
       "loyalty_only": false,
-      "unit_price_czk": 57.27,
+      "unit_price_czk": 51.21,
       "loyalty_unit_price_czk": null,
       "package_size": 330.0,
       "package_unit": "ml",
       "base_unit": "l",
       "is_per_100g": false,
       "min_quantity": 1,
-      "valid_from": "2026-12-23",
-      "valid_to": "2026-12-29",
-      "last_verified_at": "2026-12-25T21:55:31+00:00",
+      "valid_from": "2026-12-27",
+      "valid_to": "2027-01-03",
+      "last_verified_at": "2026-12-25T21:18:50+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -146,7 +146,7 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "loyalty_rating": {
@@ -157,13 +157,13 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "shrinkflation": null
     },
     {
-      "offer_id": "albert_supermarket:prod_3d7995618c42:3631",
+      "offer_id": "albert_supermarket:prod_3d7995618c42:1767",
       "product_id": "prod_3d7995618c42",
       "canonical_name": "Frisco",
       "brand": "Frisco",
@@ -172,19 +172,66 @@
       "ean_primary": null,
       "chain_id": "albert",
       "price_zone_id": "albert_supermarket",
-      "price_czk": 18.9,
+      "price_czk": 16.9,
       "loyalty_price_czk": null,
       "loyalty_only": false,
-      "unit_price_czk": 57.27,
+      "unit_price_czk": 51.21,
       "loyalty_unit_price_czk": null,
       "package_size": 330.0,
       "package_unit": "ml",
       "base_unit": "l",
       "is_per_100g": false,
       "min_quantity": 1,
-      "valid_from": "2026-12-23",
-      "valid_to": "2026-12-29",
-      "last_verified_at": "2026-12-25T21:55:31+00:00",
+      "valid_from": "2026-12-27",
+      "valid_to": "2027-01-03",
+      "last_verified_at": "2026-12-25T21:18:50+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
+      "offer_id": "lidl_national:prod_3d7995618c42:4347",
+      "product_id": "prod_3d7995618c42",
+      "canonical_name": "Frisco",
+      "brand": "Frisco",
+      "category_slug": "beverages",
+      "subcategory_slug": "beer",
+      "ean_primary": null,
+      "chain_id": "lidl",
+      "price_zone_id": "lidl_national",
+      "price_czk": 19.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 60.3,
+      "loyalty_unit_price_czk": null,
+      "package_size": 330.0,
+      "package_unit": "ml",
+      "base_unit": "l",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-28",
+      "valid_to": "2026-12-31",
+      "last_verified_at": "2026-12-28T13:33:08+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,

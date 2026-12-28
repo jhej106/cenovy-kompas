@@ -5,11 +5,11 @@
     "brand": "Agricol",
     "category_slug": "pantry",
     "ean_primary": null,
-    "current_package_size": 100.0,
+    "current_package_size": 230.0,
     "current_package_unit": "ml",
     "base_unit": "l",
     "created_at": "2026-12-25T22:00:58+00:00",
-    "updated_at": "2026-12-25T21:55:31+00:00"
+    "updated_at": "2026-12-28T13:33:08+00:00"
   },
   "history_by_zone": {
     "billa_standard": [
@@ -32,9 +32,281 @@
         "valid_to": "2026-12-29",
         "last_verified_at": "2026-12-25T21:55:31+00:00"
       }
+    ],
+    "kaufland_praha": [
+      {
+        "id": 7318,
+        "product_id": "prod_da4cf309f382",
+        "price_zone_id": "kaufland_praha",
+        "flyer_id": 33,
+        "price_czk": 25.9,
+        "loyalty_price_czk": 22.9,
+        "unit_price_czk": 112.61,
+        "loyalty_unit_price_czk": 99.57,
+        "package_size": 230.0,
+        "package_unit": "ml",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-28",
+        "valid_to": "2027-01-05",
+        "last_verified_at": "2026-12-28T13:33:08+00:00"
+      }
+    ],
+    "kaufland_stredni_cechy": [
+      {
+        "id": 7820,
+        "product_id": "prod_da4cf309f382",
+        "price_zone_id": "kaufland_stredni_cechy",
+        "flyer_id": 34,
+        "price_czk": 25.9,
+        "loyalty_price_czk": 22.9,
+        "unit_price_czk": 112.61,
+        "loyalty_unit_price_czk": 99.57,
+        "package_size": 230.0,
+        "package_unit": "ml",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-28",
+        "valid_to": "2027-01-05",
+        "last_verified_at": "2026-12-28T13:33:08+00:00"
+      }
+    ],
+    "kaufland_morava": [
+      {
+        "id": 8323,
+        "product_id": "prod_da4cf309f382",
+        "price_zone_id": "kaufland_morava",
+        "flyer_id": 35,
+        "price_czk": 25.9,
+        "loyalty_price_czk": 22.9,
+        "unit_price_czk": 112.61,
+        "loyalty_unit_price_czk": 99.57,
+        "package_size": 230.0,
+        "package_unit": "ml",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-28",
+        "valid_to": "2027-01-05",
+        "last_verified_at": "2026-12-28T13:33:08+00:00"
+      }
+    ],
+    "kaufland_zapad": [
+      {
+        "id": 8825,
+        "product_id": "prod_da4cf309f382",
+        "price_zone_id": "kaufland_zapad",
+        "flyer_id": 36,
+        "price_czk": 25.9,
+        "loyalty_price_czk": 22.9,
+        "unit_price_czk": 112.61,
+        "loyalty_unit_price_czk": 99.57,
+        "package_size": 230.0,
+        "package_unit": "ml",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-28",
+        "valid_to": "2027-01-05",
+        "last_verified_at": "2026-12-28T13:33:08+00:00"
+      }
     ]
   },
   "active_offers": [
+    {
+      "offer_id": "kaufland_morava:prod_da4cf309f382:8323",
+      "product_id": "prod_da4cf309f382",
+      "canonical_name": "Agricol Poličanka Majonéza, Tatarská omáčka",
+      "brand": "Agricol",
+      "category_slug": "pantry",
+      "subcategory_slug": "canned_sauces",
+      "ean_primary": null,
+      "chain_id": "kaufland",
+      "price_zone_id": "kaufland_morava",
+      "price_czk": 25.9,
+      "loyalty_price_czk": 22.9,
+      "loyalty_only": false,
+      "unit_price_czk": 112.61,
+      "loyalty_unit_price_czk": 99.57,
+      "package_size": 230.0,
+      "package_unit": "ml",
+      "base_unit": "l",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-28",
+      "valid_to": "2027-01-05",
+      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
+      "offer_id": "kaufland_praha:prod_da4cf309f382:7318",
+      "product_id": "prod_da4cf309f382",
+      "canonical_name": "Agricol Poličanka Majonéza, Tatarská omáčka",
+      "brand": "Agricol",
+      "category_slug": "pantry",
+      "subcategory_slug": "canned_sauces",
+      "ean_primary": null,
+      "chain_id": "kaufland",
+      "price_zone_id": "kaufland_praha",
+      "price_czk": 25.9,
+      "loyalty_price_czk": 22.9,
+      "loyalty_only": false,
+      "unit_price_czk": 112.61,
+      "loyalty_unit_price_czk": 99.57,
+      "package_size": 230.0,
+      "package_unit": "ml",
+      "base_unit": "l",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-28",
+      "valid_to": "2027-01-05",
+      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
+      "offer_id": "kaufland_stredni_cechy:prod_da4cf309f382:7820",
+      "product_id": "prod_da4cf309f382",
+      "canonical_name": "Agricol Poličanka Majonéza, Tatarská omáčka",
+      "brand": "Agricol",
+      "category_slug": "pantry",
+      "subcategory_slug": "canned_sauces",
+      "ean_primary": null,
+      "chain_id": "kaufland",
+      "price_zone_id": "kaufland_stredni_cechy",
+      "price_czk": 25.9,
+      "loyalty_price_czk": 22.9,
+      "loyalty_only": false,
+      "unit_price_czk": 112.61,
+      "loyalty_unit_price_czk": 99.57,
+      "package_size": 230.0,
+      "package_unit": "ml",
+      "base_unit": "l",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-28",
+      "valid_to": "2027-01-05",
+      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
+      "offer_id": "kaufland_zapad:prod_da4cf309f382:8825",
+      "product_id": "prod_da4cf309f382",
+      "canonical_name": "Agricol Poličanka Majonéza, Tatarská omáčka",
+      "brand": "Agricol",
+      "category_slug": "pantry",
+      "subcategory_slug": "canned_sauces",
+      "ean_primary": null,
+      "chain_id": "kaufland",
+      "price_zone_id": "kaufland_zapad",
+      "price_czk": 25.9,
+      "loyalty_price_czk": 22.9,
+      "loyalty_only": false,
+      "unit_price_czk": 112.61,
+      "loyalty_unit_price_czk": 99.57,
+      "package_size": 230.0,
+      "package_unit": "ml",
+      "base_unit": "l",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-28",
+      "valid_to": "2027-01-05",
+      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    },
     {
       "offer_id": "billa_standard:prod_da4cf309f382:3901",
       "product_id": "prod_da4cf309f382",

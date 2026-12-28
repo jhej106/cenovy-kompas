@@ -78,6 +78,53 @@
   },
   "active_offers": [
     {
+      "offer_id": "penny_national:prod_73789b74bfb6:6769",
+      "product_id": "prod_73789b74bfb6",
+      "canonical_name": "Bordeaux",
+      "brand": null,
+      "category_slug": "beverages",
+      "subcategory_slug": "beverages_other",
+      "ean_primary": null,
+      "chain_id": "penny",
+      "price_zone_id": "penny_national",
+      "price_czk": 59.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 79.87,
+      "loyalty_unit_price_czk": null,
+      "package_size": 750.0,
+      "package_unit": "ml",
+      "base_unit": "l",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-27",
+      "valid_to": "2027-01-02",
+      "last_verified_at": "2026-12-25T22:44:52+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
       "offer_id": "albert_hypermarket:prod_73789b74bfb6:2350",
       "product_id": "prod_73789b74bfb6",
       "canonical_name": "Bordeaux",

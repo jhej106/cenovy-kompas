@@ -38,7 +38,7 @@
         "id": 4351,
         "product_id": "prod_9e56d0c33639",
         "price_zone_id": "lidl_national",
-        "flyer_id": 25,
+        "flyer_id": 32,
         "price_czk": 39.9,
         "loyalty_price_czk": null,
         "unit_price_czk": 53.2,
@@ -51,10 +51,105 @@
         "price_type": "flyer_promo",
         "valid_from": "2026-12-28",
         "valid_to": "2026-12-31",
-        "last_verified_at": "2026-12-25T22:35:06+00:00"
+        "last_verified_at": "2026-12-28T13:33:08+00:00"
       }
     ]
   },
-  "active_offers": [],
+  "active_offers": [
+    {
+      "offer_id": "lidl_national:prod_9e56d0c33639:4351",
+      "product_id": "prod_9e56d0c33639",
+      "canonical_name": "Avanti",
+      "brand": "Avanti",
+      "category_slug": "beverages",
+      "subcategory_slug": "beverages_other",
+      "ean_primary": null,
+      "chain_id": "lidl",
+      "price_zone_id": "lidl_national",
+      "price_czk": 39.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 53.2,
+      "loyalty_unit_price_czk": null,
+      "package_size": 750.0,
+      "package_unit": "ml",
+      "base_unit": "l",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-28",
+      "valid_to": "2026-12-31",
+      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
+      "offer_id": "penny_national:prod_9e56d0c33639:6952",
+      "product_id": "prod_9e56d0c33639",
+      "canonical_name": "Avanti",
+      "brand": "Avanti",
+      "category_slug": "beverages",
+      "subcategory_slug": "beverages_other",
+      "ean_primary": null,
+      "chain_id": "penny",
+      "price_zone_id": "penny_national",
+      "price_czk": 44.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 59.87,
+      "loyalty_unit_price_czk": null,
+      "package_size": 750.0,
+      "package_unit": "ml",
+      "base_unit": "l",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-27",
+      "valid_to": "2027-01-02",
+      "last_verified_at": "2026-12-25T22:44:52+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    }
+  ],
   "shrinkflation_events": []
 }

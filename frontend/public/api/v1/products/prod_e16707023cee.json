@@ -171,7 +171,7 @@
   },
   "active_offers": [
     {
-      "offer_id": "albert_hypermarket:prod_e16707023cee:3527",
+      "offer_id": "albert_hypermarket:prod_e16707023cee:3067",
       "product_id": "prod_e16707023cee",
       "canonical_name": "Bohemia Sekt",
       "brand": "Bohemia",
@@ -180,45 +180,69 @@
       "ean_primary": null,
       "chain_id": "albert",
       "price_zone_id": "albert_hypermarket",
-      "price_czk": 139.9,
+      "price_czk": 109.9,
       "loyalty_price_czk": null,
       "loyalty_only": false,
-      "unit_price_czk": 186.53,
+      "unit_price_czk": 146.53,
       "loyalty_unit_price_czk": null,
       "package_size": 750.0,
       "package_unit": "ml",
       "base_unit": "l",
       "is_per_100g": false,
       "min_quantity": 1,
-      "valid_from": "2026-12-23",
-      "valid_to": "2026-12-29",
-      "last_verified_at": "2026-12-25T21:55:31+00:00",
+      "valid_from": "2026-12-27",
+      "valid_to": "2027-01-03",
+      "last_verified_at": "2026-12-25T21:18:50+00:00",
       "standard_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
+        "grade": "B",
+        "score": 73.2,
+        "label_cz": "Nadprůměrně výhodná cena oproti historii",
+        "is_yearly_low": true,
         "history_mode": "flyer_only",
-        "components": null,
+        "components": {
+          "median_score": 61.3,
+          "rarity_score": 100.0,
+          "percentile_score": 66.7,
+          "market_score": null,
+          "median_180d_unit_price_czk": 186.53,
+          "regular_receipt_median_unit_price_czk": null,
+          "promo_weeks_ratio_26w": 0.0385,
+          "min_365d_unit_price_czk": 146.53,
+          "other_chains_median_unit_price_czk": null,
+          "sanity_cap_applied": false
+        },
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Jednotková cena 146,53 Kč/l je o 21,4 % nižší než 180denní medián (186,53 Kč/l).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců."
         ]
       },
       "loyalty_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
+        "grade": "B",
+        "score": 73.2,
+        "label_cz": "Nadprůměrně výhodná cena oproti historii",
         "is_yearly_low": false,
         "history_mode": "flyer_only",
-        "components": null,
+        "components": {
+          "median_score": 61.3,
+          "rarity_score": 100.0,
+          "percentile_score": 66.7,
+          "market_score": null,
+          "median_180d_unit_price_czk": 186.53,
+          "regular_receipt_median_unit_price_czk": null,
+          "promo_weeks_ratio_26w": 0.0385,
+          "min_365d_unit_price_czk": 113.2,
+          "other_chains_median_unit_price_czk": null,
+          "sanity_cap_applied": false
+        },
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Jednotková cena 146,53 Kč/l je o 21,4 % nižší než 180denní medián (186,53 Kč/l).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů."
         ]
       },
       "shrinkflation": null
     },
     {
-      "offer_id": "albert_supermarket:prod_e16707023cee:3649",
+      "offer_id": "albert_supermarket:prod_e16707023cee:3250",
       "product_id": "prod_e16707023cee",
       "canonical_name": "Bohemia Sekt",
       "brand": "Bohemia",
@@ -227,39 +251,63 @@
       "ean_primary": null,
       "chain_id": "albert",
       "price_zone_id": "albert_supermarket",
-      "price_czk": 139.9,
+      "price_czk": 109.9,
       "loyalty_price_czk": null,
       "loyalty_only": false,
-      "unit_price_czk": 186.53,
+      "unit_price_czk": 146.53,
       "loyalty_unit_price_czk": null,
       "package_size": 750.0,
       "package_unit": "ml",
       "base_unit": "l",
       "is_per_100g": false,
       "min_quantity": 1,
-      "valid_from": "2026-12-23",
-      "valid_to": "2026-12-29",
-      "last_verified_at": "2026-12-25T21:55:31+00:00",
+      "valid_from": "2026-12-27",
+      "valid_to": "2027-01-03",
+      "last_verified_at": "2026-12-25T21:18:50+00:00",
       "standard_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
+        "grade": "B",
+        "score": 73.2,
+        "label_cz": "Nadprůměrně výhodná cena oproti historii",
+        "is_yearly_low": true,
         "history_mode": "flyer_only",
-        "components": null,
+        "components": {
+          "median_score": 61.3,
+          "rarity_score": 100.0,
+          "percentile_score": 66.7,
+          "market_score": null,
+          "median_180d_unit_price_czk": 186.53,
+          "regular_receipt_median_unit_price_czk": null,
+          "promo_weeks_ratio_26w": 0.0385,
+          "min_365d_unit_price_czk": 146.53,
+          "other_chains_median_unit_price_czk": null,
+          "sanity_cap_applied": false
+        },
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Jednotková cena 146,53 Kč/l je o 21,4 % nižší než 180denní medián (186,53 Kč/l).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců."
         ]
       },
       "loyalty_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
+        "grade": "B",
+        "score": 73.2,
+        "label_cz": "Nadprůměrně výhodná cena oproti historii",
         "is_yearly_low": false,
         "history_mode": "flyer_only",
-        "components": null,
+        "components": {
+          "median_score": 61.3,
+          "rarity_score": 100.0,
+          "percentile_score": 66.7,
+          "market_score": null,
+          "median_180d_unit_price_czk": 186.53,
+          "regular_receipt_median_unit_price_czk": null,
+          "promo_weeks_ratio_26w": 0.0385,
+          "min_365d_unit_price_czk": 113.2,
+          "other_chains_median_unit_price_czk": null,
+          "sanity_cap_applied": false
+        },
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Jednotková cena 146,53 Kč/l je o 21,4 % nižší než 180denní medián (186,53 Kč/l).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů."
         ]
       },
       "shrinkflation": null

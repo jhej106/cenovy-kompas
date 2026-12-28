@@ -95,7 +95,7 @@
   },
   "active_offers": [
     {
-      "offer_id": "albert_hypermarket:prod_30db1d3b6a6e:2808",
+      "offer_id": "albert_hypermarket:prod_30db1d3b6a6e:1240",
       "product_id": "prod_30db1d3b6a6e",
       "canonical_name": "Hovězí zadní bez kosti - kýta",
       "brand": null,
@@ -104,18 +104,18 @@
       "ean_primary": null,
       "chain_id": "albert",
       "price_zone_id": "albert_hypermarket",
-      "price_czk": 359.0,
+      "price_czk": 249.0,
       "loyalty_price_czk": null,
       "loyalty_only": false,
-      "unit_price_czk": 359.0,
+      "unit_price_czk": 249.0,
       "loyalty_unit_price_czk": null,
       "package_size": 1000.0,
       "package_unit": "g",
       "base_unit": "kg",
       "is_per_100g": false,
       "min_quantity": 1,
-      "valid_from": "2026-12-23",
-      "valid_to": "2026-12-29",
+      "valid_from": "2026-12-27",
+      "valid_to": "2027-01-03",
       "last_verified_at": "2026-12-25T21:18:50+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
@@ -125,7 +125,7 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "loyalty_rating": {
@@ -136,13 +136,13 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "shrinkflation": null
     },
     {
-      "offer_id": "albert_supermarket:prod_30db1d3b6a6e:2941",
+      "offer_id": "albert_supermarket:prod_30db1d3b6a6e:1672",
       "product_id": "prod_30db1d3b6a6e",
       "canonical_name": "Hovězí zadní bez kosti - kýta",
       "brand": null,
@@ -151,18 +151,18 @@
       "ean_primary": null,
       "chain_id": "albert",
       "price_zone_id": "albert_supermarket",
-      "price_czk": 359.0,
+      "price_czk": 249.0,
       "loyalty_price_czk": null,
       "loyalty_only": false,
-      "unit_price_czk": 359.0,
+      "unit_price_czk": 249.0,
       "loyalty_unit_price_czk": null,
       "package_size": 1000.0,
       "package_unit": "g",
       "base_unit": "kg",
       "is_per_100g": false,
       "min_quantity": 1,
-      "valid_from": "2026-12-23",
-      "valid_to": "2026-12-29",
+      "valid_from": "2026-12-27",
+      "valid_to": "2027-01-03",
       "last_verified_at": "2026-12-25T21:18:50+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
@@ -172,7 +172,7 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "loyalty_rating": {
@@ -183,7 +183,7 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "shrinkflation": null

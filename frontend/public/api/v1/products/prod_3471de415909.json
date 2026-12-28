@@ -337,7 +337,7 @@
   },
   "active_offers": [
     {
-      "offer_id": "penny_national:prod_3471de415909:6369",
+      "offer_id": "penny_national:prod_3471de415909:6957",
       "product_id": "prod_3471de415909",
       "canonical_name": "Hellmann's Tatarská omáčka/Majonéza",
       "brand": "Hellmann's",
@@ -346,18 +346,18 @@
       "ean_primary": null,
       "chain_id": "penny",
       "price_zone_id": "penny_national",
-      "price_czk": 59.9,
+      "price_czk": 79.9,
       "loyalty_price_czk": null,
       "loyalty_only": false,
-      "unit_price_czk": 95.84,
+      "unit_price_czk": 93.45,
       "loyalty_unit_price_czk": null,
-      "package_size": 625.0,
+      "package_size": 855.0,
       "package_unit": "ml",
       "base_unit": "l",
       "is_per_100g": false,
       "min_quantity": 1,
-      "valid_from": "2026-12-21",
-      "valid_to": "2026-12-26",
+      "valid_from": "2026-12-27",
+      "valid_to": "2027-01-02",
       "last_verified_at": "2026-12-25T22:44:52+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
@@ -367,7 +367,7 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "loyalty_rating": {
@@ -378,198 +378,184 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "shrinkflation": null
     },
     {
-      "offer_id": "kaufland_morava:prod_3471de415909:5347",
+      "offer_id": "albert_hypermarket:prod_3471de415909:3224",
       "product_id": "prod_3471de415909",
       "canonical_name": "Hellmann's Tatarská omáčka/Majonéza",
       "brand": "Hellmann's",
       "category_slug": "pantry",
       "subcategory_slug": "canned_sauces",
       "ean_primary": null,
-      "chain_id": "kaufland",
-      "price_zone_id": "kaufland_morava",
-      "price_czk": 64.9,
+      "chain_id": "albert",
+      "price_zone_id": "albert_hypermarket",
+      "price_czk": 44.9,
       "loyalty_price_czk": null,
       "loyalty_only": false,
-      "unit_price_czk": 103.84,
+      "unit_price_czk": 110.86,
       "loyalty_unit_price_czk": null,
-      "package_size": 625.0,
+      "package_size": 405.0,
       "package_unit": "ml",
       "base_unit": "l",
       "is_per_100g": false,
       "min_quantity": 1,
-      "valid_from": "2026-12-21",
-      "valid_to": "2026-12-27",
-      "last_verified_at": "2026-12-25T22:35:06+00:00",
+      "valid_from": "2026-12-27",
+      "valid_to": "2027-01-03",
+      "last_verified_at": "2026-12-25T21:18:50+00:00",
       "standard_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
+        "grade": "C",
+        "score": 53.8,
+        "label_cz": "Často se opakující letáková cena",
+        "is_yearly_low": true,
         "history_mode": "flyer_only",
-        "components": null,
+        "components": {
+          "median_score": 21.3,
+          "rarity_score": 100.0,
+          "percentile_score": 83.3,
+          "market_score": 25.5,
+          "median_180d_unit_price_czk": 119.8,
+          "regular_receipt_median_unit_price_czk": null,
+          "promo_weeks_ratio_26w": 0.0385,
+          "min_365d_unit_price_czk": 110.86,
+          "other_chains_median_unit_price_czk": 102.16,
+          "sanity_cap_applied": false
+        },
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Jednotková cena 110,86 Kč/l je o 7,5 % nižší než 180denní medián (119,80 Kč/l).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců.",
+          "Medián aktuálních cen tohoto produktu v ostatních sledovaných řetězcích činí 102,16 Kč/l."
         ]
       },
       "loyalty_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
+        "grade": "C",
+        "score": 50.5,
+        "label_cz": "Často se opakující letáková cena",
+        "is_yearly_low": true,
         "history_mode": "flyer_only",
-        "components": null,
+        "components": {
+          "median_score": 21.3,
+          "rarity_score": 100.0,
+          "percentile_score": 66.7,
+          "market_score": 25.5,
+          "median_180d_unit_price_czk": 119.8,
+          "regular_receipt_median_unit_price_czk": null,
+          "promo_weeks_ratio_26w": 0.0385,
+          "min_365d_unit_price_czk": 110.86,
+          "other_chains_median_unit_price_czk": 102.16,
+          "sanity_cap_applied": false
+        },
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Jednotková cena 110,86 Kč/l je o 7,5 % nižší než 180denní medián (119,80 Kč/l).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců.",
+          "Medián aktuálních cen tohoto produktu v ostatních sledovaných řetězcích činí 102,16 Kč/l."
         ]
       },
-      "shrinkflation": null
+      "shrinkflation": {
+        "product_id": "prod_3471de415909",
+        "price_zone_id": "albert_hypermarket",
+        "old_valid_from": "2026-12-23",
+        "new_valid_from": "2026-12-27",
+        "old_package_size": 500.0,
+        "new_package_size": 405.0,
+        "package_unit": "ml",
+        "base_unit": "l",
+        "size_drop_pct": 19.0,
+        "old_unit_price_czk": 119.8,
+        "new_unit_price_czk": 123.21,
+        "unit_price_change_pct": 2.8,
+        "factual_summary_cz": "Zaznamenaná změna velikosti balení z 500 ml na 405 ml (-19 %); jednotková cena se změnila z 119,80 na 123,21 Kč/l (+2,8 %)."
+      }
     },
     {
-      "offer_id": "kaufland_praha:prod_3471de415909:4457",
+      "offer_id": "albert_supermarket:prod_3471de415909:3406",
       "product_id": "prod_3471de415909",
       "canonical_name": "Hellmann's Tatarská omáčka/Majonéza",
       "brand": "Hellmann's",
       "category_slug": "pantry",
       "subcategory_slug": "canned_sauces",
       "ean_primary": null,
-      "chain_id": "kaufland",
-      "price_zone_id": "kaufland_praha",
-      "price_czk": 64.9,
+      "chain_id": "albert",
+      "price_zone_id": "albert_supermarket",
+      "price_czk": 44.9,
       "loyalty_price_czk": null,
       "loyalty_only": false,
-      "unit_price_czk": 103.84,
+      "unit_price_czk": 110.86,
       "loyalty_unit_price_czk": null,
-      "package_size": 625.0,
+      "package_size": 405.0,
       "package_unit": "ml",
       "base_unit": "l",
       "is_per_100g": false,
       "min_quantity": 1,
-      "valid_from": "2026-12-21",
-      "valid_to": "2026-12-27",
-      "last_verified_at": "2026-12-25T22:35:06+00:00",
+      "valid_from": "2026-12-27",
+      "valid_to": "2027-01-03",
+      "last_verified_at": "2026-12-25T21:18:50+00:00",
       "standard_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
+        "grade": "C",
+        "score": 53.8,
+        "label_cz": "Často se opakující letáková cena",
+        "is_yearly_low": true,
         "history_mode": "flyer_only",
-        "components": null,
+        "components": {
+          "median_score": 21.3,
+          "rarity_score": 100.0,
+          "percentile_score": 83.3,
+          "market_score": 25.5,
+          "median_180d_unit_price_czk": 119.8,
+          "regular_receipt_median_unit_price_czk": null,
+          "promo_weeks_ratio_26w": 0.0385,
+          "min_365d_unit_price_czk": 110.86,
+          "other_chains_median_unit_price_czk": 102.16,
+          "sanity_cap_applied": false
+        },
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Jednotková cena 110,86 Kč/l je o 7,5 % nižší než 180denní medián (119,80 Kč/l).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců.",
+          "Medián aktuálních cen tohoto produktu v ostatních sledovaných řetězcích činí 102,16 Kč/l."
         ]
       },
       "loyalty_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
+        "grade": "C",
+        "score": 50.5,
+        "label_cz": "Často se opakující letáková cena",
+        "is_yearly_low": true,
         "history_mode": "flyer_only",
-        "components": null,
+        "components": {
+          "median_score": 21.3,
+          "rarity_score": 100.0,
+          "percentile_score": 66.7,
+          "market_score": 25.5,
+          "median_180d_unit_price_czk": 119.8,
+          "regular_receipt_median_unit_price_czk": null,
+          "promo_weeks_ratio_26w": 0.0385,
+          "min_365d_unit_price_czk": 110.86,
+          "other_chains_median_unit_price_czk": 102.16,
+          "sanity_cap_applied": false
+        },
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Jednotková cena 110,86 Kč/l je o 7,5 % nižší než 180denní medián (119,80 Kč/l).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců.",
+          "Medián aktuálních cen tohoto produktu v ostatních sledovaných řetězcích činí 102,16 Kč/l."
         ]
       },
-      "shrinkflation": null
-    },
-    {
-      "offer_id": "kaufland_stredni_cechy:prod_3471de415909:4902",
-      "product_id": "prod_3471de415909",
-      "canonical_name": "Hellmann's Tatarská omáčka/Majonéza",
-      "brand": "Hellmann's",
-      "category_slug": "pantry",
-      "subcategory_slug": "canned_sauces",
-      "ean_primary": null,
-      "chain_id": "kaufland",
-      "price_zone_id": "kaufland_stredni_cechy",
-      "price_czk": 64.9,
-      "loyalty_price_czk": null,
-      "loyalty_only": false,
-      "unit_price_czk": 103.84,
-      "loyalty_unit_price_czk": null,
-      "package_size": 625.0,
-      "package_unit": "ml",
-      "base_unit": "l",
-      "is_per_100g": false,
-      "min_quantity": 1,
-      "valid_from": "2026-12-21",
-      "valid_to": "2026-12-27",
-      "last_verified_at": "2026-12-25T22:35:06+00:00",
-      "standard_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "loyalty_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "shrinkflation": null
-    },
-    {
-      "offer_id": "kaufland_zapad:prod_3471de415909:5792",
-      "product_id": "prod_3471de415909",
-      "canonical_name": "Hellmann's Tatarská omáčka/Majonéza",
-      "brand": "Hellmann's",
-      "category_slug": "pantry",
-      "subcategory_slug": "canned_sauces",
-      "ean_primary": null,
-      "chain_id": "kaufland",
-      "price_zone_id": "kaufland_zapad",
-      "price_czk": 64.9,
-      "loyalty_price_czk": null,
-      "loyalty_only": false,
-      "unit_price_czk": 103.84,
-      "loyalty_unit_price_czk": null,
-      "package_size": 625.0,
-      "package_unit": "ml",
-      "base_unit": "l",
-      "is_per_100g": false,
-      "min_quantity": 1,
-      "valid_from": "2026-12-21",
-      "valid_to": "2026-12-27",
-      "last_verified_at": "2026-12-25T22:35:06+00:00",
-      "standard_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "loyalty_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "shrinkflation": null
+      "shrinkflation": {
+        "product_id": "prod_3471de415909",
+        "price_zone_id": "albert_supermarket",
+        "old_valid_from": "2026-12-23",
+        "new_valid_from": "2026-12-27",
+        "old_package_size": 500.0,
+        "new_package_size": 405.0,
+        "package_unit": "ml",
+        "base_unit": "l",
+        "size_drop_pct": 19.0,
+        "old_unit_price_czk": 119.8,
+        "new_unit_price_czk": 123.21,
+        "unit_price_change_pct": 2.8,
+        "factual_summary_cz": "Zaznamenaná změna velikosti balení z 500 ml na 405 ml (-19 %); jednotková cena se změnila z 119,80 na 123,21 Kč/l (+2,8 %)."
+      }
     },
     {
       "offer_id": "billa_standard:prod_3471de415909:3786",
@@ -617,128 +603,6 @@
         ]
       },
       "shrinkflation": null
-    },
-    {
-      "offer_id": "albert_hypermarket:prod_3471de415909:2249",
-      "product_id": "prod_3471de415909",
-      "canonical_name": "Hellmann's Tatarská omáčka/Majonéza",
-      "brand": "Hellmann's",
-      "category_slug": "pantry",
-      "subcategory_slug": "canned_sauces",
-      "ean_primary": null,
-      "chain_id": "albert",
-      "price_zone_id": "albert_hypermarket",
-      "price_czk": 59.9,
-      "loyalty_price_czk": null,
-      "loyalty_only": false,
-      "unit_price_czk": 119.8,
-      "loyalty_unit_price_czk": null,
-      "package_size": 500.0,
-      "package_unit": "ml",
-      "base_unit": "l",
-      "is_per_100g": false,
-      "min_quantity": 1,
-      "valid_from": "2026-12-23",
-      "valid_to": "2026-12-29",
-      "last_verified_at": "2026-12-25T21:55:31+00:00",
-      "standard_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "loyalty_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "shrinkflation": {
-        "product_id": "prod_3471de415909",
-        "price_zone_id": "albert_hypermarket",
-        "old_valid_from": "2026-12-23",
-        "new_valid_from": "2026-12-27",
-        "old_package_size": 500.0,
-        "new_package_size": 405.0,
-        "package_unit": "ml",
-        "base_unit": "l",
-        "size_drop_pct": 19.0,
-        "old_unit_price_czk": 119.8,
-        "new_unit_price_czk": 123.21,
-        "unit_price_change_pct": 2.8,
-        "factual_summary_cz": "Zaznamenaná změna velikosti balení z 500 ml na 405 ml (-19 %); jednotková cena se změnila z 119,80 na 123,21 Kč/l (+2,8 %)."
-      }
-    },
-    {
-      "offer_id": "albert_supermarket:prod_3471de415909:2589",
-      "product_id": "prod_3471de415909",
-      "canonical_name": "Hellmann's Tatarská omáčka/Majonéza",
-      "brand": "Hellmann's",
-      "category_slug": "pantry",
-      "subcategory_slug": "canned_sauces",
-      "ean_primary": null,
-      "chain_id": "albert",
-      "price_zone_id": "albert_supermarket",
-      "price_czk": 59.9,
-      "loyalty_price_czk": null,
-      "loyalty_only": false,
-      "unit_price_czk": 119.8,
-      "loyalty_unit_price_czk": null,
-      "package_size": 500.0,
-      "package_unit": "ml",
-      "base_unit": "l",
-      "is_per_100g": false,
-      "min_quantity": 1,
-      "valid_from": "2026-12-23",
-      "valid_to": "2026-12-29",
-      "last_verified_at": "2026-12-25T21:55:31+00:00",
-      "standard_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "loyalty_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "shrinkflation": {
-        "product_id": "prod_3471de415909",
-        "price_zone_id": "albert_supermarket",
-        "old_valid_from": "2026-12-23",
-        "new_valid_from": "2026-12-27",
-        "old_package_size": 500.0,
-        "new_package_size": 405.0,
-        "package_unit": "ml",
-        "base_unit": "l",
-        "size_drop_pct": 19.0,
-        "old_unit_price_czk": 119.8,
-        "new_unit_price_czk": 123.21,
-        "unit_price_change_pct": 2.8,
-        "factual_summary_cz": "Zaznamenaná změna velikosti balení z 500 ml na 405 ml (-19 %); jednotková cena se změnila z 119,80 na 123,21 Kč/l (+2,8 %)."
-      }
     }
   ],
   "shrinkflation_events": [

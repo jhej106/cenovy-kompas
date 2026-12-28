@@ -9,7 +9,7 @@
     "current_package_unit": "ml",
     "base_unit": "l",
     "created_at": "2026-12-25T21:21:10+00:00",
-    "updated_at": "2026-12-25T22:36:32+00:00"
+    "updated_at": "2026-12-28T13:33:08+00:00"
   },
   "history_by_zone": {
     "lidl_national": [
@@ -52,6 +52,25 @@
         "valid_from": "2026-12-21",
         "valid_to": "2026-12-27",
         "last_verified_at": "2026-12-25T22:35:06+00:00"
+      },
+      {
+        "id": 7236,
+        "product_id": "prod_f5e5a75e17ea",
+        "price_zone_id": "kaufland_praha",
+        "flyer_id": 33,
+        "price_czk": 16.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 33.8,
+        "loyalty_unit_price_czk": null,
+        "package_size": 500.0,
+        "package_unit": "ml",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-28",
+        "valid_to": "2027-01-05",
+        "last_verified_at": "2026-12-28T13:33:08+00:00"
       }
     ],
     "kaufland_stredni_cechy": [
@@ -73,6 +92,25 @@
         "valid_from": "2026-12-21",
         "valid_to": "2026-12-27",
         "last_verified_at": "2026-12-25T22:35:06+00:00"
+      },
+      {
+        "id": 7739,
+        "product_id": "prod_f5e5a75e17ea",
+        "price_zone_id": "kaufland_stredni_cechy",
+        "flyer_id": 34,
+        "price_czk": 16.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 33.8,
+        "loyalty_unit_price_czk": null,
+        "package_size": 500.0,
+        "package_unit": "ml",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-28",
+        "valid_to": "2027-01-05",
+        "last_verified_at": "2026-12-28T13:33:08+00:00"
       }
     ],
     "kaufland_morava": [
@@ -94,6 +132,25 @@
         "valid_from": "2026-12-21",
         "valid_to": "2026-12-27",
         "last_verified_at": "2026-12-25T22:35:06+00:00"
+      },
+      {
+        "id": 8242,
+        "product_id": "prod_f5e5a75e17ea",
+        "price_zone_id": "kaufland_morava",
+        "flyer_id": 35,
+        "price_czk": 16.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 33.8,
+        "loyalty_unit_price_czk": null,
+        "package_size": 500.0,
+        "package_unit": "ml",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-28",
+        "valid_to": "2027-01-05",
+        "last_verified_at": "2026-12-28T13:33:08+00:00"
       }
     ],
     "kaufland_zapad": [
@@ -115,6 +172,25 @@
         "valid_from": "2026-12-21",
         "valid_to": "2026-12-27",
         "last_verified_at": "2026-12-25T22:35:06+00:00"
+      },
+      {
+        "id": 8744,
+        "product_id": "prod_f5e5a75e17ea",
+        "price_zone_id": "kaufland_zapad",
+        "flyer_id": 36,
+        "price_czk": 16.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 33.8,
+        "loyalty_unit_price_czk": null,
+        "package_size": 500.0,
+        "package_unit": "ml",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-28",
+        "valid_to": "2027-01-05",
+        "last_verified_at": "2026-12-28T13:33:08+00:00"
       }
     ],
     "penny_national": [
@@ -240,28 +316,28 @@
   },
   "active_offers": [
     {
-      "offer_id": "kaufland_morava:prod_f5e5a75e17ea:5649",
+      "offer_id": "albert_hypermarket:prod_f5e5a75e17ea:3057",
       "product_id": "prod_f5e5a75e17ea",
       "canonical_name": "Zlatý Bažant světlý ležák",
       "brand": "Zlatý Bažant",
       "category_slug": "beverages",
       "subcategory_slug": "beer",
       "ean_primary": null,
-      "chain_id": "kaufland",
-      "price_zone_id": "kaufland_morava",
-      "price_czk": 12.9,
+      "chain_id": "albert",
+      "price_zone_id": "albert_hypermarket",
+      "price_czk": 10.9,
       "loyalty_price_czk": null,
       "loyalty_only": false,
-      "unit_price_czk": 25.8,
+      "unit_price_czk": 21.8,
       "loyalty_unit_price_czk": null,
       "package_size": 500.0,
       "package_unit": "ml",
       "base_unit": "l",
       "is_per_100g": false,
       "min_quantity": 1,
-      "valid_from": "2026-12-21",
-      "valid_to": "2026-12-27",
-      "last_verified_at": "2026-12-25T22:35:06+00:00",
+      "valid_from": "2026-12-27",
+      "valid_to": "2027-01-03",
+      "last_verified_at": "2026-12-25T21:18:50+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -270,7 +346,7 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "loyalty_rating": {
@@ -281,34 +357,34 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "shrinkflation": null
     },
     {
-      "offer_id": "kaufland_praha:prod_f5e5a75e17ea:4759",
+      "offer_id": "albert_supermarket:prod_f5e5a75e17ea:3240",
       "product_id": "prod_f5e5a75e17ea",
       "canonical_name": "Zlatý Bažant světlý ležák",
       "brand": "Zlatý Bažant",
       "category_slug": "beverages",
       "subcategory_slug": "beer",
       "ean_primary": null,
-      "chain_id": "kaufland",
-      "price_zone_id": "kaufland_praha",
-      "price_czk": 12.9,
+      "chain_id": "albert",
+      "price_zone_id": "albert_supermarket",
+      "price_czk": 10.9,
       "loyalty_price_czk": null,
       "loyalty_only": false,
-      "unit_price_czk": 25.8,
+      "unit_price_czk": 21.8,
       "loyalty_unit_price_czk": null,
       "package_size": 500.0,
       "package_unit": "ml",
       "base_unit": "l",
       "is_per_100g": false,
       "min_quantity": 1,
-      "valid_from": "2026-12-21",
-      "valid_to": "2026-12-27",
-      "last_verified_at": "2026-12-25T22:35:06+00:00",
+      "valid_from": "2026-12-27",
+      "valid_to": "2027-01-03",
+      "last_verified_at": "2026-12-25T21:18:50+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -317,7 +393,7 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "loyalty_rating": {
@@ -328,101 +404,7 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "shrinkflation": null
-    },
-    {
-      "offer_id": "kaufland_stredni_cechy:prod_f5e5a75e17ea:5204",
-      "product_id": "prod_f5e5a75e17ea",
-      "canonical_name": "Zlatý Bažant světlý ležák",
-      "brand": "Zlatý Bažant",
-      "category_slug": "beverages",
-      "subcategory_slug": "beer",
-      "ean_primary": null,
-      "chain_id": "kaufland",
-      "price_zone_id": "kaufland_stredni_cechy",
-      "price_czk": 12.9,
-      "loyalty_price_czk": null,
-      "loyalty_only": false,
-      "unit_price_czk": 25.8,
-      "loyalty_unit_price_czk": null,
-      "package_size": 500.0,
-      "package_unit": "ml",
-      "base_unit": "l",
-      "is_per_100g": false,
-      "min_quantity": 1,
-      "valid_from": "2026-12-21",
-      "valid_to": "2026-12-27",
-      "last_verified_at": "2026-12-25T22:35:06+00:00",
-      "standard_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "loyalty_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "shrinkflation": null
-    },
-    {
-      "offer_id": "kaufland_zapad:prod_f5e5a75e17ea:6094",
-      "product_id": "prod_f5e5a75e17ea",
-      "canonical_name": "Zlatý Bažant světlý ležák",
-      "brand": "Zlatý Bažant",
-      "category_slug": "beverages",
-      "subcategory_slug": "beer",
-      "ean_primary": null,
-      "chain_id": "kaufland",
-      "price_zone_id": "kaufland_zapad",
-      "price_czk": 12.9,
-      "loyalty_price_czk": null,
-      "loyalty_only": false,
-      "unit_price_czk": 25.8,
-      "loyalty_unit_price_czk": null,
-      "package_size": 500.0,
-      "package_unit": "ml",
-      "base_unit": "l",
-      "is_per_100g": false,
-      "min_quantity": 1,
-      "valid_from": "2026-12-21",
-      "valid_to": "2026-12-27",
-      "last_verified_at": "2026-12-25T22:35:06+00:00",
-      "standard_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "loyalty_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "shrinkflation": null
@@ -458,7 +440,7 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "loyalty_rating": {
@@ -469,7 +451,195 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
+      "offer_id": "kaufland_morava:prod_f5e5a75e17ea:8242",
+      "product_id": "prod_f5e5a75e17ea",
+      "canonical_name": "Zlatý Bažant světlý ležák",
+      "brand": "Zlatý Bažant",
+      "category_slug": "beverages",
+      "subcategory_slug": "beer",
+      "ean_primary": null,
+      "chain_id": "kaufland",
+      "price_zone_id": "kaufland_morava",
+      "price_czk": 16.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 33.8,
+      "loyalty_unit_price_czk": null,
+      "package_size": 500.0,
+      "package_unit": "ml",
+      "base_unit": "l",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-28",
+      "valid_to": "2027-01-05",
+      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
+      "offer_id": "kaufland_praha:prod_f5e5a75e17ea:7236",
+      "product_id": "prod_f5e5a75e17ea",
+      "canonical_name": "Zlatý Bažant světlý ležák",
+      "brand": "Zlatý Bažant",
+      "category_slug": "beverages",
+      "subcategory_slug": "beer",
+      "ean_primary": null,
+      "chain_id": "kaufland",
+      "price_zone_id": "kaufland_praha",
+      "price_czk": 16.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 33.8,
+      "loyalty_unit_price_czk": null,
+      "package_size": 500.0,
+      "package_unit": "ml",
+      "base_unit": "l",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-28",
+      "valid_to": "2027-01-05",
+      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
+      "offer_id": "kaufland_stredni_cechy:prod_f5e5a75e17ea:7739",
+      "product_id": "prod_f5e5a75e17ea",
+      "canonical_name": "Zlatý Bažant světlý ležák",
+      "brand": "Zlatý Bažant",
+      "category_slug": "beverages",
+      "subcategory_slug": "beer",
+      "ean_primary": null,
+      "chain_id": "kaufland",
+      "price_zone_id": "kaufland_stredni_cechy",
+      "price_czk": 16.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 33.8,
+      "loyalty_unit_price_czk": null,
+      "package_size": 500.0,
+      "package_unit": "ml",
+      "base_unit": "l",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-28",
+      "valid_to": "2027-01-05",
+      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
+      "offer_id": "kaufland_zapad:prod_f5e5a75e17ea:8744",
+      "product_id": "prod_f5e5a75e17ea",
+      "canonical_name": "Zlatý Bažant světlý ležák",
+      "brand": "Zlatý Bažant",
+      "category_slug": "beverages",
+      "subcategory_slug": "beer",
+      "ean_primary": null,
+      "chain_id": "kaufland",
+      "price_zone_id": "kaufland_zapad",
+      "price_czk": 16.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 33.8,
+      "loyalty_unit_price_czk": null,
+      "package_size": 500.0,
+      "package_unit": "ml",
+      "base_unit": "l",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-28",
+      "valid_to": "2027-01-05",
+      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "shrinkflation": null

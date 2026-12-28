@@ -31,6 +31,25 @@
         "valid_from": "2026-12-21",
         "valid_to": "2026-12-27",
         "last_verified_at": "2026-12-25T22:35:06+00:00"
+      },
+      {
+        "id": 7293,
+        "product_id": "prod_08eed5bebee6",
+        "price_zone_id": "kaufland_praha",
+        "flyer_id": 33,
+        "price_czk": 13.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 139.0,
+        "loyalty_unit_price_czk": null,
+        "package_size": 100.0,
+        "package_unit": "g",
+        "is_per_100g": true,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-28",
+        "valid_to": "2027-01-05",
+        "last_verified_at": "2026-12-28T13:33:08+00:00"
       }
     ],
     "kaufland_stredni_cechy": [
@@ -52,6 +71,25 @@
         "valid_from": "2026-12-21",
         "valid_to": "2026-12-27",
         "last_verified_at": "2026-12-25T22:35:06+00:00"
+      },
+      {
+        "id": 7796,
+        "product_id": "prod_08eed5bebee6",
+        "price_zone_id": "kaufland_stredni_cechy",
+        "flyer_id": 34,
+        "price_czk": 13.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 139.0,
+        "loyalty_unit_price_czk": null,
+        "package_size": 100.0,
+        "package_unit": "g",
+        "is_per_100g": true,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-28",
+        "valid_to": "2027-01-05",
+        "last_verified_at": "2026-12-28T13:33:08+00:00"
       }
     ],
     "kaufland_morava": [
@@ -73,6 +111,25 @@
         "valid_from": "2026-12-21",
         "valid_to": "2026-12-27",
         "last_verified_at": "2026-12-25T22:35:06+00:00"
+      },
+      {
+        "id": 8299,
+        "product_id": "prod_08eed5bebee6",
+        "price_zone_id": "kaufland_morava",
+        "flyer_id": 35,
+        "price_czk": 13.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 139.0,
+        "loyalty_unit_price_czk": null,
+        "package_size": 100.0,
+        "package_unit": "g",
+        "is_per_100g": true,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-28",
+        "valid_to": "2027-01-05",
+        "last_verified_at": "2026-12-28T13:33:08+00:00"
       }
     ],
     "kaufland_zapad": [
@@ -94,12 +151,31 @@
         "valid_from": "2026-12-21",
         "valid_to": "2026-12-27",
         "last_verified_at": "2026-12-25T22:35:06+00:00"
+      },
+      {
+        "id": 8801,
+        "product_id": "prod_08eed5bebee6",
+        "price_zone_id": "kaufland_zapad",
+        "flyer_id": 36,
+        "price_czk": 13.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 139.0,
+        "loyalty_unit_price_czk": null,
+        "package_size": 100.0,
+        "package_unit": "g",
+        "is_per_100g": true,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-28",
+        "valid_to": "2027-01-05",
+        "last_verified_at": "2026-12-28T13:33:08+00:00"
       }
     ]
   },
   "active_offers": [
     {
-      "offer_id": "kaufland_morava:prod_08eed5bebee6:5435",
+      "offer_id": "kaufland_morava:prod_08eed5bebee6:8299",
       "product_id": "prod_08eed5bebee6",
       "canonical_name": "Jarmark Gothajský salám",
       "brand": "Jarmark",
@@ -108,19 +184,19 @@
       "ean_primary": null,
       "chain_id": "kaufland",
       "price_zone_id": "kaufland_morava",
-      "price_czk": 9.9,
+      "price_czk": 13.9,
       "loyalty_price_czk": null,
       "loyalty_only": false,
-      "unit_price_czk": 99.0,
+      "unit_price_czk": 139.0,
       "loyalty_unit_price_czk": null,
       "package_size": 100.0,
       "package_unit": "g",
       "base_unit": "kg",
       "is_per_100g": true,
       "min_quantity": 1,
-      "valid_from": "2026-12-21",
-      "valid_to": "2026-12-27",
-      "last_verified_at": "2026-12-25T22:35:06+00:00",
+      "valid_from": "2026-12-28",
+      "valid_to": "2027-01-05",
+      "last_verified_at": "2026-12-28T13:33:08+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -129,7 +205,7 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "loyalty_rating": {
@@ -140,13 +216,13 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "shrinkflation": null
     },
     {
-      "offer_id": "kaufland_praha:prod_08eed5bebee6:4545",
+      "offer_id": "kaufland_praha:prod_08eed5bebee6:7293",
       "product_id": "prod_08eed5bebee6",
       "canonical_name": "Jarmark Gothajský salám",
       "brand": "Jarmark",
@@ -155,19 +231,19 @@
       "ean_primary": null,
       "chain_id": "kaufland",
       "price_zone_id": "kaufland_praha",
-      "price_czk": 9.9,
+      "price_czk": 13.9,
       "loyalty_price_czk": null,
       "loyalty_only": false,
-      "unit_price_czk": 99.0,
+      "unit_price_czk": 139.0,
       "loyalty_unit_price_czk": null,
       "package_size": 100.0,
       "package_unit": "g",
       "base_unit": "kg",
       "is_per_100g": true,
       "min_quantity": 1,
-      "valid_from": "2026-12-21",
-      "valid_to": "2026-12-27",
-      "last_verified_at": "2026-12-25T22:35:06+00:00",
+      "valid_from": "2026-12-28",
+      "valid_to": "2027-01-05",
+      "last_verified_at": "2026-12-28T13:33:08+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -176,7 +252,7 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "loyalty_rating": {
@@ -187,13 +263,13 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "shrinkflation": null
     },
     {
-      "offer_id": "kaufland_stredni_cechy:prod_08eed5bebee6:4990",
+      "offer_id": "kaufland_stredni_cechy:prod_08eed5bebee6:7796",
       "product_id": "prod_08eed5bebee6",
       "canonical_name": "Jarmark Gothajský salám",
       "brand": "Jarmark",
@@ -202,19 +278,19 @@
       "ean_primary": null,
       "chain_id": "kaufland",
       "price_zone_id": "kaufland_stredni_cechy",
-      "price_czk": 9.9,
+      "price_czk": 13.9,
       "loyalty_price_czk": null,
       "loyalty_only": false,
-      "unit_price_czk": 99.0,
+      "unit_price_czk": 139.0,
       "loyalty_unit_price_czk": null,
       "package_size": 100.0,
       "package_unit": "g",
       "base_unit": "kg",
       "is_per_100g": true,
       "min_quantity": 1,
-      "valid_from": "2026-12-21",
-      "valid_to": "2026-12-27",
-      "last_verified_at": "2026-12-25T22:35:06+00:00",
+      "valid_from": "2026-12-28",
+      "valid_to": "2027-01-05",
+      "last_verified_at": "2026-12-28T13:33:08+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -223,7 +299,7 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "loyalty_rating": {
@@ -234,13 +310,13 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "shrinkflation": null
     },
     {
-      "offer_id": "kaufland_zapad:prod_08eed5bebee6:5880",
+      "offer_id": "kaufland_zapad:prod_08eed5bebee6:8801",
       "product_id": "prod_08eed5bebee6",
       "canonical_name": "Jarmark Gothajský salám",
       "brand": "Jarmark",
@@ -249,19 +325,19 @@
       "ean_primary": null,
       "chain_id": "kaufland",
       "price_zone_id": "kaufland_zapad",
-      "price_czk": 9.9,
+      "price_czk": 13.9,
       "loyalty_price_czk": null,
       "loyalty_only": false,
-      "unit_price_czk": 99.0,
+      "unit_price_czk": 139.0,
       "loyalty_unit_price_czk": null,
       "package_size": 100.0,
       "package_unit": "g",
       "base_unit": "kg",
       "is_per_100g": true,
       "min_quantity": 1,
-      "valid_from": "2026-12-21",
-      "valid_to": "2026-12-27",
-      "last_verified_at": "2026-12-25T22:35:06+00:00",
+      "valid_from": "2026-12-28",
+      "valid_to": "2027-01-05",
+      "last_verified_at": "2026-12-28T13:33:08+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -270,7 +346,7 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "loyalty_rating": {
@@ -281,7 +357,7 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "shrinkflation": null

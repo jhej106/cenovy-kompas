@@ -17,7 +17,7 @@
         "id": 4234,
         "product_id": "prod_2d2766264385",
         "price_zone_id": "lidl_national",
-        "flyer_id": 25,
+        "flyer_id": 32,
         "price_czk": 12.9,
         "loyalty_price_czk": null,
         "unit_price_czk": 129.0,
@@ -30,10 +30,58 @@
         "price_type": "flyer_promo",
         "valid_from": "2026-12-28",
         "valid_to": "2026-12-31",
-        "last_verified_at": "2026-12-25T22:35:06+00:00"
+        "last_verified_at": "2026-12-28T13:33:08+00:00"
       }
     ]
   },
-  "active_offers": [],
+  "active_offers": [
+    {
+      "offer_id": "lidl_national:prod_2d2766264385:4234",
+      "product_id": "prod_2d2766264385",
+      "canonical_name": "Pilos Eidam",
+      "brand": "Pilos",
+      "category_slug": "dairy",
+      "subcategory_slug": "cheese",
+      "ean_primary": null,
+      "chain_id": "lidl",
+      "price_zone_id": "lidl_national",
+      "price_czk": 12.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 129.0,
+      "loyalty_unit_price_czk": null,
+      "package_size": 100.0,
+      "package_unit": "g",
+      "base_unit": "kg",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-28",
+      "valid_to": "2026-12-31",
+      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    }
+  ],
   "shrinkflation_events": []
 }

@@ -5,11 +5,11 @@
     "brand": "Shelma",
     "category_slug": "other",
     "ean_primary": null,
-    "current_package_size": 3400.0,
+    "current_package_size": 1020.0,
     "current_package_unit": "g",
     "base_unit": "kg",
     "created_at": "2026-12-25T22:00:59+00:00",
-    "updated_at": "2026-12-25T22:35:06+00:00"
+    "updated_at": "2026-12-28T13:33:08+00:00"
   },
   "history_by_zone": {
     "billa_standard": [
@@ -38,7 +38,7 @@
         "id": 4402,
         "product_id": "prod_435cbc3358c9",
         "price_zone_id": "lidl_national",
-        "flyer_id": 25,
+        "flyer_id": 32,
         "price_czk": 299.9,
         "loyalty_price_czk": null,
         "unit_price_czk": 88.21,
@@ -51,7 +51,91 @@
         "price_type": "flyer_promo",
         "valid_from": "2026-12-28",
         "valid_to": "2026-12-31",
-        "last_verified_at": "2026-12-25T22:35:06+00:00"
+        "last_verified_at": "2026-12-28T13:33:08+00:00"
+      }
+    ],
+    "kaufland_praha": [
+      {
+        "id": 7448,
+        "product_id": "prod_435cbc3358c9",
+        "price_zone_id": "kaufland_praha",
+        "flyer_id": 33,
+        "price_czk": 89.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 88.14,
+        "loyalty_unit_price_czk": null,
+        "package_size": 1020.0,
+        "package_unit": "g",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-28",
+        "valid_to": "2027-01-05",
+        "last_verified_at": "2026-12-28T13:33:08+00:00"
+      }
+    ],
+    "kaufland_stredni_cechy": [
+      {
+        "id": 7954,
+        "product_id": "prod_435cbc3358c9",
+        "price_zone_id": "kaufland_stredni_cechy",
+        "flyer_id": 34,
+        "price_czk": 89.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 88.14,
+        "loyalty_unit_price_czk": null,
+        "package_size": 1020.0,
+        "package_unit": "g",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-28",
+        "valid_to": "2027-01-05",
+        "last_verified_at": "2026-12-28T13:33:08+00:00"
+      }
+    ],
+    "kaufland_morava": [
+      {
+        "id": 8458,
+        "product_id": "prod_435cbc3358c9",
+        "price_zone_id": "kaufland_morava",
+        "flyer_id": 35,
+        "price_czk": 89.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 88.14,
+        "loyalty_unit_price_czk": null,
+        "package_size": 1020.0,
+        "package_unit": "g",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-28",
+        "valid_to": "2027-01-05",
+        "last_verified_at": "2026-12-28T13:33:08+00:00"
+      }
+    ],
+    "kaufland_zapad": [
+      {
+        "id": 8960,
+        "product_id": "prod_435cbc3358c9",
+        "price_zone_id": "kaufland_zapad",
+        "flyer_id": 36,
+        "price_czk": 89.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 88.14,
+        "loyalty_unit_price_czk": null,
+        "package_size": 1020.0,
+        "package_unit": "g",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-28",
+        "valid_to": "2027-01-05",
+        "last_verified_at": "2026-12-28T13:33:08+00:00"
       }
     ]
   },
@@ -79,6 +163,241 @@
       "valid_from": "2026-12-23",
       "valid_to": "2026-12-29",
       "last_verified_at": "2026-12-25T21:55:31+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
+      "offer_id": "kaufland_morava:prod_435cbc3358c9:8458",
+      "product_id": "prod_435cbc3358c9",
+      "canonical_name": "Shelma Kapsičky pro kočky",
+      "brand": "Shelma",
+      "category_slug": "other",
+      "subcategory_slug": "other_other",
+      "ean_primary": null,
+      "chain_id": "kaufland",
+      "price_zone_id": "kaufland_morava",
+      "price_czk": 89.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 88.14,
+      "loyalty_unit_price_czk": null,
+      "package_size": 1020.0,
+      "package_unit": "g",
+      "base_unit": "kg",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-28",
+      "valid_to": "2027-01-05",
+      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
+      "offer_id": "kaufland_praha:prod_435cbc3358c9:7448",
+      "product_id": "prod_435cbc3358c9",
+      "canonical_name": "Shelma Kapsičky pro kočky",
+      "brand": "Shelma",
+      "category_slug": "other",
+      "subcategory_slug": "other_other",
+      "ean_primary": null,
+      "chain_id": "kaufland",
+      "price_zone_id": "kaufland_praha",
+      "price_czk": 89.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 88.14,
+      "loyalty_unit_price_czk": null,
+      "package_size": 1020.0,
+      "package_unit": "g",
+      "base_unit": "kg",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-28",
+      "valid_to": "2027-01-05",
+      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
+      "offer_id": "kaufland_stredni_cechy:prod_435cbc3358c9:7954",
+      "product_id": "prod_435cbc3358c9",
+      "canonical_name": "Shelma Kapsičky pro kočky",
+      "brand": "Shelma",
+      "category_slug": "other",
+      "subcategory_slug": "other_other",
+      "ean_primary": null,
+      "chain_id": "kaufland",
+      "price_zone_id": "kaufland_stredni_cechy",
+      "price_czk": 89.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 88.14,
+      "loyalty_unit_price_czk": null,
+      "package_size": 1020.0,
+      "package_unit": "g",
+      "base_unit": "kg",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-28",
+      "valid_to": "2027-01-05",
+      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
+      "offer_id": "kaufland_zapad:prod_435cbc3358c9:8960",
+      "product_id": "prod_435cbc3358c9",
+      "canonical_name": "Shelma Kapsičky pro kočky",
+      "brand": "Shelma",
+      "category_slug": "other",
+      "subcategory_slug": "other_other",
+      "ean_primary": null,
+      "chain_id": "kaufland",
+      "price_zone_id": "kaufland_zapad",
+      "price_czk": 89.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 88.14,
+      "loyalty_unit_price_czk": null,
+      "package_size": 1020.0,
+      "package_unit": "g",
+      "base_unit": "kg",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-28",
+      "valid_to": "2027-01-05",
+      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
+      "offer_id": "lidl_national:prod_435cbc3358c9:4402",
+      "product_id": "prod_435cbc3358c9",
+      "canonical_name": "Shelma Kapsičky pro kočky",
+      "brand": "Shelma",
+      "category_slug": "other",
+      "subcategory_slug": "other_other",
+      "ean_primary": null,
+      "chain_id": "lidl",
+      "price_zone_id": "lidl_national",
+      "price_czk": 299.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 88.21,
+      "loyalty_unit_price_czk": null,
+      "package_size": 3400.0,
+      "package_unit": "g",
+      "base_unit": "kg",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-28",
+      "valid_to": "2026-12-31",
+      "last_verified_at": "2026-12-28T13:33:08+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,

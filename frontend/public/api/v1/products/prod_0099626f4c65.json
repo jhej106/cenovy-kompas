@@ -202,7 +202,101 @@
   },
   "active_offers": [
     {
-      "offer_id": "penny_national:prod_0099626f4c65:6243",
+      "offer_id": "albert_hypermarket:prod_0099626f4c65:1244",
+      "product_id": "prod_0099626f4c65",
+      "canonical_name": "Dobré maso Vepřová plec bez kosti",
+      "brand": "Dobré maso",
+      "category_slug": "meat",
+      "subcategory_slug": "pork_beef",
+      "ean_primary": null,
+      "chain_id": "albert",
+      "price_zone_id": "albert_hypermarket",
+      "price_czk": 49.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 49.9,
+      "loyalty_unit_price_czk": null,
+      "package_size": 1000.0,
+      "package_unit": "g",
+      "base_unit": "kg",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-27",
+      "valid_to": "2027-01-03",
+      "last_verified_at": "2026-12-25T21:18:50+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
+      "offer_id": "albert_supermarket:prod_0099626f4c65:1676",
+      "product_id": "prod_0099626f4c65",
+      "canonical_name": "Dobré maso Vepřová plec bez kosti",
+      "brand": "Dobré maso",
+      "category_slug": "meat",
+      "subcategory_slug": "pork_beef",
+      "ean_primary": null,
+      "chain_id": "albert",
+      "price_zone_id": "albert_supermarket",
+      "price_czk": 49.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 49.9,
+      "loyalty_unit_price_czk": null,
+      "package_size": 1000.0,
+      "package_unit": "g",
+      "base_unit": "kg",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-27",
+      "valid_to": "2027-01-03",
+      "last_verified_at": "2026-12-25T21:18:50+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
+      "offer_id": "penny_national:prod_0099626f4c65:6930",
       "product_id": "prod_0099626f4c65",
       "canonical_name": "Dobré maso Vepřová plec bez kosti",
       "brand": "Dobré maso",
@@ -211,18 +305,18 @@
       "ean_primary": null,
       "chain_id": "penny",
       "price_zone_id": "penny_national",
-      "price_czk": 89.9,
+      "price_czk": 79.9,
       "loyalty_price_czk": null,
       "loyalty_only": false,
-      "unit_price_czk": 89.9,
+      "unit_price_czk": 159.8,
       "loyalty_unit_price_czk": null,
-      "package_size": 1000.0,
+      "package_size": 500.0,
       "package_unit": "g",
       "base_unit": "kg",
       "is_per_100g": false,
       "min_quantity": 1,
-      "valid_from": "2026-12-21",
-      "valid_to": "2026-12-26",
+      "valid_from": "2026-12-27",
+      "valid_to": "2027-01-02",
       "last_verified_at": "2026-12-25T22:44:52+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
@@ -232,7 +326,7 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "loyalty_rating": {
@@ -243,195 +337,7 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "shrinkflation": null
-    },
-    {
-      "offer_id": "kaufland_morava:prod_0099626f4c65:5414",
-      "product_id": "prod_0099626f4c65",
-      "canonical_name": "Dobré maso Vepřová plec bez kosti",
-      "brand": "Dobré maso",
-      "category_slug": "meat",
-      "subcategory_slug": "pork_beef",
-      "ean_primary": null,
-      "chain_id": "kaufland",
-      "price_zone_id": "kaufland_morava",
-      "price_czk": 92.9,
-      "loyalty_price_czk": null,
-      "loyalty_only": false,
-      "unit_price_czk": 92.9,
-      "loyalty_unit_price_czk": null,
-      "package_size": 1000.0,
-      "package_unit": "g",
-      "base_unit": "kg",
-      "is_per_100g": false,
-      "min_quantity": 1,
-      "valid_from": "2026-12-21",
-      "valid_to": "2026-12-27",
-      "last_verified_at": "2026-12-25T22:35:06+00:00",
-      "standard_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "loyalty_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "shrinkflation": null
-    },
-    {
-      "offer_id": "kaufland_praha:prod_0099626f4c65:4524",
-      "product_id": "prod_0099626f4c65",
-      "canonical_name": "Dobré maso Vepřová plec bez kosti",
-      "brand": "Dobré maso",
-      "category_slug": "meat",
-      "subcategory_slug": "pork_beef",
-      "ean_primary": null,
-      "chain_id": "kaufland",
-      "price_zone_id": "kaufland_praha",
-      "price_czk": 92.9,
-      "loyalty_price_czk": null,
-      "loyalty_only": false,
-      "unit_price_czk": 92.9,
-      "loyalty_unit_price_czk": null,
-      "package_size": 1000.0,
-      "package_unit": "g",
-      "base_unit": "kg",
-      "is_per_100g": false,
-      "min_quantity": 1,
-      "valid_from": "2026-12-21",
-      "valid_to": "2026-12-27",
-      "last_verified_at": "2026-12-25T22:35:06+00:00",
-      "standard_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "loyalty_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "shrinkflation": null
-    },
-    {
-      "offer_id": "kaufland_stredni_cechy:prod_0099626f4c65:4969",
-      "product_id": "prod_0099626f4c65",
-      "canonical_name": "Dobré maso Vepřová plec bez kosti",
-      "brand": "Dobré maso",
-      "category_slug": "meat",
-      "subcategory_slug": "pork_beef",
-      "ean_primary": null,
-      "chain_id": "kaufland",
-      "price_zone_id": "kaufland_stredni_cechy",
-      "price_czk": 92.9,
-      "loyalty_price_czk": null,
-      "loyalty_only": false,
-      "unit_price_czk": 92.9,
-      "loyalty_unit_price_czk": null,
-      "package_size": 1000.0,
-      "package_unit": "g",
-      "base_unit": "kg",
-      "is_per_100g": false,
-      "min_quantity": 1,
-      "valid_from": "2026-12-21",
-      "valid_to": "2026-12-27",
-      "last_verified_at": "2026-12-25T22:35:06+00:00",
-      "standard_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "loyalty_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "shrinkflation": null
-    },
-    {
-      "offer_id": "kaufland_zapad:prod_0099626f4c65:5859",
-      "product_id": "prod_0099626f4c65",
-      "canonical_name": "Dobré maso Vepřová plec bez kosti",
-      "brand": "Dobré maso",
-      "category_slug": "meat",
-      "subcategory_slug": "pork_beef",
-      "ean_primary": null,
-      "chain_id": "kaufland",
-      "price_zone_id": "kaufland_zapad",
-      "price_czk": 92.9,
-      "loyalty_price_czk": null,
-      "loyalty_only": false,
-      "unit_price_czk": 92.9,
-      "loyalty_unit_price_czk": null,
-      "package_size": 1000.0,
-      "package_unit": "g",
-      "base_unit": "kg",
-      "is_per_100g": false,
-      "min_quantity": 1,
-      "valid_from": "2026-12-21",
-      "valid_to": "2026-12-27",
-      "last_verified_at": "2026-12-25T22:35:06+00:00",
-      "standard_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "loyalty_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "shrinkflation": null

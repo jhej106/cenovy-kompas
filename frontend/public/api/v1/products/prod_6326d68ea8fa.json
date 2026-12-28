@@ -9,7 +9,7 @@
     "current_package_unit": "ml",
     "base_unit": "l",
     "created_at": "2026-12-25T22:36:32+00:00",
-    "updated_at": "2026-12-25T22:35:06+00:00"
+    "updated_at": "2026-12-28T13:33:08+00:00"
   },
   "history_by_zone": {
     "lidl_national": [
@@ -52,6 +52,25 @@
         "valid_from": "2026-12-21",
         "valid_to": "2026-12-27",
         "last_verified_at": "2026-12-25T22:35:06+00:00"
+      },
+      {
+        "id": 7238,
+        "product_id": "prod_6326d68ea8fa",
+        "price_zone_id": "kaufland_praha",
+        "flyer_id": 33,
+        "price_czk": 13.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 27.8,
+        "loyalty_unit_price_czk": null,
+        "package_size": 500.0,
+        "package_unit": "ml",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-28",
+        "valid_to": "2027-01-05",
+        "last_verified_at": "2026-12-28T13:33:08+00:00"
       }
     ],
     "kaufland_stredni_cechy": [
@@ -73,6 +92,25 @@
         "valid_from": "2026-12-21",
         "valid_to": "2026-12-27",
         "last_verified_at": "2026-12-25T22:35:06+00:00"
+      },
+      {
+        "id": 7741,
+        "product_id": "prod_6326d68ea8fa",
+        "price_zone_id": "kaufland_stredni_cechy",
+        "flyer_id": 34,
+        "price_czk": 13.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 27.8,
+        "loyalty_unit_price_czk": null,
+        "package_size": 500.0,
+        "package_unit": "ml",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-28",
+        "valid_to": "2027-01-05",
+        "last_verified_at": "2026-12-28T13:33:08+00:00"
       }
     ],
     "kaufland_morava": [
@@ -94,6 +132,25 @@
         "valid_from": "2026-12-21",
         "valid_to": "2026-12-27",
         "last_verified_at": "2026-12-25T22:35:06+00:00"
+      },
+      {
+        "id": 8244,
+        "product_id": "prod_6326d68ea8fa",
+        "price_zone_id": "kaufland_morava",
+        "flyer_id": 35,
+        "price_czk": 13.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 27.8,
+        "loyalty_unit_price_czk": null,
+        "package_size": 500.0,
+        "package_unit": "ml",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-28",
+        "valid_to": "2027-01-05",
+        "last_verified_at": "2026-12-28T13:33:08+00:00"
       }
     ],
     "kaufland_zapad": [
@@ -115,6 +172,25 @@
         "valid_from": "2026-12-21",
         "valid_to": "2026-12-27",
         "last_verified_at": "2026-12-25T22:35:06+00:00"
+      },
+      {
+        "id": 8746,
+        "product_id": "prod_6326d68ea8fa",
+        "price_zone_id": "kaufland_zapad",
+        "flyer_id": 36,
+        "price_czk": 13.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 27.8,
+        "loyalty_unit_price_czk": null,
+        "package_size": 500.0,
+        "package_unit": "ml",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-28",
+        "valid_to": "2027-01-05",
+        "last_verified_at": "2026-12-28T13:33:08+00:00"
       }
     ],
     "penny_national": [
@@ -160,7 +236,54 @@
   },
   "active_offers": [
     {
-      "offer_id": "kaufland_morava:prod_6326d68ea8fa:5378",
+      "offer_id": "penny_national:prod_6326d68ea8fa:6935",
+      "product_id": "prod_6326d68ea8fa",
+      "canonical_name": "Braník pivo světlé výčepní",
+      "brand": "Braník",
+      "category_slug": "beverages",
+      "subcategory_slug": "beer",
+      "ean_primary": null,
+      "chain_id": "penny",
+      "price_zone_id": "penny_national",
+      "price_czk": 9.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 19.8,
+      "loyalty_unit_price_czk": null,
+      "package_size": 500.0,
+      "package_unit": "ml",
+      "base_unit": "l",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-27",
+      "valid_to": "2027-01-02",
+      "last_verified_at": "2026-12-25T22:44:52+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
+      "offer_id": "kaufland_morava:prod_6326d68ea8fa:8244",
       "product_id": "prod_6326d68ea8fa",
       "canonical_name": "Braník pivo světlé výčepní",
       "brand": "Braník",
@@ -169,19 +292,19 @@
       "ean_primary": null,
       "chain_id": "kaufland",
       "price_zone_id": "kaufland_morava",
-      "price_czk": 9.9,
+      "price_czk": 13.9,
       "loyalty_price_czk": null,
       "loyalty_only": false,
-      "unit_price_czk": 19.8,
+      "unit_price_czk": 27.8,
       "loyalty_unit_price_czk": null,
       "package_size": 500.0,
       "package_unit": "ml",
       "base_unit": "l",
       "is_per_100g": false,
       "min_quantity": 1,
-      "valid_from": "2026-12-21",
-      "valid_to": "2026-12-27",
-      "last_verified_at": "2026-12-25T22:35:06+00:00",
+      "valid_from": "2026-12-28",
+      "valid_to": "2027-01-05",
+      "last_verified_at": "2026-12-28T13:33:08+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -190,7 +313,7 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "loyalty_rating": {
@@ -201,13 +324,13 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "shrinkflation": null
     },
     {
-      "offer_id": "kaufland_praha:prod_6326d68ea8fa:4488",
+      "offer_id": "kaufland_praha:prod_6326d68ea8fa:7238",
       "product_id": "prod_6326d68ea8fa",
       "canonical_name": "Braník pivo světlé výčepní",
       "brand": "Braník",
@@ -216,19 +339,19 @@
       "ean_primary": null,
       "chain_id": "kaufland",
       "price_zone_id": "kaufland_praha",
-      "price_czk": 9.9,
+      "price_czk": 13.9,
       "loyalty_price_czk": null,
       "loyalty_only": false,
-      "unit_price_czk": 19.8,
+      "unit_price_czk": 27.8,
       "loyalty_unit_price_czk": null,
       "package_size": 500.0,
       "package_unit": "ml",
       "base_unit": "l",
       "is_per_100g": false,
       "min_quantity": 1,
-      "valid_from": "2026-12-21",
-      "valid_to": "2026-12-27",
-      "last_verified_at": "2026-12-25T22:35:06+00:00",
+      "valid_from": "2026-12-28",
+      "valid_to": "2027-01-05",
+      "last_verified_at": "2026-12-28T13:33:08+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -237,7 +360,7 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "loyalty_rating": {
@@ -248,13 +371,13 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "shrinkflation": null
     },
     {
-      "offer_id": "kaufland_stredni_cechy:prod_6326d68ea8fa:4933",
+      "offer_id": "kaufland_stredni_cechy:prod_6326d68ea8fa:7741",
       "product_id": "prod_6326d68ea8fa",
       "canonical_name": "Braník pivo světlé výčepní",
       "brand": "Braník",
@@ -263,19 +386,19 @@
       "ean_primary": null,
       "chain_id": "kaufland",
       "price_zone_id": "kaufland_stredni_cechy",
-      "price_czk": 9.9,
+      "price_czk": 13.9,
       "loyalty_price_czk": null,
       "loyalty_only": false,
-      "unit_price_czk": 19.8,
+      "unit_price_czk": 27.8,
       "loyalty_unit_price_czk": null,
       "package_size": 500.0,
       "package_unit": "ml",
       "base_unit": "l",
       "is_per_100g": false,
       "min_quantity": 1,
-      "valid_from": "2026-12-21",
-      "valid_to": "2026-12-27",
-      "last_verified_at": "2026-12-25T22:35:06+00:00",
+      "valid_from": "2026-12-28",
+      "valid_to": "2027-01-05",
+      "last_verified_at": "2026-12-28T13:33:08+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -284,7 +407,7 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "loyalty_rating": {
@@ -295,13 +418,13 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "shrinkflation": null
     },
     {
-      "offer_id": "kaufland_zapad:prod_6326d68ea8fa:5823",
+      "offer_id": "kaufland_zapad:prod_6326d68ea8fa:8746",
       "product_id": "prod_6326d68ea8fa",
       "canonical_name": "Braník pivo světlé výčepní",
       "brand": "Braník",
@@ -310,19 +433,19 @@
       "ean_primary": null,
       "chain_id": "kaufland",
       "price_zone_id": "kaufland_zapad",
-      "price_czk": 9.9,
+      "price_czk": 13.9,
       "loyalty_price_czk": null,
       "loyalty_only": false,
-      "unit_price_czk": 19.8,
+      "unit_price_czk": 27.8,
       "loyalty_unit_price_czk": null,
       "package_size": 500.0,
       "package_unit": "ml",
       "base_unit": "l",
       "is_per_100g": false,
       "min_quantity": 1,
-      "valid_from": "2026-12-21",
-      "valid_to": "2026-12-27",
-      "last_verified_at": "2026-12-25T22:35:06+00:00",
+      "valid_from": "2026-12-28",
+      "valid_to": "2027-01-05",
+      "last_verified_at": "2026-12-28T13:33:08+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -331,7 +454,7 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "loyalty_rating": {
@@ -342,7 +465,7 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "shrinkflation": null

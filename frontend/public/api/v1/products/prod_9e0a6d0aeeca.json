@@ -5,11 +5,11 @@
     "brand": "Coca-Cola",
     "category_slug": "beverages",
     "ean_primary": null,
-    "current_package_size": 1500.0,
+    "current_package_size": 2000.0,
     "current_package_unit": "ml",
     "base_unit": "l",
     "created_at": "2026-12-25T22:40:13+00:00",
-    "updated_at": "2026-12-26T11:35:03+00:00"
+    "updated_at": "2026-12-28T13:33:08+00:00"
   },
   "history_by_zone": {
     "kaufland_praha": [
@@ -31,6 +31,25 @@
         "valid_from": "2026-12-21",
         "valid_to": "2026-12-27",
         "last_verified_at": "2026-12-25T22:35:06+00:00"
+      },
+      {
+        "id": 6994,
+        "product_id": "prod_9e0a6d0aeeca",
+        "price_zone_id": "kaufland_praha",
+        "flyer_id": 33,
+        "price_czk": 31.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 15.95,
+        "loyalty_unit_price_czk": null,
+        "package_size": 2000.0,
+        "package_unit": "ml",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-28",
+        "valid_to": "2027-01-05",
+        "last_verified_at": "2026-12-28T13:33:08+00:00"
       }
     ],
     "kaufland_stredni_cechy": [
@@ -52,6 +71,25 @@
         "valid_from": "2026-12-21",
         "valid_to": "2026-12-27",
         "last_verified_at": "2026-12-25T22:35:06+00:00"
+      },
+      {
+        "id": 7496,
+        "product_id": "prod_9e0a6d0aeeca",
+        "price_zone_id": "kaufland_stredni_cechy",
+        "flyer_id": 34,
+        "price_czk": 31.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 15.95,
+        "loyalty_unit_price_czk": null,
+        "package_size": 2000.0,
+        "package_unit": "ml",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-28",
+        "valid_to": "2027-01-05",
+        "last_verified_at": "2026-12-28T13:33:08+00:00"
       }
     ],
     "kaufland_morava": [
@@ -73,6 +111,25 @@
         "valid_from": "2026-12-21",
         "valid_to": "2026-12-27",
         "last_verified_at": "2026-12-25T22:35:06+00:00"
+      },
+      {
+        "id": 7998,
+        "product_id": "prod_9e0a6d0aeeca",
+        "price_zone_id": "kaufland_morava",
+        "flyer_id": 35,
+        "price_czk": 31.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 15.95,
+        "loyalty_unit_price_czk": null,
+        "package_size": 2000.0,
+        "package_unit": "ml",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-28",
+        "valid_to": "2027-01-05",
+        "last_verified_at": "2026-12-28T13:33:08+00:00"
       }
     ],
     "kaufland_zapad": [
@@ -94,12 +151,31 @@
         "valid_from": "2026-12-21",
         "valid_to": "2026-12-27",
         "last_verified_at": "2026-12-25T22:35:06+00:00"
+      },
+      {
+        "id": 8500,
+        "product_id": "prod_9e0a6d0aeeca",
+        "price_zone_id": "kaufland_zapad",
+        "flyer_id": 36,
+        "price_czk": 31.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 15.95,
+        "loyalty_unit_price_czk": null,
+        "package_size": 2000.0,
+        "package_unit": "ml",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-28",
+        "valid_to": "2027-01-05",
+        "last_verified_at": "2026-12-28T13:33:08+00:00"
       }
     ]
   },
   "active_offers": [
     {
-      "offer_id": "kaufland_morava:prod_9e0a6d0aeeca:5518",
+      "offer_id": "kaufland_morava:prod_9e0a6d0aeeca:7998",
       "product_id": "prod_9e0a6d0aeeca",
       "canonical_name": "Coca-Cola/Fanta/Sprite Limonáda",
       "brand": "Coca-Cola",
@@ -111,16 +187,16 @@
       "price_czk": 31.9,
       "loyalty_price_czk": null,
       "loyalty_only": false,
-      "unit_price_czk": 21.27,
+      "unit_price_czk": 15.95,
       "loyalty_unit_price_czk": null,
-      "package_size": 1500.0,
+      "package_size": 2000.0,
       "package_unit": "ml",
       "base_unit": "l",
       "is_per_100g": false,
       "min_quantity": 1,
-      "valid_from": "2026-12-21",
-      "valid_to": "2026-12-27",
-      "last_verified_at": "2026-12-25T22:35:06+00:00",
+      "valid_from": "2026-12-28",
+      "valid_to": "2027-01-05",
+      "last_verified_at": "2026-12-28T13:33:08+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -129,7 +205,7 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "loyalty_rating": {
@@ -140,13 +216,13 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "shrinkflation": null
     },
     {
-      "offer_id": "kaufland_praha:prod_9e0a6d0aeeca:4628",
+      "offer_id": "kaufland_praha:prod_9e0a6d0aeeca:6994",
       "product_id": "prod_9e0a6d0aeeca",
       "canonical_name": "Coca-Cola/Fanta/Sprite Limonáda",
       "brand": "Coca-Cola",
@@ -158,16 +234,16 @@
       "price_czk": 31.9,
       "loyalty_price_czk": null,
       "loyalty_only": false,
-      "unit_price_czk": 21.27,
+      "unit_price_czk": 15.95,
       "loyalty_unit_price_czk": null,
-      "package_size": 1500.0,
+      "package_size": 2000.0,
       "package_unit": "ml",
       "base_unit": "l",
       "is_per_100g": false,
       "min_quantity": 1,
-      "valid_from": "2026-12-21",
-      "valid_to": "2026-12-27",
-      "last_verified_at": "2026-12-25T22:35:06+00:00",
+      "valid_from": "2026-12-28",
+      "valid_to": "2027-01-05",
+      "last_verified_at": "2026-12-28T13:33:08+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -176,7 +252,7 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "loyalty_rating": {
@@ -187,13 +263,13 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "shrinkflation": null
     },
     {
-      "offer_id": "kaufland_stredni_cechy:prod_9e0a6d0aeeca:5073",
+      "offer_id": "kaufland_stredni_cechy:prod_9e0a6d0aeeca:7496",
       "product_id": "prod_9e0a6d0aeeca",
       "canonical_name": "Coca-Cola/Fanta/Sprite Limonáda",
       "brand": "Coca-Cola",
@@ -205,16 +281,16 @@
       "price_czk": 31.9,
       "loyalty_price_czk": null,
       "loyalty_only": false,
-      "unit_price_czk": 21.27,
+      "unit_price_czk": 15.95,
       "loyalty_unit_price_czk": null,
-      "package_size": 1500.0,
+      "package_size": 2000.0,
       "package_unit": "ml",
       "base_unit": "l",
       "is_per_100g": false,
       "min_quantity": 1,
-      "valid_from": "2026-12-21",
-      "valid_to": "2026-12-27",
-      "last_verified_at": "2026-12-25T22:35:06+00:00",
+      "valid_from": "2026-12-28",
+      "valid_to": "2027-01-05",
+      "last_verified_at": "2026-12-28T13:33:08+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -223,7 +299,7 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "loyalty_rating": {
@@ -234,13 +310,13 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "shrinkflation": null
     },
     {
-      "offer_id": "kaufland_zapad:prod_9e0a6d0aeeca:5963",
+      "offer_id": "kaufland_zapad:prod_9e0a6d0aeeca:8500",
       "product_id": "prod_9e0a6d0aeeca",
       "canonical_name": "Coca-Cola/Fanta/Sprite Limonáda",
       "brand": "Coca-Cola",
@@ -252,16 +328,16 @@
       "price_czk": 31.9,
       "loyalty_price_czk": null,
       "loyalty_only": false,
-      "unit_price_czk": 21.27,
+      "unit_price_czk": 15.95,
       "loyalty_unit_price_czk": null,
-      "package_size": 1500.0,
+      "package_size": 2000.0,
       "package_unit": "ml",
       "base_unit": "l",
       "is_per_100g": false,
       "min_quantity": 1,
-      "valid_from": "2026-12-21",
-      "valid_to": "2026-12-27",
-      "last_verified_at": "2026-12-25T22:35:06+00:00",
+      "valid_from": "2026-12-28",
+      "valid_to": "2027-01-05",
+      "last_verified_at": "2026-12-28T13:33:08+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -270,7 +346,7 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "loyalty_rating": {
@@ -281,7 +357,7 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "shrinkflation": null

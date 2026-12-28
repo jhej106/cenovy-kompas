@@ -17,7 +17,7 @@
         "id": 4578,
         "product_id": "prod_9c0c4099302f",
         "price_zone_id": "kaufland_praha",
-        "flyer_id": 26,
+        "flyer_id": 33,
         "price_czk": 46.9,
         "loyalty_price_czk": null,
         "unit_price_czk": 187.6,
@@ -29,8 +29,8 @@
         "loyalty_only": false,
         "price_type": "flyer_promo",
         "valid_from": "2026-12-21",
-        "valid_to": "2026-12-27",
-        "last_verified_at": "2026-12-25T22:35:06+00:00"
+        "valid_to": "2027-01-05",
+        "last_verified_at": "2026-12-28T13:33:08+00:00"
       }
     ],
     "kaufland_stredni_cechy": [
@@ -38,7 +38,7 @@
         "id": 5023,
         "product_id": "prod_9c0c4099302f",
         "price_zone_id": "kaufland_stredni_cechy",
-        "flyer_id": 27,
+        "flyer_id": 34,
         "price_czk": 46.9,
         "loyalty_price_czk": null,
         "unit_price_czk": 187.6,
@@ -50,8 +50,8 @@
         "loyalty_only": false,
         "price_type": "flyer_promo",
         "valid_from": "2026-12-21",
-        "valid_to": "2026-12-27",
-        "last_verified_at": "2026-12-25T22:35:06+00:00"
+        "valid_to": "2027-01-05",
+        "last_verified_at": "2026-12-28T13:33:08+00:00"
       }
     ],
     "kaufland_morava": [
@@ -59,7 +59,7 @@
         "id": 5468,
         "product_id": "prod_9c0c4099302f",
         "price_zone_id": "kaufland_morava",
-        "flyer_id": 28,
+        "flyer_id": 35,
         "price_czk": 46.9,
         "loyalty_price_czk": null,
         "unit_price_czk": 187.6,
@@ -71,8 +71,8 @@
         "loyalty_only": false,
         "price_type": "flyer_promo",
         "valid_from": "2026-12-21",
-        "valid_to": "2026-12-27",
-        "last_verified_at": "2026-12-25T22:35:06+00:00"
+        "valid_to": "2027-01-05",
+        "last_verified_at": "2026-12-28T13:33:08+00:00"
       }
     ],
     "kaufland_zapad": [
@@ -80,7 +80,7 @@
         "id": 5913,
         "product_id": "prod_9c0c4099302f",
         "price_zone_id": "kaufland_zapad",
-        "flyer_id": 29,
+        "flyer_id": 36,
         "price_czk": 46.9,
         "loyalty_price_czk": null,
         "unit_price_czk": 187.6,
@@ -92,8 +92,8 @@
         "loyalty_only": false,
         "price_type": "flyer_promo",
         "valid_from": "2026-12-21",
-        "valid_to": "2026-12-27",
-        "last_verified_at": "2026-12-25T22:35:06+00:00"
+        "valid_to": "2027-01-05",
+        "last_verified_at": "2026-12-28T13:33:08+00:00"
       }
     ]
   },
@@ -119,8 +119,8 @@
       "is_per_100g": false,
       "min_quantity": 1,
       "valid_from": "2026-12-21",
-      "valid_to": "2026-12-27",
-      "last_verified_at": "2026-12-25T22:35:06+00:00",
+      "valid_to": "2027-01-05",
+      "last_verified_at": "2026-12-28T13:33:08+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -166,8 +166,8 @@
       "is_per_100g": false,
       "min_quantity": 1,
       "valid_from": "2026-12-21",
-      "valid_to": "2026-12-27",
-      "last_verified_at": "2026-12-25T22:35:06+00:00",
+      "valid_to": "2027-01-05",
+      "last_verified_at": "2026-12-28T13:33:08+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -213,8 +213,8 @@
       "is_per_100g": false,
       "min_quantity": 1,
       "valid_from": "2026-12-21",
-      "valid_to": "2026-12-27",
-      "last_verified_at": "2026-12-25T22:35:06+00:00",
+      "valid_to": "2027-01-05",
+      "last_verified_at": "2026-12-28T13:33:08+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -260,8 +260,8 @@
       "is_per_100g": false,
       "min_quantity": 1,
       "valid_from": "2026-12-21",
-      "valid_to": "2026-12-27",
-      "last_verified_at": "2026-12-25T22:35:06+00:00",
+      "valid_to": "2027-01-05",
+      "last_verified_at": "2026-12-28T13:33:08+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,

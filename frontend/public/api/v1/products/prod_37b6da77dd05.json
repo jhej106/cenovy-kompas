@@ -55,7 +55,7 @@
   },
   "active_offers": [
     {
-      "offer_id": "penny_national:prod_37b6da77dd05:6331",
+      "offer_id": "penny_national:prod_37b6da77dd05:6650",
       "product_id": "prod_37b6da77dd05",
       "canonical_name": "Delikatesní slanina Morliny",
       "brand": "Morliny",
@@ -72,10 +72,10 @@
       "package_size": 100.0,
       "package_unit": "g",
       "base_unit": "kg",
-      "is_per_100g": false,
+      "is_per_100g": true,
       "min_quantity": 1,
-      "valid_from": "2026-12-21",
-      "valid_to": "2026-12-26",
+      "valid_from": "2026-12-27",
+      "valid_to": "2027-01-02",
       "last_verified_at": "2026-12-25T22:44:52+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
@@ -85,7 +85,7 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "loyalty_rating": {
@@ -96,7 +96,7 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "shrinkflation": null

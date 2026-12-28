@@ -5,11 +5,11 @@
     "brand": "Jar",
     "category_slug": "drugstore",
     "ean_primary": null,
-    "current_package_size": 1800.0,
+    "current_package_size": 2250.0,
     "current_package_unit": "ml",
     "base_unit": "l",
     "created_at": "2026-12-25T21:21:11+00:00",
-    "updated_at": "2026-12-25T22:35:06+00:00"
+    "updated_at": "2026-12-28T13:33:08+00:00"
   },
   "history_by_zone": {
     "kaufland_praha": [
@@ -31,6 +31,25 @@
         "valid_from": "2026-12-21",
         "valid_to": "2026-12-27",
         "last_verified_at": "2026-12-25T22:35:06+00:00"
+      },
+      {
+        "id": 7423,
+        "product_id": "prod_ac46a6d9e348",
+        "price_zone_id": "kaufland_praha",
+        "flyer_id": 33,
+        "price_czk": 149.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 66.62,
+        "loyalty_unit_price_czk": null,
+        "package_size": 2250.0,
+        "package_unit": "ml",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-28",
+        "valid_to": "2027-01-05",
+        "last_verified_at": "2026-12-28T13:33:08+00:00"
       }
     ],
     "kaufland_stredni_cechy": [
@@ -52,6 +71,25 @@
         "valid_from": "2026-12-21",
         "valid_to": "2026-12-27",
         "last_verified_at": "2026-12-25T22:35:06+00:00"
+      },
+      {
+        "id": 7928,
+        "product_id": "prod_ac46a6d9e348",
+        "price_zone_id": "kaufland_stredni_cechy",
+        "flyer_id": 34,
+        "price_czk": 149.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 66.62,
+        "loyalty_unit_price_czk": null,
+        "package_size": 2250.0,
+        "package_unit": "ml",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-28",
+        "valid_to": "2027-01-05",
+        "last_verified_at": "2026-12-28T13:33:08+00:00"
       }
     ],
     "kaufland_morava": [
@@ -73,6 +111,25 @@
         "valid_from": "2026-12-21",
         "valid_to": "2026-12-27",
         "last_verified_at": "2026-12-25T22:35:06+00:00"
+      },
+      {
+        "id": 8432,
+        "product_id": "prod_ac46a6d9e348",
+        "price_zone_id": "kaufland_morava",
+        "flyer_id": 35,
+        "price_czk": 149.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 66.62,
+        "loyalty_unit_price_czk": null,
+        "package_size": 2250.0,
+        "package_unit": "ml",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-28",
+        "valid_to": "2027-01-05",
+        "last_verified_at": "2026-12-28T13:33:08+00:00"
       }
     ],
     "kaufland_zapad": [
@@ -94,6 +151,25 @@
         "valid_from": "2026-12-21",
         "valid_to": "2026-12-27",
         "last_verified_at": "2026-12-25T22:35:06+00:00"
+      },
+      {
+        "id": 8934,
+        "product_id": "prod_ac46a6d9e348",
+        "price_zone_id": "kaufland_zapad",
+        "flyer_id": 36,
+        "price_czk": 149.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 66.62,
+        "loyalty_unit_price_czk": null,
+        "package_size": 2250.0,
+        "package_unit": "ml",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-28",
+        "valid_to": "2027-01-05",
+        "last_verified_at": "2026-12-28T13:33:08+00:00"
       }
     ],
     "albert_hypermarket": [
@@ -143,7 +219,7 @@
         "id": 4403,
         "product_id": "prod_ac46a6d9e348",
         "price_zone_id": "lidl_national",
-        "flyer_id": 25,
+        "flyer_id": 32,
         "price_czk": 119.9,
         "loyalty_price_czk": null,
         "unit_price_czk": 66.61,
@@ -156,13 +232,60 @@
         "price_type": "flyer_promo",
         "valid_from": "2026-12-28",
         "valid_to": "2026-12-31",
-        "last_verified_at": "2026-12-25T22:35:06+00:00"
+        "last_verified_at": "2026-12-28T13:33:08+00:00"
       }
     ]
   },
   "active_offers": [
     {
-      "offer_id": "kaufland_morava:prod_ac46a6d9e348:5391",
+      "offer_id": "lidl_national:prod_ac46a6d9e348:4403",
+      "product_id": "prod_ac46a6d9e348",
+      "canonical_name": "Jar Prostředek na nádobí",
+      "brand": "Jar",
+      "category_slug": "drugstore",
+      "subcategory_slug": "laundry_cleaning",
+      "ean_primary": null,
+      "chain_id": "lidl",
+      "price_zone_id": "lidl_national",
+      "price_czk": 119.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 66.61,
+      "loyalty_unit_price_czk": null,
+      "package_size": 1800.0,
+      "package_unit": "ml",
+      "base_unit": "l",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-28",
+      "valid_to": "2026-12-31",
+      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
+      "offer_id": "kaufland_morava:prod_ac46a6d9e348:8432",
       "product_id": "prod_ac46a6d9e348",
       "canonical_name": "Jar Prostředek na nádobí",
       "brand": "Jar",
@@ -171,19 +294,19 @@
       "ean_primary": null,
       "chain_id": "kaufland",
       "price_zone_id": "kaufland_morava",
-      "price_czk": 139.9,
-      "loyalty_price_czk": 109.9,
+      "price_czk": 149.9,
+      "loyalty_price_czk": null,
       "loyalty_only": false,
-      "unit_price_czk": 77.72,
-      "loyalty_unit_price_czk": 61.06,
-      "package_size": 1800.0,
+      "unit_price_czk": 66.62,
+      "loyalty_unit_price_czk": null,
+      "package_size": 2250.0,
       "package_unit": "ml",
       "base_unit": "l",
       "is_per_100g": false,
       "min_quantity": 1,
-      "valid_from": "2026-12-21",
-      "valid_to": "2026-12-27",
-      "last_verified_at": "2026-12-25T22:35:06+00:00",
+      "valid_from": "2026-12-28",
+      "valid_to": "2027-01-05",
+      "last_verified_at": "2026-12-28T13:33:08+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -192,7 +315,7 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "loyalty_rating": {
@@ -203,13 +326,13 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "shrinkflation": null
     },
     {
-      "offer_id": "kaufland_praha:prod_ac46a6d9e348:4501",
+      "offer_id": "kaufland_praha:prod_ac46a6d9e348:7423",
       "product_id": "prod_ac46a6d9e348",
       "canonical_name": "Jar Prostředek na nádobí",
       "brand": "Jar",
@@ -218,19 +341,19 @@
       "ean_primary": null,
       "chain_id": "kaufland",
       "price_zone_id": "kaufland_praha",
-      "price_czk": 139.9,
-      "loyalty_price_czk": 109.9,
+      "price_czk": 149.9,
+      "loyalty_price_czk": null,
       "loyalty_only": false,
-      "unit_price_czk": 77.72,
-      "loyalty_unit_price_czk": 61.06,
-      "package_size": 1800.0,
+      "unit_price_czk": 66.62,
+      "loyalty_unit_price_czk": null,
+      "package_size": 2250.0,
       "package_unit": "ml",
       "base_unit": "l",
       "is_per_100g": false,
       "min_quantity": 1,
-      "valid_from": "2026-12-21",
-      "valid_to": "2026-12-27",
-      "last_verified_at": "2026-12-25T22:35:06+00:00",
+      "valid_from": "2026-12-28",
+      "valid_to": "2027-01-05",
+      "last_verified_at": "2026-12-28T13:33:08+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -239,7 +362,7 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "loyalty_rating": {
@@ -250,13 +373,13 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "shrinkflation": null
     },
     {
-      "offer_id": "kaufland_stredni_cechy:prod_ac46a6d9e348:4946",
+      "offer_id": "kaufland_stredni_cechy:prod_ac46a6d9e348:7928",
       "product_id": "prod_ac46a6d9e348",
       "canonical_name": "Jar Prostředek na nádobí",
       "brand": "Jar",
@@ -265,19 +388,113 @@
       "ean_primary": null,
       "chain_id": "kaufland",
       "price_zone_id": "kaufland_stredni_cechy",
-      "price_czk": 139.9,
-      "loyalty_price_czk": 109.9,
+      "price_czk": 149.9,
+      "loyalty_price_czk": null,
       "loyalty_only": false,
-      "unit_price_czk": 77.72,
-      "loyalty_unit_price_czk": 61.06,
+      "unit_price_czk": 66.62,
+      "loyalty_unit_price_czk": null,
+      "package_size": 2250.0,
+      "package_unit": "ml",
+      "base_unit": "l",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-28",
+      "valid_to": "2027-01-05",
+      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
+      "offer_id": "kaufland_zapad:prod_ac46a6d9e348:8934",
+      "product_id": "prod_ac46a6d9e348",
+      "canonical_name": "Jar Prostředek na nádobí",
+      "brand": "Jar",
+      "category_slug": "drugstore",
+      "subcategory_slug": "laundry_cleaning",
+      "ean_primary": null,
+      "chain_id": "kaufland",
+      "price_zone_id": "kaufland_zapad",
+      "price_czk": 149.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 66.62,
+      "loyalty_unit_price_czk": null,
+      "package_size": 2250.0,
+      "package_unit": "ml",
+      "base_unit": "l",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-28",
+      "valid_to": "2027-01-05",
+      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
+      "offer_id": "albert_hypermarket:prod_ac46a6d9e348:1563",
+      "product_id": "prod_ac46a6d9e348",
+      "canonical_name": "Jar Prostředek na nádobí",
+      "brand": "Jar",
+      "category_slug": "drugstore",
+      "subcategory_slug": "laundry_cleaning",
+      "ean_primary": null,
+      "chain_id": "albert",
+      "price_zone_id": "albert_hypermarket",
+      "price_czk": 149.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 83.28,
+      "loyalty_unit_price_czk": null,
       "package_size": 1800.0,
       "package_unit": "ml",
       "base_unit": "l",
       "is_per_100g": false,
       "min_quantity": 1,
-      "valid_from": "2026-12-21",
-      "valid_to": "2026-12-27",
-      "last_verified_at": "2026-12-25T22:35:06+00:00",
+      "valid_from": "2026-12-27",
+      "valid_to": "2027-01-03",
+      "last_verified_at": "2026-12-25T21:18:50+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -303,28 +520,28 @@
       "shrinkflation": null
     },
     {
-      "offer_id": "kaufland_zapad:prod_ac46a6d9e348:5836",
+      "offer_id": "albert_supermarket:prod_ac46a6d9e348:1994",
       "product_id": "prod_ac46a6d9e348",
       "canonical_name": "Jar Prostředek na nádobí",
       "brand": "Jar",
       "category_slug": "drugstore",
       "subcategory_slug": "laundry_cleaning",
       "ean_primary": null,
-      "chain_id": "kaufland",
-      "price_zone_id": "kaufland_zapad",
-      "price_czk": 139.9,
-      "loyalty_price_czk": 109.9,
+      "chain_id": "albert",
+      "price_zone_id": "albert_supermarket",
+      "price_czk": 149.9,
+      "loyalty_price_czk": null,
       "loyalty_only": false,
-      "unit_price_czk": 77.72,
-      "loyalty_unit_price_czk": 61.06,
+      "unit_price_czk": 83.28,
+      "loyalty_unit_price_czk": null,
       "package_size": 1800.0,
       "package_unit": "ml",
       "base_unit": "l",
       "is_per_100g": false,
       "min_quantity": 1,
-      "valid_from": "2026-12-21",
-      "valid_to": "2026-12-27",
-      "last_verified_at": "2026-12-25T22:35:06+00:00",
+      "valid_from": "2026-12-27",
+      "valid_to": "2027-01-03",
+      "last_verified_at": "2026-12-25T21:18:50+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,

@@ -131,6 +131,149 @@
       }
     ]
   },
-  "active_offers": [],
+  "active_offers": [
+    {
+      "offer_id": "albert_hypermarket:prod_95756b3d2c01:1256",
+      "product_id": "prod_95756b3d2c01",
+      "canonical_name": "Albert Trvanlivé mléko 1,5%",
+      "brand": "Albert",
+      "category_slug": "dairy",
+      "subcategory_slug": "milk_cream",
+      "ean_primary": null,
+      "chain_id": "albert",
+      "price_zone_id": "albert_hypermarket",
+      "price_czk": 9.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 9.9,
+      "loyalty_unit_price_czk": null,
+      "package_size": 1000.0,
+      "package_unit": "ml",
+      "base_unit": "l",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-27",
+      "valid_to": "2027-01-03",
+      "last_verified_at": "2026-12-25T21:18:50+00:00",
+      "standard_rating": {
+        "grade": "A",
+        "score": 87.2,
+        "label_cz": "Historicky mimořádně výhodná cena",
+        "is_yearly_low": true,
+        "history_mode": "flyer_only",
+        "components": {
+          "median_score": 89.3,
+          "rarity_score": 100.0,
+          "percentile_score": 66.7,
+          "market_score": null,
+          "median_180d_unit_price_czk": 14.4,
+          "regular_receipt_median_unit_price_czk": null,
+          "promo_weeks_ratio_26w": 0.0385,
+          "min_365d_unit_price_czk": 9.9,
+          "other_chains_median_unit_price_czk": null,
+          "sanity_cap_applied": false
+        },
+        "explanations": [
+          "Jednotková cena 9,90 Kč/l je o 31,2 % nižší než 180denní medián (14,40 Kč/l).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "A",
+        "score": 87.2,
+        "label_cz": "Historicky mimořádně výhodná cena",
+        "is_yearly_low": true,
+        "history_mode": "flyer_only",
+        "components": {
+          "median_score": 89.3,
+          "rarity_score": 100.0,
+          "percentile_score": 66.7,
+          "market_score": null,
+          "median_180d_unit_price_czk": 14.4,
+          "regular_receipt_median_unit_price_czk": null,
+          "promo_weeks_ratio_26w": 0.0385,
+          "min_365d_unit_price_czk": 9.9,
+          "other_chains_median_unit_price_czk": null,
+          "sanity_cap_applied": false
+        },
+        "explanations": [
+          "Jednotková cena 9,90 Kč/l je o 31,2 % nižší než 180denní medián (14,40 Kč/l).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
+      "offer_id": "albert_supermarket:prod_95756b3d2c01:1688",
+      "product_id": "prod_95756b3d2c01",
+      "canonical_name": "Albert Trvanlivé mléko 1,5%",
+      "brand": "Albert",
+      "category_slug": "dairy",
+      "subcategory_slug": "milk_cream",
+      "ean_primary": null,
+      "chain_id": "albert",
+      "price_zone_id": "albert_supermarket",
+      "price_czk": 9.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 9.9,
+      "loyalty_unit_price_czk": null,
+      "package_size": 1000.0,
+      "package_unit": "ml",
+      "base_unit": "l",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-27",
+      "valid_to": "2027-01-03",
+      "last_verified_at": "2026-12-25T21:18:50+00:00",
+      "standard_rating": {
+        "grade": "A",
+        "score": 87.2,
+        "label_cz": "Historicky mimořádně výhodná cena",
+        "is_yearly_low": true,
+        "history_mode": "flyer_only",
+        "components": {
+          "median_score": 89.3,
+          "rarity_score": 100.0,
+          "percentile_score": 66.7,
+          "market_score": null,
+          "median_180d_unit_price_czk": 14.4,
+          "regular_receipt_median_unit_price_czk": null,
+          "promo_weeks_ratio_26w": 0.0385,
+          "min_365d_unit_price_czk": 9.9,
+          "other_chains_median_unit_price_czk": null,
+          "sanity_cap_applied": false
+        },
+        "explanations": [
+          "Jednotková cena 9,90 Kč/l je o 31,2 % nižší než 180denní medián (14,40 Kč/l).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "A",
+        "score": 87.2,
+        "label_cz": "Historicky mimořádně výhodná cena",
+        "is_yearly_low": true,
+        "history_mode": "flyer_only",
+        "components": {
+          "median_score": 89.3,
+          "rarity_score": 100.0,
+          "percentile_score": 66.7,
+          "market_score": null,
+          "median_180d_unit_price_czk": 14.4,
+          "regular_receipt_median_unit_price_czk": null,
+          "promo_weeks_ratio_26w": 0.0385,
+          "min_365d_unit_price_czk": 9.9,
+          "other_chains_median_unit_price_czk": null,
+          "sanity_cap_applied": false
+        },
+        "explanations": [
+          "Jednotková cena 9,90 Kč/l je o 31,2 % nižší než 180denní medián (14,40 Kč/l).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců."
+        ]
+      },
+      "shrinkflation": null
+    }
+  ],
   "shrinkflation_events": []
 }

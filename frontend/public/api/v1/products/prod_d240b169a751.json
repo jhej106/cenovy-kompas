@@ -192,6 +192,152 @@
   },
   "active_offers": [
     {
+      "offer_id": "albert_hypermarket:prod_d240b169a751:3223",
+      "product_id": "prod_d240b169a751",
+      "canonical_name": "Madeta Madeland plátky",
+      "brand": "Madeta",
+      "category_slug": "dairy",
+      "subcategory_slug": "cheese",
+      "ean_primary": null,
+      "chain_id": "albert",
+      "price_zone_id": "albert_hypermarket",
+      "price_czk": 26.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 269.0,
+      "loyalty_unit_price_czk": null,
+      "package_size": 100.0,
+      "package_unit": "g",
+      "base_unit": "kg",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-27",
+      "valid_to": "2027-01-03",
+      "last_verified_at": "2026-12-25T21:18:50+00:00",
+      "standard_rating": {
+        "grade": "C",
+        "score": 57.9,
+        "label_cz": "Často se opakující letáková cena",
+        "is_yearly_low": true,
+        "history_mode": "flyer_only",
+        "components": {
+          "median_score": 28.7,
+          "rarity_score": 100.0,
+          "percentile_score": 50.0,
+          "market_score": 100.0,
+          "median_180d_unit_price_czk": 299.0,
+          "regular_receipt_median_unit_price_czk": null,
+          "promo_weeks_ratio_26w": 0.0385,
+          "min_365d_unit_price_czk": 269.0,
+          "other_chains_median_unit_price_czk": 429.0,
+          "sanity_cap_applied": false
+        },
+        "explanations": [
+          "Jednotková cena 269,00 Kč/kg je o 10,0 % nižší než 180denní medián (299,00 Kč/kg).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců.",
+          "Medián aktuálních cen tohoto produktu v ostatních sledovaných řetězcích činí 429,00 Kč/kg."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "C",
+        "score": 35.0,
+        "label_cz": "Často se opakující letáková cena",
+        "is_yearly_low": true,
+        "history_mode": "flyer_only",
+        "components": {
+          "median_score": 0.0,
+          "rarity_score": 100.0,
+          "percentile_score": 25.0,
+          "market_score": 52.4,
+          "median_180d_unit_price_czk": 269.0,
+          "regular_receipt_median_unit_price_czk": null,
+          "promo_weeks_ratio_26w": 0.0385,
+          "min_365d_unit_price_czk": 269.0,
+          "other_chains_median_unit_price_czk": 279.0,
+          "sanity_cap_applied": true
+        },
+        "explanations": [
+          "Jednotková cena 269,00 Kč/kg odpovídá 180dennímu mediánu (269,00 Kč/kg).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců.",
+          "Medián aktuálních cen tohoto produktu v ostatních sledovaných řetězcích činí 279,00 Kč/kg."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
+      "offer_id": "albert_supermarket:prod_d240b169a751:3405",
+      "product_id": "prod_d240b169a751",
+      "canonical_name": "Madeta Madeland plátky",
+      "brand": "Madeta",
+      "category_slug": "dairy",
+      "subcategory_slug": "cheese",
+      "ean_primary": null,
+      "chain_id": "albert",
+      "price_zone_id": "albert_supermarket",
+      "price_czk": 26.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 269.0,
+      "loyalty_unit_price_czk": null,
+      "package_size": 100.0,
+      "package_unit": "g",
+      "base_unit": "kg",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-27",
+      "valid_to": "2027-01-03",
+      "last_verified_at": "2026-12-25T21:18:50+00:00",
+      "standard_rating": {
+        "grade": "C",
+        "score": 57.9,
+        "label_cz": "Často se opakující letáková cena",
+        "is_yearly_low": true,
+        "history_mode": "flyer_only",
+        "components": {
+          "median_score": 28.7,
+          "rarity_score": 100.0,
+          "percentile_score": 50.0,
+          "market_score": 100.0,
+          "median_180d_unit_price_czk": 299.0,
+          "regular_receipt_median_unit_price_czk": null,
+          "promo_weeks_ratio_26w": 0.0385,
+          "min_365d_unit_price_czk": 269.0,
+          "other_chains_median_unit_price_czk": 429.0,
+          "sanity_cap_applied": false
+        },
+        "explanations": [
+          "Jednotková cena 269,00 Kč/kg je o 10,0 % nižší než 180denní medián (299,00 Kč/kg).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců.",
+          "Medián aktuálních cen tohoto produktu v ostatních sledovaných řetězcích činí 429,00 Kč/kg."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "C",
+        "score": 35.0,
+        "label_cz": "Často se opakující letáková cena",
+        "is_yearly_low": true,
+        "history_mode": "flyer_only",
+        "components": {
+          "median_score": 0.0,
+          "rarity_score": 100.0,
+          "percentile_score": 25.0,
+          "market_score": 52.4,
+          "median_180d_unit_price_czk": 269.0,
+          "regular_receipt_median_unit_price_czk": null,
+          "promo_weeks_ratio_26w": 0.0385,
+          "min_365d_unit_price_czk": 269.0,
+          "other_chains_median_unit_price_czk": 279.0,
+          "sanity_cap_applied": true
+        },
+        "explanations": [
+          "Jednotková cena 269,00 Kč/kg odpovídá 180dennímu mediánu (269,00 Kč/kg).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců.",
+          "Medián aktuálních cen tohoto produktu v ostatních sledovaných řetězcích činí 279,00 Kč/kg."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
       "offer_id": "billa_standard:prod_d240b169a751:3883",
       "product_id": "prod_d240b169a751",
       "canonical_name": "Madeta Madeland plátky",

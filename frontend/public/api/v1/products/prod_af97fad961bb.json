@@ -74,7 +74,7 @@
   },
   "active_offers": [
     {
-      "offer_id": "penny_national:prod_af97fad961bb:6332",
+      "offer_id": "penny_national:prod_af97fad961bb:6651",
       "product_id": "prod_af97fad961bb",
       "canonical_name": "Anglická slanina Řezníkův talíř",
       "brand": "Řezníkův talíř",
@@ -83,39 +83,63 @@
       "ean_primary": null,
       "chain_id": "penny",
       "price_zone_id": "penny_national",
-      "price_czk": 179.9,
+      "price_czk": 149.0,
       "loyalty_price_czk": null,
       "loyalty_only": false,
-      "unit_price_czk": 179.9,
+      "unit_price_czk": 149.0,
       "loyalty_unit_price_czk": null,
       "package_size": 1000.0,
       "package_unit": "g",
       "base_unit": "kg",
       "is_per_100g": false,
       "min_quantity": 1,
-      "valid_from": "2026-12-21",
-      "valid_to": "2026-12-26",
+      "valid_from": "2026-12-27",
+      "valid_to": "2027-01-02",
       "last_verified_at": "2026-12-25T22:44:52+00:00",
       "standard_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
+        "grade": "B",
+        "score": 77.3,
+        "label_cz": "Nadprůměrně výhodná cena oproti historii",
+        "is_yearly_low": true,
         "history_mode": "flyer_only",
-        "components": null,
+        "components": {
+          "median_score": 61.0,
+          "rarity_score": 100.0,
+          "percentile_score": 85.7,
+          "market_score": null,
+          "median_180d_unit_price_czk": 189.45,
+          "regular_receipt_median_unit_price_czk": null,
+          "promo_weeks_ratio_26w": 0.0385,
+          "min_365d_unit_price_czk": 149.0,
+          "other_chains_median_unit_price_czk": null,
+          "sanity_cap_applied": false
+        },
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Jednotková cena 149,00 Kč/kg je o 21,4 % nižší než 180denní medián (189,45 Kč/kg).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců."
         ]
       },
       "loyalty_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
+        "grade": "B",
+        "score": 77.3,
+        "label_cz": "Nadprůměrně výhodná cena oproti historii",
+        "is_yearly_low": true,
         "history_mode": "flyer_only",
-        "components": null,
+        "components": {
+          "median_score": 61.0,
+          "rarity_score": 100.0,
+          "percentile_score": 85.7,
+          "market_score": null,
+          "median_180d_unit_price_czk": 189.45,
+          "regular_receipt_median_unit_price_czk": null,
+          "promo_weeks_ratio_26w": 0.0385,
+          "min_365d_unit_price_czk": 149.0,
+          "other_chains_median_unit_price_czk": null,
+          "sanity_cap_applied": false
+        },
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Jednotková cena 149,00 Kč/kg je o 21,4 % nižší než 180denní medián (189,45 Kč/kg).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců."
         ]
       },
       "shrinkflation": null

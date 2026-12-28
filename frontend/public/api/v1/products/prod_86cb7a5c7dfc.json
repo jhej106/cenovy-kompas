@@ -211,6 +211,166 @@
   },
   "active_offers": [
     {
+      "offer_id": "albert_hypermarket:prod_86cb7a5c7dfc:3225",
+      "product_id": "prod_86cb7a5c7dfc",
+      "canonical_name": "Coca-Cola",
+      "brand": "Coca-Cola",
+      "category_slug": "beverages",
+      "subcategory_slug": "soft_drinks",
+      "ean_primary": null,
+      "chain_id": "albert",
+      "price_zone_id": "albert_hypermarket",
+      "price_czk": 33.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 16.95,
+      "loyalty_unit_price_czk": null,
+      "package_size": 2000.0,
+      "package_unit": "ml",
+      "base_unit": "l",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-27",
+      "valid_to": "2027-01-03",
+      "last_verified_at": "2026-12-25T21:18:50+00:00",
+      "standard_rating": {
+        "grade": "A",
+        "score": 93.8,
+        "label_cz": "Historicky mimořádně výhodná cena",
+        "is_yearly_low": true,
+        "history_mode": "flyer_only",
+        "components": {
+          "median_score": 100.0,
+          "rarity_score": 100.0,
+          "percentile_score": 80.0,
+          "market_score": 77.7,
+          "median_180d_unit_price_czk": 31.91,
+          "regular_receipt_median_unit_price_czk": null,
+          "promo_weeks_ratio_26w": 0.0385,
+          "min_365d_unit_price_czk": 16.95,
+          "other_chains_median_unit_price_czk": 19.93,
+          "sanity_cap_applied": false
+        },
+        "explanations": [
+          "Jednotková cena 16,95 Kč/l je o 46,9 % nižší než 180denní medián (31,91 Kč/l).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců.",
+          "Medián aktuálních cen tohoto produktu v ostatních sledovaných řetězcích činí 19,93 Kč/l."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "A",
+        "score": 89.8,
+        "label_cz": "Historicky mimořádně výhodná cena",
+        "is_yearly_low": true,
+        "history_mode": "flyer_only",
+        "components": {
+          "median_score": 100.0,
+          "rarity_score": 100.0,
+          "percentile_score": 60.0,
+          "market_score": 77.7,
+          "median_180d_unit_price_czk": 31.91,
+          "regular_receipt_median_unit_price_czk": null,
+          "promo_weeks_ratio_26w": 0.0385,
+          "min_365d_unit_price_czk": 16.95,
+          "other_chains_median_unit_price_czk": 19.93,
+          "sanity_cap_applied": false
+        },
+        "explanations": [
+          "Jednotková cena 16,95 Kč/l je o 46,9 % nižší než 180denní medián (31,91 Kč/l).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců.",
+          "Medián aktuálních cen tohoto produktu v ostatních sledovaných řetězcích činí 19,93 Kč/l."
+        ]
+      },
+      "shrinkflation": {
+        "product_id": "prod_86cb7a5c7dfc",
+        "price_zone_id": "albert_hypermarket",
+        "old_valid_from": "2026-12-27",
+        "new_valid_from": "2026-12-27",
+        "old_package_size": 2000.0,
+        "new_package_size": 1320.0,
+        "package_unit": "ml",
+        "base_unit": "l",
+        "size_drop_pct": 34.0,
+        "old_unit_price_czk": 18.45,
+        "new_unit_price_czk": 45.38,
+        "unit_price_change_pct": 146.0,
+        "factual_summary_cz": "Zaznamenaná změna velikosti balení z 2000 ml na 1320 ml (-34 %); jednotková cena se změnila z 18,45 na 45,38 Kč/l (+146 %)."
+      }
+    },
+    {
+      "offer_id": "albert_supermarket:prod_86cb7a5c7dfc:3407",
+      "product_id": "prod_86cb7a5c7dfc",
+      "canonical_name": "Coca-Cola",
+      "brand": "Coca-Cola",
+      "category_slug": "beverages",
+      "subcategory_slug": "soft_drinks",
+      "ean_primary": null,
+      "chain_id": "albert",
+      "price_zone_id": "albert_supermarket",
+      "price_czk": 33.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 16.95,
+      "loyalty_unit_price_czk": null,
+      "package_size": 2000.0,
+      "package_unit": "ml",
+      "base_unit": "l",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-27",
+      "valid_to": "2027-01-03",
+      "last_verified_at": "2026-12-25T21:18:50+00:00",
+      "standard_rating": {
+        "grade": "C",
+        "score": 58.2,
+        "label_cz": "Často se opakující letáková cena",
+        "is_yearly_low": true,
+        "history_mode": "flyer_only",
+        "components": {
+          "median_score": 23.2,
+          "rarity_score": 100.0,
+          "percentile_score": 75.0,
+          "market_score": 77.7,
+          "median_180d_unit_price_czk": 18.45,
+          "regular_receipt_median_unit_price_czk": null,
+          "promo_weeks_ratio_26w": 0.0385,
+          "min_365d_unit_price_czk": 16.95,
+          "other_chains_median_unit_price_czk": 19.93,
+          "sanity_cap_applied": false
+        },
+        "explanations": [
+          "Jednotková cena 16,95 Kč/l je o 8,1 % nižší než 180denní medián (18,45 Kč/l).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců.",
+          "Medián aktuálních cen tohoto produktu v ostatních sledovaných řetězcích činí 19,93 Kč/l."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "C",
+        "score": 53.2,
+        "label_cz": "Často se opakující letáková cena",
+        "is_yearly_low": true,
+        "history_mode": "flyer_only",
+        "components": {
+          "median_score": 23.2,
+          "rarity_score": 100.0,
+          "percentile_score": 50.0,
+          "market_score": 77.7,
+          "median_180d_unit_price_czk": 18.45,
+          "regular_receipt_median_unit_price_czk": null,
+          "promo_weeks_ratio_26w": 0.0385,
+          "min_365d_unit_price_czk": 16.95,
+          "other_chains_median_unit_price_czk": 19.93,
+          "sanity_cap_applied": false
+        },
+        "explanations": [
+          "Jednotková cena 16,95 Kč/l je o 8,1 % nižší než 180denní medián (18,45 Kč/l).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců.",
+          "Medián aktuálních cen tohoto produktu v ostatních sledovaných řetězcích činí 19,93 Kč/l."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
       "offer_id": "billa_standard:prod_86cb7a5c7dfc:3807",
       "product_id": "prod_86cb7a5c7dfc",
       "canonical_name": "Coca-Cola",
