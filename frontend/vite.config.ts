@@ -21,7 +21,7 @@ export default defineConfig({
         'icons/icon-512-maskable.png',
       ],
       manifest: {
-        name: 'Cenový Kompas – Přehled cen v 5 českých řetězcích',
+        name: 'Cenový Kompas – Přehled cen v 6 českých řetězcích',
         short_name: 'Cenový Kompas',
         description:
           'Otevřená, nekomerční aplikace pro matematické porovnání letákových cen potravin v ČR.',

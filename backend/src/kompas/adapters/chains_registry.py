@@ -17,7 +17,7 @@ from pathlib import Path
 from typing import Literal
 
 FormatType = Literal["hypermarket", "supermarket", "discount", "express"]
-ChainId = Literal["albert", "lidl", "kaufland", "penny", "billa"]
+ChainId = Literal["albert", "lidl", "kaufland", "penny", "billa", "globus"]
 
 
 @dataclass(frozen=True, slots=True)
@@ -63,7 +63,7 @@ class BranchDefinition:
 
 
 # ------------------------------------------------------------------------------
-# 1. PĚT NEJVĚTŠÍCH ČESKÝCH POTRAVINOVÝCH ŘETĚZCŮ
+# 1. ŠEST VÝZNAMNÝCH ČESKÝCH POTRAVINOVÝCH ŘETĚZCŮ
 # ------------------------------------------------------------------------------
 CHAINS: tuple[ChainDefinition, ...] = (
     ChainDefinition(
@@ -101,10 +101,17 @@ CHAINS: tuple[ChainDefinition, ...] = (
         accent_color="#facc15",
         loyalty_program_name="BILLA Klub",
     ),
+    ChainDefinition(
+        id="globus",
+        name="Globus",
+        short_code="GL",
+        accent_color="#ea580c",
+        loyalty_program_name="Můj Globus",
+    ),
 )
 
 # ------------------------------------------------------------------------------
-# 2. CENOVÉ ZÓNY (10 ZÓN POKRÝVAJÍCÍCH FORMÁTY A REGIONY V ČR)
+# 2. CENOVÉ ZÓNY (11 ZÓN POKRÝVAJÍCÍCH FORMÁTY A REGIONY V ČR)
 # ------------------------------------------------------------------------------
 PRICE_ZONES: tuple[PriceZoneDefinition, ...] = (
     # Albert odděluje větší nabídku Hypermarketů a menší formát Supermarketů
@@ -171,6 +178,13 @@ PRICE_ZONES: tuple[PriceZoneDefinition, ...] = (
         chain_id="billa",
         zone_name="Billa Express & Městský formát",
         format_type="express",
+    ),
+    # Globus sdružuje všech 16 českých hypermarketů do jedné úsporné zóny hlavního letáku
+    PriceZoneDefinition(
+        id="globus_hypermarket",
+        chain_id="globus",
+        zone_name="Globus Hypermarket (celá ČR)",
+        format_type="hypermarket",
     ),
 )
 
@@ -591,6 +605,183 @@ DEFAULT_BRANCHES: tuple[BranchDefinition, ...] = (
         lat=48.9746,
         lon=14.4819,
     ),
+    # --- GLOBUS (16 českých hypermarketů) ---
+    BranchDefinition(
+        id="gl_pha_cakovice",
+        chain_id="globus",
+        price_zone_id="globus_hypermarket",
+        name="Globus Praha-Čakovice",
+        street="Kostelecká 823/77",
+        city="Praha",
+        postal_code="196 00",
+        lat=50.1511,
+        lon=14.5133,
+    ),
+    BranchDefinition(
+        id="gl_pha_cerny_most",
+        chain_id="globus",
+        price_zone_id="globus_hypermarket",
+        name="Globus Praha-Černý Most",
+        street="Chlumecká 765/6",
+        city="Praha",
+        postal_code="198 19",
+        lat=50.1072,
+        lon=14.5819,
+    ),
+    BranchDefinition(
+        id="gl_pha_sterboholy",
+        chain_id="globus",
+        price_zone_id="globus_hypermarket",
+        name="Globus Praha-Štěrboholy",
+        street="Nákupní 389/3",
+        city="Praha",
+        postal_code="102 00",
+        lat=50.0725,
+        lon=14.5419,
+    ),
+    BranchDefinition(
+        id="gl_pha_zlicin",
+        chain_id="globus",
+        price_zone_id="globus_hypermarket",
+        name="Globus Praha-Zličín",
+        street="Sárská 5/133",
+        city="Praha",
+        postal_code="155 00",
+        lat=50.0561,
+        lon=14.2939,
+    ),
+    BranchDefinition(
+        id="gl_brn_ivanovice",
+        chain_id="globus",
+        price_zone_id="globus_hypermarket",
+        name="Globus Brno-Ivanovice",
+        street="Hradecká 408/40",
+        city="Brno",
+        postal_code="621 00",
+        lat=49.2614,
+        lon=16.5808,
+    ),
+    BranchDefinition(
+        id="gl_ova_plesna",
+        chain_id="globus",
+        price_zone_id="globus_hypermarket",
+        name="Globus Ostrava",
+        street="Opavská 326/90",
+        city="Ostrava",
+        postal_code="725 27",
+        lat=49.8551,
+        lon=18.1494,
+    ),
+    BranchDefinition(
+        id="gl_plz_chotikov",
+        chain_id="globus",
+        price_zone_id="globus_hypermarket",
+        name="Globus Plzeň-Chotíkov",
+        street="Chotíkov 385",
+        city="Plzeň",
+        postal_code="330 17",
+        lat=49.7931,
+        lon=13.3292,
+    ),
+    BranchDefinition(
+        id="gl_olo_prazska",
+        chain_id="globus",
+        price_zone_id="globus_hypermarket",
+        name="Globus Olomouc",
+        street="Pražská 248/39",
+        city="Olomouc",
+        postal_code="779 00",
+        lat=49.5912,
+        lon=17.2055,
+    ),
+    BranchDefinition(
+        id="gl_lib_stara_kamenicka",
+        chain_id="globus",
+        price_zone_id="globus_hypermarket",
+        name="Globus Liberec",
+        street="Sousedská 600",
+        city="Liberec",
+        postal_code="460 11",
+        lat=50.7797,
+        lon=15.0258,
+    ),
+    BranchDefinition(
+        id="gl_cb_ceske_vrbne",
+        chain_id="globus",
+        price_zone_id="globus_hypermarket",
+        name="Globus České Budějovice",
+        street="České Vrbné 2327",
+        city="České Budějovice",
+        postal_code="370 11",
+        lat=49.0022,
+        lon=14.4425,
+    ),
+    BranchDefinition(
+        id="gl_par_podebradska",
+        chain_id="globus",
+        price_zone_id="globus_hypermarket",
+        name="Globus Pardubice",
+        street="Poděbradská 293",
+        city="Pardubice",
+        postal_code="530 09",
+        lat=50.0522,
+        lon=15.7647,
+    ),
+    BranchDefinition(
+        id="gl_hav_prostredni_sucha",
+        chain_id="globus",
+        price_zone_id="globus_hypermarket",
+        name="Globus Havířov",
+        street="U Skleníků 1490/24",
+        city="Havířov",
+        postal_code="735 64",
+        lat=49.7942,
+        lon=18.4272,
+    ),
+    BranchDefinition(
+        id="gl_opa_tesinska",
+        chain_id="globus",
+        price_zone_id="globus_hypermarket",
+        name="Globus Opava",
+        street="Těšínská 2914/83",
+        city="Opava",
+        postal_code="746 01",
+        lat=49.9347,
+        lon=17.9394,
+    ),
+    BranchDefinition(
+        id="gl_cho_cernovicka",
+        chain_id="globus",
+        price_zone_id="globus_hypermarket",
+        name="Globus Chomutov",
+        street="Černovická 5435",
+        city="Chomutov",
+        postal_code="430 03",
+        lat=50.4533,
+        lon=13.3869,
+    ),
+    BranchDefinition(
+        id="gl_kv_jenisov",
+        chain_id="globus",
+        price_zone_id="globus_hypermarket",
+        name="Globus Karlovy Vary-Jenišov",
+        street="Obchodní 30",
+        city="Karlovy Vary",
+        postal_code="362 11",
+        lat=50.2289,
+        lon=12.8114,
+    ),
+    BranchDefinition(
+        id="gl_ul_trmice",
+        chain_id="globus",
+        price_zone_id="globus_hypermarket",
+        name="Globus Ústí nad Labem-Trmice",
+        street="Tyršova 869",
+        city="Ústí nad Labem",
+        postal_code="400 04",
+        lat=50.6406,
+        lon=13.9942,
+    ),
 )
 
 _DEFAULT_EXTRA_BRANCHES_PATH = (
@@ -599,7 +790,7 @@ _DEFAULT_EXTRA_BRANCHES_PATH = (
 
 
 def get_chains_map() -> dict[str, ChainDefinition]:
-    """Vrátí slovník všech 5 řetězců indexovaný podle jejich ID."""
+    """Vrátí slovník všech 6 řetězců indexovaný podle jejich ID."""
     return {chain.id: chain for chain in CHAINS}
 
 

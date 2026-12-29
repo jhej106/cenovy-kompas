@@ -7,16 +7,16 @@
 ## 1. Nezávislost a nekomerční povaha projektu
 
 1. **Cenový Kompas** je nezávislý, komunitní a vzdělávací open-source software šířený pod licencí [MIT](./LICENSE).
-2. Projekt není provozován, sponzorován, schválen ani jinak propojen se společnostmi provozujícími obchodní řetězce **Albert**, **Lidl**, **Kaufland**, **Penny**, **Billa** ani s žádným výrobcem potravin či spotřebního zboží.
+2. Projekt není provozován, sponzorován, schválen ani jinak propojen se společnostmi provozujícími obchodní řetězce **Albert**, **Lidl**, **Kaufland**, **Penny**, **Billa**, **Globus** ani s žádným výrobcem potravin či spotřebního zboží.
 3. Projekt je striktně **nekomerční**: neobsahuje žádnou placenou reklamu, žádné affiliate (provizní) odkazy, žádné placené předplatné ani neprodává žádná data třetím stranám.
 
 ---
 
 ## 2. Ochranné známky a označení obchodníků
 
-1. Veškeré názvy obchodních řetězců (*Albert*, *Lidl*, *Kaufland*, *Penny*, *Billa*), názvy jejich věrnostních programů (*Můj Albert*, *Lidl Plus*, *Kaufland Card*, *PENNY karta*, *BILLA Klub*) a názvy značek jednotlivých výrobců jsou ochrannými známkami nebo obchodními firmami příslušných vlastníků.
+1. Veškeré názvy obchodních řetězců (*Albert*, *Lidl*, *Kaufland*, *Penny*, *Billa*, *Globus*), názvy jejich věrnostních programů (*Můj Albert*, *Lidl Plus*, *Kaufland Card*, *PENNY karta*, *BILLA Klub*, *Můj Globus*) a názvy značek jednotlivých výrobců jsou ochrannými známkami nebo obchodními firmami příslušných vlastníků.
 2. V aplikaci jsou tyto názvy užity výhradně v prosté textové podobě pro **nominativní (popisné) účely informování spotřebitele** o tom, ve které prodejně byla daná cena zaznamenána.
-3. Projekt **neobsahuje a nepoužívá žádná grafická loga, firemní ikony ani registrované fonty** obchodních řetězců. V uživatelském rozhraní slouží k rychlé orientaci výhradně vlastní neutrální kruhové štítky s iniciálami (`AL`, `LI`, `KA`, `PE`, `BI`) v barvách vlastního design systému aplikace.
+3. Projekt **neobsahuje a nepoužívá žádná grafická loga, firemní ikony ani registrované fonty** obchodních řetězců. V uživatelském rozhraní slouží k rychlé orientaci výhradně vlastní neutrální kruhové štítky s iniciálami (`AL`, `LI`, `KA`, `PE`, `BI`, `GL`) v barvách vlastního design systému aplikace.
 
 ---
 

@@ -204,7 +204,7 @@ class BaseFlyerAdapter:
         rate_limiter: PoliteRateLimiter | None = None,
         robots_guard: RobotsGuard | None = None,
         transport: httpx.BaseTransport | None = None,
-        timeout_seconds: float = 25.0,
+        timeout_seconds: float = 45.0,
     ) -> None:
         if not self.chain_id:
             raise ValueError("Potomek BaseFlyerAdapter musí definovat `chain_id`.")
@@ -543,6 +543,96 @@ class BaseFlyerAdapter:
                 break
         return entries
 
+    def extract_globus_nuxt_entries(
+        self,
+        html: str,
+        *,
+        default_from: str,
+        default_to: str,
+        as_of: date | None = None,
+        max_flyers: int = 1,
+    ) -> list[tuple[str, str, str]]:
+        """Extrahuje hlavní kompletní PDF leták Globusu z Nuxt SSR payloadu (`__NUXT_DATA__`).
+
+        PROČ FILTRUJEME `offerType == 'MainFlyer'` A `isComplete is True`:
+        Na stránce `/letaky` zveřejňuje Globus i dílčí vkladové letáky restaurací
+        (`isComplete=false`) a sezónní katalogy (`offerType='Catalogue'`).
+        Výběrem pouze hlavního kompletního potravinového letáku držíme rozpočet
+        Vision AI v nízkých jednotkách korun měsíčně.
+        """
+        match = re.search(
+            r'<script[^>]+id=["\']__NUXT_DATA__["\'][^>]*>(.*?)</script>',
+            html,
+            flags=re.S | re.I,
+        )
+        if not match:
+            return []
+
+        try:
+            payload = json.loads(match.group(1))
+        except json.JSONDecodeError:
+            return []
+
+        if not isinstance(payload, list):
+            return []
+
+        def _resolve(val: Any) -> Any:
+            if isinstance(val, int) and 0 <= val < len(payload):
+                return payload[val]
+            return val
+
+        today = as_of or date.today()
+        # (priority, valid_from, pdf_url, valid_to)
+        candidates: list[tuple[int, str, str, str]] = []
+        seen_urls: set[str] = set()
+
+        for node in payload:
+            if not isinstance(node, dict):
+                continue
+            if "pdfAsset" not in node or "offerType" not in node:
+                continue
+
+            offer_type = str(_resolve(node.get("offerType")) or "").strip()
+            is_complete = _resolve(node.get("isComplete"))
+            if offer_type != "MainFlyer" or is_complete is not True:
+                continue
+
+            pdf_url = str(_resolve(node.get("pdfAsset")) or "").strip()
+            if not pdf_url.startswith("http") or pdf_url in seen_urls:
+                continue
+
+            offer_name = str(_resolve(node.get("actionOfferName")) or "")
+            slug = str(_resolve(node.get("slug")) or "")
+            if self.should_skip_catalog_url(f"{offer_name} {slug} {pdf_url}"):
+                continue
+
+            raw_from = str(_resolve(node.get("validFrom")) or "")[:10]
+            raw_to = str(_resolve(node.get("validTo")) or "")[:10]
+            v_from = raw_from if re.fullmatch(r"\d{4}-\d{2}-\d{2}", raw_from) else default_from
+            v_to = raw_to if re.fullmatch(r"\d{4}-\d{2}-\d{2}", raw_to) else default_to
+
+            try:
+                start_d = date.fromisoformat(v_from)
+                end_d = date.fromisoformat(v_to)
+            except ValueError:
+                start_d = date.fromisoformat(default_from)
+                end_d = date.fromisoformat(default_to)
+                v_from, v_to = default_from, default_to
+
+            # Přeskočíme již expirované letáky a příliš vzdálené budoucí letáky (> 7 dní)
+            if end_d < today - timedelta(days=1):
+                continue
+            if start_d > today + timedelta(days=7):
+                continue
+
+            # Aktuálně platný leták má přednost (0) před brzy začínajícím nadcházejícím (1)
+            priority = 0 if start_d <= today <= end_d else 1
+            seen_urls.add(pdf_url)
+            candidates.append((priority, v_from, pdf_url, v_to))
+
+        candidates.sort(key=lambda item: (item[0], item[1]))
+        return [(pdf_url, v_from, v_to) for _, v_from, pdf_url, v_to in candidates[:max_flyers]]
+
     def _get_latest_db_etag(self, db: KompasDB, price_zone_id: str) -> str | None:
         row = db.connection.execute(
             """
@@ -655,6 +745,17 @@ class BaseFlyerAdapter:
                     # Kaufland: potravinové dlaždice `m-flyer-tile` (bez spotřebních -nf katalogů)
                     candidate_entries.extend(
                         self.extract_kaufland_tile_entries(
+                            resp.text,
+                            default_from=default_from,
+                            default_to=default_to,
+                            as_of=as_of,
+                            max_flyers=max_flyers,
+                        )
+                    )
+                elif source_format == "globus_nuxt":
+                    # Globus: Nuxt SSR payload (`__NUXT_DATA__`) s hlavním letákem (`MainFlyer`)
+                    candidate_entries.extend(
+                        self.extract_globus_nuxt_entries(
                             resp.text,
                             default_from=default_from,
                             default_to=default_to,

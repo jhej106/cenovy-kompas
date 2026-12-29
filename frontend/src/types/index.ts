@@ -1,4 +1,4 @@
-export type ChainId = 'albert' | 'lidl' | 'kaufland' | 'penny' | 'billa';
+export type ChainId = 'albert' | 'lidl' | 'kaufland' | 'penny' | 'billa' | 'globus';
 
 export type CategorySlug =
   | 'dairy'

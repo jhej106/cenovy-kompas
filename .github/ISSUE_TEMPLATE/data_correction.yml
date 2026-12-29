@@ -28,6 +28,7 @@ body:
         - "Kaufland"
         - "Penny"
         - "Billa"
+        - "Globus"
         - "Více řetězců / Obecný dotaz"
     validations:
       required: true

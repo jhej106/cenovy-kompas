@@ -18,7 +18,7 @@ interface RoadmapMilestone {
 const ROADMAP_CONTENT = {
   cs: {
     backBtn: 'Zpět na nabídky',
-    eyebrow: 'Roadmapa · v1.7.3',
+    eyebrow: 'Roadmapa · v1.8.0',
     heading: 'Kam směřuje Cenový Kompas',
     subtitle:
       'Minimalistický, nekomerční nástroj pro čistá matematická fakta o cenách potravin. Bez účtů, bez vizuálního smogu a s provozem serverů za 0 Kč.',
@@ -34,20 +34,10 @@ const ROADMAP_CONTENT = {
     sectionNever: 'Co sem záměrně nedáme',
     planned: [
       {
-        version: 'v1.8',
-        title: 'Rozšíření o další český řetězec: Globus',
-        cost: '~ +5 až +8 Kč/měs.',
-        highlight: true,
-        summary:
-          'Šestý český řetězec při zachování nízkých nákladů hluboko pod měsíčním stropem 80 Kč.',
-        items: [
-          'Plná integrace letáků Globusu včetně věrnostního programu Můj Globus, respektování robots.txt a pravidla Zero-Retention.',
-        ],
-      },
-      {
         version: 'v1.9',
         title: 'Matcher v3 – přesnější párování produktů',
         cost: '0 Kč',
+        highlight: true,
         summary:
           'Zásadní zpřesnění slučování stejného zboží mezi letáky různých obchodů bez chybných sloučení i bez duplicit.',
         items: [
@@ -57,11 +47,43 @@ const ROADMAP_CONTENT = {
     ] as RoadmapMilestone[],
     done: [
       {
-        version: 'v1.7',
-        title: 'Nordic Graphite rework UI, nové logo & mobilní doladění',
+        version: 'v1.8',
+        title: 'Rozšíření o další český řetězec: Globus',
+        cost: '~ +5 až +8 Kč/měs.',
+        items: [
+          'Šestý český řetězec (GL, #ea580c) se 16 hypermarkety, věrnostním programem Můj Globus, Nuxt SSR čtením hlavního potravinového letáku, respektováním robots.txt a pravidlem Zero-Retention.',
+        ],
+      },
+      {
+        version: 'v1.7.3',
+        title: 'Věrnostní štítek u ceny & oprava legendy grafu',
         cost: '0 Kč',
         items: [
-          'Kompletní monochromatický design Nordic Graphite, nové černobílé logo a PWA ikony, autentické barvy 5 řetězců, přepínač Karty ↔ Řádky, tiché skrytí kategorií, mobilní bottom sheet a klávesové zkratky (/ a Esc).',
+          'Přesun štítku věrnostního programu vedle jednotkové ceny (bez roztahování karet na mobilu) a responzivní HTML legenda nad plátnem grafu včetně čitelného popisku 180d mediánu.',
+        ],
+      },
+      {
+        version: 'v1.7.2',
+        title: 'Minimalistické černobílé logo, favicon & PWA ikony',
+        cost: '0 Kč',
+        items: [
+          'Vlastní geometrický znak kompasu tvořící „C“, vektorové SVG i ostré PNG ikony včetně Android maskable a iOS apple-touch-icon.',
+        ],
+      },
+      {
+        version: 'v1.7.1',
+        title: 'Mobilní doladění (360 px)',
+        cost: '0 Kč',
+        items: [
+          'Oprava oříznutí názvu a zalamování hlavičky, řazení bez přetékání a automatické doscrollování aktivní kategorie na úzkých displejích.',
+        ],
+      },
+      {
+        version: 'v1.7.0',
+        title: 'Nordic Graphite rework UI & každodenní komfort',
+        cost: '0 Kč',
+        items: [
+          'Kompletní monochromatický design Nordic Graphite s autentickými barvami řetězců, přepínač Karty ↔ Řádky, tiché skrytí kategorií, mobilní bottom sheet a klávesové zkratky (/ a Esc).',
         ],
       },
       {
@@ -143,7 +165,7 @@ const ROADMAP_CONTENT = {
 
   en: {
     backBtn: 'Back to deals',
-    eyebrow: 'Roadmap · v1.7.3',
+    eyebrow: 'Roadmap · v1.8.0',
     heading: 'Where Cenový Kompas is headed',
     subtitle:
       'A minimalist, non-commercial tool for pure mathematical grocery price facts. Zero accounts, zero visual clutter, and 0 CZK server costs.',
@@ -159,20 +181,10 @@ const ROADMAP_CONTENT = {
     sectionNever: 'Firmly out of scope',
     planned: [
       {
-        version: 'v1.8',
-        title: 'Adding a 6th Czech chain: Globus',
-        cost: '~ +5 to +8 CZK/mo',
-        highlight: true,
-        summary:
-          'Expanding coverage while keeping monthly Vision AI spend well below the 80 CZK cap.',
-        items: [
-          'Full Globus flyer integration including Můj Globus loyalty prices, robots.txt compliance, and Zero-Retention processing.',
-        ],
-      },
-      {
         version: 'v1.9',
         title: 'Matcher v3 – higher-precision product matching',
         cost: '0 CZK',
+        highlight: true,
         summary:
           'Major accuracy upgrade for grouping identical groceries across chains with fewer wrong merges and fewer missed duplicates.',
         items: [
@@ -182,11 +194,43 @@ const ROADMAP_CONTENT = {
     ] as RoadmapMilestone[],
     done: [
       {
-        version: 'v1.7',
-        title: 'Nordic Graphite UI rework, new logo & mobile polish',
+        version: 'v1.8',
+        title: 'Adding a 6th Czech chain: Globus',
+        cost: '~ +5 to +8 CZK/mo',
+        items: [
+          'Sixth Czech chain (GL, #ea580c) with 16 hypermarkets, Můj Globus loyalty prices, Nuxt SSR main food flyer parsing, robots.txt compliance, and Zero-Retention processing.',
+        ],
+      },
+      {
+        version: 'v1.7.3',
+        title: 'Loyalty chip next to price & chart legend fix',
         cost: '0 CZK',
         items: [
-          'Complete monochrome Nordic Graphite design, new black-and-white logo and PWA icons, authentic store-color initials badges, Cards ↔ Rows switch, quiet hidden categories, mobile bottom sheet, and keyboard shortcuts (/ and Esc).',
+          'Moved loyalty program label into a compact chip beside unit price (preventing mobile card overflow) and moved the chart legend into responsive HTML above the canvas with a readable 180d median label.',
+        ],
+      },
+      {
+        version: 'v1.7.2',
+        title: 'Minimalist monochrome logo, favicon & PWA icons',
+        cost: '0 CZK',
+        items: [
+          'Custom geometric compass-C mark, crisp SVG and PNG icons including Android maskable and iOS apple-touch-icon.',
+        ],
+      },
+      {
+        version: 'v1.7.1',
+        title: 'Mobile layout polish (360 px)',
+        cost: '0 CZK',
+        items: [
+          'Fixed header title truncation and button wrapping, sort dropdown overflow, and auto-scrolling active category chips on narrow phones.',
+        ],
+      },
+      {
+        version: 'v1.7.0',
+        title: 'Nordic Graphite UI rework & everyday comfort',
+        cost: '0 CZK',
+        items: [
+          'Complete monochrome Nordic Graphite design with authentic store-color initials badges, Cards ↔ Rows switch, quiet hidden categories, mobile bottom sheet, and keyboard shortcuts (/ and Esc).',
         ],
       },
       {

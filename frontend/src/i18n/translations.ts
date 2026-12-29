@@ -419,7 +419,7 @@ export interface TranslationDict {
 export const TRANSLATIONS: Record<Language, TranslationDict> = {
   cs: {
     appTitle: 'Cenový Kompas',
-    badgeDemo: 'Demo data (5 řetězců)',
+    badgeDemo: 'Demo data (6 řetězců)',
     badgeLive: 'Aktuální letáky',
     headerSubtitleLoading: 'Načítám přehled cen z vybraných obchodů…',
     headerSubtitleCheck: 'Kontrola letáků:',
@@ -437,7 +437,7 @@ export const TRANSLATIONS: Record<Language, TranslationDict> = {
     loadErrorTitle: 'Chyba při načítání dat',
     loadErrorDefault: 'Nepodařilo se načíst základní datové soubory aplikace.',
     loadZoneErrorDefault: 'Nepodařilo se načíst nabídky vybrané cenové zóny.',
-    initialLoading: 'Načítám ceníky a pobočky 5 českých řetězců…',
+    initialLoading: 'Načítám ceníky a pobočky 6 českých řetězců…',
     updatingZones: 'Aktualizuji nabídky pro zvolené cenové zóny…',
     ariaGroupedOffers: 'Seskupené akční nabídky',
     ariaSingleOffers: 'Jednotlivé akční nabídky',
@@ -454,7 +454,7 @@ export const TRANSLATIONS: Record<Language, TranslationDict> = {
     branchModalCloseAria: 'Zavřít výběr poboček',
     branchSearchPlaceholder:
       'Hledat město nebo ulici (např. Praha, Brno, Ostrava, Plzeň…)',
-    branchSelectAll: 'Vybrat všech 5 řetězců',
+    branchSelectAll: 'Vybrat všech 6 řetězců',
     branchCountSuffix: 'poboček',
     loyaltyProgramPrefix: 'Věrnostní program:',
     chainSelectedAll: 'Vybrán celý',
@@ -494,7 +494,7 @@ export const TRANSLATIONS: Record<Language, TranslationDict> = {
 
     emptyNoBranchesTitle: 'Nemáte vybranou žádnou prodejnu',
     emptyNoBranchesDesc:
-      'Vyberte si alespoň jeden z 5 českých řetězců (Albert, Lidl, Kaufland, Penny, Billa) nebo konkrétní pobočku ve vašem okolí.',
+      'Vyberte si alespoň jeden z 6 českých řetězců (Albert, Lidl, Kaufland, Penny, Billa, Globus) nebo konkrétní pobočku ve vašem okolí.',
     emptySelectStoresBtn: 'Vybrat moje prodejny',
     emptyNoResultsTitle: 'Žádná nabídka neodpovídá zvoleným filtrům',
     emptyNoResultsDesc:
@@ -637,7 +637,7 @@ export const TRANSLATIONS: Record<Language, TranslationDict> = {
     legalInfoBoxBold: 'rozhodující je vždy platná cenovka přímo na prodejně',
     legalIndependenceTitle: 'Nezávislost a ochranné známky:',
     legalIndependenceBody:
-      'Cenový Kompas je nezávislý, nekomerční open-source projekt (licence MIT) bez reklam, prodeje dat a affiliate odkazů. Projekt není spojen s žádným obchodním řetězcem. Textové názvy obchodů (Albert, Lidl, Kaufland, Penny, Billa) a jejich věrnostních programů jsou použity výhradně v informačním (nominativním) významu pro orientaci spotřebitele; aplikace nepoužívá žádná loga třetích stran.',
+      'Cenový Kompas je nezávislý, nekomerční open-source projekt (licence MIT) bez reklam, prodeje dat a affiliate odkazů. Projekt není spojen s žádným obchodním řetězcem. Textové názvy obchodů (Albert, Lidl, Kaufland, Penny, Billa, Globus) a jejich věrnostních programů (včetně Můj Globus) jsou použity výhradně v informačním (nominativním) významu pro orientaci spotřebitele; aplikace nepoužívá žádná loga třetích stran.',
     legalZeroRetentionTitle: 'Autorské právo a pravidlo Zero-Retention:',
     legalZeroRetentionBody:
       'Aplikace neukládá ani nezobrazuje soubory PDF letáků, reklamní grafiku ani fotografie z letáků. Zpracovávány jsou pouze prosté faktické údaje (název zboží, velikost balení, cena a doba platnosti).',
@@ -681,7 +681,7 @@ export const TRANSLATIONS: Record<Language, TranslationDict> = {
       'Dobrovolná podpora přes Liberapay je zcela nepovinná – aplikace je a vždy zůstane zdarma, open-source a bez reklam. Za jakoukoli podporu ale moc děkuju!',
     aboutAppTitle: 'Cenový Kompas · Transparentní provoz',
     aboutAppDesc:
-      'Nekomerční open-source PWA bez reklam a bez sledování. 2× denně automaticky kontroluje letáky 5 českých řetězců, čte je přes Vision AI (bez ukládání PDF) a před zveřejněním vše ověřuje 5fázovou kontrolou kvality.',
+      'Nekomerční open-source PWA bez reklam a bez sledování. 2× denně automaticky kontroluje letáky 6 českých řetězců, čte je přes Vision AI (bez ukládání PDF) a před zveřejněním vše ověřuje 5fázovou kontrolou kvality.',
     aboutAppServersLabel: 'Servery a hosting',
     aboutAppServersValue: '0 Kč / měsíc',
     aboutAppAiLabel: 'AI čtení letáků',
@@ -764,7 +764,7 @@ export const TRANSLATIONS: Record<Language, TranslationDict> = {
 
   en: {
     appTitle: 'Cenový Kompas',
-    badgeDemo: 'Demo data (5 chains)',
+    badgeDemo: 'Demo data (6 chains)',
     badgeLive: 'Live flyers',
     headerSubtitleLoading: 'Loading prices from selected stores…',
     headerSubtitleCheck: 'Flyer check:',
@@ -782,7 +782,7 @@ export const TRANSLATIONS: Record<Language, TranslationDict> = {
     loadErrorTitle: 'Data loading error',
     loadErrorDefault: 'Could not load core application data files.',
     loadZoneErrorDefault: 'Could not load offers for the selected price zone.',
-    initialLoading: 'Loading price lists and branches of 5 Czech chains…',
+    initialLoading: 'Loading price lists and branches of 6 Czech chains…',
     updatingZones: 'Updating offers for selected price zones…',
     ariaGroupedOffers: 'Grouped grocery deals',
     ariaSingleOffers: 'Individual grocery deals',
@@ -799,7 +799,7 @@ export const TRANSLATIONS: Record<Language, TranslationDict> = {
     branchModalCloseAria: 'Close branch selector',
     branchSearchPlaceholder:
       'Search city or street (e.g. Praha, Brno, Ostrava, Plzeň…)',
-    branchSelectAll: 'Select all 5 chains',
+    branchSelectAll: 'Select all 6 chains',
     branchCountSuffix: 'branches',
     loyaltyProgramPrefix: 'Loyalty app:',
     chainSelectedAll: 'All selected',
@@ -839,7 +839,7 @@ export const TRANSLATIONS: Record<Language, TranslationDict> = {
 
     emptyNoBranchesTitle: 'No store selected',
     emptyNoBranchesDesc:
-      'Pick at least one of the 5 Czech chains (Albert, Lidl, Kaufland, Penny, Billa) or a specific branch near you.',
+      'Pick at least one of the 6 Czech chains (Albert, Lidl, Kaufland, Penny, Billa, Globus) or a specific branch near you.',
     emptySelectStoresBtn: 'Choose my stores',
     emptyNoResultsTitle: 'No offers match the current filters',
     emptyNoResultsDesc:
@@ -982,7 +982,7 @@ export const TRANSLATIONS: Record<Language, TranslationDict> = {
     legalInfoBoxBold: 'the valid price tag directly in store is always decisive',
     legalIndependenceTitle: 'Independence & trademarks:',
     legalIndependenceBody:
-      'Cenový Kompas is an independent, non-commercial open-source project (MIT license) with zero ads, no data sales, and no affiliate links. It is not affiliated with any retailer. Plain text chain names (Albert, Lidl, Kaufland, Penny, Billa) and their loyalty programs are used strictly for nominative consumer identification; no third-party logos are used.',
+      'Cenový Kompas is an independent, non-commercial open-source project (MIT license) with zero ads, no data sales, and no affiliate links. It is not affiliated with any retailer. Plain text chain names (Albert, Lidl, Kaufland, Penny, Billa, Globus) and their loyalty programs (incl. Můj Globus) are used strictly for nominative consumer identification; no third-party logos are used.',
     legalZeroRetentionTitle: 'Copyright & Zero-Retention rule:',
     legalZeroRetentionBody:
       'The application neither stores nor displays PDF flyers, promotional graphics, or retailer photos. Only plain objective market facts (product name, package size, price, and validity dates) are kept.',
@@ -1026,7 +1026,7 @@ export const TRANSLATIONS: Record<Language, TranslationDict> = {
       'Voluntary support via Liberapay is completely optional — the app is and will always remain free, open-source, and ad-free. Thank you so much for any support!',
     aboutAppTitle: 'Cenový Kompas · Transparent operation',
     aboutAppDesc:
-      'Non-commercial open-source PWA with zero ads and zero tracking. Automatically checks flyers of 5 Czech chains twice a day, extracts prices via Vision AI (Zero-Retention, no PDFs stored), and validates everything through a 5-stage Quality Gate.',
+      'Non-commercial open-source PWA with zero ads and zero tracking. Automatically checks flyers of 6 Czech chains twice a day, extracts prices via Vision AI (Zero-Retention, no PDFs stored), and validates everything through a 5-stage Quality Gate.',
     aboutAppServersLabel: 'Servers & hosting',
     aboutAppServersValue: '0 CZK / month',
     aboutAppAiLabel: 'AI flyer parsing',

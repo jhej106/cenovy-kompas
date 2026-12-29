@@ -15,6 +15,7 @@ from kompas.adapters.base import (
     load_chains_sources_config,
 )
 from kompas.adapters.billa import BillaFlyerAdapter
+from kompas.adapters.globus import GlobusFlyerAdapter
 from kompas.adapters.kaufland import (
     DeduplicatedFlyerGroup,
     KauflandFlyerAdapter,
@@ -33,7 +34,7 @@ def build_all_web_adapters(
     robots_guard: RobotsGuard | None = None,
     transport: httpx.BaseTransport | None = None,
 ) -> list[BaseFlyerAdapter]:
-    """Sestaví pětici webových adaptérů sdílejících RobotsGuard a PoliteRateLimiter."""
+    """Sestaví šestici webových adaptérů sdílejících RobotsGuard a PoliteRateLimiter."""
     cfg = sources_config or load_chains_sources_config()
     shared_limiter = rate_limiter or PoliteRateLimiter()
     shared_robots = robots_guard or RobotsGuard(
@@ -45,6 +46,7 @@ def build_all_web_adapters(
         KauflandFlyerAdapter,
         PennyFlyerAdapter,
         BillaFlyerAdapter,
+        GlobusFlyerAdapter,
     )
     return [
         cls(
@@ -64,6 +66,7 @@ __all__ = [
     "BillaFlyerAdapter",
     "DeduplicatedFlyerGroup",
     "DiscoveredFlyer",
+    "GlobusFlyerAdapter",
     "KauflandFlyerAdapter",
     "LidlFlyerAdapter",
     "PennyFlyerAdapter",

@@ -272,7 +272,7 @@ def test_robots_guard_etag_304_lidl_filter_and_kaufland_hash_dedup(
             robots_guard=robots,
             transport=transport,
         )
-        assert len(adapters) == 5
+        assert len(adapters) == 6
 
         lidl = LidlFlyerAdapter(
             rate_limiter=fast_limiter,
@@ -428,7 +428,7 @@ def test_newsletter_bridge_local_inbox_cleanup_and_210d_synthetic_demo(
         demo_stats = SyntheticCZAdapter(history_days=210).populate_demo_database(
             db, as_of=date(2026, 12, 25)
         )
-        assert demo_stats["flyers_recorded"] == 10
+        assert demo_stats["flyers_recorded"] == 11
         assert demo_stats["products_count"] >= 18
         assert demo_stats["price_events_written"] >= 200
 
@@ -438,6 +438,100 @@ def test_newsletter_bridge_local_inbox_cleanup_and_210d_synthetic_demo(
             len(detect_shrinkflation_for_product(db, p.id)) for p in all_products
         )
         assert shrink_found >= 2
+
+
+def test_globus_nuxt_adapter_extracts_only_complete_main_flyer(tmp_path: Path) -> None:
+    """Ověří výběr hlavního kompletního letáku Globus bez katalogů a vkladů restaurací."""
+    from kompas.adapters import GlobusFlyerAdapter
+
+    sample_pdf = _build_synthetic_pdf_bytes(["Globus Poctiva vyroba Maslo 250 g 44,90 Kc"])
+    nuxt_payload = [
+        {"actionOffersDocuments": 1},
+        [2, 9, 16],
+        # 2: Hlavní kompletní leták (MUSÍ vybrat)
+        {
+            "actionOfferName": 3,
+            "offerType": 4,
+            "isComplete": 5,
+            "validFrom": 6,
+            "validTo": 7,
+            "pdfAsset": 8,
+        },
+        "52_26_L1",
+        "MainFlyer",
+        True,
+        "2026-12-27T00:00:00.000+01:00",
+        "2026-12-31T23:59:59.000+01:00",
+        "https://gapi.globus.cz/OnlineAsset/3/asset?assetID=11111111-1111-1111-1111-111111111111",
+        # 9: Katalog Gourmet (MUSÍ přeskočit)
+        {
+            "actionOfferName": 10,
+            "offerType": 11,
+            "isComplete": 12,
+            "validFrom": 13,
+            "validTo": 14,
+            "pdfAsset": 15,
+        },
+        "48_26_K3_Gourmet",
+        "Catalogue",
+        True,
+        "2026-11-25T00:00:00.000+01:00",
+        "2026-12-31T23:59:59.000+01:00",
+        "https://gapi.globus.cz/OnlineAsset/3/asset?assetID=22222222-2222-2222-2222-222222222222",
+        # 16: Nekompletní vklad restaurace (MUSÍ přeskočit)
+        {
+            "actionOfferName": 17,
+            "offerType": 18,
+            "isComplete": 19,
+            "validFrom": 20,
+            "validTo": 21,
+            "pdfAsset": 22,
+        },
+        "52_26_L1",
+        "MainFlyer",
+        False,
+        "2026-12-27T00:00:00.000+01:00",
+        "2026-12-31T23:59:59.000+01:00",
+        "https://gapi.globus.cz/OnlineAsset/3/asset?assetID=33333333-3333-3333-3333-333333333333",
+    ]
+    fake_html = (
+        '<html><body><script id="__NUXT_DATA__" type="application/json">'
+        f"{json.dumps(nuxt_payload)}"
+        "</script></body></html>"
+    )
+
+    def mock_globus_handler(request: httpx.Request) -> httpx.Response:
+        url = str(request.url)
+        if url == "https://www.globus.cz/robots.txt":
+            return httpx.Response(200, text="User-agent: *\nAllow: /\n")
+        if url == "https://gapi.globus.cz/robots.txt":
+            return httpx.Response(404)
+        if url == "https://www.globus.cz/praha-cakovice/letaky":
+            return httpx.Response(200, text=fake_html, headers={"ETag": '"globus-v1"'})
+        if "assetID=11111111-1111-1111-1111-111111111111" in url:
+            return httpx.Response(200, content=sample_pdf)
+        return httpx.Response(404)
+
+    transport = httpx.MockTransport(mock_globus_handler)
+    fast_limiter = PoliteRateLimiter(
+        min_delay_seconds=0.0, jitter_seconds=0.0, sleep_fn=lambda _: None
+    )
+    robots = RobotsGuard(transport=transport)
+
+    with KompasDB(tmp_path / "globus.sqlite3") as db:
+        db.initialize()
+        adapter = GlobusFlyerAdapter(
+            rate_limiter=fast_limiter,
+            robots_guard=robots,
+            transport=transport,
+        )
+        found = adapter.discover_new_flyers(db, as_of=date(2026, 12, 26))
+        assert len(found) == 1
+        assert found[0].chain_id == "globus"
+        assert found[0].price_zone_id == "globus_hypermarket"
+        assert found[0].valid_from == "2026-12-27"
+        assert found[0].valid_to == "2026-12-31"
+        assert "11111111-1111-1111-1111-111111111111" in (found[0].source_url or "")
 
 
 def test_gemini_list_json_normalization_and_resilient_item_coercion() -> None:

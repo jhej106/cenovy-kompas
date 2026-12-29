@@ -2,7 +2,7 @@
 
 > **Jazyk / Language:** **Čeština** | [English](./README_EN.md)
 
-**Otevřená, nekomerční webová a mobilní aplikace (PWA) pro objektivní sledování vývoje cen potravin v 5 největších českých řetězcích (Albert, Lidl, Kaufland, Penny, Billa).**
+**Otevřená, nekomerční webová a mobilní aplikace (PWA) pro objektivní sledování vývoje cen potravin v 6 významných českých řetězcích (Albert, Lidl, Kaufland, Penny, Billa, Globus).**
 
 **Živá aplikace (mobil i PC, instalovatelná PWA):** https://jhej106.github.io/cenovy-kompas/
 
@@ -26,9 +26,9 @@ Při běžném prohlížení akčních letáků vidí zákazník aktuální ceno
    - *Fáze 4:* Dávkový AI Rozhodčí pro podezřelé odchylky (schválí, opraví jednotku balení bez zásahu do ceny, nebo přesune do karantény).
    - *Fáze 5:* Zkušební sestavení (Staging), automatický právní filtr (`legal_guard.py`) a atomická výměna dat.
 3. **Chytré seskupování zboží, věrnostní režim a schůdkové grafy:**
-   - Podpora 5 českých řetězců: **Albert, Lidl, Kaufland, Penny, Billa** (včetně mapování konkrétních poboček do cenových zón).
+   - Podpora 6 českých řetězců: **Albert, Lidl, Kaufland, Penny, Billa, Globus** (včetně mapování konkrétních poboček do cenových zón).
    - Přepínač **Seskupit stejné produkty** spojí totožné zboží napříč vybranými obchody do jedné přehledné karty.
-   - Přepínač **Mám věrnostní aplikace** (*Můj Albert, Lidl Plus, Kaufland Card, PENNY karta, BILLA Klub*) okamžitě přepočítá ceny i hodnocení.
+   - Přepínač **Mám věrnostní aplikace** (*Můj Albert, Lidl Plus, Kaufland Card, PENNY karta, BILLA Klub, Můj Globus*) okamžitě přepočítá ceny i hodnocení.
    - Schůdkový graf historie cen (Apache ECharts), 4složkový matematický rating (`A` až `D`) a upozornění na zaznamenanou změnu velikosti balení.
 4. **Provoz za 0 Kč za servery a 100% soukromí (GDPR-clean):**
    Statické JSON soubory a PWA běží zdarma na **GitHub Pages**. Aplikace nemá žádné uživatelské účty, žádné sledovací skripty ani cookies – váš výběr poboček a hlídací seznam (Watchlist) zůstávají pouze ve vašem zařízení (`localStorage`).
@@ -44,6 +44,7 @@ Při běžném prohlížení akčních letáků vidí zákazník aktuální ceno
 | **Kaufland** | `KA` | Praha, Střední Čechy, Morava, Západ (s SHA-256 deduplikací) | Kaufland Card |
 | **Penny** | `PE` | Celostátní zóna + víkendové akce | PENNY karta |
 | **Billa** | `BI` | Standardní prodejny, Městský formát Express/City | BILLA Klub |
+| **Globus** | `GL` | Hypermarket (16 poboček v ČR, hlavní týdenní leták) | Můj Globus |
 
 ---
 

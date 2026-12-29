@@ -68,6 +68,7 @@ _ARCHETYPES: tuple[_SyntheticArchetype, ...] = (
             "kaufland_praha",
             "kaufland_morava",
             "billa_standard",
+            "globus_hypermarket",
         ),
     ),
     _SyntheticArchetype(
@@ -90,6 +91,7 @@ _ARCHETYPES: tuple[_SyntheticArchetype, ...] = (
             "kaufland_zapad",
             "albert_hypermarket",
             "billa_standard",
+            "globus_hypermarket",
         ),
     ),
     _SyntheticArchetype(
@@ -111,6 +113,7 @@ _ARCHETYPES: tuple[_SyntheticArchetype, ...] = (
             "albert_hypermarket",
             "kaufland_praha",
             "kaufland_zapad",
+            "globus_hypermarket",
         ),
     ),
     # --- ARCHETYP B: Nadprůměrně výhodná nabídka ---
@@ -132,6 +135,7 @@ _ARCHETYPES: tuple[_SyntheticArchetype, ...] = (
             "penny_national",
             "kaufland_praha",
             "kaufland_morava",
+            "globus_hypermarket",
         ),
     ),
     _SyntheticArchetype(
@@ -415,7 +419,7 @@ _ARCHETYPES: tuple[_SyntheticArchetype, ...] = (
         current_promo_czk=119.90,
         current_loyalty_czk=109.90,
         weekly_appearance_prob=0.10,
-        active_zones=("albert_hypermarket", "lidl_national"),
+        active_zones=("albert_hypermarket", "lidl_national", "globus_hypermarket"),
         only_recent_occurrence=True,
     ),
 )
@@ -432,11 +436,12 @@ _ZONE_PRICE_OFFSET: dict[str, float] = {
     "penny_national": -0.5,
     "billa_standard": 1.0,
     "billa_express_city": 4.0,
+    "globus_hypermarket": 0.5,
 }
 
 
 class SyntheticCZAdapter:
-    """Generuje 210denní realistickou historii 5 českých řetězců do SQLite (0 tokenů)."""
+    """Generuje 210denní realistickou historii 6 českých řetězců do SQLite (0 tokenů)."""
 
     def __init__(self, *, history_days: int = 210, random_seed: int = 20261225) -> None:
         self.history_days = max(35, history_days)
@@ -448,7 +453,7 @@ class SyntheticCZAdapter:
         *,
         as_of: date | None = None,
     ) -> dict[str, int]:
-        """Naplní SQLite 210 dny letákových cen i běžných účtenek pro všech 10 zón."""
+        """Naplní SQLite 210 dny letákových cen i běžných účtenek pro všech 11 zón."""
         today = as_of or date.today()
         rng = random.Random(self.random_seed)
         zones_by_id = {z.id: z for z in PRICE_ZONES}

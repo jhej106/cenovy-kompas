@@ -17,14 +17,14 @@ flowchart TD
     v141 --> v15["v1.5 – Výběr poboček podle měst, Matcher v2 a offline režim (Hotovo)"]
     v15 --> v16["v1.6 – Statistiky v O aplikaci, běžné ceny a hlášení chyb (Hotovo)"]
     v16 --> v161["v1.6.1 – Sleek redesign roadmapy a plán UI reworku v1.7 (Hotovo)"]
-    v161 --> v17["v1.7 – Nordic Graphite rework UI & každodenní komfort (Hotovo)"]
-    v17 --> v18["v1.8 – Přidání řetězce Globus"]
+    v161 --> v17["v1.7 – Nordic Graphite rework UI (v1.7.0–v1.7.3 Hotovo)"]
+    v17 --> v18["v1.8 – Přidání řetězce Globus (Hotovo)"]
     v18 --> v19["v1.9 – Matcher v3 (přesnější párování produktů)"]
 ```
 
 ---
 
-## Hotovo (`v1.0` až `v1.7`)
+## Hotovo (`v1.0` až `v1.8.0`)
 
 - [x] **`v1.0` – Jádro aplikace pro 5 českých řetězců:** Automatické 2× denní hlídání letáků (Albert, Lidl, Kaufland, Penny, Billa), Vision AI s finanční brzdou pod 80 Kč/měsíc, 5fázový Quality Gate, schůdkové grafy a Rating `A` až `D`.
 - [x] **`v1.1` – Pokročilé filtry (0 Kč) a sekce „O aplikaci“:** Deterministické podkategorie v rozbalovacím šuplíku (*Zmrzlina, Maso a uzeniny, Káva a čaj* atd.) bez nákladů na AI + přehled živých provozních nákladů a odkaz na dobrovolnou podporu přes Liberapay.
@@ -36,15 +36,15 @@ flowchart TD
 - [x] **`v1.5` – Přehlednější výběr poboček podle měst, Matcher v2 a offline režim v obchodě:** Nový výběr poboček bez dlouhého scrollování (*Podle města / Podle řetězce / Moje vybrané*, čipy měst a *„Vybrat vše v městě“*), vylepšené párování stejných produktů napříč řetězci (Matcher v2) a tichý offline režim s rozšířenou PWA mezipamětí pro supermarkety bez mobilního signálu.
 - [x] **`v1.6` – Transparentní statistiky, komunitní běžné ceny a hlášení chyb:** Rozbalovací podrobné statistiky v *O aplikaci* (měsíční historie AI nákladů, počet zpracovaných letáků, zachycené položky Quality Gatem a čerstvost každého z 5 řetězců), nenápadné odkazy *„Nahlásit chybu ceny“* a *„Přidat běžnou cenu z regálu“* v detailu produktu a šablona + GitHub formulář pro komunitní běžné ceny.
 - [x] **`v1.6.1` – Sleek redesign podstránky Roadmapa & plán kompletního reworku UI:** Čistší redakční časová osa bez zbytečných krabiček a příprava konceptu vyváženého, lidsky působícího designu pro `v1.7`.
-- [x] **`v1.7` – Kompletní rework UI (Nordic Graphite), logo & mobilní doladění:** Monochromatický design *Nordic Graphite* (čistý bílý/uhlový základ, tenké linky, ostrá typografie, barevně rozlišené bubliny 5 řetězců a čtvercové známky `A–D`), nové černobílé logo + favicon/PWA ikony, přepínač **Karty ↔ Kompaktní řádky**, tiché skrytí kategorií v Nastavení, mobilní Bottom Sheet detail produktu a klávesové zkratky (`/` a `Esc`).
+- [x] **`v1.7.0` – Kompletní rework UI (Nordic Graphite) & každodenní komfort:** Monochromatický design *Nordic Graphite* (čistý bílý/uhlový základ, tenké linky, ostrá typografie, barevně rozlišené bubliny řetězců a čtvercové známky `A–D`), přepínač **Karty ↔ Kompaktní řádky**, tiché skrytí kategorií v Nastavení, mobilní Bottom Sheet detail produktu a klávesové zkratky (`/` a `Esc`).
+- [x] **`v1.7.1` – Mobilní doladění (360 px):** Oprava oříznutí názvu a zalamování tlačítka poboček v hlavičce, oprava přetékajícího `<select>` řazení, kompaktnější filtry a automatické doscrollování aktivní kategorie na úzkých telefonech.
+- [x] **`v1.7.2` – Nové minimalistické černobílé logo, favicon a PWA ikony:** Vlastní geometrický znak kompasu tvořící „C“ (`BrandMark.tsx`), SVG i ostré PNG ikony včetně Android `maskable` a iOS `apple-touch-icon` + barevná lišta `#111111`.
+- [x] **`v1.7.3` – Přesun věrnostního štítku na kartách & oprava legendy grafu:** Oddělení štítku věrnostního programu vedle jednotkové ceny (konec roztahování karet na mobilu), responzivní HTML legenda nad plátnem schůdkového grafu (bez překrývání bodů účtenek) a čitelný popisek 180d mediánu.
+- [x] **`v1.8.0` – Rozšíření o další český řetězec: Globus (`GL`):** Plná integrace 16 českých hypermarketů Globus (zóna `globus_hypermarket`, `#ea580c`) včetně věrnostního programu *Můj Globus*, čtení hlavního kompletního letáku přes Nuxt SSR (`__NUXT_DATA__` + `gapi.globus.cz`), respektování `robots.txt` a pravidla Zero-Retention.
 
 ---
 
 ## Plánované verze
-
-### `v1.8` – Rozšíření o další český řetězec: Globus · `~ +5 až +8 Kč/měsíc`
-- [ ] **Přidání adaptéru pro Globus (`GL`):**
-  - Plná integrace letáků Globusu včetně respektování `robots.txt`, Zero-Retention PDF zpracování a věrnostního programu *Můj Globus* (stále hluboko pod měsíčním limitem 80 Kč).
 
 ### `v1.9` – Matcher v3 (přesnější párování produktů napříč řetězci) · `0 Kč`
 - [ ] **Zásadní zpřesnění slučování produktů mezi letáky různých obchodů:**

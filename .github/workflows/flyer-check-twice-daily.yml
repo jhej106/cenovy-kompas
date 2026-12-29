@@ -24,7 +24,7 @@ concurrency:
 
 jobs:
   check-and-ingest:
-    name: Kontrola 5 řetězců -> Vision AI -> Quality Gate
+    name: Kontrola 6 řetězců -> Vision AI -> Quality Gate
     runs-on: ubuntu-latest
     outputs:
       data_updated: ${{ steps.commit_changes.outputs.updated }}

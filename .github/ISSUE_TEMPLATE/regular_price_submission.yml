@@ -19,6 +19,7 @@ body:
         - "Kaufland"
         - "Penny"
         - "Billa"
+        - "Globus"
     validations:
       required: true
   - type: input

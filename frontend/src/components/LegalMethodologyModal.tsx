@@ -808,7 +808,7 @@ export function LegalMethodologyModal({
                                 </div>
                               </div>
 
-                              {/* Čerstvost letáků pro všech 5 řetězců */}
+                              {/* Čerstvost letáků pro všech 6 řetězců */}
                               {meta.chain_freshness && meta.chain_freshness.length > 0 && (
                                 <div className="space-y-1.5">
                                   <p className="text-[10px] font-semibold uppercase tracking-wide text-neutral-400">
@@ -940,7 +940,7 @@ export function LegalMethodologyModal({
                         </button>
                       </div>
                       <span className="font-mono text-[10px] tracking-wide text-neutral-400 dark:text-neutral-500">
-                        Cenový Kompas v1.7.3 · by jhej106
+                        Cenový Kompas v1.8.0 · by jhej106
                       </span>
                     </div>
                   </div>

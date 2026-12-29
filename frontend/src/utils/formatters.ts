@@ -8,9 +8,10 @@ import type {
 } from '../types';
 
 /**
- * Barvy kruhových štítků s iniciálami 5 řetězců (bez cizích log):
+ * Barvy kruhových štítků s iniciálami 6 řetězců (bez cizích log):
  * Albert (svěží modrá), Lidl (tmavě modrá + žlutá), Kaufland (karmínově červená + bílá),
- * Penny (jasná teplejší červená + žlutá), Billa (žlutá + ostrý černý text).
+ * Penny (jasná teplejší červená + žlutá), Billa (žlutá + ostrý černý text),
+ * Globus (sytá oranžová + bílá).
  */
 const CHAIN_BADGE_PALETTE: Record<
   ChainId,
@@ -21,6 +22,7 @@ const CHAIN_BADGE_PALETTE: Record<
   kaufland: { backgroundColor: '#b91c1c', color: '#ffffff' },
   penny: { backgroundColor: '#e03e2d', color: '#fef08a' },
   billa: { backgroundColor: '#facc15', color: '#111111' },
+  globus: { backgroundColor: '#ea580c', color: '#ffffff' },
 };
 
 export function getChainBadgeStyle(

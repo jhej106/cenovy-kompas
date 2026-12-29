@@ -39,9 +39,9 @@ def test_sqlite_wal_mode_and_registry_seeding(tmp_path: Path) -> None:
         chains_count = db.connection.execute("SELECT COUNT(*) FROM chains").fetchone()[0]
         zones_count = db.connection.execute("SELECT COUNT(*) FROM price_zones").fetchone()[0]
         branches_count = db.connection.execute("SELECT COUNT(*) FROM branches").fetchone()[0]
-        assert chains_count == 5
-        assert zones_count == 10
-        assert branches_count >= 37
+        assert chains_count == 6
+        assert zones_count == 11
+        assert branches_count >= 53
 
 
 def test_delta_storage_merges_duplicate_and_adjacent_runs(tmp_path: Path) -> None:

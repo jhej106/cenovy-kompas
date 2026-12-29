@@ -20,21 +20,28 @@ from kompas.adapters.chains_registry import (
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
 
-def test_five_czech_chains_registered() -> None:
-    """Ověří přítomnost všech 5 požadovaných českých potravinových řetězců."""
+def test_six_czech_chains_registered() -> None:
+    """Ověří přítomnost všech 6 českých potravinových řetězců včetně Globusu."""
     chains_map = get_chains_map()
-    assert set(chains_map.keys()) == {"albert", "lidl", "kaufland", "penny", "billa"}
+    assert set(chains_map.keys()) == {
+        "albert",
+        "lidl",
+        "kaufland",
+        "penny",
+        "billa",
+        "globus",
+    }
 
     short_codes = {chain.short_code for chain in CHAINS}
-    assert short_codes == {"AL", "LI", "KA", "PE", "BI"}
+    assert short_codes == {"AL", "LI", "KA", "PE", "BI", "GL"}
 
     for chain in CHAINS:
         assert chain.loyalty_program_name
         assert chain.accent_color.startswith("#")
 
 
-def test_all_ten_price_zones_covered() -> None:
-    """Ověří existenci všech 10 cenových zón napříč 5 řetězci."""
+def test_all_eleven_price_zones_covered() -> None:
+    """Ověří existenci všech 11 cenových zón napříč 6 řetězci."""
     zones_map = get_price_zones_map()
     expected_zones = {
         "albert_hypermarket",
@@ -47,8 +54,9 @@ def test_all_ten_price_zones_covered() -> None:
         "penny_national",
         "billa_standard",
         "billa_express_city",
+        "globus_hypermarket",
     }
-    assert len(PRICE_ZONES) == 10
+    assert len(PRICE_ZONES) == 11
     assert set(zones_map.keys()) == expected_zones
 
 

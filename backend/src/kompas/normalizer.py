@@ -193,6 +193,9 @@ _KNOWN_BRANDS: dict[str, str] = {
     "řezníkův talíř": "Řezníkův talíř",
     "reznikuv talir": "Řezníkův talíř",
     "penny": "Penny",
+    "globus": "Globus",
+    "poctivá výroba globus": "Globus",
+    "poctiva vyroba globus": "Globus",
 }
 
 # Čistě popisná česká slova, která jeden řetězec do názvu napíše a jiný vynechá

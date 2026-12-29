@@ -21,8 +21,8 @@ export function useSelectedBranches(allBranches: BranchInfo[]) {
     () => readStoredBranches() !== null
   );
 
-  // Při úplně prvním otevření předvybereme po 1 pobočce z každého z 5 řetězců v Praze,
-  // aby uživatel ihned viděl živé srovnání všech 5 obchodů (a mohl si je 1 klikem změnit).
+  // Při úplně prvním otevření předvybereme po 1 pobočce z každého z 6 řetězců v Praze,
+  // aby uživatel ihned viděl živé srovnání všech 6 obchodů (a mohl si je 1 klikem změnit).
   useEffect(() => {
     if (!initializedDefaults && allBranches.length > 0) {
       const seenChains = new Set<ChainId>();
@@ -33,7 +33,7 @@ export function useSelectedBranches(allBranches: BranchInfo[]) {
           defaults.push(b.id);
         }
       }
-      const chosen = defaults.length > 0 ? defaults : allBranches.slice(0, 5).map((b) => b.id);
+      const chosen = defaults.length > 0 ? defaults : allBranches.slice(0, 6).map((b) => b.id);
       setSelectedBranchIds(chosen);
       setInitializedDefaults(true);
       try {

@@ -191,3 +191,36 @@ chains:
         discovery_url: "https://www.billa.cz/letaky-billa"
         pdf_url_regex: 'https?://[^\s"''<>]+(?:kc-usercontent\.com|billa\.cz)[^\s"''<>]*\.pdf'
         subpage_url_regex: 'https?://(?:www\.)?billa\.cz/letaky-billa/maly-letak[^\s"''<>]*'
+
+  globus:
+    name: "Globus"
+    loyalty_program: "Můj Globus"
+    has_newsletter: true
+    cycle_start_weekday: 2  # Středa–Úterý (občas sváteční posun)
+    default_validity_days: 7
+    newsletter_domains:
+      - "globus.cz"
+      - "news.globus.cz"
+      - "mailing.globus.cz"
+      - "email.globus.cz"
+    skip_keywords:
+      - "restaurac"
+      - "bistro"
+      - "gourmet"
+      - "katalog"
+      - "hrack"
+      - "zahrad"
+      - "kemp"
+      - "skol"
+      - "pravidla"
+      - "podminky"
+      - "gdpr"
+      - "ochrana-osobnich"
+    zones:
+      globus_hypermarket:
+        # Veřejná stránka povolená v robots.txt; Nuxt SSR payload obsahuje pdfAsset + platnost
+        discovery_url: "https://www.globus.cz/praha-cakovice/letaky"
+        source_format: "globus_nuxt"
+        max_flyers: 1
+        pdf_url_regex: 'https?://gapi\.globus\.cz/OnlineAsset/\d+/asset\?assetID=[0-9a-f-]+'
+

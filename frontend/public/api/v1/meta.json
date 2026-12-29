@@ -1,11 +1,11 @@
 {
   "api_version": "v1",
-  "generated_at": "2026-12-29T12:57:30+00:00",
+  "generated_at": "2026-12-29T19:41:38+00:00",
   "as_of_date": "2026-12-29",
   "data_mode": "live",
-  "chains_count": 5,
-  "zones_count": 10,
-  "branches_count": 101,
+  "chains_count": 6,
+  "zones_count": 11,
+  "branches_count": 117,
   "products_count": 3033,
   "active_offers_count": 5166,
   "budget_month_key": "2026-12",
@@ -78,6 +78,17 @@
       "last_flyer_valid_from": "2026-12-23",
       "last_flyer_valid_to": "2026-12-30",
       "last_processed_at": "2026-12-25T21:55:31+00:00"
+    },
+    {
+      "chain_id": "globus",
+      "name": "Globus",
+      "short_code": "GL",
+      "accent_color": "#ea580c",
+      "flyers_count": 0,
+      "active_offers_count": 0,
+      "last_flyer_valid_from": null,
+      "last_flyer_valid_to": null,
+      "last_processed_at": null
     }
   ]
 }

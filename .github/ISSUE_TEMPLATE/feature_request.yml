@@ -8,7 +8,7 @@ body:
     attributes:
       label: "Typ návrhu"
       options:
-        - "Doplnění nové pobočky (Albert / Lidl / Kaufland / Penny / Billa)"
+        - "Doplnění nové pobočky (Albert / Lidl / Kaufland / Penny / Billa / Globus)"
         - "Vylepšení grafů nebo uživatelského rozhraní"
         - "Vylepšení parseru českých gramáží / sloučení produktů"
         - "Rozšíření návodu pro začátečníky"

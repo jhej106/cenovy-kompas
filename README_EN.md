@@ -2,7 +2,7 @@
 
 > **Language / Jazyk:** [Čeština](./README.md) | **English**
 
-**An open-source, non-commercial web & installable mobile app (PWA) for objective grocery price tracking across the 5 largest Czech supermarket chains (Albert, Lidl, Kaufland, Penny, Billa).**
+**An open-source, non-commercial web & installable mobile app (PWA) for objective grocery price tracking across 6 major Czech supermarket chains (Albert, Lidl, Kaufland, Penny, Billa, Globus).**
 
 **Live app (mobile & desktop PWA):** https://jhej106.github.io/cenovy-kompas/
 
@@ -29,7 +29,7 @@ Standard promotional flyers show only this week's headline price, without long-t
    - *Stage 5 (Staging, Legal Lint & Atomic Swap):* Builds static JSON files in `.staging/`, runs `legal_guard.py`, and atomically swaps live data (or rolls back untouched on failure).
 3. **Clean Mobile-First PWA (`v1.1+`):**
    - **Smart Grouping:** Combines identical products across your selected chains into a single card (toggleable to individual store cards).
-   - **Loyalty Mode Toggle:** Switches prices and ratings globally between standard prices and loyalty-app prices (*Můj Albert, Lidl Plus, Kaufland Card, PENNY karta, BILLA Klub*).
+   - **Loyalty Mode Toggle:** Switches prices and ratings globally between standard prices and loyalty-app prices (*Můj Albert, Lidl Plus, Kaufland Card, PENNY karta, BILLA Klub, Můj Globus*).
    - **Collapsible Advanced Filters & Subcategories (0 CZK):** Deterministic Czech subcategory classifier (*Frozen -> Ice Cream / Ready Meals*, *Dairy -> Cheese / Butter / Yogurts*, etc.) tucked into an expandable drawer so the interface stays uncluttered.
    - **Step-Line Charts & Transparent Rating (`A`–`D`):** Built with Apache ECharts, showing the 180-day median line, receipt regular prices, and package-size change markers.
 4. **0 CZK Infrastructure & 100% Privacy (GDPR-Clean):**
@@ -47,6 +47,7 @@ Standard promotional flyers show only this week's headline price, without long-t
 | **Kaufland** | `KA` | Prague, Central Bohemia, Moravia, West | Kaufland Card | Food-only `m-flyer-tile` PDFs + `SHA-256` cross-region deduplication + Alert-to-Web email trigger |
 | **Penny** | `PE` | National | PENNY karta | Official REWE FlippingBook viewer (`files.rewe.co.at`) — works automatically without a newsletter |
 | **Billa** | `BI` | Standard, Express/City | BILLA Klub | Official Kontent.ai SSR JSON (`billa.cz/letaky-billa/velky-letak-aktualni`) |
+| **Globus** | `GL` | Hypermarket (16 CZ stores) | Můj Globus | Nuxt SSR payload (`__NUXT_DATA__` `MainFlyer`) + `gapi.globus.cz` PDF endpoint |
 
 ---
 
