@@ -44,6 +44,19 @@ const ROADMAP_CONTENT = {
           'Přísnější rozlišení variant (příchutě, procenta tuku, druhy masa, privátní značky, balení) a bezpečné zpětné vyčištění databáze za 0 Kč.',
         ],
       },
+      {
+        version: 'v2.0',
+        title: 'Kompletní rework UI 2.0 – Tactile Nordic Graphite',
+        cost: '0 Kč',
+        summary:
+          'Celkové překopání rozhraní s fyzikálními mikrointerakcemi (60 FPS na GPU), palcovou ergonomií na mobilu a úklidem informačních sekcí.',
+        items: [
+          'Fyzikální mikrointerakce bez zpomalení: toggle squish přepínače, micro-jelly tlačítka, liquid/ink fill efekty, slingshot slider (cílová cena / filtr skóre) a gesture bottom sheet s podporou prefers-reduced-motion.',
+          'Kompletní přeuspořádání pro ovládání jednou rukou: auto-hide hlavička na mobilu, posuvné pilulky (sliding pills), skeleton načítání, plynulé přechody View Transitions, Pure Black AMOLED režim a pružinové toasty.',
+          'Rychlý vizuální kontext ceny: jednoduchý 6M Price Range Bar (min ↔ medián ↔ max) a ještě čistší typografická hierarchie karet.',
+          'Úklid odkazů: přesun „GitHub projektu“ do O aplikaci a nahrazení v O mně za „Můj GitHub“.',
+        ],
+      },
     ] as RoadmapMilestone[],
     done: [
       {
@@ -189,6 +202,19 @@ const ROADMAP_CONTENT = {
           'Major accuracy upgrade for grouping identical groceries across chains with fewer wrong merges and fewer missed duplicates.',
         items: [
           'Stricter variant awareness (flavors, fat percentage, cuts, private labels, pack formats) plus safe zero-cost database cleanup.',
+        ],
+      },
+      {
+        version: 'v2.0',
+        title: 'Complete UI rework 2.0 – Tactile Nordic Graphite',
+        cost: '0 CZK',
+        summary:
+          'A ground-up interface overhaul with physical GPU-accelerated microinteractions (60 FPS), one-handed mobile ergonomics, and cleaner info drawers.',
+        items: [
+          'Zero-lag physical microinteractions: toggle squish switches, micro-jelly buttons, liquid/ink fill effects, slingshot slider (target price / score filter), and gesture bottom sheet respecting prefers-reduced-motion.',
+          'One-handed layout overhaul: auto-hide mobile header, sliding pills, monochrome skeleton loading, View Transitions API morphing, optional Pure Black AMOLED dark mode, and spring toasts.',
+          'Instant price context: minimal 6M Price Range Bar (min ↔ median ↔ max) and even cleaner typographic card hierarchy.',
+          'Link cleanup: move "Project GitHub" into About app and replace it in About me with "My GitHub".',
         ],
       },
     ] as RoadmapMilestone[],

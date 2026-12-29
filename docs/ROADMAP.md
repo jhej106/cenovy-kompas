@@ -20,6 +20,7 @@ flowchart TD
     v161 --> v17["v1.7 – Nordic Graphite rework UI (v1.7.0–v1.7.3 Hotovo)"]
     v17 --> v18["v1.8 – Přidání řetězce Globus (Hotovo)"]
     v18 --> v19["v1.9 – Matcher v3 (přesnější párování produktů)"]
+    v19 --> v20["v2.0 – Kompletní rework UI 2.0 (Tactile Nordic Graphite)"]
 ```
 
 ---
@@ -50,6 +51,16 @@ flowchart TD
 - [ ] **Zásadní zpřesnění slučování produktů mezi letáky různých obchodů:**
   - Přísnější rozlišení variant (příchutě, procenta tuku, druhy masa, privátní značky a typy balení), aby nedocházelo ani k chybným sloučením, ani ke zbytečným duplicitám.
   - Rozšíření sady testů na reálných chytácích z českých letáků a bezpečné zpětné vyčištění databáze bez nákladů na AI.
+
+### `v2.0` – Kompletní rework UI 2.0 (Tactile Nordic Graphite) · `0 Kč`
+- [ ] **Fyzikální mikrointerakce (GPU 60 FPS, 0 kB těžkých animačních knihoven):**
+  - *Toggle squish* přepínače (*Věrnostní*, *Seskupit*, *Tmavý režim*), *micro-jelly / spring press* tlačítka, *liquid/ink fill* efekty, *slingshot slider* (cílová cena ve Watchlistu / filtr skóre) a *Gesture Spring Bottom Sheet* (zavírání švihem palce) + jemná Android haptika a respektování `prefers-reduced-motion`.
+- [ ] **Kompletní překopání layoutu pro pohodlné ovládání jednou rukou:**
+  - Auto-hide horní lišta / mobilní palcová ergonomie, posuvná černobílá pilulka (*sliding pill*) u přepínačů, *View Transitions* + monochromatické skeleton načítání, volitelný *Pure Black AMOLED* tmavý režim a pružinové plovoucí toasty (*„Uloženo“*, *„Odkaz zkopírován“*).
+- [ ] **Vizuální čitelnost cen bez zahlcení:**
+  - Miniaturní *Price Range Bar* (kde dnešní cena leží mezi 6M minimem, mediánem a maximem na první pohled) a ještě čistší typografická hierarchie karet.
+- [ ] **Úklid sekcí *O aplikaci* a *O mně*:**
+  - Přesun odkazu **GitHub projektu** (`jhej106/cenovy-kompas`) do *O aplikaci* a jeho nahrazení v *O mně* za **Můj GitHub** (`github.com/jhej106`).
 
 ---
 

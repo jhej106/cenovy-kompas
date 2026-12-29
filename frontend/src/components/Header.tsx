@@ -68,7 +68,7 @@ export function Header({
           >
             <MapPin className="h-3.5 w-3.5 shrink-0 text-neutral-500 dark:text-neutral-400" />
             <span className="hidden sm:inline">
-              {t.storesBtn} ({selectedBranchesCount} · {activeChainsCount}/5)
+              {t.storesBtn} ({selectedBranchesCount} · {activeChainsCount}/{meta?.chains_count ?? 6})
             </span>
             <span className="font-mono text-[11px] font-semibold sm:hidden">
               {selectedBranchesCount}
