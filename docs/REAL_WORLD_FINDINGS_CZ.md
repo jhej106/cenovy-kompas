@@ -68,7 +68,7 @@ Po prvních dvou živých bězích (`run #51849244393` a `run #51853480548`) už
 
 ---
 
-## 5. Aktuální matice získávání letáků pro všech 5 českých řetězců
+## 5. Aktuální matice získávání letáků pro všech 6 českých řetězců
 
 | Řetězec | Primární automatická cesta | Záložní cesta | Specifika v roce 2026 |
 | :--- | :--- | :--- | :--- |
@@ -77,6 +77,7 @@ Po prvních dvou živých bězích (`run #51849244393` a `run #51853480548`) už
 | **Kaufland** | Web Discovery (`prodejny.kaufland.cz/letak.html`, potravinové `m-flyer-tile` + SHA-256 deduplikace) | Newsletter Alert Trigger („Nový leták!“ -> 1-hop web) + `inbox_flyers/` | Přeskakuje spotřební `aktualni-nf` / `Hyper1`; S3 CDN PDF řešeno dle RFC 9309. |
 | **Penny** | Web Discovery (`penny.cz/nabidky/letaky` -> REWE FlippingBook `files.rewe.co.at/.../downloads/<title>.pdf`) | Ruční PDF přes `inbox_flyers/` | **Nemá e-mailový newsletter**; akční týden začíná ve středu; odfiltrována *Zpráva o udržitelnosti*. |
 | **Billa** | Web Discovery (`billa.cz/letaky-billa/velky-letak-aktualni` + Kontent.ai CDN) | Newsletter Bridge + `inbox_flyers/` | Přímo na webu nabízí PDF leták v Kontent.ai SSR JSONu. |
+| **Globus** | Nuxt SSR `jpgAssetsProcessed` přes Cloudflare CDN (`action-offers.globus.cz/<hash>-1218` + `offer_etag` deduplikace) | Záložní `pdfAsset` (`gapi.globus.cz`) + `inbox_flyers/` | `gapi.globus.cz` z US Azure runneru vyprší na timeout; CDN má nižší objem dat (~7,5 MB místo 30 MB PDF). |
 
 ---
 
@@ -92,4 +93,16 @@ Uživatel si v živé aplikaci všiml chyby u balení nanuků (např. *Zmrzlina 
    - Regulární výraz `_MULTIPACK_RE` nově správně parsuje i rozsahové zápisy `6 x 45–55 ml` (výsledek `330 ml`, nikoliv jen `55 ml`).
 3. **Oprava stávajících dat za 0 Kč:** Všechny postižené historické i aktivní záznamy v SQLite databázi (přes 90 cenových událostí) byly jednorázově přepočítány bez nutnosti znovu volat Vision AI.
 
+---
 
+## 7. Zjištění č. 6 – Přímý endpoint `gapi.globus.cz` vs. Cloudflare CDN `action-offers.globus.cz` (`v1.8.0`)
+
+### Co jsme zjistili při prvním ostrém běhu Globusu na GitHub Actions
+V běhu `run #52599456430` se hlavní stránka `www.globus.cz/praha-cakovice/letaky` (běžící za globálním **Cloudflare**) načetla bez problému a vytáhla odkaz na PDF leták na `gapi.globus.cz`. Následný dotaz `RobotsGuard` na `https://gapi.globus.cz/robots.txt` ale z datacenterové IP adresy GitHub Actions (US Azure) vypršel na timeout (zatímco z jiných lokací vrací `HTTP 404`), protože `gapi.globus.cz` směřuje přímo na český server (`193.85.203.27`) bez Cloudflare proxy. `RobotsGuard` proto správně odmítl doménu obejít.
+
+### Jak jsme to čistě vyřešili
+- V Nuxt SSR payloadu (`__NUXT_DATA__`) na `www.globus.cz` už Globus přímo zveřejňuje předrenderované stránky hlavního letáku (`jpgAssetsProcessed`, varianta `1218 px`) na doméně **`action-offers.globus.cz`** (rovněž za globálním **Cloudflare**, `/robots.txt` vrací `HTTP 404` = povoleno dle RFC 9309).
+- `GlobusFlyerAdapter` nově:
+  1. Kontroluje stabilní klíč **`offer_etag`** (`globus:<actionOfferId>:<modified>`) v tabulce `ingested_flyers` ještě před stažením jediného obrázku (0 stahování a 0 AI tokenů při opakovaných bězích).
+  2. Stáhne šetrně stránky přes `PoliteRateLimiter` a `RobotsGuard` z `action-offers.globus.cz` (~7,5 MB místo 30 MB PDF) a sestaví je **výhradně v RAM** do validního PDF (Zero-Retention – na disk se nic neukládá).
+  3. Přímé `pdfAsset` z `gapi.globus.cz` ponechává jen jako automatickou zálohu.

@@ -534,6 +534,129 @@ def test_globus_nuxt_adapter_extracts_only_complete_main_flyer(tmp_path: Path) -
         assert "11111111-1111-1111-1111-111111111111" in (found[0].source_url or "")
 
 
+def test_globus_cloudflare_jpg_pages_assembly_and_etag_dedup(tmp_path: Path) -> None:
+    """Ověří stažení stránek z Cloudflare CDN, složení PDF v RAM a offer_etag dedup."""
+    import io
+
+    import pymupdf
+    from PIL import Image
+
+    from kompas.adapters import GlobusFlyerAdapter
+
+    def _make_jpeg(color: tuple[int, int, int]) -> bytes:
+        buf = io.BytesIO()
+        Image.new("RGB", (200, 300), color).save(buf, format="JPEG", quality=80)
+        return buf.getvalue()
+
+    page1_jpg = _make_jpeg((255, 255, 255))
+    page2_jpg = _make_jpeg((240, 240, 240))
+    nuxt_payload = [
+        {"actionOffersDocuments": 1},
+        [2],
+        {
+            "actionOfferId": 3,
+            "actionOfferName": 4,
+            "offerType": 5,
+            "isComplete": 6,
+            "validFrom": 7,
+            "validTo": 8,
+            "modified": 9,
+            "pdfAsset": 10,
+            "jpgAssetsProcessed": 11,
+        },
+        "6b2455119410cc8d220ceae3",
+        "52_26_L1",
+        "MainFlyer",
+        True,
+        "2026-12-27T00:00:00.000+01:00",
+        "2026-12-31T23:59:59.000+01:00",
+        "2026-12-17T22:33:12.000+01:00",
+        "https://gapi.globus.cz/OnlineAsset/3/asset?assetID=99999999-9999-9999-9999-999999999999",
+        [12, 15],
+        {"optimized": 13},
+        {"1218": 14},
+        "https://action-offers.globus.cz/page1hash-1218",
+        {"optimized": 16},
+        {"1218": 17},
+        "https://action-offers.globus.cz/page2hash-1218",
+    ]
+    fake_html = (
+        '<html><body><script id="__NUXT_DATA__" type="application/json">'
+        f"{json.dumps(nuxt_payload)}"
+        "</script></body></html>"
+    )
+    cdn_image_requests: list[str] = []
+
+    def mock_handler(request: httpx.Request) -> httpx.Response:
+        url = str(request.url)
+        if url == "https://www.globus.cz/robots.txt":
+            return httpx.Response(200, text="User-agent: *\nAllow: /\n")
+        if url == "https://action-offers.globus.cz/robots.txt":
+            return httpx.Response(404)
+        if "gapi.globus.cz" in url:
+            raise httpx.ConnectTimeout("Simulated US Azure timeout on gapi.globus.cz")
+        if url == "https://www.globus.cz/praha-cakovice/letaky":
+            return httpx.Response(200, text=fake_html)
+        if url == "https://action-offers.globus.cz/page1hash-1218":
+            cdn_image_requests.append(url)
+            return httpx.Response(
+                200, content=page1_jpg, headers={"content-type": "image/jpeg"}
+            )
+        if url == "https://action-offers.globus.cz/page2hash-1218":
+            cdn_image_requests.append(url)
+            return httpx.Response(
+                200, content=page2_jpg, headers={"content-type": "image/jpeg"}
+            )
+        return httpx.Response(404)
+
+    transport = httpx.MockTransport(mock_handler)
+    fast_limiter = PoliteRateLimiter(
+        min_delay_seconds=0.0, jitter_seconds=0.0, sleep_fn=lambda _: None
+    )
+    robots = RobotsGuard(transport=transport)
+
+    with KompasDB(tmp_path / "globus_cdn.sqlite3") as db:
+        db.initialize()
+        adapter = GlobusFlyerAdapter(
+            rate_limiter=fast_limiter,
+            robots_guard=robots,
+            transport=transport,
+        )
+        found = adapter.discover_new_flyers(db, as_of=date(2026, 12, 29))
+        assert len(found) == 1
+        assert found[0].chain_id == "globus"
+        assert found[0].price_zone_id == "globus_hypermarket"
+        assert found[0].pdf_bytes.startswith(b"%PDF-")
+        assert (found[0].etag or "").startswith("globus:")
+        assert len(cdn_image_requests) == 2
+
+        doc = pymupdf.open(stream=found[0].pdf_bytes, filetype="pdf")
+        try:
+            assert doc.page_count == 2
+        finally:
+            doc.close()
+
+        # Zaevidujeme leták se stejným offer_etag -> 2. běh nesmí stáhnout jediný obrázek
+        db.record_ingested_flyer(
+            chain_id="globus",
+            price_zone_id="globus_hypermarket",
+            flyer_sha256=found[0].flyer_sha256,
+            source_channel="web_discovery",
+            source_etag=found[0].etag,
+            valid_from=found[0].valid_from,
+            valid_to=found[0].valid_to,
+            page_count=2,
+            items_extracted=20,
+            items_approved=18,
+            items_quarantined=2,
+            processed_at="2026-12-29T19:00:00+00:00",
+        )
+        cdn_image_requests.clear()
+        found_second = adapter.discover_new_flyers(db, as_of=date(2026, 12, 29))
+        assert found_second == []
+        assert cdn_image_requests == []
+
+
 def test_gemini_list_json_normalization_and_resilient_item_coercion() -> None:
     """Ověří normalizaci kořenového JSON pole z Gemini a odolné parsování položek."""
     from kompas.vision.ai_client import _parse_json_safely
