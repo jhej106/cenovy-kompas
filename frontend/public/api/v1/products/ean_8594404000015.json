@@ -5,11 +5,11 @@
     "brand": "Pilsner Urquell",
     "category_slug": "beverages",
     "ean_primary": "8594404000015",
-    "current_package_size": 500.0,
+    "current_package_size": 1980.0,
     "current_package_unit": "ml",
     "base_unit": "l",
     "created_at": "2026-12-25T08:37:47+00:00",
-    "updated_at": "2026-12-25T21:18:50+00:00"
+    "updated_at": "2026-12-29T19:55:29+00:00"
   },
   "history_by_zone": {
     "lidl_national": [
@@ -258,7 +258,7 @@
         "price_type": "receipt_regular",
         "valid_from": "2026-11-12",
         "valid_to": "2026-11-12",
-        "last_verified_at": "2026-12-29T12:54:17+00:00"
+        "last_verified_at": "2026-12-29T19:51:57+00:00"
       },
       {
         "id": 169,
@@ -1722,6 +1722,46 @@
         "valid_to": "2026-12-29",
         "last_verified_at": "2026-12-25T21:55:31+00:00"
       }
+    ],
+    "globus_hypermarket": [
+      {
+        "id": 9057,
+        "product_id": "ean_8594404000015",
+        "price_zone_id": "globus_hypermarket",
+        "flyer_id": 38,
+        "price_czk": 25.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 51.8,
+        "loyalty_unit_price_czk": null,
+        "package_size": 500.0,
+        "package_unit": "ml",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-27",
+        "valid_to": "2026-12-31",
+        "last_verified_at": "2026-12-29T19:55:29+00:00"
+      },
+      {
+        "id": 9218,
+        "product_id": "ean_8594404000015",
+        "price_zone_id": "globus_hypermarket",
+        "flyer_id": 38,
+        "price_czk": 145.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 73.69,
+        "loyalty_unit_price_czk": null,
+        "package_size": 1980.0,
+        "package_unit": "ml",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-27",
+        "valid_to": "2026-12-31",
+        "last_verified_at": "2026-12-29T19:55:29+00:00"
+      }
     ]
   },
   "active_offers": [
@@ -1797,7 +1837,7 @@
       "last_verified_at": "2026-12-25T08:53:39+00:00",
       "standard_rating": {
         "grade": "B",
-        "score": 74.1,
+        "score": 75.1,
         "label_cz": "Nadprůměrně výhodná cena oproti historii",
         "is_yearly_low": true,
         "history_mode": "combined",
@@ -1805,12 +1845,12 @@
           "median_score": 53.1,
           "rarity_score": 100.0,
           "percentile_score": 91.5,
-          "market_score": 69.2,
+          "market_score": 78.8,
           "median_180d_unit_price_czk": 53.8,
           "regular_receipt_median_unit_price_czk": 65.8,
           "promo_weeks_ratio_26w": 0.0385,
           "min_365d_unit_price_czk": 43.8,
-          "other_chains_median_unit_price_czk": 49.3,
+          "other_chains_median_unit_price_czk": 51.8,
           "sanity_cap_applied": false
         },
         "explanations": [
@@ -1821,7 +1861,7 @@
       },
       "loyalty_rating": {
         "grade": "B",
-        "score": 70.6,
+        "score": 72.0,
         "label_cz": "Nadprůměrně výhodná cena oproti historii",
         "is_yearly_low": true,
         "history_mode": "combined",
@@ -1829,12 +1869,12 @@
           "median_score": 45.9,
           "rarity_score": 100.0,
           "percentile_score": 91.5,
-          "market_score": 66.0,
+          "market_score": 80.1,
           "median_180d_unit_price_czk": 49.8,
           "regular_receipt_median_unit_price_czk": 65.8,
           "promo_weeks_ratio_26w": 0.0385,
           "min_365d_unit_price_czk": 41.8,
-          "other_chains_median_unit_price_czk": 46.3,
+          "other_chains_median_unit_price_czk": 49.8,
           "sanity_cap_applied": false
         },
         "explanations": [
@@ -1870,7 +1910,7 @@
       "last_verified_at": "2026-12-25T08:53:39+00:00",
       "standard_rating": {
         "grade": "B",
-        "score": 72.9,
+        "score": 74.1,
         "label_cz": "Nadprůměrně výhodná cena oproti historii",
         "is_yearly_low": true,
         "history_mode": "combined",
@@ -1878,12 +1918,12 @@
           "median_score": 52.1,
           "rarity_score": 100.0,
           "percentile_score": 90.8,
-          "market_score": 62.7,
+          "market_score": 74.5,
           "median_180d_unit_price_czk": 54.8,
           "regular_receipt_median_unit_price_czk": 66.8,
           "promo_weeks_ratio_26w": 0.0385,
           "min_365d_unit_price_czk": 44.8,
-          "other_chains_median_unit_price_czk": 48.8,
+          "other_chains_median_unit_price_czk": 51.8,
           "sanity_cap_applied": false
         },
         "explanations": [
@@ -1894,7 +1934,7 @@
       },
       "loyalty_rating": {
         "grade": "B",
-        "score": 71.4,
+        "score": 73.1,
         "label_cz": "Nadprůměrně výhodná cena oproti historii",
         "is_yearly_low": true,
         "history_mode": "combined",
@@ -1902,12 +1942,12 @@
           "median_score": 49.6,
           "rarity_score": 100.0,
           "percentile_score": 90.8,
-          "market_score": 59.0,
+          "market_score": 75.7,
           "median_180d_unit_price_czk": 51.8,
           "regular_receipt_median_unit_price_czk": 66.8,
           "promo_weeks_ratio_26w": 0.0385,
           "min_365d_unit_price_czk": 42.8,
-          "other_chains_median_unit_price_czk": 45.8,
+          "other_chains_median_unit_price_czk": 49.8,
           "sanity_cap_applied": false
         },
         "explanations": [
@@ -1943,7 +1983,7 @@
       "last_verified_at": "2026-12-25T08:53:39+00:00",
       "standard_rating": {
         "grade": "B",
-        "score": 76.1,
+        "score": 77.1,
         "label_cz": "Nadprůměrně výhodná cena oproti historii",
         "is_yearly_low": true,
         "history_mode": "combined",
@@ -1951,12 +1991,12 @@
           "median_score": 59.3,
           "rarity_score": 100.0,
           "percentile_score": 92.0,
-          "market_score": 60.2,
+          "market_score": 70.2,
           "median_180d_unit_price_czk": 57.8,
           "regular_receipt_median_unit_price_czk": 67.8,
           "promo_weeks_ratio_26w": 0.0385,
           "min_365d_unit_price_czk": 45.8,
-          "other_chains_median_unit_price_czk": 49.3,
+          "other_chains_median_unit_price_czk": 51.8,
           "sanity_cap_applied": false
         },
         "explanations": [
@@ -1967,7 +2007,7 @@
       },
       "loyalty_rating": {
         "grade": "B",
-        "score": 73.0,
+        "score": 74.4,
         "label_cz": "Nadprůměrně výhodná cena oproti historii",
         "is_yearly_low": true,
         "history_mode": "combined",
@@ -1975,12 +2015,12 @@
           "median_score": 53.1,
           "rarity_score": 100.0,
           "percentile_score": 92.0,
-          "market_score": 56.4,
+          "market_score": 71.2,
           "median_180d_unit_price_czk": 53.8,
           "regular_receipt_median_unit_price_czk": 67.8,
           "promo_weeks_ratio_26w": 0.0385,
           "min_365d_unit_price_czk": 43.8,
-          "other_chains_median_unit_price_czk": 46.3,
+          "other_chains_median_unit_price_czk": 49.8,
           "sanity_cap_applied": false
         },
         "explanations": [
@@ -2063,7 +2103,7 @@
       "last_verified_at": "2026-12-25T08:37:47+00:00",
       "standard_rating": {
         "grade": "B",
-        "score": 70.7,
+        "score": 71.7,
         "label_cz": "Nadprůměrně výhodná cena oproti historii",
         "is_yearly_low": true,
         "history_mode": "combined",
@@ -2071,12 +2111,12 @@
           "median_score": 51.2,
           "rarity_score": 100.0,
           "percentile_score": 83.1,
-          "market_score": 60.2,
+          "market_score": 70.2,
           "median_180d_unit_price_czk": 55.8,
           "regular_receipt_median_unit_price_czk": 67.8,
           "promo_weeks_ratio_26w": 0.0385,
           "min_365d_unit_price_czk": 45.8,
-          "other_chains_median_unit_price_czk": 49.3,
+          "other_chains_median_unit_price_czk": 51.8,
           "sanity_cap_applied": false
         },
         "explanations": [
@@ -2087,7 +2127,7 @@
       },
       "loyalty_rating": {
         "grade": "B",
-        "score": 74.7,
+        "score": 76.1,
         "label_cz": "Nadprůměrně výhodná cena oproti historii",
         "is_yearly_low": true,
         "history_mode": "combined",
@@ -2095,18 +2135,65 @@
           "median_score": 55.2,
           "rarity_score": 100.0,
           "percentile_score": 91.6,
-          "market_score": 66.0,
+          "market_score": 80.1,
           "median_180d_unit_price_czk": 51.8,
           "regular_receipt_median_unit_price_czk": 67.8,
           "promo_weeks_ratio_26w": 0.0385,
           "min_365d_unit_price_czk": 41.8,
-          "other_chains_median_unit_price_czk": 46.3,
+          "other_chains_median_unit_price_czk": 49.8,
           "sanity_cap_applied": false
         },
         "explanations": [
           "Jednotková cena 41,80 Kč/l je o 19,3 % nižší než 180denní medián (51,80 Kč/l).",
           "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců.",
           "Oproti evidované běžné regálové ceně z účtenek (67,80 Kč/l) je cena nižší o 38,3 %."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
+      "offer_id": "globus_hypermarket:ean_8594404000015:9057",
+      "product_id": "ean_8594404000015",
+      "canonical_name": "Pilsner Urquell světlý ležák",
+      "brand": "Pilsner Urquell",
+      "category_slug": "beverages",
+      "subcategory_slug": "beer",
+      "ean_primary": "8594404000015",
+      "chain_id": "globus",
+      "price_zone_id": "globus_hypermarket",
+      "price_czk": 25.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 51.8,
+      "loyalty_unit_price_czk": null,
+      "package_size": 500.0,
+      "package_unit": "ml",
+      "base_unit": "l",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-27",
+      "valid_to": "2026-12-31",
+      "last_verified_at": "2026-12-29T19:55:29+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "shrinkflation": null
@@ -2257,7 +2344,7 @@
           "regular_receipt_median_unit_price_czk": 67.8,
           "promo_weeks_ratio_26w": 0.4231,
           "min_365d_unit_price_czk": 45.8,
-          "other_chains_median_unit_price_czk": 44.3,
+          "other_chains_median_unit_price_czk": 44.8,
           "sanity_cap_applied": false
         },
         "explanations": [
@@ -2281,7 +2368,7 @@
           "regular_receipt_median_unit_price_czk": 67.8,
           "promo_weeks_ratio_26w": 0.4231,
           "min_365d_unit_price_czk": 43.8,
-          "other_chains_median_unit_price_czk": 42.3,
+          "other_chains_median_unit_price_czk": 42.8,
           "sanity_cap_applied": false
         },
         "explanations": [

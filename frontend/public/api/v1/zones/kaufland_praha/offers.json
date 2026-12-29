@@ -177,7 +177,7 @@
       "last_verified_at": "2026-12-25T08:53:39+00:00",
       "standard_rating": {
         "grade": "B",
-        "score": 76.1,
+        "score": 77.1,
         "label_cz": "Nadprůměrně výhodná cena oproti historii",
         "is_yearly_low": true,
         "history_mode": "combined",
@@ -185,12 +185,12 @@
           "median_score": 59.3,
           "rarity_score": 100.0,
           "percentile_score": 92.0,
-          "market_score": 60.2,
+          "market_score": 70.2,
           "median_180d_unit_price_czk": 57.8,
           "regular_receipt_median_unit_price_czk": 67.8,
           "promo_weeks_ratio_26w": 0.0385,
           "min_365d_unit_price_czk": 45.8,
-          "other_chains_median_unit_price_czk": 49.3,
+          "other_chains_median_unit_price_czk": 51.8,
           "sanity_cap_applied": false
         },
         "explanations": [
@@ -201,7 +201,7 @@
       },
       "loyalty_rating": {
         "grade": "B",
-        "score": 73.0,
+        "score": 74.4,
         "label_cz": "Nadprůměrně výhodná cena oproti historii",
         "is_yearly_low": true,
         "history_mode": "combined",
@@ -209,12 +209,12 @@
           "median_score": 53.1,
           "rarity_score": 100.0,
           "percentile_score": 92.0,
-          "market_score": 56.4,
+          "market_score": 71.2,
           "median_180d_unit_price_czk": 53.8,
           "regular_receipt_median_unit_price_czk": 67.8,
           "promo_weeks_ratio_26w": 0.0385,
           "min_365d_unit_price_czk": 43.8,
-          "other_chains_median_unit_price_czk": 46.3,
+          "other_chains_median_unit_price_czk": 49.8,
           "sanity_cap_applied": false
         },
         "explanations": [
@@ -5091,8 +5091,8 @@
     {
       "offer_id": "kaufland_praha:prod_04758a4241e7:7076",
       "product_id": "prod_04758a4241e7",
-      "canonical_name": "Toustový chléb",
-      "brand": null,
+      "canonical_name": "Penam Toustový chléb",
+      "brand": "Penam",
       "category_slug": "bakery",
       "subcategory_slug": "packaged_bakery",
       "ean_primary": null,
@@ -8334,8 +8334,8 @@
     {
       "offer_id": "kaufland_praha:prod_a6b88cfe8341:7090",
       "product_id": "prod_a6b88cfe8341",
-      "canonical_name": "Vepřová pečeně s kostí",
-      "brand": null,
+      "canonical_name": "Globus Vepřová pečeně s kostí",
+      "brand": "Globus",
       "category_slug": "meat",
       "subcategory_slug": "pork_beef",
       "ean_primary": null,
@@ -15868,8 +15868,8 @@
     {
       "offer_id": "kaufland_praha:prod_10ac32744165:7082",
       "product_id": "prod_10ac32744165",
-      "canonical_name": "Hovězí žebro s kostí",
-      "brand": null,
+      "canonical_name": "Globus Hovězí žebro s kostí",
+      "brand": "Globus",
       "category_slug": "meat",
       "subcategory_slug": "pork_beef",
       "ean_primary": null,

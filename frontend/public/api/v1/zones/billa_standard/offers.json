@@ -9695,8 +9695,8 @@
     {
       "offer_id": "billa_standard:prod_e5fc8b5beae0:3868",
       "product_id": "prod_e5fc8b5beae0",
-      "canonical_name": "Bochánek Madrid",
-      "brand": null,
+      "canonical_name": "Krahulík Bochánek Madrid",
+      "brand": "Krahulík",
       "category_slug": "meat",
       "subcategory_slug": "meat_other",
       "ean_primary": null,

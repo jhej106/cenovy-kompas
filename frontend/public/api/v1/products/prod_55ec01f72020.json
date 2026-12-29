@@ -92,6 +92,27 @@
         "last_verified_at": "2026-12-25T21:18:50+00:00"
       }
     ],
+    "globus_hypermarket": [
+      {
+        "id": 9165,
+        "product_id": "prod_55ec01f72020",
+        "price_zone_id": "globus_hypermarket",
+        "flyer_id": 38,
+        "price_czk": 18.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 1350.0,
+        "loyalty_unit_price_czk": null,
+        "package_size": 14.0,
+        "package_unit": "g",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-27",
+        "valid_to": "2026-12-31",
+        "last_verified_at": "2026-12-29T19:55:29+00:00"
+      }
+    ],
     "kaufland_praha": [
       {
         "id": 7051,
@@ -563,6 +584,53 @@
         "unit_price_change_pct": 6.6,
         "factual_summary_cz": "Zaznamenaná změna velikosti balení z 64 g na 50 g (-21,9 %); jednotková cena se změnila z 935,94 na 998,00 Kč/kg (+6,6 %)."
       }
+    },
+    {
+      "offer_id": "globus_hypermarket:prod_55ec01f72020:9165",
+      "product_id": "prod_55ec01f72020",
+      "canonical_name": "Orbit Žvýkačky",
+      "brand": "Orbit",
+      "category_slug": "pantry",
+      "subcategory_slug": "sweets_snacks",
+      "ean_primary": null,
+      "chain_id": "globus",
+      "price_zone_id": "globus_hypermarket",
+      "price_czk": 18.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 1350.0,
+      "loyalty_unit_price_czk": null,
+      "package_size": 14.0,
+      "package_unit": "g",
+      "base_unit": "kg",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-27",
+      "valid_to": "2026-12-31",
+      "last_verified_at": "2026-12-29T19:55:29+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
     }
   ],
   "shrinkflation_events": [

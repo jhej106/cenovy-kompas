@@ -226,6 +226,79 @@
       "shrinkflation": null
     },
     {
+      "offer_id": "lidl_national:ean_8594404000015:173",
+      "product_id": "ean_8594404000015",
+      "canonical_name": "Pilsner Urquell světlý ležák",
+      "brand": "Pilsner Urquell",
+      "category_slug": "beverages",
+      "subcategory_slug": "beer",
+      "ean_primary": "8594404000015",
+      "chain_id": "lidl",
+      "price_zone_id": "lidl_national",
+      "price_czk": 21.9,
+      "loyalty_price_czk": 20.9,
+      "loyalty_only": false,
+      "unit_price_czk": 43.8,
+      "loyalty_unit_price_czk": 41.8,
+      "package_size": 500.0,
+      "package_unit": "ml",
+      "base_unit": "l",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-23",
+      "valid_to": "2026-12-30",
+      "last_verified_at": "2026-12-25T08:53:39+00:00",
+      "standard_rating": {
+        "grade": "B",
+        "score": 75.1,
+        "label_cz": "Nadprůměrně výhodná cena oproti historii",
+        "is_yearly_low": true,
+        "history_mode": "combined",
+        "components": {
+          "median_score": 53.1,
+          "rarity_score": 100.0,
+          "percentile_score": 91.5,
+          "market_score": 78.8,
+          "median_180d_unit_price_czk": 53.8,
+          "regular_receipt_median_unit_price_czk": 65.8,
+          "promo_weeks_ratio_26w": 0.0385,
+          "min_365d_unit_price_czk": 43.8,
+          "other_chains_median_unit_price_czk": 51.8,
+          "sanity_cap_applied": false
+        },
+        "explanations": [
+          "Jednotková cena 43,80 Kč/l je o 18,6 % nižší než 180denní medián (53,80 Kč/l).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců.",
+          "Oproti evidované běžné regálové ceně z účtenek (65,80 Kč/l) je cena nižší o 33,4 %."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "B",
+        "score": 72.0,
+        "label_cz": "Nadprůměrně výhodná cena oproti historii",
+        "is_yearly_low": true,
+        "history_mode": "combined",
+        "components": {
+          "median_score": 45.9,
+          "rarity_score": 100.0,
+          "percentile_score": 91.5,
+          "market_score": 80.1,
+          "median_180d_unit_price_czk": 49.8,
+          "regular_receipt_median_unit_price_czk": 65.8,
+          "promo_weeks_ratio_26w": 0.0385,
+          "min_365d_unit_price_czk": 41.8,
+          "other_chains_median_unit_price_czk": 49.8,
+          "sanity_cap_applied": false
+        },
+        "explanations": [
+          "Jednotková cena 41,80 Kč/l je o 16,1 % nižší než 180denní medián (49,80 Kč/l).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců.",
+          "Oproti evidované běžné regálové ceně z účtenek (65,80 Kč/l) je cena nižší o 36,5 %."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
       "offer_id": "lidl_national:ean_8594000620112:1167",
       "product_id": "ean_8594000620112",
       "canonical_name": "Mattoni přírodní jemně perlivá",
@@ -294,79 +367,6 @@
           "Jednotková cena 7,16 Kč/l je o 25,4 % nižší než 180denní medián (9,60 Kč/l).",
           "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců.",
           "Oproti evidované běžné regálové ceně z účtenek (13,16 Kč/l) je cena nižší o 45,6 %."
-        ]
-      },
-      "shrinkflation": null
-    },
-    {
-      "offer_id": "lidl_national:ean_8594404000015:173",
-      "product_id": "ean_8594404000015",
-      "canonical_name": "Pilsner Urquell světlý ležák",
-      "brand": "Pilsner Urquell",
-      "category_slug": "beverages",
-      "subcategory_slug": "beer",
-      "ean_primary": "8594404000015",
-      "chain_id": "lidl",
-      "price_zone_id": "lidl_national",
-      "price_czk": 21.9,
-      "loyalty_price_czk": 20.9,
-      "loyalty_only": false,
-      "unit_price_czk": 43.8,
-      "loyalty_unit_price_czk": 41.8,
-      "package_size": 500.0,
-      "package_unit": "ml",
-      "base_unit": "l",
-      "is_per_100g": false,
-      "min_quantity": 1,
-      "valid_from": "2026-12-23",
-      "valid_to": "2026-12-30",
-      "last_verified_at": "2026-12-25T08:53:39+00:00",
-      "standard_rating": {
-        "grade": "B",
-        "score": 74.1,
-        "label_cz": "Nadprůměrně výhodná cena oproti historii",
-        "is_yearly_low": true,
-        "history_mode": "combined",
-        "components": {
-          "median_score": 53.1,
-          "rarity_score": 100.0,
-          "percentile_score": 91.5,
-          "market_score": 69.2,
-          "median_180d_unit_price_czk": 53.8,
-          "regular_receipt_median_unit_price_czk": 65.8,
-          "promo_weeks_ratio_26w": 0.0385,
-          "min_365d_unit_price_czk": 43.8,
-          "other_chains_median_unit_price_czk": 49.3,
-          "sanity_cap_applied": false
-        },
-        "explanations": [
-          "Jednotková cena 43,80 Kč/l je o 18,6 % nižší než 180denní medián (53,80 Kč/l).",
-          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců.",
-          "Oproti evidované běžné regálové ceně z účtenek (65,80 Kč/l) je cena nižší o 33,4 %."
-        ]
-      },
-      "loyalty_rating": {
-        "grade": "B",
-        "score": 70.6,
-        "label_cz": "Nadprůměrně výhodná cena oproti historii",
-        "is_yearly_low": true,
-        "history_mode": "combined",
-        "components": {
-          "median_score": 45.9,
-          "rarity_score": 100.0,
-          "percentile_score": 91.5,
-          "market_score": 66.0,
-          "median_180d_unit_price_czk": 49.8,
-          "regular_receipt_median_unit_price_czk": 65.8,
-          "promo_weeks_ratio_26w": 0.0385,
-          "min_365d_unit_price_czk": 41.8,
-          "other_chains_median_unit_price_czk": 46.3,
-          "sanity_cap_applied": false
-        },
-        "explanations": [
-          "Jednotková cena 41,80 Kč/l je o 16,1 % nižší než 180denní medián (49,80 Kč/l).",
-          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců.",
-          "Oproti evidované běžné regálové ceně z účtenek (65,80 Kč/l) je cena nižší o 36,5 %."
         ]
       },
       "shrinkflation": null
@@ -3472,8 +3472,8 @@
     {
       "offer_id": "lidl_national:prod_c9edae009a05:4274",
       "product_id": "prod_c9edae009a05",
-      "canonical_name": "Vepřový bok s kostí",
-      "brand": null,
+      "canonical_name": "Globus Vepřový bok s kostí",
+      "brand": "Globus",
       "category_slug": "meat",
       "subcategory_slug": "sausages_ham",
       "ean_primary": null,

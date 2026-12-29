@@ -4853,8 +4853,8 @@
     {
       "offer_id": "kaufland_morava:prod_04758a4241e7:8081",
       "product_id": "prod_04758a4241e7",
-      "canonical_name": "Toustový chléb",
-      "brand": null,
+      "canonical_name": "Penam Toustový chléb",
+      "brand": "Penam",
       "category_slug": "bakery",
       "subcategory_slug": "packaged_bakery",
       "ean_primary": null,
@@ -8096,8 +8096,8 @@
     {
       "offer_id": "kaufland_morava:prod_a6b88cfe8341:8096",
       "product_id": "prod_a6b88cfe8341",
-      "canonical_name": "Vepřová pečeně s kostí",
-      "brand": null,
+      "canonical_name": "Globus Vepřová pečeně s kostí",
+      "brand": "Globus",
       "category_slug": "meat",
       "subcategory_slug": "pork_beef",
       "ean_primary": null,
@@ -15630,8 +15630,8 @@
     {
       "offer_id": "kaufland_morava:prod_10ac32744165:8087",
       "product_id": "prod_10ac32744165",
-      "canonical_name": "Hovězí žebro s kostí",
-      "brand": null,
+      "canonical_name": "Globus Hovězí žebro s kostí",
+      "brand": "Globus",
       "category_slug": "meat",
       "subcategory_slug": "pork_beef",
       "ean_primary": null,

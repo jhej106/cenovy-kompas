@@ -353,6 +353,17 @@
       "base_unit": "kg"
     },
     {
+      "id": "prod_b43ede58bc35",
+      "canonical_name": "Ahmad Tea Twelve Teas",
+      "brand": "Ahmad Tea",
+      "category_slug": "beverages",
+      "subcategory_slug": "coffee_tea",
+      "ean_primary": null,
+      "current_package_size": 120.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
       "id": "prod_93fe8036a77f",
       "canonical_name": "Airwick Freshmatic Osvěžovač vzduchu",
       "brand": "Airwick",
@@ -382,6 +393,17 @@
       "subcategory_slug": "other_other",
       "ean_primary": null,
       "current_package_size": 75.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
+      "id": "prod_a35dee0837ae",
+      "canonical_name": "Alba Gurmán hořčice",
+      "brand": "Alba",
+      "category_slug": "pantry",
+      "subcategory_slug": "canned_sauces",
+      "ean_primary": null,
+      "current_package_size": 350.0,
       "current_package_unit": "g",
       "base_unit": "kg"
     },
@@ -1695,6 +1717,17 @@
       "base_unit": "kg"
     },
     {
+      "id": "prod_1467ede7bfc9",
+      "canonical_name": "Antipasti směs zeleniny/oliv",
+      "brand": null,
+      "category_slug": "pantry",
+      "subcategory_slug": "canned_sauces",
+      "ean_primary": null,
+      "current_package_size": 250.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
       "id": "prod_a10c8b3a93c6",
       "canonical_name": "Aperol",
       "brand": "Aperol",
@@ -1746,6 +1779,17 @@
       "subcategory_slug": "sweets_snacks",
       "ean_primary": null,
       "current_package_size": 209.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
+      "id": "prod_c5027dc3d284",
+      "canonical_name": "Arax Himalájská sůl",
+      "brand": "Arax",
+      "category_slug": "pantry",
+      "subcategory_slug": "oils_spices",
+      "ean_primary": null,
+      "current_package_size": 1000.0,
       "current_package_unit": "g",
       "base_unit": "kg"
     },
@@ -2175,6 +2219,17 @@
       "subcategory_slug": "pantry_other",
       "ean_primary": null,
       "current_package_size": 500.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
+      "id": "prod_a80e51ff17e5",
+      "canonical_name": "BERCOFF Vánoční kolekce čajů",
+      "brand": "BERCOFF",
+      "category_slug": "beverages",
+      "subcategory_slug": "coffee_tea",
+      "ean_primary": null,
+      "current_package_size": 135.0,
       "current_package_unit": "g",
       "base_unit": "kg"
     },
@@ -2696,6 +2751,17 @@
       "base_unit": "kg"
     },
     {
+      "id": "prod_0742afe7e202",
+      "canonical_name": "Bacardi rum",
+      "brand": "Bacardi",
+      "category_slug": "beverages",
+      "subcategory_slug": "spirits",
+      "ean_primary": null,
+      "current_package_size": 700.0,
+      "current_package_unit": "ml",
+      "base_unit": "l"
+    },
+    {
       "id": "prod_f65b9ce94a7e",
       "canonical_name": "Bacardí Carta Blanca",
       "brand": "Bacardí",
@@ -2725,6 +2791,17 @@
       "subcategory_slug": "bread_rolls",
       "ean_primary": null,
       "current_package_size": 250.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
+      "id": "prod_83aa6ee23c65",
+      "canonical_name": "Bageta cibulová",
+      "brand": null,
+      "category_slug": "bakery",
+      "subcategory_slug": "bread_rolls",
+      "ean_primary": null,
+      "current_package_size": 400.0,
       "current_package_unit": "g",
       "base_unit": "kg"
     },
@@ -2982,6 +3059,17 @@
       "base_unit": "l"
     },
     {
+      "id": "prod_89e850ed660b",
+      "canonical_name": "Batáty",
+      "brand": null,
+      "category_slug": "produce",
+      "subcategory_slug": "vegetables",
+      "ean_primary": null,
+      "current_package_size": 1000.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
       "id": "prod_e9211fe96241",
       "canonical_name": "Baumann Wagyu hovězí steak",
       "brand": "Baumann",
@@ -3180,6 +3268,17 @@
       "base_unit": "kg"
     },
     {
+      "id": "prod_9333d96b1f20",
+      "canonical_name": "Bertyčky",
+      "brand": "Bertyčky",
+      "category_slug": "pantry",
+      "subcategory_slug": "pantry_other",
+      "ean_primary": null,
+      "current_package_size": 90.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
       "id": "prod_b7c3af702af8",
       "canonical_name": "Beskydské uzeniny Zabijačkový sulc s petrželí",
       "brand": null,
@@ -3301,6 +3400,17 @@
       "base_unit": "kg"
     },
     {
+      "id": "prod_67e0bb92466c",
+      "canonical_name": "Biogena Majestic Black tea with cocoa",
+      "brand": "Biogena",
+      "category_slug": "beverages",
+      "subcategory_slug": "beverages_other",
+      "ean_primary": null,
+      "current_package_size": 80.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
       "id": "prod_db3c43d58776",
       "canonical_name": "Bionek kapsička",
       "brand": null,
@@ -3347,6 +3457,17 @@
     {
       "id": "prod_513cf9c31560",
       "canonical_name": "Birell Ochucený",
+      "brand": "Birell",
+      "category_slug": "beverages",
+      "subcategory_slug": "beer",
+      "ean_primary": null,
+      "current_package_size": 1320.0,
+      "current_package_unit": "ml",
+      "base_unit": "l"
+    },
+    {
+      "id": "prod_401c40a03545",
+      "canonical_name": "Birell míchaný nápoj z nealkoholického piva",
       "brand": "Birell",
       "category_slug": "beverages",
       "subcategory_slug": "beer",
@@ -3473,17 +3594,6 @@
       "subcategory_slug": "yogurt_desserts",
       "ean_primary": null,
       "current_package_size": 70.0,
-      "current_package_unit": "g",
-      "base_unit": "kg"
-    },
-    {
-      "id": "prod_e5fc8b5beae0",
-      "canonical_name": "Bochánek Madrid",
-      "brand": null,
-      "category_slug": "meat",
-      "subcategory_slug": "meat_other",
-      "ean_primary": null,
-      "current_package_size": 100.0,
       "current_package_unit": "g",
       "base_unit": "kg"
     },
@@ -3620,6 +3730,17 @@
       "base_unit": "kg"
     },
     {
+      "id": "prod_5d5991345c2a",
+      "canonical_name": "Bohemia Křupky",
+      "brand": "Bohemia",
+      "category_slug": "pantry",
+      "subcategory_slug": "sweets_snacks",
+      "ean_primary": null,
+      "current_package_size": 200.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
       "id": "prod_7addd1609db4",
       "canonical_name": "Bohemia Křupky arašídové",
       "brand": "Bohemia",
@@ -3629,6 +3750,17 @@
       "current_package_size": 200.0,
       "current_package_unit": "g",
       "base_unit": "kg"
+    },
+    {
+      "id": "prod_b51c34eb54db",
+      "canonical_name": "Bohemia MINI",
+      "brand": "Bohemia",
+      "category_slug": "beverages",
+      "subcategory_slug": "beverages_other",
+      "ean_primary": null,
+      "current_package_size": 250.0,
+      "current_package_unit": "ml",
+      "base_unit": "l"
     },
     {
       "id": "prod_1ad4446262cc",
@@ -3688,6 +3820,17 @@
     {
       "id": "prod_5688a2e26cd1",
       "canonical_name": "Bohemia Sekt demi sec",
+      "brand": "Bohemia Sekt",
+      "category_slug": "beverages",
+      "subcategory_slug": "wine_sparkling",
+      "ean_primary": null,
+      "current_package_size": 750.0,
+      "current_package_unit": "ml",
+      "base_unit": "l"
+    },
+    {
+      "id": "prod_18a202a8d883",
+      "canonical_name": "Bohemia Sekt nealkoholický nápoj",
       "brand": "Bohemia Sekt",
       "category_slug": "beverages",
       "subcategory_slug": "wine_sparkling",
@@ -4038,6 +4181,17 @@
       "base_unit": "kg"
     },
     {
+      "id": "prod_489bf73d9c63",
+      "canonical_name": "Bonduelle Nakládaná zelenina",
+      "brand": "Bonduelle",
+      "category_slug": "pantry",
+      "subcategory_slug": "canned_sauces",
+      "ean_primary": null,
+      "current_package_size": 200.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
       "id": "prod_a12d0ea75003",
       "canonical_name": "Bonduelle Zlatá kukuřice",
       "brand": "Bonduelle",
@@ -4203,6 +4357,17 @@
       "base_unit": "l"
     },
     {
+      "id": "prod_13f997a88d9c",
+      "canonical_name": "Božkov Republica",
+      "brand": "Božkov",
+      "category_slug": "beverages",
+      "subcategory_slug": "spirits",
+      "ean_primary": null,
+      "current_package_size": 500.0,
+      "current_package_unit": "ml",
+      "base_unit": "l"
+    },
+    {
       "id": "prod_bb6c7260264a",
       "canonical_name": "Božkov Tradiční",
       "brand": "Božkov",
@@ -4357,6 +4522,17 @@
       "base_unit": "kg"
     },
     {
+      "id": "prod_4f20cb3fd40d",
+      "canonical_name": "Bref Power Aktiv WC gel",
+      "brand": "Bref",
+      "category_slug": "drugstore",
+      "subcategory_slug": "laundry_cleaning",
+      "ean_primary": null,
+      "current_package_size": 750.0,
+      "current_package_unit": "ml",
+      "base_unit": "l"
+    },
+    {
       "id": "prod_76bcb073c5e8",
       "canonical_name": "Bref WC Power",
       "brand": "Bref",
@@ -4456,6 +4632,17 @@
       "base_unit": "l"
     },
     {
+      "id": "prod_372821fdb531",
+      "canonical_name": "Brit Excellent stelivo pro kočky",
+      "brand": "Brit",
+      "category_slug": "other",
+      "subcategory_slug": "other_other",
+      "ean_primary": null,
+      "current_package_size": 10000.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
       "id": "prod_b66a9fe601e9",
       "canonical_name": "Brit Granule pro psy",
       "brand": "Brit",
@@ -4544,6 +4731,17 @@
       "base_unit": "l"
     },
     {
+      "id": "prod_60f315b2ffca",
+      "canonical_name": "Brölio Řepkový olej",
+      "brand": "Brölio",
+      "category_slug": "pantry",
+      "subcategory_slug": "oils_spices",
+      "ean_primary": null,
+      "current_package_size": 1000.0,
+      "current_package_unit": "ml",
+      "base_unit": "l"
+    },
+    {
       "id": "prod_da9ee1fff1a4",
       "canonical_name": "Bublinky",
       "brand": "Bublinky",
@@ -4616,7 +4814,7 @@
       "category_slug": "beverages",
       "subcategory_slug": "beer",
       "ean_primary": null,
-      "current_package_size": 500.0,
+      "current_package_size": 1980.0,
       "current_package_unit": "ml",
       "base_unit": "l"
     },
@@ -5006,6 +5204,17 @@
       "base_unit": "l"
     },
     {
+      "id": "prod_19dcaf8c1df7",
+      "canonical_name": "Calvo Tuňák",
+      "brand": "Calvo",
+      "category_slug": "pantry",
+      "subcategory_slug": "canned_sauces",
+      "ean_primary": null,
+      "current_package_size": 390.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
       "id": "prod_d284de44a3a1",
       "canonical_name": "Cambozola",
       "brand": null,
@@ -5037,6 +5246,17 @@
       "current_package_size": 700.0,
       "current_package_unit": "ml",
       "base_unit": "l"
+    },
+    {
+      "id": "prod_fbc6d61937cb",
+      "canonical_name": "Camping salát",
+      "brand": null,
+      "category_slug": "pantry",
+      "subcategory_slug": "pantry_other",
+      "ean_primary": null,
+      "current_package_size": 100.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
     },
     {
       "id": "prod_18fcae63b284",
@@ -5166,7 +5386,7 @@
       "category_slug": "beverages",
       "subcategory_slug": "spirits",
       "ean_primary": null,
-      "current_package_size": 700.0,
+      "current_package_size": 500.0,
       "current_package_unit": "ml",
       "base_unit": "l"
     },
@@ -5317,6 +5537,17 @@
       "id": "prod_13f3e7ba9cfe",
       "canonical_name": "Champagne Le Marquis de Marillac",
       "brand": "Le Marquis de Marillac",
+      "category_slug": "beverages",
+      "subcategory_slug": "wine_sparkling",
+      "ean_primary": null,
+      "current_package_size": 750.0,
+      "current_package_unit": "ml",
+      "base_unit": "l"
+    },
+    {
+      "id": "prod_4d7b5be6fa08",
+      "canonical_name": "Champagne Michel Littiere extra brut",
+      "brand": "Michel Littiere",
       "category_slug": "beverages",
       "subcategory_slug": "wine_sparkling",
       "ean_primary": null,
@@ -5556,6 +5787,17 @@
       "base_unit": "l"
     },
     {
+      "id": "prod_21c3e268c6ad",
+      "canonical_name": "Chicharricos Škvarkové chipsy",
+      "brand": "Chicharricos",
+      "category_slug": "pantry",
+      "subcategory_slug": "sweets_snacks",
+      "ean_primary": null,
+      "current_package_size": 100.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
       "id": "prod_ac473833fa88",
       "canonical_name": "Chilli omáčka Sriracha",
       "brand": null,
@@ -5609,6 +5851,28 @@
       "current_package_size": 75.0,
       "current_package_unit": "g",
       "base_unit": "kg"
+    },
+    {
+      "id": "prod_0c29d15a373c",
+      "canonical_name": "Chlebíček Herkules, vejce",
+      "brand": null,
+      "category_slug": "other",
+      "subcategory_slug": "other_other",
+      "ean_primary": null,
+      "current_package_size": 10.0,
+      "current_package_unit": "ks",
+      "base_unit": "ks"
+    },
+    {
+      "id": "prod_2a5fea81afda",
+      "canonical_name": "Chlebíček debrecínka, vejce",
+      "brand": null,
+      "category_slug": "other",
+      "subcategory_slug": "other_other",
+      "ean_primary": null,
+      "current_package_size": 10.0,
+      "current_package_unit": "ks",
+      "base_unit": "ks"
     },
     {
       "id": "prod_33ef0ae1ffce",
@@ -5870,7 +6134,7 @@
       "category_slug": "produce",
       "subcategory_slug": "fruit",
       "ean_primary": null,
-      "current_package_size": 1000.0,
+      "current_package_size": 500.0,
       "current_package_unit": "g",
       "base_unit": "kg"
     },
@@ -6035,7 +6299,7 @@
       "category_slug": "beverages",
       "subcategory_slug": "soft_drinks",
       "ean_primary": null,
-      "current_package_size": 1320.0,
+      "current_package_size": 330.0,
       "current_package_unit": "ml",
       "base_unit": "l"
     },
@@ -6357,6 +6621,17 @@
       "current_package_size": 525.0,
       "current_package_unit": "ml",
       "base_unit": "l"
+    },
+    {
+      "id": "prod_8093acad1d29",
+      "canonical_name": "Curaprox zubní kartáčky",
+      "brand": "Curaprox",
+      "category_slug": "drugstore",
+      "subcategory_slug": "hygiene_cosmetics",
+      "ean_primary": null,
+      "current_package_size": 3.0,
+      "current_package_unit": "ks",
+      "base_unit": "ks"
     },
     {
       "id": "prod_a630158277c0",
@@ -7008,6 +7283,17 @@
       "base_unit": "kg"
     },
     {
+      "id": "prod_ef9f15fa84ce",
+      "canonical_name": "Dilmah nescený nealkoholický nápoj",
+      "brand": "Dilmah",
+      "category_slug": "beverages",
+      "subcategory_slug": "coffee_tea",
+      "ean_primary": null,
+      "current_package_size": 500.0,
+      "current_package_unit": "ml",
+      "base_unit": "l"
+    },
+    {
       "id": "prod_f8bc2bd0fdad",
       "canonical_name": "Diplomático Mantuano",
       "brand": "Diplomático",
@@ -7261,6 +7547,17 @@
       "base_unit": "kg"
     },
     {
+      "id": "prod_17375b0c0b9d",
+      "canonical_name": "Douwe Egberts Excella, Grand Aroma Káva",
+      "brand": "Douwe Egberts",
+      "category_slug": "pantry",
+      "subcategory_slug": "pantry_other",
+      "ean_primary": null,
+      "current_package_size": 250.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
       "id": "prod_b6c5979f363e",
       "canonical_name": "Douwe Egberts Grand Aroma Mletá káva",
       "brand": "Douwe Egberts",
@@ -7281,6 +7578,17 @@
       "current_package_size": 1.0,
       "current_package_unit": "ks",
       "base_unit": "ks"
+    },
+    {
+      "id": "prod_a8ef00caeb2a",
+      "canonical_name": "Dr. House gel na nádobí s houbičkou",
+      "brand": "Dr. House",
+      "category_slug": "drugstore",
+      "subcategory_slug": "laundry_cleaning",
+      "ean_primary": null,
+      "current_package_size": 750.0,
+      "current_package_unit": "ml",
+      "base_unit": "l"
     },
     {
       "id": "prod_3c8b3941aafe",
@@ -7536,6 +7844,17 @@
       "base_unit": "l"
     },
     {
+      "id": "prod_6859f5e61f7f",
+      "canonical_name": "Easy Guacamole",
+      "brand": "Easy",
+      "category_slug": "pantry",
+      "subcategory_slug": "pantry_other",
+      "ean_primary": null,
+      "current_package_size": 200.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
       "id": "prod_0fe3f23125eb",
       "canonical_name": "Edíkova/Alenčina/Jakubova šunka",
       "brand": null,
@@ -7558,6 +7877,17 @@
       "base_unit": "kg"
     },
     {
+      "id": "prod_e4ea2603acc9",
+      "canonical_name": "Efko Křen strouhaný",
+      "brand": "Efko",
+      "category_slug": "pantry",
+      "subcategory_slug": "pantry_other",
+      "ean_primary": null,
+      "current_package_size": 60.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
       "id": "prod_ecac8ad0399e",
       "canonical_name": "Efko Stříbřité cibulky",
       "brand": "Efko",
@@ -7565,6 +7895,28 @@
       "subcategory_slug": "pantry_other",
       "ean_primary": null,
       "current_package_size": 330.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
+      "id": "prod_38d0aa5757d7",
+      "canonical_name": "Eidam uzený 30% t. v s.",
+      "brand": null,
+      "category_slug": "dairy",
+      "subcategory_slug": "cheese",
+      "ean_primary": null,
+      "current_package_size": 100.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
+      "id": "prod_da2379b237c9",
+      "canonical_name": "El Faro Olivy",
+      "brand": "El Faro",
+      "category_slug": "pantry",
+      "subcategory_slug": "canned_sauces",
+      "ean_primary": null,
+      "current_package_size": 350.0,
       "current_package_unit": "g",
       "base_unit": "kg"
     },
@@ -7653,6 +8005,17 @@
       "subcategory_slug": "sweets_snacks",
       "ean_primary": null,
       "current_package_size": 60.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
+      "id": "prod_5176cb0d4762",
+      "canonical_name": "Emco Myslík Super",
+      "brand": "Emco",
+      "category_slug": "pantry",
+      "subcategory_slug": "breakfast",
+      "ean_primary": null,
+      "current_package_size": 300.0,
       "current_package_unit": "g",
       "base_unit": "kg"
     },
@@ -9692,6 +10055,17 @@
       "base_unit": "l"
     },
     {
+      "id": "prod_074ad15d19de",
+      "canonical_name": "Fanta",
+      "brand": "Fanta",
+      "category_slug": "beverages",
+      "subcategory_slug": "soft_drinks",
+      "ean_primary": null,
+      "current_package_size": 1320.0,
+      "current_package_unit": "ml",
+      "base_unit": "l"
+    },
+    {
       "id": "prod_c39276e4a99f",
       "canonical_name": "Fantasia Jogurt/Kapsička",
       "brand": "Fantasia",
@@ -9901,6 +10275,17 @@
       "base_unit": "kg"
     },
     {
+      "id": "prod_80f7077283cd",
+      "canonical_name": "Filippo Berio Pesto",
+      "brand": "Filippo Berio",
+      "category_slug": "pantry",
+      "subcategory_slug": "canned_sauces",
+      "ean_primary": null,
+      "current_package_size": 190.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
       "id": "prod_81a28eae6d85",
       "canonical_name": "Fine Crunchy Snack",
       "brand": "Fine Crunchy",
@@ -10047,6 +10432,17 @@
       "id": "prod_8126f7e712f9",
       "canonical_name": "Fizi Drink",
       "brand": null,
+      "category_slug": "beverages",
+      "subcategory_slug": "beverages_other",
+      "ean_primary": null,
+      "current_package_size": 250.0,
+      "current_package_unit": "ml",
+      "base_unit": "l"
+    },
+    {
+      "id": "prod_f629dffdd962",
+      "canonical_name": "Fizi Drink sycený nealkoholický nápoj",
+      "brand": "Fizi",
       "category_slug": "beverages",
       "subcategory_slug": "beverages_other",
       "ean_primary": null,
@@ -10990,6 +11386,226 @@
       "base_unit": "l"
     },
     {
+      "id": "prod_f2f5872265f1",
+      "canonical_name": "Globus Celozrnný rohlík",
+      "brand": "Globus",
+      "category_slug": "bakery",
+      "subcategory_slug": "bread_rolls",
+      "ean_primary": null,
+      "current_package_size": 70.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
+      "id": "prod_45fbf93ff907",
+      "canonical_name": "Globus Chléb Horal",
+      "brand": "Globus",
+      "category_slug": "bakery",
+      "subcategory_slug": "bread_rolls",
+      "ean_primary": null,
+      "current_package_size": 1000.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
+      "id": "prod_ae073e08e2ea",
+      "canonical_name": "Globus Chléb podmáslový",
+      "brand": "Globus",
+      "category_slug": "bakery",
+      "subcategory_slug": "bread_rolls",
+      "ean_primary": null,
+      "current_package_size": 700.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
+      "id": "prod_fb60969b6c2c",
+      "canonical_name": "Globus Croissant s krémem",
+      "brand": "Globus",
+      "category_slug": "bakery",
+      "subcategory_slug": "sweet_pastry",
+      "ean_primary": null,
+      "current_package_size": 160.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
+      "id": "prod_375a4a96dd87",
+      "canonical_name": "Globus Dušená šunka",
+      "brand": "Globus",
+      "category_slug": "meat",
+      "subcategory_slug": "sausages_ham",
+      "ean_primary": null,
+      "current_package_size": 100.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
+      "id": "prod_83e67557ceaa",
+      "canonical_name": "Globus Hovězí guláš",
+      "brand": "Globus",
+      "category_slug": "meat",
+      "subcategory_slug": "pork_beef",
+      "ean_primary": null,
+      "current_package_size": 1000.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
+      "id": "prod_10ac32744165",
+      "canonical_name": "Globus Hovězí žebro s kostí",
+      "brand": "Globus",
+      "category_slug": "meat",
+      "subcategory_slug": "pork_beef",
+      "ean_primary": null,
+      "current_package_size": 1000.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
+      "id": "prod_3f2554f6a6b1",
+      "canonical_name": "Globus Mangalica klobása",
+      "brand": "Globus",
+      "category_slug": "meat",
+      "subcategory_slug": "sausages_ham",
+      "ean_primary": null,
+      "current_package_size": 100.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
+      "id": "prod_e2623caa19f0",
+      "canonical_name": "Globus Mangalica slanina",
+      "brand": "Globus",
+      "category_slug": "meat",
+      "subcategory_slug": "sausages_ham",
+      "ean_primary": null,
+      "current_package_size": 100.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
+      "id": "prod_be17b580330e",
+      "canonical_name": "Globus Preclík louhovaný",
+      "brand": "Globus",
+      "category_slug": "bakery",
+      "subcategory_slug": "bread_rolls",
+      "ean_primary": null,
+      "current_package_size": 85.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
+      "id": "prod_aa51d22f33de",
+      "canonical_name": "Globus Párty večka",
+      "brand": "Globus",
+      "category_slug": "bakery",
+      "subcategory_slug": "bakery_other",
+      "ean_primary": null,
+      "current_package_size": 250.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
+      "id": "prod_edd40ffd79fe",
+      "canonical_name": "Globus Sedlácká šunka",
+      "brand": "Globus",
+      "category_slug": "meat",
+      "subcategory_slug": "sausages_ham",
+      "ean_primary": null,
+      "current_package_size": 100.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
+      "id": "prod_92a23ce1f127",
+      "canonical_name": "Globus Sváteční uzené krkovice nebo kýta",
+      "brand": "Globus",
+      "category_slug": "meat",
+      "subcategory_slug": "sausages_ham",
+      "ean_primary": null,
+      "current_package_size": 1000.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
+      "id": "prod_1b15f255dbfa",
+      "canonical_name": "Globus Tatarské mleté",
+      "brand": "Globus",
+      "category_slug": "meat",
+      "subcategory_slug": "pork_beef",
+      "ean_primary": null,
+      "current_package_size": 1000.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
+      "id": "prod_e1ea7373cc55",
+      "canonical_name": "Globus Uzený bok nebo Uzené koleno s kostí",
+      "brand": "Globus",
+      "category_slug": "meat",
+      "subcategory_slug": "sausages_ham",
+      "ean_primary": null,
+      "current_package_size": 1000.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
+      "id": "prod_a6b88cfe8341",
+      "canonical_name": "Globus Vepřová pečeně s kostí",
+      "brand": "Globus",
+      "category_slug": "meat",
+      "subcategory_slug": "pork_beef",
+      "ean_primary": null,
+      "current_package_size": 1000.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
+      "id": "prod_c9edae009a05",
+      "canonical_name": "Globus Vepřový bok s kostí",
+      "brand": "Globus",
+      "category_slug": "meat",
+      "subcategory_slug": "sausages_ham",
+      "ean_primary": null,
+      "current_package_size": 1000.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
+      "id": "prod_6b4abc17dd49",
+      "canonical_name": "Globus Vepřový lalok s kůží",
+      "brand": "Globus",
+      "category_slug": "meat",
+      "subcategory_slug": "pork_beef",
+      "ean_primary": null,
+      "current_package_size": 1000.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
+      "id": "prod_bec60ea0deaf",
+      "canonical_name": "Globus Česnekový bok",
+      "brand": "Globus",
+      "category_slug": "meat",
+      "subcategory_slug": "sausages_ham",
+      "ean_primary": null,
+      "current_package_size": 100.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
+      "id": "prod_5fc0167fead9",
+      "canonical_name": "Globus Špekáčky",
+      "brand": "Globus",
+      "category_slug": "meat",
+      "subcategory_slug": "sausages_ham",
+      "ean_primary": null,
+      "current_package_size": 100.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
       "id": "prod_03b009f6bc7d",
       "canonical_name": "Gold Edition Barista zrnková káva",
       "brand": "Gold Edition",
@@ -11045,6 +11661,17 @@
       "base_unit": "kg"
     },
     {
+      "id": "prod_4d6d4a620dd5",
+      "canonical_name": "Goldfish",
+      "brand": "Goldfish",
+      "category_slug": "pantry",
+      "subcategory_slug": "pantry_other",
+      "ean_primary": null,
+      "current_package_size": 80.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
       "id": "prod_30899b4bea18",
       "canonical_name": "Goldfish BIGsters Krekry",
       "brand": null,
@@ -11085,6 +11712,17 @@
       "subcategory_slug": "sausages_ham",
       "ean_primary": null,
       "current_package_size": 400.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
+      "id": "prod_c44bb290bcba",
+      "canonical_name": "Gouda",
+      "brand": null,
+      "category_slug": "dairy",
+      "subcategory_slug": "cheese",
+      "ean_primary": null,
+      "current_package_size": 100.0,
       "current_package_unit": "g",
       "base_unit": "kg"
     },
@@ -11232,6 +11870,17 @@
       "base_unit": "kg"
     },
     {
+      "id": "prod_08dee4502d55",
+      "canonical_name": "Granko instantní nápoj",
+      "brand": "Granko",
+      "category_slug": "beverages",
+      "subcategory_slug": "coffee_tea",
+      "ean_primary": null,
+      "current_package_size": 200.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
       "id": "prod_04aa2f5d8019",
       "canonical_name": "Grant's Triple Wood Whisky",
       "brand": "Grant's",
@@ -11303,6 +11952,17 @@
       "brand": "Guarana",
       "category_slug": "beverages",
       "subcategory_slug": "soft_drinks",
+      "ean_primary": null,
+      "current_package_size": 500.0,
+      "current_package_unit": "ml",
+      "base_unit": "l"
+    },
+    {
+      "id": "prod_4a2fc7fb4789",
+      "canonical_name": "Guarana sycený nealkoholický nápoj",
+      "brand": "Guarana",
+      "category_slug": "beverages",
+      "subcategory_slug": "beverages_other",
       "ean_primary": null,
       "current_package_size": 500.0,
       "current_package_unit": "ml",
@@ -11931,7 +12591,7 @@
       "category_slug": "beverages",
       "subcategory_slug": "beer",
       "ean_primary": null,
-      "current_package_size": 500.0,
+      "current_package_size": 1980.0,
       "current_package_unit": "ml",
       "base_unit": "l"
     },
@@ -12101,6 +12761,17 @@
       "base_unit": "kg"
     },
     {
+      "id": "prod_fc2a0c8af2ee",
+      "canonical_name": "Herkulesová pomazánka",
+      "brand": null,
+      "category_slug": "pantry",
+      "subcategory_slug": "pantry_other",
+      "ean_primary": null,
+      "current_package_size": 100.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
       "id": "prod_8566c8f7ee29",
       "canonical_name": "High Protein dezert",
       "brand": null,
@@ -12152,6 +12823,17 @@
       "subcategory_slug": "yogurt_desserts",
       "ean_primary": null,
       "current_package_size": 380.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
+      "id": "prod_825740847317",
+      "canonical_name": "Home Tresčí játra",
+      "brand": "Home",
+      "category_slug": "pantry",
+      "subcategory_slug": "pantry_other",
+      "ean_primary": null,
+      "current_package_size": 115.0,
       "current_package_unit": "g",
       "base_unit": "kg"
     },
@@ -12310,13 +12992,13 @@
       "base_unit": "kg"
     },
     {
-      "id": "prod_10ac32744165",
-      "canonical_name": "Hovězí žebro s kostí",
+      "id": "prod_5f65eb7e1681",
+      "canonical_name": "Hořčice",
       "brand": null,
-      "category_slug": "meat",
-      "subcategory_slug": "pork_beef",
+      "category_slug": "pantry",
+      "subcategory_slug": "canned_sauces",
       "ean_primary": null,
-      "current_package_size": 1000.0,
+      "current_package_size": 350.0,
       "current_package_unit": "g",
       "base_unit": "kg"
     },
@@ -12827,6 +13509,17 @@
       "base_unit": "l"
     },
     {
+      "id": "prod_4c9f19cc71b0",
+      "canonical_name": "Jack Daniel's whiskey",
+      "brand": "Jack Daniel's",
+      "category_slug": "beverages",
+      "subcategory_slug": "spirits",
+      "ean_primary": null,
+      "current_package_size": 700.0,
+      "current_package_unit": "ml",
+      "base_unit": "l"
+    },
+    {
       "id": "prod_abb532f04ca8",
       "canonical_name": "Jacobs Barista zrnková káva",
       "brand": "Jacobs",
@@ -12843,6 +13536,17 @@
       "brand": "Jacobs",
       "category_slug": "beverages",
       "subcategory_slug": "coffee_tea",
+      "ean_primary": null,
+      "current_package_size": 200.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
+      "id": "prod_24ad4bbdf9d6",
+      "canonical_name": "Jacobs Káva instantní",
+      "brand": "Jacobs",
+      "category_slug": "pantry",
+      "subcategory_slug": "pantry_other",
       "ean_primary": null,
       "current_package_size": 200.0,
       "current_package_unit": "g",
@@ -12871,6 +13575,17 @@
       "base_unit": "kg"
     },
     {
+      "id": "prod_2b6bc89ad1aa",
+      "canonical_name": "Jacobs Velvet Káva",
+      "brand": "Jacobs",
+      "category_slug": "pantry",
+      "subcategory_slug": "pantry_other",
+      "ean_primary": null,
+      "current_package_size": 1000.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
       "id": "ean_8711000517659",
       "canonical_name": "Jacobs Velvet instantní káva",
       "brand": "Jacobs",
@@ -12878,6 +13593,17 @@
       "subcategory_slug": "pantry_other",
       "ean_primary": "8711000517659",
       "current_package_size": 200.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
+      "id": "prod_4a74871de46c",
+      "canonical_name": "Jacobs rozpustná směs",
+      "brand": "Jacobs",
+      "category_slug": "beverages",
+      "subcategory_slug": "coffee_tea",
+      "ean_primary": null,
+      "current_package_size": 252.0,
       "current_package_unit": "g",
       "base_unit": "kg"
     },
@@ -13608,6 +14334,17 @@
       "base_unit": "l"
     },
     {
+      "id": "prod_b7c0b4584fc4",
+      "canonical_name": "Johnson's Baby dětský šampon",
+      "brand": "Johnson's Baby",
+      "category_slug": "drugstore",
+      "subcategory_slug": "hygiene_cosmetics",
+      "ean_primary": null,
+      "current_package_size": 200.0,
+      "current_package_unit": "ml",
+      "base_unit": "l"
+    },
+    {
       "id": "prod_28fa6d41bddb",
       "canonical_name": "Jojo vánoční party",
       "brand": "Jojo",
@@ -13639,6 +14376,28 @@
       "current_package_size": 700.0,
       "current_package_unit": "ml",
       "base_unit": "l"
+    },
+    {
+      "id": "prod_c89652c1f232",
+      "canonical_name": "Jubilejná ovocný destilát",
+      "brand": "Jubilejná",
+      "category_slug": "beverages",
+      "subcategory_slug": "beverages_other",
+      "ean_primary": null,
+      "current_package_size": 700.0,
+      "current_package_unit": "ml",
+      "base_unit": "l"
+    },
+    {
+      "id": "prod_20c58573208b",
+      "canonical_name": "Junior salám Globus",
+      "brand": "Globus",
+      "category_slug": "meat",
+      "subcategory_slug": "sausages_ham",
+      "ean_primary": null,
+      "current_package_size": 100.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
     },
     {
       "id": "prod_a12ffbd2a9ae",
@@ -13692,6 +14451,17 @@
       "subcategory_slug": "spirits",
       "ean_primary": null,
       "current_package_size": 500.0,
+      "current_package_unit": "ml",
+      "base_unit": "l"
+    },
+    {
+      "id": "prod_41c29da4294d",
+      "canonical_name": "Jägermeister bylinný likér",
+      "brand": "Jägermeister",
+      "category_slug": "beverages",
+      "subcategory_slug": "spirits",
+      "ean_primary": null,
+      "current_package_size": 700.0,
       "current_package_unit": "ml",
       "base_unit": "l"
     },
@@ -14444,6 +15214,17 @@
       "base_unit": "kg"
     },
     {
+      "id": "prod_cbbd729966cb",
+      "canonical_name": "Kaiserka",
+      "brand": null,
+      "category_slug": "bakery",
+      "subcategory_slug": "bread_rolls",
+      "ean_primary": null,
+      "current_package_size": 60.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
       "id": "prod_4bc0617dfe4a",
       "canonical_name": "Kaiserka speciální",
       "brand": null,
@@ -14994,6 +15775,17 @@
       "base_unit": "l"
     },
     {
+      "id": "prod_14d9ac28a006",
+      "canonical_name": "Kitl Syrob",
+      "brand": "Kitl",
+      "category_slug": "beverages",
+      "subcategory_slug": "beverages_other",
+      "ean_primary": null,
+      "current_package_size": 500.0,
+      "current_package_unit": "ml",
+      "base_unit": "l"
+    },
+    {
       "id": "prod_e072a5ecd39b",
       "canonical_name": "Kiwi",
       "brand": null,
@@ -15014,6 +15806,17 @@
       "current_package_size": 1.0,
       "current_package_unit": "ks",
       "base_unit": "ks"
+    },
+    {
+      "id": "prod_f32e176ad034",
+      "canonical_name": "Kiwi zelené koš",
+      "brand": null,
+      "category_slug": "produce",
+      "subcategory_slug": "fruit",
+      "ean_primary": null,
+      "current_package_size": 1000.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
     },
     {
       "id": "prod_388408df5a6e",
@@ -15047,6 +15850,17 @@
       "current_package_size": 100.0,
       "current_package_unit": "g",
       "base_unit": "kg"
+    },
+    {
+      "id": "prod_3980d74d827a",
+      "canonical_name": "Klasik Vodka Jemná",
+      "brand": "Klasik",
+      "category_slug": "beverages",
+      "subcategory_slug": "spirits",
+      "ean_primary": null,
+      "current_package_size": 500.0,
+      "current_package_unit": "ml",
+      "base_unit": "l"
     },
     {
       "id": "prod_1b7c12595d82",
@@ -15379,6 +16193,17 @@
       "base_unit": "ks"
     },
     {
+      "id": "prod_d7b9c8146b60",
+      "canonical_name": "Koktejlové krevety",
+      "brand": null,
+      "category_slug": "frozen",
+      "subcategory_slug": "frozen_meat_fish",
+      "ean_primary": null,
+      "current_package_size": 200.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
       "id": "prod_35272776a9ca",
       "canonical_name": "Kolekce Sedita",
       "brand": "Sedita",
@@ -15665,6 +16490,28 @@
       "base_unit": "kg"
     },
     {
+      "id": "prod_f8e10db96412",
+      "canonical_name": "Krahulik Šunka á la Carpaccio",
+      "brand": "Krahulík",
+      "category_slug": "meat",
+      "subcategory_slug": "sausages_ham",
+      "ean_primary": null,
+      "current_package_size": 75.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
+      "id": "prod_e5fc8b5beae0",
+      "canonical_name": "Krahulík Bochánek Madrid",
+      "brand": "Krahulík",
+      "category_slug": "meat",
+      "subcategory_slug": "meat_other",
+      "ean_primary": null,
+      "current_package_size": 100.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
       "id": "prod_403a797a8ee1",
       "canonical_name": "Krahulík Ostravský točený salám",
       "brand": "Krahulík",
@@ -15738,6 +16585,17 @@
       "subcategory_slug": "dairy_other",
       "ean_primary": null,
       "current_package_size": 130.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
+      "id": "prod_55730ec880e2",
+      "canonical_name": "Krajanka Tradiční pomazánkové natur",
+      "brand": "Krajanka",
+      "category_slug": "dairy",
+      "subcategory_slug": "curd_spreads",
+      "ean_primary": null,
+      "current_package_size": 150.0,
       "current_package_unit": "g",
       "base_unit": "kg"
     },
@@ -16457,6 +17315,17 @@
       "base_unit": "kg"
     },
     {
+      "id": "prod_d9f5b2a9c2dc",
+      "canonical_name": "Kvas Taras Chlebový fermentovaný nápoj",
+      "brand": "Taras",
+      "category_slug": "beverages",
+      "subcategory_slug": "beverages_other",
+      "ean_primary": null,
+      "current_package_size": 2000.0,
+      "current_package_unit": "ml",
+      "base_unit": "l"
+    },
+    {
       "id": "prod_8c02b158cabf",
       "canonical_name": "Kysané podmáslí Krajanka",
       "brand": "Krajanka",
@@ -16717,6 +17586,17 @@
       "subcategory_slug": "produce_other",
       "ean_primary": null,
       "current_package_size": 1000.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
+      "id": "prod_7513f07da3c5",
+      "canonical_name": "Křen selský",
+      "brand": null,
+      "category_slug": "produce",
+      "subcategory_slug": "produce_other",
+      "ean_primary": null,
+      "current_package_size": 100.0,
       "current_package_unit": "g",
       "base_unit": "kg"
     },
@@ -17227,6 +18107,17 @@
       "base_unit": "l"
     },
     {
+      "id": "prod_8743d2b4a4a2",
+      "canonical_name": "Latistello Prosecco",
+      "brand": null,
+      "category_slug": "beverages",
+      "subcategory_slug": "wine_sparkling",
+      "ean_primary": null,
+      "current_package_size": 750.0,
+      "current_package_unit": "ml",
+      "base_unit": "l"
+    },
+    {
       "id": "prod_239f32023bcc",
       "canonical_name": "Laura Šlehačka ve spreji",
       "brand": "Laura",
@@ -17277,7 +18168,7 @@
       "category_slug": "pantry",
       "subcategory_slug": "sweets_snacks",
       "ean_primary": null,
-      "current_package_size": 130.0,
+      "current_package_size": 180.0,
       "current_package_unit": "g",
       "base_unit": "kg"
     },
@@ -17368,6 +18259,17 @@
       "current_package_size": 330.0,
       "current_package_unit": "ml",
       "base_unit": "l"
+    },
+    {
+      "id": "prod_f6488046846a",
+      "canonical_name": "Le&Co Anglická slanina",
+      "brand": "Le&Co",
+      "category_slug": "meat",
+      "subcategory_slug": "sausages_ham",
+      "ean_primary": null,
+      "current_package_size": 200.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
     },
     {
       "id": "prod_ce1d98e9e369",
@@ -17464,7 +18366,40 @@
       "category_slug": "drugstore",
       "subcategory_slug": "laundry_cleaning",
       "ean_primary": null,
-      "current_package_size": 735.0,
+      "current_package_size": 495.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
+      "id": "prod_58d27099478a",
+      "canonical_name": "Lenor aviváž",
+      "brand": "Lenor",
+      "category_slug": "drugstore",
+      "subcategory_slug": "laundry_cleaning",
+      "ean_primary": null,
+      "current_package_size": 95.0,
+      "current_package_unit": "ks",
+      "base_unit": "ks"
+    },
+    {
+      "id": "prod_81dbbba61614",
+      "canonical_name": "Leros Bylinkové Vánoce",
+      "brand": "Leros",
+      "category_slug": "beverages",
+      "subcategory_slug": "beverages_other",
+      "ean_primary": null,
+      "current_package_size": 315.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
+      "id": "prod_76c6235bf1a3",
+      "canonical_name": "Leros Kouzelné Vánoce",
+      "brand": "Leros",
+      "category_slug": "beverages",
+      "subcategory_slug": "beverages_other",
+      "ean_primary": null,
+      "current_package_size": 310.0,
       "current_package_unit": "g",
       "base_unit": "kg"
     },
@@ -17568,6 +18503,17 @@
       "base_unit": "kg"
     },
     {
+      "id": "prod_d7412e73cfc6",
+      "canonical_name": "Levoni Mortadella ORO",
+      "brand": "Levoni",
+      "category_slug": "meat",
+      "subcategory_slug": "sausages_ham",
+      "ean_primary": null,
+      "current_package_size": 100.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
       "id": "prod_9bc922595887",
       "canonical_name": "Limetka",
       "brand": null,
@@ -17667,6 +18613,17 @@
       "base_unit": "kg"
     },
     {
+      "id": "prod_d666ab9d5b1e",
+      "canonical_name": "Lindt Čokoláda Premium",
+      "brand": "Lindt",
+      "category_slug": "pantry",
+      "subcategory_slug": "sweets_snacks",
+      "ean_primary": null,
+      "current_package_size": 100.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
       "id": "prod_a5b179e7dc76",
       "canonical_name": "Linecké kytičky",
       "brand": null,
@@ -17722,6 +18679,17 @@
       "base_unit": "ks"
     },
     {
+      "id": "prod_d46d7da8b5c6",
+      "canonical_name": "Lipton Ice Tea",
+      "brand": "Lipton",
+      "category_slug": "beverages",
+      "subcategory_slug": "coffee_tea",
+      "ean_primary": null,
+      "current_package_size": 1500.0,
+      "current_package_unit": "ml",
+      "base_unit": "l"
+    },
+    {
       "id": "prod_9212076b147d",
       "canonical_name": "Lipton Ledový čaj",
       "brand": "Lipton",
@@ -17731,6 +18699,17 @@
       "current_package_size": 1500.0,
       "current_package_unit": "ml",
       "base_unit": "l"
+    },
+    {
+      "id": "prod_35bf39b4c6a6",
+      "canonical_name": "Lipton Variace černých čajů",
+      "brand": "Lipton",
+      "category_slug": "beverages",
+      "subcategory_slug": "coffee_tea",
+      "ean_primary": null,
+      "current_package_size": 82.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
     },
     {
       "id": "prod_8b70ae3506bb",
@@ -17769,6 +18748,17 @@
       "id": "prod_90973ad9380c",
       "canonical_name": "Lišácké jablko cider",
       "brand": null,
+      "category_slug": "beverages",
+      "subcategory_slug": "beer",
+      "ean_primary": null,
+      "current_package_size": 500.0,
+      "current_package_unit": "ml",
+      "base_unit": "l"
+    },
+    {
+      "id": "prod_1a11452b509d",
+      "canonical_name": "Lobkowicz Premium světlý ležák",
+      "brand": "Lobkowicz",
       "category_slug": "beverages",
       "subcategory_slug": "beer",
       "ean_primary": null,
@@ -17981,7 +18971,7 @@
       "category_slug": "dairy",
       "subcategory_slug": "cheese",
       "ean_primary": null,
-      "current_package_size": 180.0,
+      "current_package_size": 120.0,
       "current_package_unit": "g",
       "base_unit": "kg"
     },
@@ -18382,6 +19372,17 @@
       "base_unit": "kg"
     },
     {
+      "id": "prod_d2f686ebadaa",
+      "canonical_name": "Maasdam 45% t. v s.",
+      "brand": null,
+      "category_slug": "dairy",
+      "subcategory_slug": "cheese",
+      "ean_primary": null,
+      "current_package_size": 100.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
       "id": "prod_e624c79a64b5",
       "canonical_name": "Machland Třešňové feferony",
       "brand": "Machland",
@@ -18411,6 +19412,17 @@
       "subcategory_slug": "dairy_other",
       "ean_primary": null,
       "current_package_size": 120.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
+      "id": "prod_968fe4444042",
+      "canonical_name": "Madeta Jihočeská Niva 60% t. v s.",
+      "brand": "Madeta",
+      "category_slug": "dairy",
+      "subcategory_slug": "cheese",
+      "ean_primary": null,
+      "current_package_size": 100.0,
       "current_package_unit": "g",
       "base_unit": "kg"
     },
@@ -18470,8 +19482,30 @@
       "base_unit": "kg"
     },
     {
+      "id": "prod_e471e19f89cd",
+      "canonical_name": "Madeta Jihočeský Eidam 20% t. v s.",
+      "brand": "Madeta",
+      "category_slug": "dairy",
+      "subcategory_slug": "cheese",
+      "ean_primary": null,
+      "current_package_size": 100.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
       "id": "prod_ba62d540c759",
       "canonical_name": "Madeta Jihočeský Eidam 30 % pultový",
+      "brand": "Madeta",
+      "category_slug": "dairy",
+      "subcategory_slug": "cheese",
+      "ean_primary": null,
+      "current_package_size": 100.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
+      "id": "prod_8e7f3d8eff01",
+      "canonical_name": "Madeta Jihočeský Eidam 30% t.v.s.",
       "brand": "Madeta",
       "category_slug": "dairy",
       "subcategory_slug": "cheese",
@@ -18488,6 +19522,17 @@
       "subcategory_slug": "cheese",
       "ean_primary": null,
       "current_package_size": 150.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
+      "id": "prod_3ff286c6d46f",
+      "canonical_name": "Madeta Lipánek Maxi, Tvarohový",
+      "brand": "Madeta",
+      "category_slug": "dairy",
+      "subcategory_slug": "yogurt_desserts",
+      "ean_primary": null,
+      "current_package_size": 130.0,
       "current_package_unit": "g",
       "base_unit": "kg"
     },
@@ -18927,7 +19972,7 @@
       "category_slug": "beverages",
       "subcategory_slug": "water",
       "ean_primary": null,
-      "current_package_size": 1500.0,
+      "current_package_size": 500.0,
       "current_package_unit": "ml",
       "base_unit": "l"
     },
@@ -19183,6 +20228,17 @@
       "current_package_size": 250.0,
       "current_package_unit": "g",
       "base_unit": "kg"
+    },
+    {
+      "id": "prod_154038810615",
+      "canonical_name": "Merkur prací gel",
+      "brand": "Merkur",
+      "category_slug": "drugstore",
+      "subcategory_slug": "laundry_cleaning",
+      "ean_primary": null,
+      "current_package_size": 100.0,
+      "current_package_unit": "ks",
+      "base_unit": "ks"
     },
     {
       "id": "prod_dcd7c340737d",
@@ -19445,6 +20501,17 @@
       "subcategory_slug": "curd_spreads",
       "ean_primary": null,
       "current_package_size": 250.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
+      "id": "prod_9dd3f1c38d6e",
+      "canonical_name": "Milko Tvaroháček",
+      "brand": "Milko",
+      "category_slug": "dairy",
+      "subcategory_slug": "curd_spreads",
+      "ean_primary": null,
+      "current_package_size": 130.0,
       "current_package_unit": "g",
       "base_unit": "kg"
     },
@@ -19744,6 +20811,17 @@
       "current_package_size": 1000.0,
       "current_package_unit": "g",
       "base_unit": "kg"
+    },
+    {
+      "id": "prod_e85fb9c8edf6",
+      "canonical_name": "Mitia sprchový gel pro muže",
+      "brand": "Mitia",
+      "category_slug": "drugstore",
+      "subcategory_slug": "hygiene_cosmetics",
+      "ean_primary": null,
+      "current_package_size": 750.0,
+      "current_package_unit": "ml",
+      "base_unit": "l"
     },
     {
       "id": "prod_031a8ea5d0a4",
@@ -20076,6 +21154,17 @@
       "base_unit": "kg"
     },
     {
+      "id": "prod_93b603035210",
+      "canonical_name": "Moravský Košt",
+      "brand": "Moravský Košt",
+      "category_slug": "beverages",
+      "subcategory_slug": "beverages_other",
+      "ean_primary": null,
+      "current_package_size": 500.0,
+      "current_package_unit": "ml",
+      "base_unit": "l"
+    },
+    {
       "id": "prod_80cd6952d5f6",
       "canonical_name": "Moravský Košt hruška, švestka",
       "brand": "Moravský Košt",
@@ -20109,6 +21198,17 @@
       "base_unit": "kg"
     },
     {
+      "id": "prod_ebb199e0ba98",
+      "canonical_name": "Mountain Gorilla zrnková káva",
+      "brand": "Mountain Gorilla",
+      "category_slug": "beverages",
+      "subcategory_slug": "coffee_tea",
+      "ean_primary": null,
+      "current_package_size": 250.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
       "id": "prod_3aa053d0afac",
       "canonical_name": "Mozartovy koule",
       "brand": null,
@@ -20116,6 +21216,17 @@
       "subcategory_slug": "pantry_other",
       "ean_primary": null,
       "current_package_size": 148.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
+      "id": "prod_5d10f065de44",
+      "canonical_name": "Mozzarella uzená",
+      "brand": null,
+      "category_slug": "dairy",
+      "subcategory_slug": "cheese",
+      "ean_primary": null,
+      "current_package_size": 100.0,
       "current_package_unit": "g",
       "base_unit": "kg"
     },
@@ -20178,6 +21289,17 @@
       "id": "prod_b2a91ddfe516",
       "canonical_name": "Mucha Sekt",
       "brand": "Mucha",
+      "category_slug": "beverages",
+      "subcategory_slug": "wine_sparkling",
+      "ean_primary": null,
+      "current_package_size": 750.0,
+      "current_package_unit": "ml",
+      "base_unit": "l"
+    },
+    {
+      "id": "prod_3e6a23709fe5",
+      "canonical_name": "Mucha Sekt",
+      "brand": "Mucha Sekt",
       "category_slug": "beverages",
       "subcategory_slug": "wine_sparkling",
       "ean_primary": null,
@@ -20472,6 +21594,17 @@
       "base_unit": "kg"
     },
     {
+      "id": "prod_2d44c1c7a98d",
+      "canonical_name": "Müller Riso",
+      "brand": "Müller",
+      "category_slug": "dairy",
+      "subcategory_slug": "yogurt_desserts",
+      "ean_primary": null,
+      "current_package_size": 200.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
       "id": "prod_f4394b138939",
       "canonical_name": "Müller Thurgau",
       "brand": "Müller",
@@ -20622,17 +21755,6 @@
       "subcategory_slug": "pantry_other",
       "ean_primary": null,
       "current_package_size": 180.0,
-      "current_package_unit": "g",
-      "base_unit": "kg"
-    },
-    {
-      "id": "prod_71e8fc92f38b",
-      "canonical_name": "Nakládaný camembert mix",
-      "brand": null,
-      "category_slug": "dairy",
-      "subcategory_slug": "cheese",
-      "ean_primary": null,
-      "current_package_size": 500.0,
       "current_package_unit": "g",
       "base_unit": "kg"
     },
@@ -21671,6 +22793,28 @@
       "base_unit": "kg"
     },
     {
+      "id": "prod_7f64a625eceb",
+      "canonical_name": "Obložená mísa řízková",
+      "brand": null,
+      "category_slug": "other",
+      "subcategory_slug": "other_other",
+      "ean_primary": null,
+      "current_package_size": 1250.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
+      "id": "prod_766c61f53ca1",
+      "canonical_name": "Obložená mísa šunka a sýr",
+      "brand": null,
+      "category_slug": "other",
+      "subcategory_slug": "other_other",
+      "ean_primary": null,
+      "current_package_size": 1250.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
       "id": "prod_2a38af68a826",
       "canonical_name": "Obložené chlebíčky",
       "brand": null,
@@ -21750,6 +22894,17 @@
     {
       "id": "prod_9ec18428ccb0",
       "canonical_name": "Okurka",
+      "brand": null,
+      "category_slug": "produce",
+      "subcategory_slug": "vegetables",
+      "ean_primary": null,
+      "current_package_size": 1.0,
+      "current_package_unit": "ks",
+      "base_unit": "ks"
+    },
+    {
+      "id": "prod_ea87b915eacd",
+      "canonical_name": "Okurka hadovka",
       "brand": null,
       "category_slug": "produce",
       "subcategory_slug": "vegetables",
@@ -22188,6 +23343,17 @@
       "base_unit": "kg"
     },
     {
+      "id": "prod_5b94274d1631",
+      "canonical_name": "Orion Kofila",
+      "brand": "Orion",
+      "category_slug": "pantry",
+      "subcategory_slug": "sweets_snacks",
+      "ean_primary": null,
+      "current_package_size": 45.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
       "id": "prod_c8cf0a8492d9",
       "canonical_name": "Orion Margot Čokoládová tyčinka",
       "brand": "Orion",
@@ -22195,6 +23361,17 @@
       "subcategory_slug": "sweets_snacks",
       "ean_primary": null,
       "current_package_size": 70.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
+      "id": "prod_f995491749df",
+      "canonical_name": "Orion Studentská Pečeť",
+      "brand": "Orion",
+      "category_slug": "pantry",
+      "subcategory_slug": "sweets_snacks",
+      "ean_primary": null,
+      "current_package_size": 170.0,
       "current_package_unit": "g",
       "base_unit": "kg"
     },
@@ -22980,6 +24157,17 @@
       "base_unit": "kg"
     },
     {
+      "id": "prod_f05c9a7e1b03",
+      "canonical_name": "Paprika kapie červená",
+      "brand": null,
+      "category_slug": "produce",
+      "subcategory_slug": "vegetables",
+      "ean_primary": null,
+      "current_package_size": 1000.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
       "id": "prod_067a7920269d",
       "canonical_name": "Paprika mix",
       "brand": null,
@@ -23200,6 +24388,17 @@
       "base_unit": "kg"
     },
     {
+      "id": "prod_f74ffa3c4936",
+      "canonical_name": "Pedro Pendreky a Pásky",
+      "brand": "Pedro",
+      "category_slug": "pantry",
+      "subcategory_slug": "sweets_snacks",
+      "ean_primary": null,
+      "current_package_size": 80.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
       "id": "prod_e7047272e1e0",
       "canonical_name": "Pejskar Eso párečky",
       "brand": null,
@@ -23225,6 +24424,17 @@
       "id": "prod_9146633bb1ec",
       "canonical_name": "Pejskar Pravá farmářská klobása",
       "brand": null,
+      "category_slug": "meat",
+      "subcategory_slug": "sausages_ham",
+      "ean_primary": null,
+      "current_package_size": 100.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
+      "id": "prod_5a556a823224",
+      "canonical_name": "Pejskar Vysočina",
+      "brand": "Pejskar",
       "category_slug": "meat",
       "subcategory_slug": "sausages_ham",
       "ean_primary": null,
@@ -23284,6 +24494,17 @@
       "subcategory_slug": "pasta_rice_flour",
       "ean_primary": null,
       "current_package_size": 500.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
+      "id": "prod_04758a4241e7",
+      "canonical_name": "Penam Toustový chléb",
+      "brand": "Penam",
+      "category_slug": "bakery",
+      "subcategory_slug": "packaged_bakery",
+      "ean_primary": null,
+      "current_package_size": 750.0,
       "current_package_unit": "g",
       "base_unit": "kg"
     },
@@ -23393,7 +24614,7 @@
       "category_slug": "beverages",
       "subcategory_slug": "soft_drinks",
       "ean_primary": null,
-      "current_package_size": 500.0,
+      "current_package_size": 2250.0,
       "current_package_unit": "ml",
       "base_unit": "l"
     },
@@ -23464,6 +24685,17 @@
       "base_unit": "kg"
     },
     {
+      "id": "prod_cd3ca41aa2d6",
+      "canonical_name": "Perník",
+      "brand": null,
+      "category_slug": "bakery",
+      "subcategory_slug": "sweet_pastry",
+      "ean_primary": null,
+      "current_package_size": 60.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
       "id": "prod_6e56505a663c",
       "canonical_name": "Perníkář perník",
       "brand": "Perníkář",
@@ -23484,6 +24716,17 @@
       "current_package_size": 75.0,
       "current_package_unit": "g",
       "base_unit": "kg"
+    },
+    {
+      "id": "prod_a016e1dcf5f0",
+      "canonical_name": "Perrier přírodní minerální voda",
+      "brand": "Perrier",
+      "category_slug": "beverages",
+      "subcategory_slug": "water",
+      "ean_primary": null,
+      "current_package_size": 1000.0,
+      "current_package_unit": "ml",
+      "base_unit": "l"
     },
     {
       "id": "prod_53feab01e14f",
@@ -23680,6 +24923,50 @@
       "subcategory_slug": "pantry_other",
       "ean_primary": null,
       "current_package_size": 175.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
+      "id": "prod_35a59aece449",
+      "canonical_name": "Pickwick Zimní pohoda",
+      "brand": "Pickwick",
+      "category_slug": "beverages",
+      "subcategory_slug": "coffee_tea",
+      "ean_primary": null,
+      "current_package_size": 53.75,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
+      "id": "prod_28b16dc697d4",
+      "canonical_name": "Pickwick dárkové balení",
+      "brand": "Pickwick",
+      "category_slug": "beverages",
+      "subcategory_slug": "coffee_tea",
+      "ean_primary": null,
+      "current_package_size": 53.75,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
+      "id": "prod_42ed70521cec",
+      "canonical_name": "Pickwick Čaj",
+      "brand": "Pickwick",
+      "category_slug": "beverages",
+      "subcategory_slug": "coffee_tea",
+      "ean_primary": null,
+      "current_package_size": 46.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
+      "id": "prod_80e4bfae9f4a",
+      "canonical_name": "Pickwick Čaje dárkové balení",
+      "brand": "Pickwick",
+      "category_slug": "beverages",
+      "subcategory_slug": "coffee_tea",
+      "ean_primary": null,
+      "current_package_size": 58.0,
       "current_package_unit": "g",
       "base_unit": "kg"
     },
@@ -24108,7 +25395,7 @@
       "category_slug": "beverages",
       "subcategory_slug": "beer",
       "ean_primary": "8594404000015",
-      "current_package_size": 500.0,
+      "current_package_size": 1980.0,
       "current_package_unit": "ml",
       "base_unit": "l"
     },
@@ -24333,6 +25620,17 @@
       "base_unit": "l"
     },
     {
+      "id": "prod_fffd8825673c",
+      "canonical_name": "Pohádkové bublinky",
+      "brand": null,
+      "category_slug": "beverages",
+      "subcategory_slug": "beverages_other",
+      "ean_primary": null,
+      "current_package_size": 700.0,
+      "current_package_unit": "ml",
+      "base_unit": "l"
+    },
+    {
       "id": "prod_468b57deee69",
       "canonical_name": "Pohádkový svět sprchový gel a šampon",
       "brand": null,
@@ -24357,6 +25655,17 @@
     {
       "id": "prod_901c92e03c94",
       "canonical_name": "Poličan",
+      "brand": null,
+      "category_slug": "meat",
+      "subcategory_slug": "sausages_ham",
+      "ean_primary": null,
+      "current_package_size": 100.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
+      "id": "prod_4de8a542ead2",
+      "canonical_name": "Poličan originál 1977 Pejskar",
       "brand": null,
       "category_slug": "meat",
       "subcategory_slug": "sausages_ham",
@@ -24432,6 +25741,17 @@
       "base_unit": "kg"
     },
     {
+      "id": "prod_f801092fae79",
+      "canonical_name": "Pom-Bär",
+      "brand": "Pom-Bär",
+      "category_slug": "pantry",
+      "subcategory_slug": "pantry_other",
+      "ean_primary": null,
+      "current_package_size": 110.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
       "id": "prod_8c54d28eb096",
       "canonical_name": "Pom-Bär Crizzlies",
       "brand": "Pom-Bär",
@@ -24450,6 +25770,17 @@
       "subcategory_slug": "pantry_other",
       "ean_primary": null,
       "current_package_size": 110.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
+      "id": "prod_99a6839d996e",
+      "canonical_name": "Pom-Bär Party Original",
+      "brand": "Pom-Bär",
+      "category_slug": "pantry",
+      "subcategory_slug": "pantry_other",
+      "ean_primary": null,
+      "current_package_size": 300.0,
       "current_package_unit": "g",
       "base_unit": "kg"
     },
@@ -25279,6 +26610,28 @@
       "base_unit": "kg"
     },
     {
+      "id": "prod_5566b083dbc1",
+      "canonical_name": "Quadro mix",
+      "brand": null,
+      "category_slug": "pantry",
+      "subcategory_slug": "pantry_other",
+      "ean_primary": null,
+      "current_package_size": 200.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
+      "id": "prod_40eca2a5aa9a",
+      "canonical_name": "R. Jelínek Moravská řada ovocný destilát",
+      "brand": "R. Jelínek",
+      "category_slug": "beverages",
+      "subcategory_slug": "beverages_other",
+      "ean_primary": null,
+      "current_package_size": 500.0,
+      "current_package_unit": "ml",
+      "base_unit": "l"
+    },
+    {
       "id": "prod_ede43181fd17",
       "canonical_name": "R. Jelínek Moravská Švestka",
       "brand": "R. Jelínek",
@@ -25450,7 +26803,7 @@
       "category_slug": "beverages",
       "subcategory_slug": "beer",
       "ean_primary": null,
-      "current_package_size": 500.0,
+      "current_package_size": 1980.0,
       "current_package_unit": "ml",
       "base_unit": "l"
     },
@@ -25549,7 +26902,7 @@
       "category_slug": "produce",
       "subcategory_slug": "vegetables",
       "ean_primary": null,
-      "current_package_size": 1000.0,
+      "current_package_size": 500.0,
       "current_package_unit": "g",
       "base_unit": "kg"
     },
@@ -25561,6 +26914,17 @@
       "subcategory_slug": "vegetables",
       "ean_primary": null,
       "current_package_size": 1000.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
+      "id": "prod_2dbdd8ab973d",
+      "canonical_name": "Rajčata koktejlová keříková",
+      "brand": null,
+      "category_slug": "produce",
+      "subcategory_slug": "vegetables",
+      "ean_primary": null,
+      "current_package_size": 400.0,
       "current_package_unit": "g",
       "base_unit": "kg"
     },
@@ -25675,6 +27039,17 @@
       "base_unit": "kg"
     },
     {
+      "id": "prod_caa717c6582b",
+      "canonical_name": "Real meal konzerva pro psy",
+      "brand": "Real meal",
+      "category_slug": "other",
+      "subcategory_slug": "other_other",
+      "ean_primary": null,
+      "current_package_size": 400.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
       "id": "prod_04e82d437114",
       "canonical_name": "Rebuli Zerogrammi Valdobbiadene DOCG Extra Brut",
       "brand": "Rebuli",
@@ -25711,6 +27086,17 @@
       "id": "prod_1a8a3cdd61e0",
       "canonical_name": "Red Bull Energetický nápoj",
       "brand": "Red Bull",
+      "category_slug": "beverages",
+      "subcategory_slug": "soft_drinks",
+      "ean_primary": null,
+      "current_package_size": 1000.0,
+      "current_package_unit": "ml",
+      "base_unit": "l"
+    },
+    {
+      "id": "prod_9fd51bb1b72f",
+      "canonical_name": "Relax",
+      "brand": "Relax",
       "category_slug": "beverages",
       "subcategory_slug": "soft_drinks",
       "ean_primary": null,
@@ -25950,6 +27336,17 @@
       "base_unit": "kg"
     },
     {
+      "id": "prod_cd56c9bb17a5",
+      "canonical_name": "River",
+      "brand": "River",
+      "category_slug": "beverages",
+      "subcategory_slug": "beverages_other",
+      "ean_primary": null,
+      "current_package_size": 2000.0,
+      "current_package_unit": "ml",
+      "base_unit": "l"
+    },
+    {
       "id": "prod_da05c1264ef3",
       "canonical_name": "River Tonic Original",
       "brand": "River",
@@ -25988,6 +27385,17 @@
       "brand": "Robby Bubble",
       "category_slug": "beverages",
       "subcategory_slug": "beverages_other",
+      "ean_primary": null,
+      "current_package_size": 750.0,
+      "current_package_unit": "ml",
+      "base_unit": "l"
+    },
+    {
+      "id": "prod_97b330d6448a",
+      "canonical_name": "Robby Bubble dětský sekt",
+      "brand": "Robby Bubble",
+      "category_slug": "beverages",
+      "subcategory_slug": "wine_sparkling",
       "ean_primary": null,
       "current_package_size": 750.0,
       "current_package_unit": "ml",
@@ -26155,6 +27563,17 @@
       "subcategory_slug": "sweets_snacks",
       "ean_primary": null,
       "current_package_size": 80.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
+      "id": "prod_e64647f3e03a",
+      "canonical_name": "Rosické Těstoviny",
+      "brand": "Rosické",
+      "category_slug": "pantry",
+      "subcategory_slug": "pasta_rice_flour",
+      "ean_primary": null,
+      "current_package_size": 500.0,
       "current_package_unit": "g",
       "base_unit": "kg"
     },
@@ -26753,6 +28172,17 @@
       "base_unit": "kg"
     },
     {
+      "id": "prod_82da400a99f9",
+      "canonical_name": "Saira Sardinela",
+      "brand": "Saira",
+      "category_slug": "pantry",
+      "subcategory_slug": "pantry_other",
+      "ean_primary": null,
+      "current_package_size": 240.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
       "id": "prod_00f5bf15e2d4",
       "canonical_name": "Salonky Orion",
       "brand": "Orion",
@@ -27105,6 +28535,17 @@
       "base_unit": "kg"
     },
     {
+      "id": "prod_8f1d9f681939",
+      "canonical_name": "Santée ovocný čaj",
+      "brand": "Santée",
+      "category_slug": "beverages",
+      "subcategory_slug": "coffee_tea",
+      "ean_primary": null,
+      "current_package_size": 50.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
       "id": "prod_aa4de6c7f90a",
       "canonical_name": "Sanytol Univerzální čistič",
       "brand": "Sanytol",
@@ -27112,6 +28553,17 @@
       "subcategory_slug": "laundry_cleaning",
       "ean_primary": null,
       "current_package_size": 500.0,
+      "current_package_unit": "ml",
+      "base_unit": "l"
+    },
+    {
+      "id": "prod_4f1b81bc9e57",
+      "canonical_name": "Sanytol dezinfekční mýdlo",
+      "brand": "Sanytol",
+      "category_slug": "drugstore",
+      "subcategory_slug": "laundry_cleaning",
+      "ean_primary": null,
+      "current_package_size": 250.0,
       "current_package_unit": "ml",
       "base_unit": "l"
     },
@@ -27420,6 +28872,28 @@
       "subcategory_slug": "other_other",
       "ean_primary": null,
       "current_package_size": 380.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
+      "id": "prod_bceb5bd7ca9c",
+      "canonical_name": "Sir Winston Tea English Tea Collection",
+      "brand": "Sir Winston",
+      "category_slug": "beverages",
+      "subcategory_slug": "beverages_other",
+      "ean_primary": null,
+      "current_package_size": 53.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
+      "id": "prod_e13589131bce",
+      "canonical_name": "Sir Winston čaj",
+      "brand": "Sir Winston",
+      "category_slug": "beverages",
+      "subcategory_slug": "coffee_tea",
+      "ean_primary": null,
+      "current_package_size": 36.0,
       "current_package_unit": "g",
       "base_unit": "kg"
     },
@@ -28293,6 +29767,17 @@
       "base_unit": "l"
     },
     {
+      "id": "prod_87906ad8955f",
+      "canonical_name": "Stará myslivecká žitný destilát",
+      "brand": "Stará myslivecká",
+      "category_slug": "beverages",
+      "subcategory_slug": "beverages_other",
+      "ean_primary": null,
+      "current_package_size": 500.0,
+      "current_package_unit": "ml",
+      "base_unit": "l"
+    },
+    {
       "id": "prod_1fdd88611234",
       "canonical_name": "Stará žitná myslivecká",
       "brand": "Stará žitná myslivecká",
@@ -28324,6 +29809,17 @@
       "current_package_size": 300.0,
       "current_package_unit": "g",
       "base_unit": "kg"
+    },
+    {
+      "id": "prod_90c7ae9e9911",
+      "canonical_name": "Stock nealkoholický míchaný nápoj",
+      "brand": "Stock",
+      "category_slug": "beverages",
+      "subcategory_slug": "beverages_other",
+      "ean_primary": null,
+      "current_package_size": 250.0,
+      "current_package_unit": "ml",
+      "base_unit": "l"
     },
     {
       "id": "prod_42deabea3731",
@@ -28394,7 +29890,7 @@
     {
       "id": "prod_354e2a0e4c96",
       "canonical_name": "Strážnické brambůrky",
-      "brand": null,
+      "brand": "Strážnické",
       "category_slug": "pantry",
       "subcategory_slug": "sweets_snacks",
       "ean_primary": null,
@@ -28454,6 +29950,28 @@
       "subcategory_slug": "frozen_other",
       "ean_primary": null,
       "current_package_size": 250.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
+      "id": "prod_cb1d3147fad5",
+      "canonical_name": "Svaman Fajnová klobása",
+      "brand": "Svaman",
+      "category_slug": "meat",
+      "subcategory_slug": "sausages_ham",
+      "ean_primary": null,
+      "current_package_size": 100.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
+      "id": "prod_ece8ec165c5d",
+      "canonical_name": "Svaman Trhni si",
+      "brand": "Svaman",
+      "category_slug": "meat",
+      "subcategory_slug": "meat_other",
+      "ean_primary": null,
+      "current_package_size": 100.0,
       "current_package_unit": "g",
       "base_unit": "kg"
     },
@@ -28542,6 +30060,17 @@
       "subcategory_slug": "meat_other",
       "ean_primary": null,
       "current_package_size": 600.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
+      "id": "prod_493dc0bad1dd",
+      "canonical_name": "Sváteční třená niva s česnekem",
+      "brand": null,
+      "category_slug": "pantry",
+      "subcategory_slug": "pantry_other",
+      "ean_primary": null,
+      "current_package_size": 100.0,
       "current_package_unit": "g",
       "base_unit": "kg"
     },
@@ -29008,6 +30537,17 @@
       "base_unit": "l"
     },
     {
+      "id": "prod_78195ba554b7",
+      "canonical_name": "Tassimo Kapsle",
+      "brand": "Tassimo",
+      "category_slug": "pantry",
+      "subcategory_slug": "pantry_other",
+      "ean_primary": null,
+      "current_package_size": 16.0,
+      "current_package_unit": "ks",
+      "base_unit": "ks"
+    },
+    {
       "id": "prod_04fc550743d7",
       "canonical_name": "Tastino Chlebíčková veka",
       "brand": "Tastino",
@@ -29028,6 +30568,17 @@
       "current_package_size": 625.0,
       "current_package_unit": "ml",
       "base_unit": "l"
+    },
+    {
+      "id": "prod_2197c9702bbe",
+      "canonical_name": "Tatra Farmářské máslo",
+      "brand": "Tatra",
+      "category_slug": "dairy",
+      "subcategory_slug": "butter_fats",
+      "ean_primary": null,
+      "current_package_size": 200.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
     },
     {
       "id": "prod_3f5175531973",
@@ -29184,6 +30735,17 @@
       "base_unit": "kg"
     },
     {
+      "id": "prod_99fc2e95496a",
+      "canonical_name": "Tchibo Gold instantní káva",
+      "brand": "Tchibo",
+      "category_slug": "beverages",
+      "subcategory_slug": "coffee_tea",
+      "ean_primary": null,
+      "current_package_size": 150.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
       "id": "prod_ad5b61f3472e",
       "canonical_name": "Tchibo Instantní káva",
       "brand": "Tchibo",
@@ -29191,6 +30753,17 @@
       "subcategory_slug": "pantry_other",
       "ean_primary": null,
       "current_package_size": 180.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
+      "id": "prod_ee84e27bb3a3",
+      "canonical_name": "Teekanne Magic Winter",
+      "brand": "Teekanne",
+      "category_slug": "beverages",
+      "subcategory_slug": "coffee_tea",
+      "ean_primary": null,
+      "current_package_size": 71.25,
       "current_package_unit": "g",
       "base_unit": "kg"
     },
@@ -29349,6 +30922,28 @@
       "base_unit": "l"
     },
     {
+      "id": "prod_d838175a47f6",
+      "canonical_name": "Tesori d'Oriente parfém na prádlo",
+      "brand": "Tesori d'Oriente",
+      "category_slug": "drugstore",
+      "subcategory_slug": "hygiene_cosmetics",
+      "ean_primary": null,
+      "current_package_size": 250.0,
+      "current_package_unit": "ml",
+      "base_unit": "l"
+    },
+    {
+      "id": "prod_8c7c474d9d73",
+      "canonical_name": "Tierra Verde gel do myčky",
+      "brand": "Tierra Verde",
+      "category_slug": "drugstore",
+      "subcategory_slug": "drugstore_other",
+      "ean_primary": null,
+      "current_package_size": 40.0,
+      "current_package_unit": "ks",
+      "base_unit": "ks"
+    },
+    {
       "id": "prod_3726040c43da",
       "canonical_name": "Tiger energetický nápoj",
       "brand": "Tiger",
@@ -29466,17 +31061,6 @@
       "subcategory_slug": "sweets_snacks",
       "ean_primary": null,
       "current_package_size": 200.0,
-      "current_package_unit": "g",
-      "base_unit": "kg"
-    },
-    {
-      "id": "prod_04758a4241e7",
-      "canonical_name": "Toustový chléb",
-      "brand": null,
-      "category_slug": "bakery",
-      "subcategory_slug": "packaged_bakery",
-      "ean_primary": null,
-      "current_package_size": 750.0,
       "current_package_unit": "g",
       "base_unit": "kg"
     },
@@ -29664,6 +31248,28 @@
       "subcategory_slug": "pantry_other",
       "ean_primary": null,
       "current_package_size": 100.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
+      "id": "prod_332260b0b3bb",
+      "canonical_name": "Tvarůžkový salát",
+      "brand": null,
+      "category_slug": "pantry",
+      "subcategory_slug": "pantry_other",
+      "ean_primary": null,
+      "current_package_size": 100.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
+      "id": "prod_186f409d677d",
+      "canonical_name": "Twiggy tyčinka",
+      "brand": "Twiggy",
+      "category_slug": "pantry",
+      "subcategory_slug": "sweets_snacks",
+      "ean_primary": null,
+      "current_package_size": 30.0,
       "current_package_unit": "g",
       "base_unit": "kg"
     },
@@ -29899,6 +31505,17 @@
       "base_unit": "kg"
     },
     {
+      "id": "prod_aa62a9fa1150",
+      "canonical_name": "Uzená pečeně Globus nebo Uzená krkovice Globus",
+      "brand": "Globus",
+      "category_slug": "meat",
+      "subcategory_slug": "pork_beef",
+      "ean_primary": null,
+      "current_package_size": 1000.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
       "id": "prod_d66eefdd3ba9",
       "canonical_name": "Uzená rolovaná plec",
       "brand": null,
@@ -29978,6 +31595,17 @@
     {
       "id": "prod_62a5cca35b5e",
       "canonical_name": "Uzené vepřové ramínko",
+      "brand": null,
+      "category_slug": "meat",
+      "subcategory_slug": "sausages_ham",
+      "ean_primary": null,
+      "current_package_size": 1000.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
+      "id": "prod_026d077c6734",
+      "canonical_name": "Uzené šunkové kolinko",
       "brand": null,
       "category_slug": "meat",
       "subcategory_slug": "sausages_ham",
@@ -30152,6 +31780,17 @@
       "base_unit": "kg"
     },
     {
+      "id": "prod_fe963f302ef7",
+      "canonical_name": "Vademecum Junior zubní pasta 2v1",
+      "brand": "Vademecum",
+      "category_slug": "drugstore",
+      "subcategory_slug": "hygiene_cosmetics",
+      "ean_primary": null,
+      "current_package_size": 75.0,
+      "current_package_unit": "ml",
+      "base_unit": "l"
+    },
+    {
       "id": "prod_f282ecdeb77f",
       "canonical_name": "Vaječný Sen Likér",
       "brand": "Vaječný Sen",
@@ -30284,6 +31923,17 @@
       "base_unit": "kg"
     },
     {
+      "id": "prod_71e8fc92f38b",
+      "canonical_name": "Varmuža Nakládaný camembert mix",
+      "brand": "Varmuža",
+      "category_slug": "dairy",
+      "subcategory_slug": "cheese",
+      "ean_primary": null,
+      "current_package_size": 500.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
       "id": "prod_42dccb9663cb",
       "canonical_name": "Varmuža Pečenáče",
       "brand": "Varmuža",
@@ -30337,6 +31987,17 @@
       "current_package_size": 150.0,
       "current_package_unit": "g",
       "base_unit": "kg"
+    },
+    {
+      "id": "prod_b98e80fd757c",
+      "canonical_name": "Veet pásky na obličej",
+      "brand": "Veet",
+      "category_slug": "drugstore",
+      "subcategory_slug": "drugstore_other",
+      "ean_primary": null,
+      "current_package_size": 20.0,
+      "current_package_unit": "ks",
+      "base_unit": "ks"
     },
     {
       "id": "prod_d09f4c39273c",
@@ -30455,7 +32116,29 @@
       "category_slug": "drugstore",
       "subcategory_slug": "paper_goods",
       "ean_primary": null,
-      "current_package_size": 8.0,
+      "current_package_size": 24.0,
+      "current_package_unit": "ks",
+      "base_unit": "ks"
+    },
+    {
+      "id": "prod_687ec48877d2",
+      "canonical_name": "Velvet kuchyňská role",
+      "brand": "Velvet",
+      "category_slug": "drugstore",
+      "subcategory_slug": "drugstore_other",
+      "ean_primary": null,
+      "current_package_size": 1.0,
+      "current_package_unit": "ks",
+      "base_unit": "ks"
+    },
+    {
+      "id": "prod_dae16bd3e157",
+      "canonical_name": "Velvet toaletní papír 3vrstvý",
+      "brand": "Velvet",
+      "category_slug": "drugstore",
+      "subcategory_slug": "paper_goods",
+      "ean_primary": null,
+      "current_package_size": 16.0,
       "current_package_unit": "ks",
       "base_unit": "ks"
     },
@@ -30506,17 +32189,6 @@
     {
       "id": "prod_12af74db8b9a",
       "canonical_name": "Vepřová panenská svíčková",
-      "brand": null,
-      "category_slug": "meat",
-      "subcategory_slug": "pork_beef",
-      "ean_primary": null,
-      "current_package_size": 1000.0,
-      "current_package_unit": "g",
-      "base_unit": "kg"
-    },
-    {
-      "id": "prod_a6b88cfe8341",
-      "canonical_name": "Vepřová pečeně s kostí",
       "brand": null,
       "category_slug": "meat",
       "subcategory_slug": "pork_beef",
@@ -30625,17 +32297,6 @@
       "base_unit": "kg"
     },
     {
-      "id": "prod_c9edae009a05",
-      "canonical_name": "Vepřový bok s kostí",
-      "brand": null,
-      "category_slug": "meat",
-      "subcategory_slug": "sausages_ham",
-      "ean_primary": null,
-      "current_package_size": 1000.0,
-      "current_package_unit": "g",
-      "base_unit": "kg"
-    },
-    {
       "id": "prod_41c41cd3680d",
       "canonical_name": "Vepřový kabanos",
       "brand": null,
@@ -30643,6 +32304,28 @@
       "subcategory_slug": "sausages_ham",
       "ean_primary": null,
       "current_package_size": 440.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
+      "id": "prod_b8d5330c2171",
+      "canonical_name": "Vepřový vrabec s kysaným zelím a bramborovými knedlíky",
+      "brand": null,
+      "category_slug": "meat",
+      "subcategory_slug": "pork_beef",
+      "ean_primary": null,
+      "current_package_size": 1.0,
+      "current_package_unit": "ks",
+      "base_unit": "ks"
+    },
+    {
+      "id": "prod_235031c1d104",
+      "canonical_name": "Veselá kráva",
+      "brand": "Veselá kráva",
+      "category_slug": "dairy",
+      "subcategory_slug": "dairy_other",
+      "ean_primary": null,
+      "current_package_size": 120.0,
       "current_package_unit": "g",
       "base_unit": "kg"
     },
@@ -30665,6 +32348,17 @@
       "subcategory_slug": "sweets_snacks",
       "ean_primary": null,
       "current_package_size": 150.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
+      "id": "prod_17019efdb9b2",
+      "canonical_name": "Vietnamská rýže ST 25",
+      "brand": null,
+      "category_slug": "pantry",
+      "subcategory_slug": "pasta_rice_flour",
+      "ean_primary": null,
+      "current_package_size": 5000.0,
       "current_package_unit": "g",
       "base_unit": "kg"
     },
@@ -30803,6 +32497,17 @@
     {
       "id": "prod_314a5c2955dc",
       "canonical_name": "Vincentka Přírodní léčivá minerální voda",
+      "brand": "Vincentka",
+      "category_slug": "beverages",
+      "subcategory_slug": "water",
+      "ean_primary": null,
+      "current_package_size": 700.0,
+      "current_package_unit": "ml",
+      "base_unit": "l"
+    },
+    {
+      "id": "prod_d45b411c7aa9",
+      "canonical_name": "Vincentka přírodní minerální voda",
       "brand": "Vincentka",
       "category_slug": "beverages",
       "subcategory_slug": "water",
@@ -31076,6 +32781,17 @@
       "base_unit": "kg"
     },
     {
+      "id": "prod_5691ab729c93",
+      "canonical_name": "Viva Delikates Utopenci",
+      "brand": "Viva",
+      "category_slug": "pantry",
+      "subcategory_slug": "pantry_other",
+      "ean_primary": null,
+      "current_package_size": 1550.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
       "id": "prod_43e8c4e19ac3",
       "canonical_name": "Viva Konzerva s vepřovým masem",
       "brand": "Viva",
@@ -31272,6 +32988,17 @@
       "current_package_size": 500.0,
       "current_package_unit": "ml",
       "base_unit": "l"
+    },
+    {
+      "id": "prod_a2c44ae0378b",
+      "canonical_name": "Vodňanské kuře Kuřecí nugety",
+      "brand": "Vodňanské kuře",
+      "category_slug": "meat",
+      "subcategory_slug": "poultry",
+      "ean_primary": null,
+      "current_package_size": 300.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
     },
     {
       "id": "prod_5c0bab4e97d4",
@@ -31494,6 +33221,105 @@
       "base_unit": "kg"
     },
     {
+      "id": "prod_be191ad7ff47",
+      "canonical_name": "Váš Výběr Aviváž",
+      "brand": "Váš Výběr",
+      "category_slug": "drugstore",
+      "subcategory_slug": "laundry_cleaning",
+      "ean_primary": null,
+      "current_package_size": 50.0,
+      "current_package_unit": "ks",
+      "base_unit": "ks"
+    },
+    {
+      "id": "prod_818a87be16d1",
+      "canonical_name": "Váš Výběr Brusnice",
+      "brand": "Váš Výběr",
+      "category_slug": "pantry",
+      "subcategory_slug": "pantry_other",
+      "ean_primary": null,
+      "current_package_size": 200.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
+      "id": "prod_48af1855d6e9",
+      "canonical_name": "Váš Výběr Kalifornské pistácie ve skořápce pražené solené",
+      "brand": "Váš Výběr",
+      "category_slug": "pantry",
+      "subcategory_slug": "pantry_other",
+      "ean_primary": null,
+      "current_package_size": 250.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
+      "id": "prod_a6eab55101dd",
+      "canonical_name": "Váš Výběr Kešu ořechy jádra nepražená",
+      "brand": "Váš Výběr",
+      "category_slug": "pantry",
+      "subcategory_slug": "pantry_other",
+      "ean_primary": null,
+      "current_package_size": 200.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
+      "id": "prod_10d0191f3029",
+      "canonical_name": "Váš Výběr Královská směs",
+      "brand": "Váš Výběr",
+      "category_slug": "pantry",
+      "subcategory_slug": "pantry_other",
+      "ean_primary": null,
+      "current_package_size": 200.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
+      "id": "prod_5bc760f88911",
+      "canonical_name": "Váš Výběr Pekanové ořechy karamelizované s medem",
+      "brand": "Váš Výběr",
+      "category_slug": "pantry",
+      "subcategory_slug": "canned_sauces",
+      "ean_primary": null,
+      "current_package_size": 150.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
+      "id": "prod_1052cb162c54",
+      "canonical_name": "Váš Výběr Pistácie ve skořápce pražené nesolené",
+      "brand": "Váš Výběr",
+      "category_slug": "pantry",
+      "subcategory_slug": "pantry_other",
+      "ean_primary": null,
+      "current_package_size": 500.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
+      "id": "prod_a3dd8f93f462",
+      "canonical_name": "Váš Výběr Pražené mandle karamelizované s medem a chili",
+      "brand": "Váš Výběr",
+      "category_slug": "pantry",
+      "subcategory_slug": "canned_sauces",
+      "ean_primary": null,
+      "current_package_size": 150.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
+      "id": "prod_54a504bdc5f4",
+      "canonical_name": "Váš Výběr Studentská směs",
+      "brand": "Váš Výběr",
+      "category_slug": "pantry",
+      "subcategory_slug": "sweets_snacks",
+      "ean_primary": null,
+      "current_package_size": 200.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
       "id": "prod_67c57db75e4e",
       "canonical_name": "Vídeňské párečky Řezníkův talíř",
       "brand": "Řezníkův talíř",
@@ -31659,6 +33485,17 @@
       "base_unit": "kg"
     },
     {
+      "id": "prod_508626b82f9c",
+      "canonical_name": "Whiskas kapsičky pro kočky",
+      "brand": "Whiskas",
+      "category_slug": "pantry",
+      "subcategory_slug": "pantry_other",
+      "ean_primary": null,
+      "current_package_size": 3400.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
       "id": "prod_91b849cae60b",
       "canonical_name": "Whisky Grant's",
       "brand": "Grant's",
@@ -31699,6 +33536,17 @@
       "subcategory_slug": "laundry_cleaning",
       "ean_primary": null,
       "current_package_size": 1.0,
+      "current_package_unit": "ks",
+      "base_unit": "ks"
+    },
+    {
+      "id": "prod_800acb6cabcc",
+      "canonical_name": "Woolite prací prostředky",
+      "brand": "Woolite",
+      "category_slug": "drugstore",
+      "subcategory_slug": "laundry_cleaning",
+      "ean_primary": null,
+      "current_package_size": 60.0,
       "current_package_unit": "ks",
       "base_unit": "ks"
     },
@@ -31765,6 +33613,17 @@
       "subcategory_slug": "bakery_other",
       "ean_primary": null,
       "current_package_size": 250.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
+      "id": "prod_1bfb5deb4ee3",
+      "canonical_name": "Yum Yum instantní polévka",
+      "brand": "Yum Yum",
+      "category_slug": "pantry",
+      "subcategory_slug": "canned_sauces",
+      "ean_primary": null,
+      "current_package_size": 70.0,
       "current_package_unit": "g",
       "base_unit": "kg"
     },
@@ -32286,6 +34145,17 @@
       "base_unit": "l"
     },
     {
+      "id": "prod_4ef45946b23c",
+      "canonical_name": "Znojemská okurka",
+      "brand": null,
+      "category_slug": "pantry",
+      "subcategory_slug": "pantry_other",
+      "ean_primary": null,
+      "current_package_size": 1550.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
       "id": "prod_2ba16985425e",
       "canonical_name": "Znojmia Okurky",
       "brand": "Znojmia",
@@ -32317,6 +34187,17 @@
       "current_package_size": 750.0,
       "current_package_unit": "ml",
       "base_unit": "l"
+    },
+    {
+      "id": "prod_af2bd4954ec5",
+      "canonical_name": "Zorba Bílý jogurt",
+      "brand": "Zorba",
+      "category_slug": "dairy",
+      "subcategory_slug": "yogurt_desserts",
+      "ean_primary": null,
+      "current_package_size": 1000.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
     },
     {
       "id": "prod_25d271bfdf6b",
@@ -32418,6 +34299,17 @@
       "base_unit": "kg"
     },
     {
+      "id": "prod_564a1cc25063",
+      "canonical_name": "Zwan Koktejlové párky",
+      "brand": "Zwan",
+      "category_slug": "meat",
+      "subcategory_slug": "sausages_ham",
+      "ean_primary": null,
+      "current_package_size": 400.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
       "id": "prod_3ff48560622c",
       "canonical_name": "Zámecká šunka",
       "brand": null,
@@ -32515,6 +34407,17 @@
       "current_package_size": 50.0,
       "current_package_unit": "g",
       "base_unit": "kg"
+    },
+    {
+      "id": "prod_c2075de9aaf0",
+      "canonical_name": "chlebíčků mix",
+      "brand": null,
+      "category_slug": "other",
+      "subcategory_slug": "other_other",
+      "ean_primary": null,
+      "current_package_size": 10.0,
+      "current_package_unit": "ks",
+      "base_unit": "ks"
     },
     {
       "id": "prod_47b15e7ace8a",
@@ -33133,6 +35036,17 @@
       "base_unit": "kg"
     },
     {
+      "id": "prod_2d43d4d8334b",
+      "canonical_name": "Škvarky",
+      "brand": null,
+      "category_slug": "meat",
+      "subcategory_slug": "meat_other",
+      "ean_primary": null,
+      "current_package_size": 200.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
       "id": "prod_f6368520fd66",
       "canonical_name": "Španělské chipsy",
       "brand": null,
@@ -33158,6 +35072,17 @@
       "id": "prod_9b98b20a5f43",
       "canonical_name": "Šunka Moravia",
       "brand": null,
+      "category_slug": "meat",
+      "subcategory_slug": "sausages_ham",
+      "ean_primary": null,
+      "current_package_size": 100.0,
+      "current_package_unit": "g",
+      "base_unit": "kg"
+    },
+    {
+      "id": "prod_b9177f42a450",
+      "canonical_name": "Šunka Standard Globus",
+      "brand": "Globus",
       "category_slug": "meat",
       "subcategory_slug": "sausages_ham",
       "ean_primary": null,

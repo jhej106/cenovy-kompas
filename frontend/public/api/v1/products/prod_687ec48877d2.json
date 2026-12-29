@@ -1,0 +1,106 @@
+{
+  "product": {
+    "id": "prod_687ec48877d2",
+    "canonical_name": "Velvet kuchyňská role",
+    "brand": "Velvet",
+    "category_slug": "drugstore",
+    "ean_primary": null,
+    "current_package_size": 1.0,
+    "current_package_unit": "ks",
+    "base_unit": "ks",
+    "created_at": "2026-12-29T19:57:14+00:00",
+    "updated_at": "2026-12-29T19:55:29+00:00"
+  },
+  "history_by_zone": {
+    "globus_hypermarket": [
+      {
+        "id": 9160,
+        "product_id": "prod_687ec48877d2",
+        "price_zone_id": "globus_hypermarket",
+        "flyer_id": 38,
+        "price_czk": 79.9,
+        "loyalty_price_czk": 69.9,
+        "unit_price_czk": 79.9,
+        "loyalty_unit_price_czk": 69.9,
+        "package_size": 1.0,
+        "package_unit": "ks",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-27",
+        "valid_to": "2026-12-31",
+        "last_verified_at": "2026-12-29T19:55:29+00:00"
+      },
+      {
+        "id": 9242,
+        "product_id": "prod_687ec48877d2",
+        "price_zone_id": "globus_hypermarket",
+        "flyer_id": 38,
+        "price_czk": 59.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 59.9,
+        "loyalty_unit_price_czk": null,
+        "package_size": 1.0,
+        "package_unit": "ks",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-27",
+        "valid_to": "2026-12-31",
+        "last_verified_at": "2026-12-29T19:55:29+00:00"
+      }
+    ]
+  },
+  "active_offers": [
+    {
+      "offer_id": "globus_hypermarket:prod_687ec48877d2:9242",
+      "product_id": "prod_687ec48877d2",
+      "canonical_name": "Velvet kuchyňská role",
+      "brand": "Velvet",
+      "category_slug": "drugstore",
+      "subcategory_slug": "drugstore_other",
+      "ean_primary": null,
+      "chain_id": "globus",
+      "price_zone_id": "globus_hypermarket",
+      "price_czk": 59.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 59.9,
+      "loyalty_unit_price_czk": null,
+      "package_size": 1.0,
+      "package_unit": "ks",
+      "base_unit": "ks",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-27",
+      "valid_to": "2026-12-31",
+      "last_verified_at": "2026-12-29T19:55:29+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    }
+  ],
+  "shrinkflation_events": []
+}
