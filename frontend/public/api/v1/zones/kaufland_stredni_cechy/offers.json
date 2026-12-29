@@ -3,7 +3,7 @@
   "chain_id": "kaufland",
   "zone_name": "Kaufland – Střední a Severní Čechy",
   "format_type": "hypermarket",
-  "as_of_date": "2026-12-28",
+  "as_of_date": "2026-12-29",
   "offers_count": 505,
   "offers": [
     {
@@ -31,14 +31,14 @@
       "last_verified_at": "2026-12-25T08:37:47+00:00",
       "standard_rating": {
         "grade": "B",
-        "score": 79.4,
+        "score": 79.0,
         "label_cz": "Nadprůměrně výhodná cena oproti historii",
         "is_yearly_low": true,
         "history_mode": "combined",
         "components": {
           "median_score": 73.3,
           "rarity_score": 100.0,
-          "percentile_score": 85.0,
+          "percentile_score": 82.9,
           "market_score": 44.8,
           "median_180d_unit_price_czk": 429.0,
           "regular_receipt_median_unit_price_czk": 549.0,
@@ -55,14 +55,14 @@
       },
       "loyalty_rating": {
         "grade": "B",
-        "score": 78.3,
+        "score": 77.9,
         "label_cz": "Nadprůměrně výhodná cena oproti historii",
         "is_yearly_low": false,
         "history_mode": "combined",
         "components": {
           "median_score": 73.6,
           "rarity_score": 100.0,
-          "percentile_score": 85.0,
+          "percentile_score": 82.9,
           "market_score": 31.5,
           "median_180d_unit_price_czk": 427.0,
           "regular_receipt_median_unit_price_czk": 549.0,
@@ -104,14 +104,14 @@
       "last_verified_at": "2026-12-25T08:37:47+00:00",
       "standard_rating": {
         "grade": "B",
-        "score": 70.4,
+        "score": 69.9,
         "label_cz": "Nadprůměrně výhodná cena oproti historii",
         "is_yearly_low": true,
         "history_mode": "combined",
         "components": {
           "median_score": 54.4,
           "rarity_score": 100.0,
-          "percentile_score": 82.4,
+          "percentile_score": 80.0,
           "market_score": 44.9,
           "median_180d_unit_price_czk": 6.15,
           "regular_receipt_median_unit_price_czk": 8.32,
@@ -128,14 +128,14 @@
       },
       "loyalty_rating": {
         "grade": "B",
-        "score": 69.1,
+        "score": 68.6,
         "label_cz": "Nadprůměrně výhodná cena oproti historii",
         "is_yearly_low": false,
         "history_mode": "combined",
         "components": {
           "median_score": 54.6,
           "rarity_score": 100.0,
-          "percentile_score": 82.4,
+          "percentile_score": 80.0,
           "market_score": 30.6,
           "median_180d_unit_price_czk": 6.12,
           "regular_receipt_median_unit_price_czk": 8.32,
@@ -184,7 +184,7 @@
         "components": {
           "median_score": 0.0,
           "rarity_score": 70.8,
-          "percentile_score": 4.0,
+          "percentile_score": 3.9,
           "market_score": 62.6,
           "median_180d_unit_price_czk": 112.67,
           "regular_receipt_median_unit_price_czk": 168.19,
@@ -208,7 +208,7 @@
         "components": {
           "median_score": 0.0,
           "rarity_score": 70.8,
-          "percentile_score": 4.0,
+          "percentile_score": 3.9,
           "market_score": 64.8,
           "median_180d_unit_price_czk": 99.33,
           "regular_receipt_median_unit_price_czk": 168.19,

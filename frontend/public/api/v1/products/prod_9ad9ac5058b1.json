@@ -36,7 +36,7 @@
         "id": 6975,
         "product_id": "prod_9ad9ac5058b1",
         "price_zone_id": "lidl_national",
-        "flyer_id": 32,
+        "flyer_id": 37,
         "price_czk": 52.9,
         "loyalty_price_czk": 39.9,
         "unit_price_czk": 352.67,
@@ -49,7 +49,7 @@
         "price_type": "flyer_promo",
         "valid_from": "2026-12-28",
         "valid_to": "2026-12-31",
-        "last_verified_at": "2026-12-28T13:33:08+00:00"
+        "last_verified_at": "2026-12-29T12:55:43+00:00"
       }
     ]
   },

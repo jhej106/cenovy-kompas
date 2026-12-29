@@ -3,7 +3,7 @@
   "chain_id": "lidl",
   "zone_name": "Lidl ČR (celostátní zóna)",
   "format_type": "discount",
-  "as_of_date": "2026-12-28",
+  "as_of_date": "2026-12-29",
   "offers_count": 193,
   "offers": [
     {
@@ -31,14 +31,14 @@
       "last_verified_at": "2026-12-25T08:53:39+00:00",
       "standard_rating": {
         "grade": "A",
-        "score": 83.9,
+        "score": 83.7,
         "label_cz": "Historicky mimořádně výhodná cena",
         "is_yearly_low": true,
         "history_mode": "combined",
         "components": {
           "median_score": 75.6,
           "rarity_score": 100.0,
-          "percentile_score": 93.0,
+          "percentile_score": 92.0,
           "market_score": 62.8,
           "median_180d_unit_price_czk": 18.9,
           "regular_receipt_median_unit_price_czk": 25.9,
@@ -55,14 +55,14 @@
       },
       "loyalty_rating": {
         "grade": "A",
-        "score": 80.4,
+        "score": 80.2,
         "label_cz": "Historicky mimořádně výhodná cena",
         "is_yearly_low": true,
         "history_mode": "combined",
         "components": {
           "median_score": 67.6,
           "rarity_score": 100.0,
-          "percentile_score": 93.0,
+          "percentile_score": 92.0,
           "market_score": 64.1,
           "median_180d_unit_price_czk": 16.9,
           "regular_receipt_median_unit_price_czk": 25.9,
@@ -104,14 +104,14 @@
       "last_verified_at": "2026-12-25T08:53:39+00:00",
       "standard_rating": {
         "grade": "B",
-        "score": 77.9,
+        "score": 77.6,
         "label_cz": "Nadprůměrně výhodná cena oproti historii",
         "is_yearly_low": true,
         "history_mode": "combined",
         "components": {
           "median_score": 63.7,
           "rarity_score": 100.0,
-          "percentile_score": 92.5,
+          "percentile_score": 91.4,
           "market_score": 57.0,
           "median_180d_unit_price_czk": 269.0,
           "regular_receipt_median_unit_price_czk": 439.0,
@@ -128,14 +128,14 @@
       },
       "loyalty_rating": {
         "grade": "B",
-        "score": 77.9,
+        "score": 77.6,
         "label_cz": "Nadprůměrně výhodná cena oproti historii",
         "is_yearly_low": true,
         "history_mode": "combined",
         "components": {
           "median_score": 63.7,
           "rarity_score": 100.0,
-          "percentile_score": 92.5,
+          "percentile_score": 91.4,
           "market_score": 57.0,
           "median_180d_unit_price_czk": 269.0,
           "regular_receipt_median_unit_price_czk": 439.0,
@@ -177,14 +177,14 @@
       "last_verified_at": "2026-12-25T08:53:39+00:00",
       "standard_rating": {
         "grade": "B",
-        "score": 77.1,
+        "score": 76.9,
         "label_cz": "Nadprůměrně výhodná cena oproti historii",
         "is_yearly_low": true,
         "history_mode": "combined",
         "components": {
           "median_score": 63.6,
           "rarity_score": 100.0,
-          "percentile_score": 92.5,
+          "percentile_score": 91.4,
           "market_score": 49.6,
           "median_180d_unit_price_czk": 215.6,
           "regular_receipt_median_unit_price_czk": 275.6,
@@ -201,14 +201,14 @@
       },
       "loyalty_rating": {
         "grade": "A",
-        "score": 80.7,
+        "score": 80.5,
         "label_cz": "Historicky mimořádně výhodná cena",
         "is_yearly_low": true,
         "history_mode": "combined",
         "components": {
           "median_score": 71.6,
           "rarity_score": 100.0,
-          "percentile_score": 92.5,
+          "percentile_score": 91.4,
           "market_score": 50.0,
           "median_180d_unit_price_czk": 207.6,
           "regular_receipt_median_unit_price_czk": 275.6,
@@ -250,14 +250,14 @@
       "last_verified_at": "2026-12-25T08:53:39+00:00",
       "standard_rating": {
         "grade": "B",
-        "score": 74.8,
+        "score": 74.6,
         "label_cz": "Nadprůměrně výhodná cena oproti historii",
         "is_yearly_low": true,
         "history_mode": "combined",
         "components": {
           "median_score": 58.2,
           "rarity_score": 100.0,
-          "percentile_score": 94.5,
+          "percentile_score": 93.7,
           "market_score": 46.7,
           "median_180d_unit_price_czk": 9.82,
           "regular_receipt_median_unit_price_czk": 13.16,
@@ -274,14 +274,14 @@
       },
       "loyalty_rating": {
         "grade": "A",
-        "score": 81.3,
+        "score": 81.1,
         "label_cz": "Historicky mimořádně výhodná cena",
         "is_yearly_low": true,
         "history_mode": "combined",
         "components": {
           "median_score": 72.6,
           "rarity_score": 100.0,
-          "percentile_score": 94.5,
+          "percentile_score": 93.7,
           "market_score": 46.9,
           "median_180d_unit_price_czk": 9.6,
           "regular_receipt_median_unit_price_czk": 13.16,
@@ -323,14 +323,14 @@
       "last_verified_at": "2026-12-25T08:53:39+00:00",
       "standard_rating": {
         "grade": "B",
-        "score": 74.3,
+        "score": 74.1,
         "label_cz": "Nadprůměrně výhodná cena oproti historii",
         "is_yearly_low": true,
         "history_mode": "combined",
         "components": {
           "median_score": 53.1,
           "rarity_score": 100.0,
-          "percentile_score": 92.6,
+          "percentile_score": 91.5,
           "market_score": 69.2,
           "median_180d_unit_price_czk": 53.8,
           "regular_receipt_median_unit_price_czk": 65.8,
@@ -347,14 +347,14 @@
       },
       "loyalty_rating": {
         "grade": "B",
-        "score": 70.8,
+        "score": 70.6,
         "label_cz": "Nadprůměrně výhodná cena oproti historii",
         "is_yearly_low": true,
         "history_mode": "combined",
         "components": {
           "median_score": 45.9,
           "rarity_score": 100.0,
-          "percentile_score": 92.6,
+          "percentile_score": 91.5,
           "market_score": 66.0,
           "median_180d_unit_price_czk": 49.8,
           "regular_receipt_median_unit_price_czk": 65.8,
@@ -396,14 +396,14 @@
       "last_verified_at": "2026-12-25T08:53:39+00:00",
       "standard_rating": {
         "grade": "C",
-        "score": 47.6,
+        "score": 47.5,
         "label_cz": "Často se opakující letáková cena",
         "is_yearly_low": false,
         "history_mode": "combined",
         "components": {
           "median_score": 11.0,
           "rarity_score": 91.1,
-          "percentile_score": 72.7,
+          "percentile_score": 72.1,
           "market_score": 53.0,
           "median_180d_unit_price_czk": 25.9,
           "regular_receipt_median_unit_price_czk": 38.9,
@@ -420,14 +420,14 @@
       },
       "loyalty_rating": {
         "grade": "C",
-        "score": 53.5,
+        "score": 53.4,
         "label_cz": "Často se opakující letáková cena",
         "is_yearly_low": true,
         "history_mode": "combined",
         "components": {
           "median_score": 23.9,
           "rarity_score": 91.1,
-          "percentile_score": 72.7,
+          "percentile_score": 72.1,
           "market_score": 54.1,
           "median_180d_unit_price_czk": 23.9,
           "regular_receipt_median_unit_price_czk": 38.9,
@@ -466,17 +466,17 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "C",
-        "score": 41.5,
+        "score": 41.3,
         "label_cz": "Často se opakující letáková cena",
         "is_yearly_low": false,
         "history_mode": "combined",
         "components": {
           "median_score": 11.9,
           "rarity_score": 60.7,
-          "percentile_score": 88.5,
+          "percentile_score": 87.1,
           "market_score": 32.9,
           "median_180d_unit_price_czk": 12.45,
           "regular_receipt_median_unit_price_czk": 19.45,
@@ -500,7 +500,7 @@
         "components": {
           "median_score": 0.0,
           "rarity_score": 0.0,
-          "percentile_score": 24.6,
+          "percentile_score": 24.2,
           "market_score": 22.1,
           "median_180d_unit_price_czk": 11.45,
           "regular_receipt_median_unit_price_czk": 19.45,
@@ -553,17 +553,17 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "D",
-        "score": 31.5,
+        "score": 33.3,
         "label_cz": "Běžná nebo vyšší cena oproti 6měsíčnímu mediánu",
         "is_yearly_low": false,
         "history_mode": "flyer_only",
         "components": {
           "median_score": 0.0,
           "rarity_score": 100.0,
-          "percentile_score": 16.7,
+          "percentile_score": 25.0,
           "market_score": null,
           "median_180d_unit_price_czk": 12.84,
           "regular_receipt_median_unit_price_czk": null,
@@ -579,14 +579,14 @@
       },
       "loyalty_rating": {
         "grade": "D",
-        "score": 31.5,
+        "score": 33.3,
         "label_cz": "Běžná nebo vyšší cena oproti 6měsíčnímu mediánu",
         "is_yearly_low": false,
         "history_mode": "flyer_only",
         "components": {
           "median_score": 0.0,
           "rarity_score": 100.0,
-          "percentile_score": 16.7,
+          "percentile_score": 25.0,
           "market_score": null,
           "median_180d_unit_price_czk": 12.84,
           "regular_receipt_median_unit_price_czk": null,
@@ -624,7 +624,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -671,7 +671,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -718,7 +718,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -765,7 +765,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -812,7 +812,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -859,7 +859,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -906,7 +906,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -953,7 +953,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -1000,7 +1000,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -1047,7 +1047,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -1094,7 +1094,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -1188,7 +1188,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -1235,7 +1235,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -1282,7 +1282,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -1329,7 +1329,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -1376,7 +1376,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -1423,7 +1423,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -1470,7 +1470,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -1517,7 +1517,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -1564,7 +1564,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -1611,7 +1611,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -1658,7 +1658,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -1705,7 +1705,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -1752,7 +1752,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -1799,7 +1799,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -1846,7 +1846,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -1893,7 +1893,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -1940,7 +1940,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -1987,7 +1987,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -2034,7 +2034,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -2081,7 +2081,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -2128,7 +2128,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -2175,7 +2175,54 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
+      "offer_id": "lidl_national:prod_a1482cab23db:8991",
+      "product_id": "prod_a1482cab23db",
+      "canonical_name": "Tmavé hrozny stolní",
+      "brand": null,
+      "category_slug": "produce",
+      "subcategory_slug": "fruit",
+      "ean_primary": null,
+      "chain_id": "lidl",
+      "price_zone_id": "lidl_national",
+      "price_czk": 59.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 59.9,
+      "loyalty_unit_price_czk": null,
+      "package_size": 1000.0,
+      "package_unit": "g",
+      "base_unit": "kg",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-28",
+      "valid_to": "2026-12-31",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -2222,7 +2269,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -2269,7 +2316,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -2316,7 +2363,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -2363,7 +2410,7 @@
       "min_quantity": 4,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -2410,7 +2457,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -2504,7 +2551,7 @@
       "min_quantity": 3,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -2551,7 +2598,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -2598,7 +2645,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -2645,7 +2692,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -2692,7 +2739,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -2739,7 +2786,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -2786,54 +2833,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
-      "standard_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "loyalty_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "shrinkflation": null
-    },
-    {
-      "offer_id": "lidl_national:prod_a1482cab23db:4253",
-      "product_id": "prod_a1482cab23db",
-      "canonical_name": "Tmavé hrozny stolní",
-      "brand": null,
-      "category_slug": "produce",
-      "subcategory_slug": "fruit",
-      "ean_primary": null,
-      "chain_id": "lidl",
-      "price_zone_id": "lidl_national",
-      "price_czk": 69.9,
-      "loyalty_price_czk": null,
-      "loyalty_only": false,
-      "unit_price_czk": 69.9,
-      "loyalty_unit_price_czk": null,
-      "package_size": 1000.0,
-      "package_unit": "g",
-      "base_unit": "kg",
-      "is_per_100g": false,
-      "min_quantity": 1,
-      "valid_from": "2026-12-28",
-      "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -2880,7 +2880,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -2927,7 +2927,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -2974,7 +2974,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -3021,7 +3021,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -3068,7 +3068,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -3115,7 +3115,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -3162,7 +3162,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -3209,7 +3209,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -3256,7 +3256,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -3303,7 +3303,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -3350,7 +3350,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -3397,7 +3397,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -3444,7 +3444,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -3491,7 +3491,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -3538,7 +3538,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -3585,7 +3585,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -3632,7 +3632,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -3679,7 +3679,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -3726,7 +3726,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -3773,7 +3773,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -3820,7 +3820,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -3867,7 +3867,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -3914,7 +3914,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -3961,7 +3961,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -4008,7 +4008,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -4055,7 +4055,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -4102,7 +4102,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -4149,7 +4149,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -4196,7 +4196,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -4243,7 +4243,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -4290,7 +4290,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -4337,7 +4337,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -4384,7 +4384,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -4431,7 +4431,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -4478,7 +4478,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -4525,7 +4525,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -4572,7 +4572,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -4619,7 +4619,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -4666,7 +4666,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -4713,7 +4713,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -4760,7 +4760,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -4807,7 +4807,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -4854,7 +4854,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -4901,7 +4901,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -4948,7 +4948,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -4995,7 +4995,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -5042,7 +5042,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -5089,7 +5089,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -5136,7 +5136,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -5183,7 +5183,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -5230,7 +5230,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -5277,7 +5277,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -5324,7 +5324,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -5371,7 +5371,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -5418,7 +5418,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -5465,7 +5465,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -5512,7 +5512,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -5559,7 +5559,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -5606,7 +5606,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -5653,7 +5653,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -5700,7 +5700,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -5747,7 +5747,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -5794,7 +5794,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -5841,7 +5841,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -5888,7 +5888,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -5935,7 +5935,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -5982,7 +5982,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -6029,7 +6029,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -6076,7 +6076,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -6123,7 +6123,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -6170,7 +6170,7 @@
       "min_quantity": 3,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -6217,7 +6217,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -6264,7 +6264,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -6311,7 +6311,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -6358,7 +6358,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -6405,7 +6405,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -6452,7 +6452,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -6499,7 +6499,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -6546,7 +6546,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -6593,7 +6593,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -6640,7 +6640,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -6687,7 +6687,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -6734,7 +6734,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -6781,7 +6781,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -6828,7 +6828,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -6969,7 +6969,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -7016,7 +7016,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -7063,7 +7063,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -7110,7 +7110,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -7157,7 +7157,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -7204,7 +7204,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -7251,7 +7251,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -7345,7 +7345,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -7392,7 +7392,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -7439,7 +7439,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -7486,7 +7486,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -7533,7 +7533,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -7580,7 +7580,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -7627,7 +7627,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -7674,7 +7674,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -7721,7 +7721,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -7768,7 +7768,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -7815,7 +7815,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -7862,7 +7862,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -7909,7 +7909,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -7956,7 +7956,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -8003,7 +8003,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -8050,7 +8050,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -8097,7 +8097,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -8144,7 +8144,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -8191,7 +8191,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -8238,7 +8238,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -8285,7 +8285,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -8332,7 +8332,7 @@
       "min_quantity": 2,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -8379,7 +8379,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -8426,7 +8426,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -8473,7 +8473,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -8520,7 +8520,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -8567,7 +8567,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -8614,7 +8614,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -8661,7 +8661,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -8708,7 +8708,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -8755,7 +8755,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -8802,7 +8802,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -8849,7 +8849,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -8896,7 +8896,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -8943,7 +8943,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -8990,7 +8990,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -9037,7 +9037,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -9084,7 +9084,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -9131,7 +9131,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -9178,7 +9178,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -9225,7 +9225,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,

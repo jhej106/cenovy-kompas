@@ -36,7 +36,7 @@
         "id": 4237,
         "product_id": "prod_c52ed5bb6906",
         "price_zone_id": "lidl_national",
-        "flyer_id": 32,
+        "flyer_id": 37,
         "price_czk": 31.9,
         "loyalty_price_czk": null,
         "unit_price_czk": 15.95,
@@ -49,13 +49,13 @@
         "price_type": "flyer_promo",
         "valid_from": "2026-12-28",
         "valid_to": "2026-12-31",
-        "last_verified_at": "2026-12-28T13:33:08+00:00"
+        "last_verified_at": "2026-12-29T12:55:43+00:00"
       },
       {
         "id": 4417,
         "product_id": "prod_c52ed5bb6906",
         "price_zone_id": "lidl_national",
-        "flyer_id": 25,
+        "flyer_id": 37,
         "price_czk": 89.9,
         "loyalty_price_czk": null,
         "unit_price_czk": 45.4,
@@ -68,7 +68,7 @@
         "price_type": "flyer_promo",
         "valid_from": "2026-12-28",
         "valid_to": "2026-12-31",
-        "last_verified_at": "2026-12-25T22:35:06+00:00"
+        "last_verified_at": "2026-12-29T12:55:43+00:00"
       }
     ]
   },
@@ -95,17 +95,17 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
         "grade": "D",
-        "score": 31.5,
+        "score": 33.3,
         "label_cz": "Běžná nebo vyšší cena oproti 6měsíčnímu mediánu",
         "is_yearly_low": false,
         "history_mode": "flyer_only",
         "components": {
           "median_score": 0.0,
           "rarity_score": 100.0,
-          "percentile_score": 16.7,
+          "percentile_score": 25.0,
           "market_score": null,
           "median_180d_unit_price_czk": 12.84,
           "regular_receipt_median_unit_price_czk": null,
@@ -121,14 +121,14 @@
       },
       "loyalty_rating": {
         "grade": "D",
-        "score": 31.5,
+        "score": 33.3,
         "label_cz": "Běžná nebo vyšší cena oproti 6měsíčnímu mediánu",
         "is_yearly_low": false,
         "history_mode": "flyer_only",
         "components": {
           "median_score": 0.0,
           "rarity_score": 100.0,
-          "percentile_score": 16.7,
+          "percentile_score": 25.0,
           "market_score": null,
           "median_180d_unit_price_czk": 12.84,
           "regular_receipt_median_unit_price_czk": null,

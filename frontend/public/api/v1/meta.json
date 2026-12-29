@@ -1,7 +1,7 @@
 {
   "api_version": "v1",
-  "generated_at": "2026-12-28T13:38:10+00:00",
-  "as_of_date": "2026-12-28",
+  "generated_at": "2026-12-29T12:57:30+00:00",
+  "as_of_date": "2026-12-29",
   "data_mode": "live",
   "chains_count": 5,
   "zones_count": 10,
@@ -9,18 +9,18 @@
   "products_count": 3033,
   "active_offers_count": 5166,
   "budget_month_key": "2026-12",
-  "budget_spent_czk": 29.27,
+  "budget_spent_czk": 30.75,
   "budget_limit_czk": 80.0,
-  "flyers_processed_count": 36,
-  "quarantine_caught_count": 225,
+  "flyers_processed_count": 37,
+  "quarantine_caught_count": 229,
   "receipt_prices_count": 154,
   "monthly_budget_history": [
     {
       "month_key": "2026-12",
-      "spent_czk": 29.27,
-      "input_tokens": 994631,
-      "output_tokens": 630691,
-      "api_calls": 360
+      "spent_czk": 30.75,
+      "input_tokens": 1068654,
+      "output_tokens": 658740,
+      "api_calls": 385
     }
   ],
   "chain_freshness": [
@@ -40,11 +40,11 @@
       "name": "Lidl",
       "short_code": "LI",
       "accent_color": "#1e3a8a",
-      "flyers_count": 4,
+      "flyers_count": 5,
       "active_offers_count": 193,
       "last_flyer_valid_from": "2026-12-28",
       "last_flyer_valid_to": "2026-12-31",
-      "last_processed_at": "2026-12-28T13:33:08+00:00"
+      "last_processed_at": "2026-12-29T12:55:43+00:00"
     },
     {
       "chain_id": "kaufland",
