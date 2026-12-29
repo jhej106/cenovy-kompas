@@ -2,14 +2,14 @@
   "product": {
     "id": "prod_2c762f34a1cd",
     "canonical_name": "Zmrzlina Rios",
-    "brand": null,
+    "brand": "Rios",
     "category_slug": "frozen",
     "ean_primary": null,
     "current_package_size": 900.0,
     "current_package_unit": "ml",
     "base_unit": "l",
     "created_at": "2026-12-25T22:49:10+00:00",
-    "updated_at": "2026-12-25T22:44:52+00:00"
+    "updated_at": "2026-12-29T20:30:16+00:00"
   },
   "history_by_zone": {
     "penny_national": [
@@ -39,7 +39,7 @@
       "offer_id": "penny_national:prod_2c762f34a1cd:6808",
       "product_id": "prod_2c762f34a1cd",
       "canonical_name": "Zmrzlina Rios",
-      "brand": null,
+      "brand": "Rios",
       "category_slug": "frozen",
       "subcategory_slug": "ice_cream",
       "ean_primary": null,

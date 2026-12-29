@@ -940,7 +940,7 @@ export function LegalMethodologyModal({
                         </button>
                       </div>
                       <span className="font-mono text-[10px] tracking-wide text-neutral-400 dark:text-neutral-500">
-                        Cenový Kompas v1.8.0 · by jhej106
+                        Cenový Kompas v1.9.0 · by jhej106
                       </span>
                     </div>
                   </div>

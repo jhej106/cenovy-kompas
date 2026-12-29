@@ -401,7 +401,7 @@
         "components": {
           "median_score": 52.1,
           "rarity_score": 100.0,
-          "percentile_score": 90.8,
+          "percentile_score": 91.1,
           "market_score": 74.5,
           "median_180d_unit_price_czk": 54.8,
           "regular_receipt_median_unit_price_czk": 66.8,
@@ -425,7 +425,7 @@
         "components": {
           "median_score": 49.6,
           "rarity_score": 100.0,
-          "percentile_score": 90.8,
+          "percentile_score": 91.1,
           "market_score": 75.7,
           "median_180d_unit_price_czk": 51.8,
           "regular_receipt_median_unit_price_czk": 66.8,
@@ -440,7 +440,21 @@
           "Oproti evidované běžné regálové ceně z účtenek (66,80 Kč/l) je cena nižší o 35,9 %."
         ]
       },
-      "shrinkflation": null
+      "shrinkflation": {
+        "product_id": "ean_8594404000015",
+        "price_zone_id": "penny_national",
+        "old_valid_from": "2026-12-23",
+        "new_valid_from": "2026-12-27",
+        "old_package_size": 500.0,
+        "new_package_size": 330.0,
+        "package_unit": "ml",
+        "base_unit": "l",
+        "size_drop_pct": 34.0,
+        "old_unit_price_czk": 44.8,
+        "new_unit_price_czk": 51.21,
+        "unit_price_change_pct": 14.3,
+        "factual_summary_cz": "Zaznamenaná změna velikosti balení z 500 ml na 330 ml (-34 %); jednotková cena se změnila z 44,80 na 51,21 Kč/l (+14,3 %)."
+      }
     },
     {
       "offer_id": "penny_national:ean_8594000620112:1147",
@@ -1601,9 +1615,9 @@
       "shrinkflation": null
     },
     {
-      "offer_id": "penny_national:prod_59ac0e177591:6890",
-      "product_id": "prod_59ac0e177591",
-      "canonical_name": "Kapsle Tchibo Cafissimo",
+      "offer_id": "penny_national:prod_b855e1ea3fc5:6890",
+      "product_id": "prod_b855e1ea3fc5",
+      "canonical_name": "Tchibo Cafissimo kávové kapsle",
       "brand": "Tchibo",
       "category_slug": "pantry",
       "subcategory_slug": "pantry_other",
@@ -1695,9 +1709,9 @@
       "shrinkflation": null
     },
     {
-      "offer_id": "penny_national:prod_f14dd029a9d3:6550",
-      "product_id": "prod_f14dd029a9d3",
-      "canonical_name": "Ředkvičky",
+      "offer_id": "penny_national:prod_6c1c19b539d9:6550",
+      "product_id": "prod_6c1c19b539d9",
+      "canonical_name": "Redkvicky 1 svazek",
       "brand": null,
       "category_slug": "produce",
       "subcategory_slug": "vegetables",
@@ -1742,9 +1756,9 @@
       "shrinkflation": null
     },
     {
-      "offer_id": "penny_national:prod_9bc922595887:6950",
-      "product_id": "prod_9bc922595887",
-      "canonical_name": "Limetka",
+      "offer_id": "penny_national:prod_9d586581c782:6950",
+      "product_id": "prod_9d586581c782",
+      "canonical_name": "Limetky",
       "brand": null,
       "category_slug": "produce",
       "subcategory_slug": "fruit",
@@ -1980,7 +1994,7 @@
       "offer_id": "penny_national:prod_a1bc0cb7876c:6900",
       "product_id": "prod_a1bc0cb7876c",
       "canonical_name": "Kuchyňské utěrky Wippy",
-      "brand": null,
+      "brand": "Wippy",
       "category_slug": "drugstore",
       "subcategory_slug": "paper_goods",
       "ean_primary": null,
@@ -2447,9 +2461,9 @@
       "shrinkflation": null
     },
     {
-      "offer_id": "penny_national:prod_2dbc039d795d:6958",
-      "product_id": "prod_2dbc039d795d",
-      "canonical_name": "České brambory konzumní pozdní",
+      "offer_id": "penny_national:prod_2b9f73fa9af4:6958",
+      "product_id": "prod_2b9f73fa9af4",
+      "canonical_name": "Brambory konzumni pozdni",
       "brand": null,
       "category_slug": "produce",
       "subcategory_slug": "vegetables",
@@ -2477,7 +2491,7 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "loyalty_rating": {
@@ -2488,7 +2502,7 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "shrinkflation": null
@@ -2638,7 +2652,7 @@
       "offer_id": "penny_national:prod_a241980ac293:6587",
       "product_id": "prod_a241980ac293",
       "canonical_name": "Čerstvé mléko plnotučné Karlova Koruna",
-      "brand": null,
+      "brand": "Karlova Koruna",
       "category_slug": "dairy",
       "subcategory_slug": "milk_cream",
       "ean_primary": null,
@@ -2779,7 +2793,7 @@
       "offer_id": "penny_national:prod_edaca51488cd:6921",
       "product_id": "prod_edaca51488cd",
       "canonical_name": "Potravinová fólie Clina",
-      "brand": null,
+      "brand": "Clina",
       "category_slug": "pantry",
       "subcategory_slug": "pantry_other",
       "ean_primary": null,
@@ -2806,7 +2820,7 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "loyalty_rating": {
@@ -2817,16 +2831,16 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "shrinkflation": null
     },
     {
-      "offer_id": "penny_national:prod_5063270ebc40:6569",
-      "product_id": "prod_5063270ebc40",
-      "canonical_name": "Albert Salát ledový",
-      "brand": "Albert",
+      "offer_id": "penny_national:prod_292eec63d006:6569",
+      "product_id": "prod_292eec63d006",
+      "canonical_name": "Salát ledový",
+      "brand": null,
       "category_slug": "produce",
       "subcategory_slug": "vegetables",
       "ean_primary": null,
@@ -3202,7 +3216,7 @@
       "offer_id": "penny_national:prod_1a1a41fcf79c:6588",
       "product_id": "prod_1a1a41fcf79c",
       "canonical_name": "Mléko acidofilní Karlova Koruna",
-      "brand": null,
+      "brand": "Karlova Koruna",
       "category_slug": "dairy",
       "subcategory_slug": "yogurt_desserts",
       "ean_primary": null,
@@ -3998,9 +4012,9 @@
       "shrinkflation": null
     },
     {
-      "offer_id": "penny_national:prod_9d813de7e56c:6592",
-      "product_id": "prod_9d813de7e56c",
-      "canonical_name": "Selský jogurt Hollandia",
+      "offer_id": "penny_national:prod_0446e13a0036:6592",
+      "product_id": "prod_0446e13a0036",
+      "canonical_name": "Selsky jogurt bílý hollandia",
       "brand": "Hollandia",
       "category_slug": "dairy",
       "subcategory_slug": "yogurt_desserts",
@@ -4028,7 +4042,7 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "loyalty_rating": {
@@ -4039,7 +4053,7 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "shrinkflation": null
@@ -4330,7 +4344,7 @@
       "offer_id": "penny_national:prod_3448eac63d3e:6832",
       "product_id": "prod_3448eac63d3e",
       "canonical_name": "Rýže Lagris",
-      "brand": null,
+      "brand": "Lagris",
       "category_slug": "pantry",
       "subcategory_slug": "pasta_rice_flour",
       "ean_primary": null,
@@ -4753,7 +4767,7 @@
       "offer_id": "penny_national:prod_0eec5b98a943:6593",
       "product_id": "prod_0eec5b98a943",
       "canonical_name": "Jogurt ochucený zimní edice Karlova Koruna",
-      "brand": null,
+      "brand": "Karlova Koruna",
       "category_slug": "dairy",
       "subcategory_slug": "yogurt_desserts",
       "ean_primary": null,
@@ -4894,7 +4908,7 @@
       "offer_id": "penny_national:prod_50f1a1ca7962:6594",
       "product_id": "prod_50f1a1ca7962",
       "canonical_name": "Ochucený jogurt Karlova Koruna",
-      "brand": null,
+      "brand": "Karlova Koruna",
       "category_slug": "dairy",
       "subcategory_slug": "yogurt_desserts",
       "ean_primary": null,
@@ -5129,7 +5143,7 @@
       "offer_id": "penny_national:prod_c07743ed8201:6595",
       "product_id": "prod_c07743ed8201",
       "canonical_name": "Jogurt selský ovocný Milkeria",
-      "brand": null,
+      "brand": "Milkeria",
       "category_slug": "dairy",
       "subcategory_slug": "yogurt_desserts",
       "ean_primary": null,
@@ -5425,53 +5439,6 @@
       "package_size": 1000.0,
       "package_unit": "g",
       "base_unit": "kg",
-      "is_per_100g": false,
-      "min_quantity": 1,
-      "valid_from": "2026-12-27",
-      "valid_to": "2027-01-02",
-      "last_verified_at": "2026-12-25T22:44:52+00:00",
-      "standard_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "loyalty_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "shrinkflation": null
-    },
-    {
-      "offer_id": "penny_national:prod_80414124d340:6786",
-      "product_id": "prod_80414124d340",
-      "canonical_name": "Pilsner Urquell plech",
-      "brand": "Pilsner Urquell",
-      "category_slug": "beverages",
-      "subcategory_slug": "beer",
-      "ean_primary": null,
-      "chain_id": "penny",
-      "price_zone_id": "penny_national",
-      "price_czk": 16.9,
-      "loyalty_price_czk": null,
-      "loyalty_only": false,
-      "unit_price_czk": 51.21,
-      "loyalty_unit_price_czk": null,
-      "package_size": 330.0,
-      "package_unit": "ml",
-      "base_unit": "l",
       "is_per_100g": false,
       "min_quantity": 1,
       "valid_from": "2026-12-27",
@@ -6207,10 +6174,10 @@
       "shrinkflation": null
     },
     {
-      "offer_id": "penny_national:prod_2eea46df26c3:6577",
-      "product_id": "prod_2eea46df26c3",
-      "canonical_name": "Královské Kuře chlazené",
-      "brand": "Královské",
+      "offer_id": "penny_national:prod_2a0a7b583fc5:6577",
+      "product_id": "prod_2a0a7b583fc5",
+      "canonical_name": "Kuře chlazené",
+      "brand": null,
       "category_slug": "meat",
       "subcategory_slug": "poultry",
       "ean_primary": null,
@@ -6633,7 +6600,7 @@
       "offer_id": "penny_national:prod_2239d63b219a:6600",
       "product_id": "prod_2239d63b219a",
       "canonical_name": "Tvarohový dezert Termix Karlova Koruna",
-      "brand": null,
+      "brand": "Karlova Koruna",
       "category_slug": "dairy",
       "subcategory_slug": "yogurt_desserts",
       "ean_primary": null,
@@ -6868,7 +6835,7 @@
       "offer_id": "penny_national:prod_f56a5ab38aa2:6916",
       "product_id": "prod_f56a5ab38aa2",
       "canonical_name": "Čistič WC gel Ocean Bref",
-      "brand": null,
+      "brand": "Bref",
       "category_slug": "drugstore",
       "subcategory_slug": "laundry_cleaning",
       "ean_primary": null,
@@ -6962,7 +6929,7 @@
       "offer_id": "penny_national:prod_2c762f34a1cd:6808",
       "product_id": "prod_2c762f34a1cd",
       "canonical_name": "Zmrzlina Rios",
-      "brand": null,
+      "brand": "Rios",
       "category_slug": "frozen",
       "subcategory_slug": "ice_cream",
       "ean_primary": null,
@@ -7476,10 +7443,10 @@
       "shrinkflation": null
     },
     {
-      "offer_id": "penny_national:prod_1b7c12595d82:6649",
-      "product_id": "prod_1b7c12595d82",
-      "canonical_name": "Klatovské kuřecí párky",
-      "brand": "Klatovské",
+      "offer_id": "penny_national:prod_f0c00498daa5:6649",
+      "product_id": "prod_f0c00498daa5",
+      "canonical_name": "Kuřecí parky",
+      "brand": null,
       "category_slug": "meat",
       "subcategory_slug": "poultry",
       "ean_primary": null,
@@ -7506,7 +7473,7 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "loyalty_rating": {
@@ -7517,7 +7484,7 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "shrinkflation": null
@@ -7526,7 +7493,7 @@
       "offer_id": "penny_national:prod_adbd87a91ee3:6822",
       "product_id": "prod_adbd87a91ee3",
       "canonical_name": "Zelí Karlova Koruna",
-      "brand": null,
+      "brand": "Karlova Koruna",
       "category_slug": "pantry",
       "subcategory_slug": "pantry_other",
       "ean_primary": null,
@@ -7570,9 +7537,9 @@
       "shrinkflation": null
     },
     {
-      "offer_id": "penny_national:prod_7f5fffece51e:6581",
-      "product_id": "prod_7f5fffece51e",
-      "canonical_name": "Mlékárna Kunín Kunín Smetana na vaření 12%",
+      "offer_id": "penny_national:prod_1d478b26d620:6581",
+      "product_id": "prod_1d478b26d620",
+      "canonical_name": "Mlékárna Kunín Smetana na vareni kunin",
       "brand": "Mlékárna Kunín",
       "category_slug": "dairy",
       "subcategory_slug": "milk_cream",
@@ -8557,9 +8524,9 @@
       "shrinkflation": null
     },
     {
-      "offer_id": "penny_national:prod_4056623b76f2:6886",
-      "product_id": "prod_4056623b76f2",
-      "canonical_name": "Kapsle Starbucks",
+      "offer_id": "penny_national:prod_a679dea327f2:6886",
+      "product_id": "prod_a679dea327f2",
+      "canonical_name": "Starbucks kávové kapsle",
       "brand": "Starbucks",
       "category_slug": "pantry",
       "subcategory_slug": "pantry_other",
@@ -8604,10 +8571,10 @@
       "shrinkflation": null
     },
     {
-      "offer_id": "penny_national:prod_6ef1fa9665e1:6579",
-      "product_id": "prod_6ef1fa9665e1",
-      "canonical_name": "Mistři od fochu Vepřová krkovice",
-      "brand": "Mistři od fochu",
+      "offer_id": "penny_national:prod_150cd7c501f6:6579",
+      "product_id": "prod_150cd7c501f6",
+      "canonical_name": "Vepřová krkovice",
+      "brand": null,
       "category_slug": "meat",
       "subcategory_slug": "pork_beef",
       "ean_primary": null,
@@ -9171,7 +9138,7 @@
       "offer_id": "penny_national:prod_940e9ff5db5c:6799",
       "product_id": "prod_940e9ff5db5c",
       "canonical_name": "KUBÍK Ovocná kapsička",
-      "brand": "KUBÍK",
+      "brand": "Kubík",
       "category_slug": "pantry",
       "subcategory_slug": "pantry_other",
       "ean_primary": null,
@@ -10108,12 +10075,12 @@
       "shrinkflation": null
     },
     {
-      "offer_id": "penny_national:prod_89aa5b0a5651:6662",
-      "product_id": "prod_89aa5b0a5651",
-      "canonical_name": "Pochoutkový salát Karlova Koruna",
+      "offer_id": "penny_national:prod_c1ba2141bcf1:6662",
+      "product_id": "prod_c1ba2141bcf1",
+      "canonical_name": "Salát pochoutkový Karlova Koruna",
       "brand": "Karlova Koruna",
-      "category_slug": "dairy",
-      "subcategory_slug": "dairy_other",
+      "category_slug": "pantry",
+      "subcategory_slug": "pantry_other",
       "ean_primary": null,
       "chain_id": "penny",
       "price_zone_id": "penny_national",
@@ -10138,7 +10105,7 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "loyalty_rating": {
@@ -10149,7 +10116,7 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "shrinkflation": null
@@ -11145,6 +11112,53 @@
       "offer_id": "penny_national:prod_f04579ee5b49:6771",
       "product_id": "prod_f04579ee5b49",
       "canonical_name": "Deluxe Collection Vinařství Mutěnice",
+      "brand": "Deluxe",
+      "category_slug": "beverages",
+      "subcategory_slug": "wine_sparkling",
+      "ean_primary": null,
+      "chain_id": "penny",
+      "price_zone_id": "penny_national",
+      "price_czk": 89.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 119.87,
+      "loyalty_unit_price_czk": null,
+      "package_size": 750.0,
+      "package_unit": "ml",
+      "base_unit": "l",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-27",
+      "valid_to": "2027-01-02",
+      "last_verified_at": "2026-12-25T22:44:52+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
+      "offer_id": "penny_national:prod_2e5425c7319f:6766",
+      "product_id": "prod_2e5425c7319f",
+      "canonical_name": "Prosecco frizzante",
       "brand": null,
       "category_slug": "beverages",
       "subcategory_slug": "wine_sparkling",
@@ -11189,55 +11203,8 @@
       "shrinkflation": null
     },
     {
-      "offer_id": "penny_national:prod_b8014d2a5b54:6766",
-      "product_id": "prod_b8014d2a5b54",
-      "canonical_name": "Contello Prosecco Frizzante",
-      "brand": "Contello",
-      "category_slug": "beverages",
-      "subcategory_slug": "wine_sparkling",
-      "ean_primary": null,
-      "chain_id": "penny",
-      "price_zone_id": "penny_national",
-      "price_czk": 89.9,
-      "loyalty_price_czk": null,
-      "loyalty_only": false,
-      "unit_price_czk": 119.87,
-      "loyalty_unit_price_czk": null,
-      "package_size": 750.0,
-      "package_unit": "ml",
-      "base_unit": "l",
-      "is_per_100g": false,
-      "min_quantity": 1,
-      "valid_from": "2026-12-27",
-      "valid_to": "2027-01-02",
-      "last_verified_at": "2026-12-25T22:44:52+00:00",
-      "standard_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "loyalty_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "shrinkflation": null
-    },
-    {
-      "offer_id": "penny_national:prod_d63e690d7f02:6520",
-      "product_id": "prod_d63e690d7f02",
+      "offer_id": "penny_national:prod_e16707023cee:6520",
+      "product_id": "prod_e16707023cee",
       "canonical_name": "Bohemia Sekt",
       "brand": "Bohemia Sekt",
       "category_slug": "beverages",
@@ -11709,7 +11676,7 @@
       "offer_id": "penny_national:prod_a127c463539b:6578",
       "product_id": "prod_a127c463539b",
       "canonical_name": "Směs rozmělněných mas Dobré maso",
-      "brand": null,
+      "brand": "Dobré maso",
       "category_slug": "meat",
       "subcategory_slug": "pork_beef",
       "ean_primary": null,
@@ -11803,7 +11770,7 @@
       "offer_id": "penny_national:prod_cb4930dfc1e2:6609",
       "product_id": "prod_cb4930dfc1e2",
       "canonical_name": "Čerstvý sýr Karlova Koruna",
-      "brand": null,
+      "brand": "Karlova Koruna",
       "category_slug": "dairy",
       "subcategory_slug": "cheese",
       "ean_primary": null,
@@ -12082,13 +12049,13 @@
       "shrinkflation": null
     },
     {
-      "offer_id": "penny_national:ean_8594004480019:6538",
-      "product_id": "ean_8594004480019",
-      "canonical_name": "Bohemia Chips Solené",
-      "brand": "Bohemia",
+      "offer_id": "penny_national:prod_151e501995a8:6538",
+      "product_id": "prod_151e501995a8",
+      "canonical_name": "Chipsy solené",
+      "brand": null,
       "category_slug": "pantry",
       "subcategory_slug": "sweets_snacks",
-      "ean_primary": "8594004480019",
+      "ean_primary": null,
       "chain_id": "penny",
       "price_zone_id": "penny_national",
       "price_czk": 34.9,
@@ -12975,12 +12942,12 @@
       "shrinkflation": null
     },
     {
-      "offer_id": "penny_national:prod_67c57db75e4e:6648",
-      "product_id": "prod_67c57db75e4e",
-      "canonical_name": "Vídeňské párečky Řezníkův talíř",
+      "offer_id": "penny_national:prod_d9ed6ff9098d:6648",
+      "product_id": "prod_d9ed6ff9098d",
+      "canonical_name": "Videnske parky Řezníkův talíř",
       "brand": "Řezníkův talíř",
       "category_slug": "meat",
-      "subcategory_slug": "meat_other",
+      "subcategory_slug": "sausages_ham",
       "ean_primary": null,
       "chain_id": "penny",
       "price_zone_id": "penny_national",
@@ -13005,7 +12972,7 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "loyalty_rating": {
@@ -13016,7 +12983,7 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "shrinkflation": null
@@ -13445,10 +13412,10 @@
       "shrinkflation": null
     },
     {
-      "offer_id": "penny_national:prod_0099626f4c65:6930",
-      "product_id": "prod_0099626f4c65",
-      "canonical_name": "Dobré maso Vepřová plec bez kosti",
-      "brand": "Dobré maso",
+      "offer_id": "penny_national:prod_33e37f267315:6930",
+      "product_id": "prod_33e37f267315",
+      "canonical_name": "Vepřová pečeně bez kosti",
+      "brand": null,
       "category_slug": "meat",
       "subcategory_slug": "pork_beef",
       "ean_primary": null,
@@ -13774,10 +13741,10 @@
       "shrinkflation": null
     },
     {
-      "offer_id": "penny_national:prod_67aa1b5acd46:6545",
-      "product_id": "prod_67aa1b5acd46",
-      "canonical_name": "Pikok Šunka výběrová",
-      "brand": "Pikok",
+      "offer_id": "penny_national:prod_5d2d22acdcde:6545",
+      "product_id": "prod_5d2d22acdcde",
+      "canonical_name": "Šunka výběrová",
+      "brand": null,
       "category_slug": "meat",
       "subcategory_slug": "sausages_ham",
       "ean_primary": null,
@@ -14479,10 +14446,10 @@
       "shrinkflation": null
     },
     {
-      "offer_id": "penny_national:prod_71e8fc92f38b:6674",
-      "product_id": "prod_71e8fc92f38b",
-      "canonical_name": "Varmuža Nakládaný camembert mix",
-      "brand": "Varmuža",
+      "offer_id": "penny_national:prod_57d3d2bc867d:6674",
+      "product_id": "prod_57d3d2bc867d",
+      "canonical_name": "Nakladany camembert mix",
+      "brand": null,
       "category_slug": "dairy",
       "subcategory_slug": "cheese",
       "ean_primary": null,
@@ -14717,7 +14684,7 @@
       "offer_id": "penny_national:prod_4847ff375c65:6605",
       "product_id": "prod_4847ff375c65",
       "canonical_name": "Snack Milkeria",
-      "brand": null,
+      "brand": "Milkeria",
       "category_slug": "dairy",
       "subcategory_slug": "dairy_other",
       "ean_primary": null,
@@ -15137,6 +15104,53 @@
       "shrinkflation": null
     },
     {
+      "offer_id": "penny_national:prod_67c57db75e4e:6354",
+      "product_id": "prod_67c57db75e4e",
+      "canonical_name": "Vídeňské párečky Řezníkův talíř",
+      "brand": "Řezníkův talíř",
+      "category_slug": "meat",
+      "subcategory_slug": "meat_other",
+      "ean_primary": null,
+      "chain_id": "penny",
+      "price_zone_id": "penny_national",
+      "price_czk": 39.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 199.5,
+      "loyalty_unit_price_czk": null,
+      "package_size": 200.0,
+      "package_unit": "g",
+      "base_unit": "kg",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-21",
+      "valid_to": "2027-01-02",
+      "last_verified_at": "2026-12-25T22:44:52+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
       "offer_id": "penny_national:prod_18539b7eac2e:6547",
       "product_id": "prod_18539b7eac2e",
       "canonical_name": "Jahody",
@@ -15375,7 +15389,7 @@
       "offer_id": "penny_national:prod_7a3febd96996:6801",
       "product_id": "prod_7a3febd96996",
       "canonical_name": "Super srdíčka Emco",
-      "brand": null,
+      "brand": "Emco",
       "category_slug": "pantry",
       "subcategory_slug": "breakfast",
       "ean_primary": null,
@@ -16362,7 +16376,7 @@
       "offer_id": "penny_national:prod_c307d9f65b02:6807",
       "product_id": "prod_c307d9f65b02",
       "canonical_name": "Zmrzlina Míša",
-      "brand": null,
+      "brand": "Míša",
       "category_slug": "frozen",
       "subcategory_slug": "ice_cream",
       "ean_primary": null,
@@ -16547,10 +16561,10 @@
       "shrinkflation": null
     },
     {
-      "offer_id": "penny_national:prod_3f770a83c0b8:6544",
-      "product_id": "prod_3f770a83c0b8",
-      "canonical_name": "NICOLAUS Vodka",
-      "brand": "Nicolaus",
+      "offer_id": "penny_national:prod_204c6a49a6de:6544",
+      "product_id": "prod_204c6a49a6de",
+      "canonical_name": "Vodka",
+      "brand": null,
       "category_slug": "beverages",
       "subcategory_slug": "spirits",
       "ean_primary": null,
@@ -17158,12 +17172,12 @@
       "shrinkflation": null
     },
     {
-      "offer_id": "penny_national:prod_8b53188083cd:6708",
-      "product_id": "prod_8b53188083cd",
-      "canonical_name": "Bohemia Kešu nesolené",
-      "brand": "Bohemia",
+      "offer_id": "penny_national:prod_15f0db89dfeb:6708",
+      "product_id": "prod_15f0db89dfeb",
+      "canonical_name": "Kešu nesolené",
+      "brand": null,
       "category_slug": "pantry",
-      "subcategory_slug": "sweets_snacks",
+      "subcategory_slug": "pantry_other",
       "ean_primary": null,
       "chain_id": "penny",
       "price_zone_id": "penny_national",
@@ -17205,9 +17219,9 @@
       "shrinkflation": null
     },
     {
-      "offer_id": "penny_national:prod_8375d2aa2245:6616",
-      "product_id": "prod_8375d2aa2245",
-      "canonical_name": "Obalovaný sýr Gouda Nowaco",
+      "offer_id": "penny_national:prod_7c21e56a7c96:6616",
+      "product_id": "prod_7c21e56a7c96",
+      "canonical_name": "NOWACO Obalovaná gouda",
       "brand": "Nowaco",
       "category_slug": "frozen",
       "subcategory_slug": "ready_meals",
@@ -17631,7 +17645,7 @@
       "offer_id": "penny_national:prod_e0984ab017b6:6722",
       "product_id": "prod_e0984ab017b6",
       "canonical_name": "CHIO Tortillas",
-      "brand": "CHIO",
+      "brand": "Chio",
       "category_slug": "pantry",
       "subcategory_slug": "pantry_other",
       "ean_primary": null,
@@ -17866,7 +17880,7 @@
       "offer_id": "penny_national:prod_0f0ce28d9af9:6761",
       "product_id": "prod_0f0ce28d9af9",
       "canonical_name": "BOŽKOV Originál",
-      "brand": "BOŽKOV",
+      "brand": "Božkov",
       "category_slug": "beverages",
       "subcategory_slug": "spirits",
       "ean_primary": null,
@@ -17957,12 +17971,12 @@
       "shrinkflation": null
     },
     {
-      "offer_id": "penny_national:prod_64d4403148ea:6546",
-      "product_id": "prod_64d4403148ea",
-      "canonical_name": "Dobré maso Tatarský biftek",
-      "brand": "Dobré maso",
+      "offer_id": "penny_national:prod_342831ff4817:6546",
+      "product_id": "prod_342831ff4817",
+      "canonical_name": "Tatarský biftek",
+      "brand": null,
       "category_slug": "meat",
-      "subcategory_slug": "pork_beef",
+      "subcategory_slug": "meat_other",
       "ean_primary": null,
       "chain_id": "penny",
       "price_zone_id": "penny_national",
@@ -18098,10 +18112,10 @@
       "shrinkflation": null
     },
     {
-      "offer_id": "penny_national:prod_630a0f52e616:6688",
-      "product_id": "prod_630a0f52e616",
-      "canonical_name": "Albert Sýrové nitě",
-      "brand": "Albert",
+      "offer_id": "penny_national:prod_921effd74118:6688",
+      "product_id": "prod_921effd74118",
+      "canonical_name": "Syrove nite",
+      "brand": null,
       "category_slug": "dairy",
       "subcategory_slug": "cheese",
       "ean_primary": null,
@@ -18192,10 +18206,10 @@
       "shrinkflation": null
     },
     {
-      "offer_id": "penny_national:prod_45000ae69a5d:6572",
-      "product_id": "prod_45000ae69a5d",
-      "canonical_name": "K-Classic Pistácie solené",
-      "brand": "K-Classic",
+      "offer_id": "penny_national:prod_bd799186df26:6572",
+      "product_id": "prod_bd799186df26",
+      "canonical_name": "Pistácie solené",
+      "brand": null,
       "category_slug": "pantry",
       "subcategory_slug": "pantry_other",
       "ean_primary": null,
@@ -18333,12 +18347,12 @@
       "shrinkflation": null
     },
     {
-      "offer_id": "penny_national:prod_a9e51950660e:6783",
-      "product_id": "prod_a9e51950660e",
-      "canonical_name": "Stará myslivecká originál",
-      "brand": null,
+      "offer_id": "penny_national:prod_c3cc4a0c8c0f:6783",
+      "product_id": "prod_c3cc4a0c8c0f",
+      "canonical_name": "Stará Myslivecká",
+      "brand": "Stará Myslivecká",
       "category_slug": "beverages",
-      "subcategory_slug": "spirits",
+      "subcategory_slug": "beverages_other",
       "ean_primary": null,
       "chain_id": "penny",
       "price_zone_id": "penny_national",
@@ -19414,10 +19428,10 @@
       "shrinkflation": null
     },
     {
-      "offer_id": "penny_national:prod_0c4663fb6b18:6941",
-      "product_id": "prod_0c4663fb6b18",
-      "canonical_name": "IBK Trade Kešu pražené, solené",
-      "brand": "IBK Trade",
+      "offer_id": "penny_national:prod_15e6442107ae:6941",
+      "product_id": "prod_15e6442107ae",
+      "canonical_name": "Kešu pražené solené",
+      "brand": null,
       "category_slug": "pantry",
       "subcategory_slug": "pantry_other",
       "ean_primary": null,
@@ -19699,7 +19713,7 @@
       "offer_id": "penny_national:prod_88ce1e0ca5c7:6704",
       "product_id": "prod_88ce1e0ca5c7",
       "canonical_name": "Franz Josef Kaiser Tresčí játra",
-      "brand": "Franz Josef Kaiser",
+      "brand": "Franz Josef",
       "category_slug": "pantry",
       "subcategory_slug": "canned_sauces",
       "ean_primary": null,
@@ -20404,7 +20418,7 @@
       "offer_id": "penny_national:prod_77de34c1cdaf:6777",
       "product_id": "prod_77de34c1cdaf",
       "canonical_name": "TULLAMORE DEW",
-      "brand": "TULLAMORE DEW",
+      "brand": "Tullamore D.E.W.",
       "category_slug": "beverages",
       "subcategory_slug": "spirits",
       "ean_primary": null,
@@ -20683,10 +20697,10 @@
       "shrinkflation": null
     },
     {
-      "offer_id": "penny_national:prod_ef1bae3d9597:6926",
-      "product_id": "prod_ef1bae3d9597",
-      "canonical_name": "Polička Hovězí carpaccio",
-      "brand": "Polička",
+      "offer_id": "penny_national:prod_eae6c257b3a0:6926",
+      "product_id": "prod_eae6c257b3a0",
+      "canonical_name": "Hovezi carpaccio",
+      "brand": null,
       "category_slug": "meat",
       "subcategory_slug": "pork_beef",
       "ean_primary": null,
@@ -20918,12 +20932,12 @@
       "shrinkflation": null
     },
     {
-      "offer_id": "penny_national:prod_8c2a9ce23d08:6879",
-      "product_id": "prod_8c2a9ce23d08",
-      "canonical_name": "Káva Jacobs Krönung instantní",
+      "offer_id": "penny_national:prod_011eb2f4fa9e:6879",
+      "product_id": "prod_011eb2f4fa9e",
+      "canonical_name": "Jacobs Krönung instantní káva",
       "brand": "Jacobs",
-      "category_slug": "pantry",
-      "subcategory_slug": "pantry_other",
+      "category_slug": "beverages",
+      "subcategory_slug": "coffee_tea",
       "ean_primary": null,
       "chain_id": "penny",
       "price_zone_id": "penny_national",
@@ -21012,10 +21026,10 @@
       "shrinkflation": null
     },
     {
-      "offer_id": "penny_national:prod_484a086801a9:6705",
-      "product_id": "prod_484a086801a9",
-      "canonical_name": "Franz Josef Kaiser Sardelová očka",
-      "brand": "Franz Josef Kaiser",
+      "offer_id": "penny_national:prod_d38efd179368:6705",
+      "product_id": "prod_d38efd179368",
+      "canonical_name": "Franz Josef Sardelová očka",
+      "brand": "Franz Josef",
       "category_slug": "pantry",
       "subcategory_slug": "canned_sauces",
       "ean_primary": null,

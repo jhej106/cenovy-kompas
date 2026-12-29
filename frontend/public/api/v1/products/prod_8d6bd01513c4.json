@@ -1,38 +1,17 @@
 {
   "product": {
     "id": "prod_8d6bd01513c4",
-    "canonical_name": "Jihočeské pomazánkové tradiční",
-    "brand": "Jihočeské",
+    "canonical_name": "Madeta Jihočeské pomazánkové tradiční",
+    "brand": "Madeta",
     "category_slug": "dairy",
     "ean_primary": null,
     "current_package_size": 150.0,
     "current_package_unit": "g",
     "base_unit": "kg",
     "created_at": "2026-12-25T21:26:08+00:00",
-    "updated_at": "2026-12-25T21:18:50+00:00"
+    "updated_at": "2026-12-29T20:30:16+00:00"
   },
   "history_by_zone": {
-    "billa_standard": [
-      {
-        "id": 4038,
-        "product_id": "prod_8d6bd01513c4",
-        "price_zone_id": "billa_standard",
-        "flyer_id": 23,
-        "price_czk": 25.9,
-        "loyalty_price_czk": null,
-        "unit_price_czk": 172.67,
-        "loyalty_unit_price_czk": null,
-        "package_size": 150.0,
-        "package_unit": "g",
-        "is_per_100g": false,
-        "min_quantity": 1,
-        "loyalty_only": false,
-        "price_type": "flyer_promo",
-        "valid_from": "2026-12-23",
-        "valid_to": "2026-12-29",
-        "last_verified_at": "2026-12-25T21:55:31+00:00"
-      }
-    ],
     "albert_hypermarket": [
       {
         "id": 3048,
@@ -156,8 +135,8 @@
     {
       "offer_id": "albert_hypermarket:prod_8d6bd01513c4:3138",
       "product_id": "prod_8d6bd01513c4",
-      "canonical_name": "Jihočeské pomazánkové tradiční",
-      "brand": "Jihočeské",
+      "canonical_name": "Madeta Jihočeské pomazánkové tradiční",
+      "brand": "Madeta",
       "category_slug": "dairy",
       "subcategory_slug": "curd_spreads",
       "ean_primary": null,
@@ -178,7 +157,7 @@
       "last_verified_at": "2026-12-25T21:18:50+00:00",
       "standard_rating": {
         "grade": "C",
-        "score": 46.5,
+        "score": 45.8,
         "label_cz": "Často se opakující letáková cena",
         "is_yearly_low": true,
         "history_mode": "flyer_only",
@@ -186,23 +165,22 @@
           "median_score": 21.2,
           "rarity_score": 100.0,
           "percentile_score": 33.3,
-          "market_score": 53.0,
+          "market_score": null,
           "median_180d_unit_price_czk": 179.33,
           "regular_receipt_median_unit_price_czk": null,
           "promo_weeks_ratio_26w": 0.0385,
           "min_365d_unit_price_czk": 166.0,
-          "other_chains_median_unit_price_czk": 172.67,
+          "other_chains_median_unit_price_czk": null,
           "sanity_cap_applied": false
         },
         "explanations": [
           "Jednotková cena 166,00 Kč/kg je o 7,4 % nižší než 180denní medián (179,33 Kč/kg).",
-          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců.",
-          "Medián aktuálních cen tohoto produktu v ostatních sledovaných řetězcích činí 172,67 Kč/kg."
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců."
         ]
       },
       "loyalty_rating": {
         "grade": "C",
-        "score": 46.5,
+        "score": 45.8,
         "label_cz": "Často se opakující letáková cena",
         "is_yearly_low": true,
         "history_mode": "flyer_only",
@@ -210,18 +188,17 @@
           "median_score": 21.2,
           "rarity_score": 100.0,
           "percentile_score": 33.3,
-          "market_score": 53.0,
+          "market_score": null,
           "median_180d_unit_price_czk": 179.33,
           "regular_receipt_median_unit_price_czk": null,
           "promo_weeks_ratio_26w": 0.0385,
           "min_365d_unit_price_czk": 166.0,
-          "other_chains_median_unit_price_czk": 172.67,
+          "other_chains_median_unit_price_czk": null,
           "sanity_cap_applied": false
         },
         "explanations": [
           "Jednotková cena 166,00 Kč/kg je o 7,4 % nižší než 180denní medián (179,33 Kč/kg).",
-          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců.",
-          "Medián aktuálních cen tohoto produktu v ostatních sledovaných řetězcích činí 172,67 Kč/kg."
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců."
         ]
       },
       "shrinkflation": null
@@ -229,8 +206,8 @@
     {
       "offer_id": "albert_supermarket:prod_8d6bd01513c4:3320",
       "product_id": "prod_8d6bd01513c4",
-      "canonical_name": "Jihočeské pomazánkové tradiční",
-      "brand": "Jihočeské",
+      "canonical_name": "Madeta Jihočeské pomazánkové tradiční",
+      "brand": "Madeta",
       "category_slug": "dairy",
       "subcategory_slug": "curd_spreads",
       "ean_primary": null,
@@ -251,7 +228,7 @@
       "last_verified_at": "2026-12-25T21:18:50+00:00",
       "standard_rating": {
         "grade": "C",
-        "score": 46.5,
+        "score": 45.8,
         "label_cz": "Často se opakující letáková cena",
         "is_yearly_low": true,
         "history_mode": "flyer_only",
@@ -259,23 +236,22 @@
           "median_score": 21.2,
           "rarity_score": 100.0,
           "percentile_score": 33.3,
-          "market_score": 53.0,
+          "market_score": null,
           "median_180d_unit_price_czk": 179.33,
           "regular_receipt_median_unit_price_czk": null,
           "promo_weeks_ratio_26w": 0.0385,
           "min_365d_unit_price_czk": 166.0,
-          "other_chains_median_unit_price_czk": 172.67,
+          "other_chains_median_unit_price_czk": null,
           "sanity_cap_applied": false
         },
         "explanations": [
           "Jednotková cena 166,00 Kč/kg je o 7,4 % nižší než 180denní medián (179,33 Kč/kg).",
-          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců.",
-          "Medián aktuálních cen tohoto produktu v ostatních sledovaných řetězcích činí 172,67 Kč/kg."
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců."
         ]
       },
       "loyalty_rating": {
         "grade": "C",
-        "score": 46.5,
+        "score": 45.8,
         "label_cz": "Často se opakující letáková cena",
         "is_yearly_low": true,
         "history_mode": "flyer_only",
@@ -283,65 +259,17 @@
           "median_score": 21.2,
           "rarity_score": 100.0,
           "percentile_score": 33.3,
-          "market_score": 53.0,
+          "market_score": null,
           "median_180d_unit_price_czk": 179.33,
           "regular_receipt_median_unit_price_czk": null,
           "promo_weeks_ratio_26w": 0.0385,
           "min_365d_unit_price_czk": 166.0,
-          "other_chains_median_unit_price_czk": 172.67,
+          "other_chains_median_unit_price_czk": null,
           "sanity_cap_applied": false
         },
         "explanations": [
           "Jednotková cena 166,00 Kč/kg je o 7,4 % nižší než 180denní medián (179,33 Kč/kg).",
-          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců.",
-          "Medián aktuálních cen tohoto produktu v ostatních sledovaných řetězcích činí 172,67 Kč/kg."
-        ]
-      },
-      "shrinkflation": null
-    },
-    {
-      "offer_id": "billa_standard:prod_8d6bd01513c4:4038",
-      "product_id": "prod_8d6bd01513c4",
-      "canonical_name": "Jihočeské pomazánkové tradiční",
-      "brand": "Jihočeské",
-      "category_slug": "dairy",
-      "subcategory_slug": "curd_spreads",
-      "ean_primary": null,
-      "chain_id": "billa",
-      "price_zone_id": "billa_standard",
-      "price_czk": 25.9,
-      "loyalty_price_czk": null,
-      "loyalty_only": false,
-      "unit_price_czk": 172.67,
-      "loyalty_unit_price_czk": null,
-      "package_size": 150.0,
-      "package_unit": "g",
-      "base_unit": "kg",
-      "is_per_100g": false,
-      "min_quantity": 1,
-      "valid_from": "2026-12-23",
-      "valid_to": "2026-12-29",
-      "last_verified_at": "2026-12-25T21:55:31+00:00",
-      "standard_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "loyalty_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců."
         ]
       },
       "shrinkflation": null

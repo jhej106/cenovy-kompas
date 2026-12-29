@@ -2,14 +2,14 @@
   "product": {
     "id": "prod_a8f416e0dfb5",
     "canonical_name": "BOHEMILK OPOČNO Smetana",
-    "brand": null,
+    "brand": "Bohemilk",
     "category_slug": "dairy",
     "ean_primary": null,
     "current_package_size": 250.0,
     "current_package_unit": "ml",
     "base_unit": "l",
     "created_at": "2026-12-28T13:37:58+00:00",
-    "updated_at": "2026-12-28T13:33:08+00:00"
+    "updated_at": "2026-12-29T20:30:16+00:00"
   },
   "history_by_zone": {
     "kaufland_praha": [
@@ -102,7 +102,7 @@
       "offer_id": "kaufland_morava:prod_a8f416e0dfb5:8031",
       "product_id": "prod_a8f416e0dfb5",
       "canonical_name": "BOHEMILK OPOČNO Smetana",
-      "brand": null,
+      "brand": "Bohemilk",
       "category_slug": "dairy",
       "subcategory_slug": "milk_cream",
       "ean_primary": null,
@@ -149,7 +149,7 @@
       "offer_id": "kaufland_praha:prod_a8f416e0dfb5:7026",
       "product_id": "prod_a8f416e0dfb5",
       "canonical_name": "BOHEMILK OPOČNO Smetana",
-      "brand": null,
+      "brand": "Bohemilk",
       "category_slug": "dairy",
       "subcategory_slug": "milk_cream",
       "ean_primary": null,
@@ -196,7 +196,7 @@
       "offer_id": "kaufland_stredni_cechy:prod_a8f416e0dfb5:7529",
       "product_id": "prod_a8f416e0dfb5",
       "canonical_name": "BOHEMILK OPOČNO Smetana",
-      "brand": null,
+      "brand": "Bohemilk",
       "category_slug": "dairy",
       "subcategory_slug": "milk_cream",
       "ean_primary": null,
@@ -243,7 +243,7 @@
       "offer_id": "kaufland_zapad:prod_a8f416e0dfb5:8533",
       "product_id": "prod_a8f416e0dfb5",
       "canonical_name": "BOHEMILK OPOČNO Smetana",
-      "brand": null,
+      "brand": "Bohemilk",
       "category_slug": "dairy",
       "subcategory_slug": "milk_cream",
       "ean_primary": null,

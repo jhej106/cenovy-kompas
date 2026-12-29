@@ -2,14 +2,14 @@
   "product": {
     "id": "prod_f9716dc5b08b",
     "canonical_name": "Jarmark Pomazánka česnekovo-sýrová",
-    "brand": null,
+    "brand": "Jarmark",
     "category_slug": "dairy",
     "ean_primary": null,
     "current_package_size": 100.0,
     "current_package_unit": "g",
     "base_unit": "kg",
     "created_at": "2026-12-28T13:37:58+00:00",
-    "updated_at": "2026-12-28T13:37:58+00:00"
+    "updated_at": "2026-12-29T20:30:16+00:00"
   },
   "history_by_zone": {
     "kaufland_praha": [
@@ -102,7 +102,7 @@
       "offer_id": "kaufland_morava:prod_f9716dc5b08b:7995",
       "product_id": "prod_f9716dc5b08b",
       "canonical_name": "Jarmark Pomazánka česnekovo-sýrová",
-      "brand": null,
+      "brand": "Jarmark",
       "category_slug": "dairy",
       "subcategory_slug": "cheese",
       "ean_primary": null,
@@ -149,7 +149,7 @@
       "offer_id": "kaufland_praha:prod_f9716dc5b08b:6991",
       "product_id": "prod_f9716dc5b08b",
       "canonical_name": "Jarmark Pomazánka česnekovo-sýrová",
-      "brand": null,
+      "brand": "Jarmark",
       "category_slug": "dairy",
       "subcategory_slug": "cheese",
       "ean_primary": null,
@@ -196,7 +196,7 @@
       "offer_id": "kaufland_stredni_cechy:prod_f9716dc5b08b:7493",
       "product_id": "prod_f9716dc5b08b",
       "canonical_name": "Jarmark Pomazánka česnekovo-sýrová",
-      "brand": null,
+      "brand": "Jarmark",
       "category_slug": "dairy",
       "subcategory_slug": "cheese",
       "ean_primary": null,
@@ -243,7 +243,7 @@
       "offer_id": "kaufland_zapad:prod_f9716dc5b08b:8497",
       "product_id": "prod_f9716dc5b08b",
       "canonical_name": "Jarmark Pomazánka česnekovo-sýrová",
-      "brand": null,
+      "brand": "Jarmark",
       "category_slug": "dairy",
       "subcategory_slug": "cheese",
       "ean_primary": null,

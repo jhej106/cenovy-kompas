@@ -1,15 +1,15 @@
 {
   "product": {
     "id": "prod_e8da4df7a721",
-    "canonical_name": "Kaufland Classic Chipsy vroubkované",
-    "brand": "Kaufland Classic",
+    "canonical_name": "K-Classic Kaufland Classic Chipsy vroubkované",
+    "brand": "K-Classic",
     "category_slug": "pantry",
     "ean_primary": null,
     "current_package_size": 150.0,
     "current_package_unit": "g",
     "base_unit": "kg",
     "created_at": "2026-12-28T13:38:01+00:00",
-    "updated_at": "2026-12-28T13:33:08+00:00"
+    "updated_at": "2026-12-29T20:30:16+00:00"
   },
   "history_by_zone": {
     "kaufland_praha": [
@@ -101,8 +101,8 @@
     {
       "offer_id": "kaufland_morava:prod_e8da4df7a721:8212",
       "product_id": "prod_e8da4df7a721",
-      "canonical_name": "Kaufland Classic Chipsy vroubkované",
-      "brand": "Kaufland Classic",
+      "canonical_name": "K-Classic Kaufland Classic Chipsy vroubkované",
+      "brand": "K-Classic",
       "category_slug": "pantry",
       "subcategory_slug": "sweets_snacks",
       "ean_primary": null,
@@ -148,8 +148,8 @@
     {
       "offer_id": "kaufland_praha:prod_e8da4df7a721:7206",
       "product_id": "prod_e8da4df7a721",
-      "canonical_name": "Kaufland Classic Chipsy vroubkované",
-      "brand": "Kaufland Classic",
+      "canonical_name": "K-Classic Kaufland Classic Chipsy vroubkované",
+      "brand": "K-Classic",
       "category_slug": "pantry",
       "subcategory_slug": "sweets_snacks",
       "ean_primary": null,
@@ -195,8 +195,8 @@
     {
       "offer_id": "kaufland_stredni_cechy:prod_e8da4df7a721:7709",
       "product_id": "prod_e8da4df7a721",
-      "canonical_name": "Kaufland Classic Chipsy vroubkované",
-      "brand": "Kaufland Classic",
+      "canonical_name": "K-Classic Kaufland Classic Chipsy vroubkované",
+      "brand": "K-Classic",
       "category_slug": "pantry",
       "subcategory_slug": "sweets_snacks",
       "ean_primary": null,
@@ -242,8 +242,8 @@
     {
       "offer_id": "kaufland_zapad:prod_e8da4df7a721:8714",
       "product_id": "prod_e8da4df7a721",
-      "canonical_name": "Kaufland Classic Chipsy vroubkované",
-      "brand": "Kaufland Classic",
+      "canonical_name": "K-Classic Kaufland Classic Chipsy vroubkované",
+      "brand": "K-Classic",
       "category_slug": "pantry",
       "subcategory_slug": "sweets_snacks",
       "ean_primary": null,

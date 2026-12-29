@@ -9,7 +9,7 @@
     "current_package_unit": "g",
     "base_unit": "kg",
     "created_at": "2026-12-25T21:21:10+00:00",
-    "updated_at": "2026-12-25T21:18:50+00:00"
+    "updated_at": "2026-12-29T20:30:16+00:00"
   },
   "history_by_zone": {
     "albert_hypermarket": [
@@ -25,25 +25,6 @@
         "package_size": 200.0,
         "package_unit": "g",
         "is_per_100g": false,
-        "min_quantity": 1,
-        "loyalty_only": false,
-        "price_type": "flyer_promo",
-        "valid_from": "2026-12-27",
-        "valid_to": "2027-01-03",
-        "last_verified_at": "2026-12-25T21:18:50+00:00"
-      },
-      {
-        "id": 3096,
-        "product_id": "prod_9f5ce797fadd",
-        "price_zone_id": "albert_hypermarket",
-        "flyer_id": 17,
-        "price_czk": 17.9,
-        "loyalty_price_czk": null,
-        "unit_price_czk": 179.0,
-        "loyalty_unit_price_czk": null,
-        "package_size": 100.0,
-        "package_unit": "g",
-        "is_per_100g": true,
         "min_quantity": 1,
         "loyalty_only": false,
         "price_type": "flyer_promo",
@@ -71,31 +52,12 @@
         "valid_from": "2026-12-27",
         "valid_to": "2027-01-03",
         "last_verified_at": "2026-12-25T21:18:50+00:00"
-      },
-      {
-        "id": 3278,
-        "product_id": "prod_9f5ce797fadd",
-        "price_zone_id": "albert_supermarket",
-        "flyer_id": 18,
-        "price_czk": 17.9,
-        "loyalty_price_czk": null,
-        "unit_price_czk": 179.0,
-        "loyalty_unit_price_czk": null,
-        "package_size": 100.0,
-        "package_unit": "g",
-        "is_per_100g": true,
-        "min_quantity": 1,
-        "loyalty_only": false,
-        "price_type": "flyer_promo",
-        "valid_from": "2026-12-27",
-        "valid_to": "2027-01-03",
-        "last_verified_at": "2026-12-25T21:18:50+00:00"
       }
     ]
   },
   "active_offers": [
     {
-      "offer_id": "albert_hypermarket:prod_9f5ce797fadd:3096",
+      "offer_id": "albert_hypermarket:prod_9f5ce797fadd:1387",
       "product_id": "prod_9f5ce797fadd",
       "canonical_name": "Ponnath Debrecínské párky",
       "brand": "Ponnath",
@@ -104,15 +66,15 @@
       "ean_primary": null,
       "chain_id": "albert",
       "price_zone_id": "albert_hypermarket",
-      "price_czk": 17.9,
+      "price_czk": 44.9,
       "loyalty_price_czk": null,
       "loyalty_only": false,
-      "unit_price_czk": 179.0,
+      "unit_price_czk": 224.5,
       "loyalty_unit_price_czk": null,
-      "package_size": 100.0,
+      "package_size": 200.0,
       "package_unit": "g",
       "base_unit": "kg",
-      "is_per_100g": true,
+      "is_per_100g": false,
       "min_quantity": 1,
       "valid_from": "2026-12-27",
       "valid_to": "2027-01-03",
@@ -125,7 +87,7 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "loyalty_rating": {
@@ -136,13 +98,13 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "shrinkflation": null
     },
     {
-      "offer_id": "albert_supermarket:prod_9f5ce797fadd:3278",
+      "offer_id": "albert_supermarket:prod_9f5ce797fadd:1819",
       "product_id": "prod_9f5ce797fadd",
       "canonical_name": "Ponnath Debrecínské párky",
       "brand": "Ponnath",
@@ -151,15 +113,15 @@
       "ean_primary": null,
       "chain_id": "albert",
       "price_zone_id": "albert_supermarket",
-      "price_czk": 17.9,
+      "price_czk": 44.9,
       "loyalty_price_czk": null,
       "loyalty_only": false,
-      "unit_price_czk": 179.0,
+      "unit_price_czk": 224.5,
       "loyalty_unit_price_czk": null,
-      "package_size": 100.0,
+      "package_size": 200.0,
       "package_unit": "g",
       "base_unit": "kg",
-      "is_per_100g": true,
+      "is_per_100g": false,
       "min_quantity": 1,
       "valid_from": "2026-12-27",
       "valid_to": "2027-01-03",
@@ -172,7 +134,7 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "loyalty_rating": {
@@ -183,7 +145,7 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "shrinkflation": null

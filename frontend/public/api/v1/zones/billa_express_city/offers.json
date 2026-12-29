@@ -177,7 +177,7 @@
       "last_verified_at": "2026-12-25T08:53:39+00:00",
       "standard_rating": {
         "grade": "D",
-        "score": 10.7,
+        "score": 13.9,
         "label_cz": "Běžná nebo vyšší cena oproti 6měsíčnímu mediánu",
         "is_yearly_low": false,
         "history_mode": "combined",
@@ -185,12 +185,12 @@
           "median_score": 0.0,
           "rarity_score": 40.5,
           "percentile_score": 2.7,
-          "market_score": 0.0,
+          "market_score": 32.4,
           "median_180d_unit_price_czk": 256.43,
           "regular_receipt_median_unit_price_czk": 363.57,
           "promo_weeks_ratio_26w": 0.3462,
           "min_365d_unit_price_czk": 227.86,
-          "other_chains_median_unit_price_czk": 201.58,
+          "other_chains_median_unit_price_czk": 263.57,
           "sanity_cap_applied": false
         },
         "explanations": [
@@ -201,7 +201,7 @@
       },
       "loyalty_rating": {
         "grade": "D",
-        "score": 10.7,
+        "score": 13.8,
         "label_cz": "Běžná nebo vyšší cena oproti 6měsíčnímu mediánu",
         "is_yearly_low": false,
         "history_mode": "combined",
@@ -209,12 +209,12 @@
           "median_score": 0.0,
           "rarity_score": 40.5,
           "percentile_score": 2.7,
-          "market_score": 0.0,
+          "market_score": 31.3,
           "median_180d_unit_price_czk": 242.14,
           "regular_receipt_median_unit_price_czk": 363.57,
           "promo_weeks_ratio_26w": 0.3462,
           "min_365d_unit_price_czk": 213.57,
-          "other_chains_median_unit_price_czk": 190.87,
+          "other_chains_median_unit_price_czk": 242.14,
           "sanity_cap_applied": false
         },
         "explanations": [

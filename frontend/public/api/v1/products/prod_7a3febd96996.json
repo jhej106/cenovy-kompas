@@ -2,14 +2,14 @@
   "product": {
     "id": "prod_7a3febd96996",
     "canonical_name": "Super srdíčka Emco",
-    "brand": null,
+    "brand": "Emco",
     "category_slug": "pantry",
     "ean_primary": null,
     "current_package_size": 140.0,
     "current_package_unit": "g",
     "base_unit": "kg",
     "created_at": "2026-12-25T22:49:10+00:00",
-    "updated_at": "2026-12-25T22:44:52+00:00"
+    "updated_at": "2026-12-29T20:30:16+00:00"
   },
   "history_by_zone": {
     "penny_national": [
@@ -39,7 +39,7 @@
       "offer_id": "penny_national:prod_7a3febd96996:6801",
       "product_id": "prod_7a3febd96996",
       "canonical_name": "Super srdíčka Emco",
-      "brand": null,
+      "brand": "Emco",
       "category_slug": "pantry",
       "subcategory_slug": "breakfast",
       "ean_primary": null,

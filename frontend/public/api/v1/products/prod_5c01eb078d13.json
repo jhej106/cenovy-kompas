@@ -5,11 +5,11 @@
     "brand": "Ariel",
     "category_slug": "drugstore",
     "ean_primary": null,
-    "current_package_size": 3465.0,
+    "current_package_size": 4400.0,
     "current_package_unit": "g",
     "base_unit": "kg",
     "created_at": "2026-12-25T22:36:32+00:00",
-    "updated_at": "2026-12-25T22:44:52+00:00"
+    "updated_at": "2026-12-29T20:30:16+00:00"
   },
   "history_by_zone": {
     "lidl_national": [
@@ -31,27 +31,6 @@
         "valid_from": "2026-12-21",
         "valid_to": "2026-12-24",
         "last_verified_at": "2026-12-25T22:35:06+00:00"
-      }
-    ],
-    "penny_national": [
-      {
-        "id": 6470,
-        "product_id": "prod_5c01eb078d13",
-        "price_zone_id": "penny_national",
-        "flyer_id": 30,
-        "price_czk": 329.9,
-        "loyalty_price_czk": null,
-        "unit_price_czk": 95.21,
-        "loyalty_unit_price_czk": null,
-        "package_size": 3465.0,
-        "package_unit": "g",
-        "is_per_100g": false,
-        "min_quantity": 1,
-        "loyalty_only": false,
-        "price_type": "flyer_promo",
-        "valid_from": "2026-12-21",
-        "valid_to": "2026-12-27",
-        "last_verified_at": "2026-12-25T22:44:52+00:00"
       }
     ]
   },

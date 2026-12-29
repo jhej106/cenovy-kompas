@@ -2,14 +2,14 @@
   "product": {
     "id": "prod_f04579ee5b49",
     "canonical_name": "Deluxe Collection Vinařství Mutěnice",
-    "brand": null,
+    "brand": "Deluxe",
     "category_slug": "beverages",
     "ean_primary": null,
     "current_package_size": 750.0,
     "current_package_unit": "ml",
     "base_unit": "l",
     "created_at": "2026-12-25T22:49:09+00:00",
-    "updated_at": "2026-12-25T22:44:52+00:00"
+    "updated_at": "2026-12-29T20:30:16+00:00"
   },
   "history_by_zone": {
     "penny_national": [
@@ -39,7 +39,7 @@
       "offer_id": "penny_national:prod_f04579ee5b49:6771",
       "product_id": "prod_f04579ee5b49",
       "canonical_name": "Deluxe Collection Vinařství Mutěnice",
-      "brand": null,
+      "brand": "Deluxe",
       "category_slug": "beverages",
       "subcategory_slug": "wine_sparkling",
       "ean_primary": null,

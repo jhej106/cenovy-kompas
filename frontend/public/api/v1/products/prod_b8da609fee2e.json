@@ -2,14 +2,14 @@
   "product": {
     "id": "prod_b8da609fee2e",
     "canonical_name": "CIEN Tekuté mýdlo jemně čistící",
-    "brand": "CIEN",
+    "brand": "Cien",
     "category_slug": "drugstore",
     "ean_primary": null,
     "current_package_size": 500.0,
     "current_package_unit": "ml",
     "base_unit": "l",
     "created_at": "2026-12-25T22:37:43+00:00",
-    "updated_at": "2026-12-25T22:35:06+00:00"
+    "updated_at": "2026-12-29T20:30:16+00:00"
   },
   "history_by_zone": {
     "lidl_national": [
@@ -39,7 +39,7 @@
       "offer_id": "lidl_national:prod_b8da609fee2e:4398",
       "product_id": "prod_b8da609fee2e",
       "canonical_name": "CIEN Tekuté mýdlo jemně čistící",
-      "brand": "CIEN",
+      "brand": "Cien",
       "category_slug": "drugstore",
       "subcategory_slug": "laundry_cleaning",
       "ean_primary": null,

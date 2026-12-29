@@ -2,14 +2,14 @@
   "product": {
     "id": "prod_121a16117fde",
     "canonical_name": "Česká Chuť Česneková pomazánka se sýrem",
-    "brand": "Česká Chuť",
+    "brand": "Česká chuť",
     "category_slug": "pantry",
     "ean_primary": null,
     "current_package_size": 400.0,
     "current_package_unit": "g",
     "base_unit": "kg",
     "created_at": "2026-12-25T21:21:10+00:00",
-    "updated_at": "2026-12-25T21:18:50+00:00"
+    "updated_at": "2026-12-29T20:30:16+00:00"
   },
   "history_by_zone": {
     "albert_hypermarket": [
@@ -98,7 +98,7 @@
       "offer_id": "albert_hypermarket:prod_121a16117fde:1374",
       "product_id": "prod_121a16117fde",
       "canonical_name": "Česká Chuť Česneková pomazánka se sýrem",
-      "brand": "Česká Chuť",
+      "brand": "Česká chuť",
       "category_slug": "pantry",
       "subcategory_slug": "pantry_other",
       "ean_primary": null,
@@ -145,7 +145,7 @@
       "offer_id": "albert_supermarket:prod_121a16117fde:1806",
       "product_id": "prod_121a16117fde",
       "canonical_name": "Česká Chuť Česneková pomazánka se sýrem",
-      "brand": "Česká Chuť",
+      "brand": "Česká chuť",
       "category_slug": "pantry",
       "subcategory_slug": "pantry_other",
       "ean_primary": null,

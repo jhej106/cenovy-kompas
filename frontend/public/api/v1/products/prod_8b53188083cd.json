@@ -1,7 +1,7 @@
 {
   "product": {
     "id": "prod_8b53188083cd",
-    "canonical_name": "Bohemia Kešu nesolené",
+    "canonical_name": "Bohemia kešu solené",
     "brand": "Bohemia",
     "category_slug": "pantry",
     "ean_primary": null,
@@ -9,30 +9,9 @@
     "current_package_unit": "g",
     "base_unit": "kg",
     "created_at": "2026-12-25T22:49:08+00:00",
-    "updated_at": "2026-12-28T13:33:08+00:00"
+    "updated_at": "2026-12-29T20:30:16+00:00"
   },
   "history_by_zone": {
-    "penny_national": [
-      {
-        "id": 6708,
-        "product_id": "prod_8b53188083cd",
-        "price_zone_id": "penny_national",
-        "flyer_id": 31,
-        "price_czk": 49.9,
-        "loyalty_price_czk": null,
-        "unit_price_czk": 249.5,
-        "loyalty_unit_price_czk": null,
-        "package_size": 200.0,
-        "package_unit": "g",
-        "is_per_100g": false,
-        "min_quantity": 1,
-        "loyalty_only": false,
-        "price_type": "flyer_promo",
-        "valid_from": "2026-12-27",
-        "valid_to": "2027-01-02",
-        "last_verified_at": "2026-12-25T22:44:52+00:00"
-      }
-    ],
     "kaufland_praha": [
       {
         "id": 7205,
@@ -120,56 +99,9 @@
   },
   "active_offers": [
     {
-      "offer_id": "penny_national:prod_8b53188083cd:6708",
-      "product_id": "prod_8b53188083cd",
-      "canonical_name": "Bohemia Kešu nesolené",
-      "brand": "Bohemia",
-      "category_slug": "pantry",
-      "subcategory_slug": "sweets_snacks",
-      "ean_primary": null,
-      "chain_id": "penny",
-      "price_zone_id": "penny_national",
-      "price_czk": 49.9,
-      "loyalty_price_czk": null,
-      "loyalty_only": false,
-      "unit_price_czk": 249.5,
-      "loyalty_unit_price_czk": null,
-      "package_size": 200.0,
-      "package_unit": "g",
-      "base_unit": "kg",
-      "is_per_100g": false,
-      "min_quantity": 1,
-      "valid_from": "2026-12-27",
-      "valid_to": "2027-01-02",
-      "last_verified_at": "2026-12-25T22:44:52+00:00",
-      "standard_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "loyalty_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "shrinkflation": null
-    },
-    {
       "offer_id": "kaufland_morava:prod_8b53188083cd:8211",
       "product_id": "prod_8b53188083cd",
-      "canonical_name": "Bohemia Kešu nesolené",
+      "canonical_name": "Bohemia kešu solené",
       "brand": "Bohemia",
       "category_slug": "pantry",
       "subcategory_slug": "sweets_snacks",
@@ -216,7 +148,7 @@
     {
       "offer_id": "kaufland_praha:prod_8b53188083cd:7205",
       "product_id": "prod_8b53188083cd",
-      "canonical_name": "Bohemia Kešu nesolené",
+      "canonical_name": "Bohemia kešu solené",
       "brand": "Bohemia",
       "category_slug": "pantry",
       "subcategory_slug": "sweets_snacks",
@@ -263,7 +195,7 @@
     {
       "offer_id": "kaufland_stredni_cechy:prod_8b53188083cd:7708",
       "product_id": "prod_8b53188083cd",
-      "canonical_name": "Bohemia Kešu nesolené",
+      "canonical_name": "Bohemia kešu solené",
       "brand": "Bohemia",
       "category_slug": "pantry",
       "subcategory_slug": "sweets_snacks",
@@ -310,7 +242,7 @@
     {
       "offer_id": "kaufland_zapad:prod_8b53188083cd:8713",
       "product_id": "prod_8b53188083cd",
-      "canonical_name": "Bohemia Kešu nesolené",
+      "canonical_name": "Bohemia kešu solené",
       "brand": "Bohemia",
       "category_slug": "pantry",
       "subcategory_slug": "sweets_snacks",

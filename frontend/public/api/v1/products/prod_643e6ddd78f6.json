@@ -2,14 +2,14 @@
   "product": {
     "id": "prod_643e6ddd78f6",
     "canonical_name": "Zmrzlina Magnum",
-    "brand": null,
+    "brand": "Magnum",
     "category_slug": "frozen",
     "ean_primary": null,
     "current_package_size": 110.0,
     "current_package_unit": "ml",
     "base_unit": "l",
     "created_at": "2026-12-25T21:26:08+00:00",
-    "updated_at": "2026-12-25T21:18:50+00:00"
+    "updated_at": "2026-12-29T20:30:16+00:00"
   },
   "history_by_zone": {
     "albert_hypermarket": [
@@ -60,7 +60,7 @@
       "offer_id": "albert_hypermarket:prod_643e6ddd78f6:3148",
       "product_id": "prod_643e6ddd78f6",
       "canonical_name": "Zmrzlina Magnum",
-      "brand": null,
+      "brand": "Magnum",
       "category_slug": "frozen",
       "subcategory_slug": "ice_cream",
       "ean_primary": null,
@@ -107,7 +107,7 @@
       "offer_id": "albert_supermarket:prod_643e6ddd78f6:3330",
       "product_id": "prod_643e6ddd78f6",
       "canonical_name": "Zmrzlina Magnum",
-      "brand": null,
+      "brand": "Magnum",
       "category_slug": "frozen",
       "subcategory_slug": "ice_cream",
       "ean_primary": null,

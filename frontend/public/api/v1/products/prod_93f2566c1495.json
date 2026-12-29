@@ -2,14 +2,14 @@
   "product": {
     "id": "prod_93f2566c1495",
     "canonical_name": "PALMOLIVE Tuhé mýdlo",
-    "brand": "PALMOLIVE",
+    "brand": "Palmolive",
     "category_slug": "drugstore",
     "ean_primary": null,
     "current_package_size": 90.0,
     "current_package_unit": "g",
     "base_unit": "kg",
     "created_at": "2026-12-28T13:38:03+00:00",
-    "updated_at": "2026-12-28T13:33:08+00:00"
+    "updated_at": "2026-12-29T20:30:16+00:00"
   },
   "history_by_zone": {
     "kaufland_praha": [
@@ -102,7 +102,7 @@
       "offer_id": "kaufland_morava:prod_93f2566c1495:8406",
       "product_id": "prod_93f2566c1495",
       "canonical_name": "PALMOLIVE Tuhé mýdlo",
-      "brand": "PALMOLIVE",
+      "brand": "Palmolive",
       "category_slug": "drugstore",
       "subcategory_slug": "hygiene_cosmetics",
       "ean_primary": null,
@@ -149,7 +149,7 @@
       "offer_id": "kaufland_praha:prod_93f2566c1495:7398",
       "product_id": "prod_93f2566c1495",
       "canonical_name": "PALMOLIVE Tuhé mýdlo",
-      "brand": "PALMOLIVE",
+      "brand": "Palmolive",
       "category_slug": "drugstore",
       "subcategory_slug": "hygiene_cosmetics",
       "ean_primary": null,
@@ -196,7 +196,7 @@
       "offer_id": "kaufland_stredni_cechy:prod_93f2566c1495:7902",
       "product_id": "prod_93f2566c1495",
       "canonical_name": "PALMOLIVE Tuhé mýdlo",
-      "brand": "PALMOLIVE",
+      "brand": "Palmolive",
       "category_slug": "drugstore",
       "subcategory_slug": "hygiene_cosmetics",
       "ean_primary": null,
@@ -243,7 +243,7 @@
       "offer_id": "kaufland_zapad:prod_93f2566c1495:8908",
       "product_id": "prod_93f2566c1495",
       "canonical_name": "PALMOLIVE Tuhé mýdlo",
-      "brand": "PALMOLIVE",
+      "brand": "Palmolive",
       "category_slug": "drugstore",
       "subcategory_slug": "hygiene_cosmetics",
       "ean_primary": null,

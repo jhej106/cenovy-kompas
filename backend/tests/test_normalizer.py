@@ -385,5 +385,507 @@ def test_matcher_v2_merges_word_order_descriptors_and_brand_variants_safely(
         assert toast_billa != toast_crip
 
 
+@pytest.mark.parametrize(
+    ("pkg_text", "expected_size", "expected_unit"),
+    [
+        ("16x18 m", 16.0, "ks"),
+        ("32 x 14 m", 32.0, "ks"),
+        ("8x15 m", 8.0, "ks"),
+        ("2x60 m", 2.0, "ks"),
+        ("1x60 m", 1.0, "ks"),
+        ("29 cm x 20 m", 1.0, "ks"),
+    ],
+)
+def test_roll_meter_package_parsing(
+    pkg_text: str,
+    expected_size: float,
+    expected_unit: str,
+) -> None:
+    """Ověří převod `NxY m` u papírových rolí na počet kusů, ale přeskočí rozměr `29 cm x 20 m`."""
+    pkg = parse_czech_package(pkg_text)
+    assert pkg.package_size == pytest.approx(expected_size)
+    assert pkg.package_unit == expected_unit
+    assert pkg.multipack_count == 1
+
+
+def test_matcher_v3_brand_wall_and_private_label_isolation() -> None:
+    """Ověří tvrdou zeď značek a izolaci privátních řad napříč řetězci."""
+    from kompas.normalizer import score_product_match
+
+    assert (
+        score_product_match(
+            name_a="Královské Kuřecí prsní řízky",
+            brand_a="Královské",
+            category_a="meat",
+            base_unit_a="kg",
+            name_b="Kuřecí prsní řízky",
+            brand_b=None,
+            category_b="meat",
+            base_unit_b="kg",
+            chain_a="albert",
+            chain_b="lidl",
+        )
+        == 0.0
+    )
+    assert (
+        score_product_match(
+            name_a="Excellent Vepřová žebra",
+            brand_a="Excellent",
+            category_a="meat",
+            base_unit_a="kg",
+            name_b="Vepřová žebírka",
+            brand_b=None,
+            category_b="meat",
+            base_unit_b="kg",
+            chain_a="albert",
+            chain_b="kaufland",
+        )
+        == 0.0
+    )
+    assert (
+        score_product_match(
+            name_a="Dobré maso Vepřová krkovice",
+            brand_a="Dobré maso",
+            category_a="meat",
+            base_unit_a="kg",
+            name_b="Dobré maso Vepřová krkovice",
+            brand_b="Dobré maso",
+            category_b="meat",
+            base_unit_b="kg",
+            chain_a="albert",
+            chain_b="penny",
+        )
+        == 0.0
+    )
+    assert (
+        score_product_match(
+            name_a="Bohemia Kešu solené",
+            brand_a="Bohemia",
+            category_a="pantry",
+            base_unit_a="kg",
+            name_b="Kešu nesolené",
+            brand_b=None,
+            category_b="pantry",
+            base_unit_b="kg",
+        )
+        == 0.0
+    )
+    assert (
+        score_product_match(
+            name_a="Bohemia Kešu solené",
+            brand_a="Bohemia",
+            category_a="pantry",
+            base_unit_a="kg",
+            name_b="Bohemia Kešu nesolené",
+            brand_b="Bohemia",
+            category_b="pantry",
+            base_unit_b="kg",
+        )
+        == 0.0
+    )
+    assert (
+        score_product_match(
+            name_a="Nowaco Krokety",
+            brand_a="Nowaco",
+            category_a="frozen",
+            base_unit_a="kg",
+            name_b="Krokety",
+            brand_b=None,
+            category_b="frozen",
+            base_unit_b="kg",
+        )
+        == 0.0
+    )
+    assert (
+        score_product_match(
+            name_a="Brit Konzerva pro psy",
+            brand_a="Brit",
+            category_a="other",
+            base_unit_a="kg",
+            name_b="Konzerva pro psy",
+            brand_b=None,
+            category_b="other",
+            base_unit_b="kg",
+        )
+        == 0.0
+    )
+    assert (
+        score_product_match(
+            name_a="Efko Kysané zelí",
+            brand_a="Efko",
+            category_a="pantry",
+            base_unit_a="kg",
+            name_b="Kysané zelí",
+            brand_b=None,
+            category_b="pantry",
+            base_unit_b="kg",
+        )
+        == 0.0
+    )
+    # Vlastnické produktové řady se stále bezpečně spárují
+    assert (
+        score_product_match(
+            name_a="Madeta Jihočeské máslo",
+            brand_a="Madeta",
+            category_a="dairy",
+            base_unit_a="kg",
+            name_b="Jihočeské máslo",
+            brand_b=None,
+            category_b="dairy",
+            base_unit_b="kg",
+        )
+        >= 0.92
+    )
+    assert (
+        score_product_match(
+            name_a="Dr. Oetker Pizza Ristorante",
+            brand_a="Dr. Oetker",
+            category_a="frozen",
+            base_unit_a="kg",
+            name_b="Pizza Ristorante",
+            brand_b=None,
+            category_b="frozen",
+            base_unit_b="kg",
+        )
+        >= 0.92
+    )
+
+
+def test_matcher_v3_rejects_semantic_variants_and_merges_real_duplicates() -> None:
+    """Ověří blokování variant/sudů/kombo nabídek a správné sloučení reálných duplicit."""
+    from kompas.normalizer import score_product_match
+
+    reject_cases = [
+        ("Ostravská klobása", None, "meat", "kg",
+         "Moravská klobása", None, "meat", "kg", None, None),
+        ("Vepřová plec bez kosti", None, "meat", "kg",
+         "Vepřová pečeně bez kosti", None, "meat", "kg", None, None),
+        ("Tokajský salám", None, "meat", "kg",
+         "Toskánský salám", None, "meat", "kg", None, None),
+        ("Birgo ochucené nealkoholické pivo", None, "beverages", "l",
+         "Cool ochucené nealkoholické pivo", None, "beverages", "l", None, None),
+        ("Birgo ochucené nealkoholické pivo", None, "beverages", "l",
+         "Velkopopovický Kozel ochucené nealkoholické pivo", "Velkopopovický Kozel",
+         "beverages", "l", None, None),
+        ("Krušovice 11", "Krušovice", "beverages", "l",
+         "Krušovice 12", "Krušovice", "beverages", "l", None, None),
+        ("Staropramen 11", "Staropramen", "beverages", "l",
+         "Staropramen 12", "Staropramen", "beverages", "l", None, None),
+        ("Metaxa 5*", "Metaxa", "beverages", "l",
+         "Metaxa 7*", "Metaxa", "beverages", "l", None, None),
+        ("Nescafé Gold Instantní káva", "Nescafé", "pantry", "kg",
+         "Nescafé Classic Instantní káva", "Nescafé", "pantry", "kg", None, None),
+        ("Nescafé Gold Instantní káva", "Nescafé", "pantry", "kg",
+         "Nescafé instantní káva", "Nescafé", "pantry", "kg", None, None),
+        ("Bohemia Sekt ICE", "Bohemia Sekt", "beverages", "l",
+         "Bohemia Sekt", "Bohemia", "beverages", "l", None, None),
+        ("Robby Bubble ICE", "Robby Bubble", "beverages", "l",
+         "Robby Bubble", "Robby Bubble", "beverages", "l", None, None),
+        ("Vodňanské kuře kuřecí nudličky", "Vodňanské kuře", "meat", "kg",
+         "Vodňanské kuře kuřecí nugety", "Vodňanské kuře", "meat", "kg", None, None),
+        ("Franz Josef Těstoviny", "Franz Josef", "pantry", "kg",
+         "Franz Josef Pesto", "Franz Josef", "pantry", "kg", None, None),
+        ("Coca-Cola", "Coca-Cola", "beverages", "l",
+         "Coca-Cola/Fanta/Sprite Limonáda", "Coca-Cola", "beverages", "l", None, None),
+        ("Heineken 5 l", "Heineken", "beverages", "l",
+         "Heineken 0,5 l", "Heineken", "beverages", "l", 5000.0, 500.0),
+        ("Ariel Prací kapsle", "Ariel", "drugstore", "ks",
+         "Ariel Prací kapsle/gel", "Ariel", "drugstore", "ks", None, None),
+        ("Velvet Toaletní papír", "Velvet", "drugstore", "ks",
+         "Velvet toaletní papír 3vrstvý", "Velvet", "drugstore", "ks", None, None),
+    ]
+    for na, ba, ca, ua, nb, bb, cb, ub, sa, sb in reject_cases:
+        assert (
+            score_product_match(
+                name_a=na,
+                brand_a=ba,
+                category_a=ca,
+                base_unit_a=ua,  # type: ignore[arg-type]
+                name_b=nb,
+                brand_b=bb,
+                category_b=cb,
+                base_unit_b=ub,  # type: ignore[arg-type]
+                package_size_a=sa,
+                package_size_b=sb,
+            )
+            == 0.0
+        ), f"Nemělo se sloučit: {na!r} vs {nb!r}"
+
+    accept_cases = [
+        ("Ostavská klobása", None, "meat", "kg",
+         "Ostravská klobása", None, "meat", "kg", None, None),
+        ("Jacobs Krönung instantní káva", "Jacobs", "beverages", "kg",
+         "Káva Jacobs Krönung instantní", "Jacobs", "pantry", "kg", None, None),
+        ("Pickwick Ranní čaj", "Pickwick", "pantry", "kg",
+         "Pickwick Ranní čaj", "Pickwick", "beverages", "kg", None, None),
+        ("Whiskas kapsičky pro kočky", "Whiskas", "pantry", "kg",
+         "Whiskas Kapsičky pro kočky", "Whiskas", "other", "kg", None, None),
+        ("Bohemia Sekt", "Bohemia", "beverages", "l",
+         "Bohemia Sekt", "Bohemia Sekt", "beverages", "l", None, None),
+        ("Mucha Sekt", "Mucha", "beverages", "l",
+         "Mucha Sekt", "Mucha Sekt", "beverages", "l", None, None),
+        ("Franz Josef Kaiser Sardelová očka", "Franz Josef Kaiser", "pantry", "kg",
+         "Franz Josef Sardelová očka", "Franz Josef", "pantry", "kg", None, None),
+        ("Stará žitná myslivecká", "Stará žitná myslivecká", "beverages", "l",
+         "Stará Myslivecká", "Stará Myslivecká", "beverages", "l", None, None),
+        ("Florian Smetanový jogurt", "Florian", "dairy", "kg",
+         "Olma Florian smetanový jogurt", "Olma", "dairy", "kg", None, None),
+        ("Red Bull", "Red Bull", "beverages", "l",
+         "Red Bull Energetický nápoj", "Red Bull", "beverages", "l", None, None),
+        ("Hamé Paštika", "Hamé", "pantry", "kg",
+         "Hamé Paštiky", "Hamé", "pantry", "kg", None, None),
+        ("Limetka", None, "produce", "ks",
+         "Limetky", None, "produce", "ks", None, None),
+        ("Grant's Triple Wood Whisky", "Grant's", "beverages", "l",
+         "GRANT'S Triple Wood", "GRANT'S", "beverages", "l", None, None),
+        ("NOWACO Obalovaná gouda", "Nowaco", "frozen", "kg",
+         "Obalovaný sýr Gouda Nowaco", "Nowaco", "frozen", "kg", None, None),
+        ("Kapsle Tchibo Cafissimo", "Tchibo", "pantry", "ks",
+         "Tchibo Cafissimo kávové kapsle", "Tchibo", "pantry", "ks", None, None),
+        ("Bílé hrozny stolní bezsemenné", None, "produce", "kg",
+         "Hrozny bílé bezsemenné", None, "produce", "kg", None, None),
+        ("Canti Prosecco", "Canti", "beverages", "l",
+         "Canti Prosecco DOC", "Canti", "beverages", "l", None, None),
+        ("Heineken 6 x 0,33 l", "Heineken", "beverages", "l",
+         "Heineken 0,33 l", "Heineken", "beverages", "l", 1980.0, 330.0),
+        ("Tullamore D.E.W.", "Tullamore D.E.W.", "beverages", "l",
+         "TULLAMORE DEW", "TULLAMORE DEW", "beverages", "l", None, None),
+        ("Tullamore D.E.W.", None, "beverages", "l",
+         "tullamore d e w", None, "beverages", "l", None, None),
+    ]
+    for na, ba, ca, ua, nb, bb, cb, ub, sa, sb in accept_cases:
+        score = score_product_match(
+            name_a=na,
+            brand_a=ba,
+            category_a=ca,
+            base_unit_a=ua,  # type: ignore[arg-type]
+            name_b=nb,
+            brand_b=bb,
+            category_b=cb,
+            base_unit_b=ub,  # type: ignore[arg-type]
+            package_size_a=sa,
+            package_size_b=sb,
+        )
+        assert score >= 0.88, f"Mělo se sloučit ({score}): {na!r} vs {nb!r}"
+
+    from kompas.normalizer import infer_or_clean_brand
+
+    assert infer_or_clean_brand("Spak Gourmet Kečup", None) == "Spak"
+    assert infer_or_clean_brand("Spak Gourmet Kečup", "Spak") == "Spak"
+    assert infer_or_clean_brand("Gourmet Perle", "Gourmet") == "Gourmet"
+
+
+def test_reconciler_fixes_rolls_splits_merges_and_preserves_receipts(
+    tmp_path: Path,
+) -> None:
+    """Ověří bezplatný reconciler na testovací SQLite (oprava rolí, dělení, sloučení, účtenky)."""
+    from kompas.models import PriceEvent, ProductRecord
+    from kompas.reconciler import reconcile_database_with_matcher_v3
+
+    with KompasDB(tmp_path / "reconcile.sqlite3") as db:
+        db.initialize()
+        ts = "2026-12-29T10:00:00+00:00"
+
+        db.upsert_product(
+            ProductRecord(
+                id="prod_tento",
+                canonical_name="Tento Toaletní papír",
+                brand="Tento",
+                category_slug="drugstore",
+                current_package_size=1.0,
+                current_package_unit="ks",
+                base_unit="ks",
+                created_at=ts,
+                updated_at=ts,
+            )
+        )
+        db.upsert_alias(
+            chain_id="kaufland",
+            raw_name_normalized="tento toaletni papir 16x18 m",
+            product_id="prod_tento",
+            match_method="exact",
+        )
+        db.upsert_alias(
+            chain_id="kaufland",
+            raw_name_normalized="tento toaletni papir 32 x 14 m",
+            product_id="prod_tento",
+            match_method="fuzzy",
+        )
+        db.upsert_price_event(
+            PriceEvent(
+                product_id="prod_tento",
+                price_zone_id="kaufland_praha",
+                price_czk=99.90,
+                unit_price_czk=99.90,
+                package_size=1.0,
+                package_unit="ks",
+                price_type="flyer_promo",
+                valid_from="2026-12-23",
+                valid_to="2026-12-29",
+                last_verified_at=ts,
+            )
+        )
+        db.upsert_price_event(
+            PriceEvent(
+                product_id="prod_tento",
+                price_zone_id="kaufland_praha",
+                price_czk=139.90,
+                unit_price_czk=139.90,
+                package_size=1.0,
+                package_unit="ks",
+                price_type="flyer_promo",
+                valid_from="2026-12-23",
+                valid_to="2026-12-29",
+                last_verified_at=ts,
+            )
+        )
+
+        db.upsert_product(
+            ProductRecord(
+                id="prod_plec",
+                canonical_name="Dobré maso Vepřová plec bez kosti",
+                brand="Dobré maso",
+                category_slug="meat",
+                current_package_size=1000.0,
+                current_package_unit="g",
+                base_unit="kg",
+                created_at=ts,
+                updated_at=ts,
+            )
+        )
+        db.upsert_alias(
+            chain_id="albert",
+            raw_name_normalized="veprova plec bez kosti 1 kg",
+            product_id="prod_plec",
+            match_method="exact",
+        )
+        db.upsert_alias(
+            chain_id="kaufland",
+            raw_name_normalized="veprova pecene bez kosti 1 kg",
+            product_id="prod_plec",
+            match_method="fuzzy",
+        )
+        db.upsert_price_event(
+            PriceEvent(
+                product_id="prod_plec",
+                price_zone_id="albert_hypermarket",
+                price_czk=99.90,
+                unit_price_czk=99.90,
+                package_size=1000.0,
+                package_unit="g",
+                price_type="flyer_promo",
+                valid_from="2026-12-23",
+                valid_to="2026-12-29",
+                last_verified_at=ts,
+            )
+        )
+        db.upsert_price_event(
+            PriceEvent(
+                product_id="prod_plec",
+                price_zone_id="kaufland_praha",
+                price_czk=119.90,
+                unit_price_czk=119.90,
+                package_size=1000.0,
+                package_unit="g",
+                price_type="flyer_promo",
+                valid_from="2026-12-23",
+                valid_to="2026-12-29",
+                last_verified_at=ts,
+            )
+        )
+
+        db.upsert_product(
+            ProductRecord(
+                id="prod_rb1",
+                canonical_name="Red Bull",
+                brand="Red Bull",
+                category_slug="beverages",
+                current_package_size=250.0,
+                current_package_unit="ml",
+                base_unit="l",
+                created_at=ts,
+                updated_at=ts,
+            )
+        )
+        db.upsert_product(
+            ProductRecord(
+                id="prod_rb2",
+                canonical_name="Red Bull Energetický nápoj",
+                brand="Red Bull",
+                category_slug="beverages",
+                current_package_size=250.0,
+                current_package_unit="ml",
+                base_unit="l",
+                created_at=ts,
+                updated_at=ts,
+            )
+        )
+        db.upsert_alias(
+            chain_id="albert",
+            raw_name_normalized="red bull 250 ml",
+            product_id="prod_rb1",
+            match_method="exact",
+        )
+        db.upsert_alias(
+            chain_id="billa",
+            raw_name_normalized="red bull energeticky napoj 250 ml",
+            product_id="prod_rb2",
+            match_method="exact",
+        )
+        db.upsert_price_event(
+            PriceEvent(
+                product_id="prod_rb1",
+                price_zone_id="albert_hypermarket",
+                price_czk=39.90,
+                unit_price_czk=159.60,
+                package_size=250.0,
+                package_unit="ml",
+                price_type="receipt_regular",
+                valid_from="2026-12-01",
+                valid_to="2026-12-01",
+                last_verified_at=ts,
+            )
+        )
+        db.upsert_price_event(
+            PriceEvent(
+                product_id="prod_rb2",
+                price_zone_id="billa_standard",
+                price_czk=29.90,
+                unit_price_czk=119.60,
+                package_size=250.0,
+                package_unit="ml",
+                price_type="flyer_promo",
+                valid_from="2026-12-23",
+                valid_to="2026-12-29",
+                last_verified_at=ts,
+            )
+        )
+
+        dry = reconcile_database_with_matcher_v3(db, dry_run=True)
+        assert dry.roll_events_fixed == 2
+        assert dry.chains_split == 1
+        assert dry.duplicates_merged == 1
+        assert len(db.list_all_products()) == 4
+
+        applied = reconcile_database_with_matcher_v3(db, dry_run=False)
+        assert applied.roll_events_fixed == 2
+        assert applied.chains_split == 1
+        assert applied.duplicates_merged == 1
+        assert applied.receipt_events_before == 1
+        assert applied.receipt_events_after == 1
+
+        tento_evs = db.get_price_history("prod_tento")
+        assert sorted((e.price_czk, e.package_size) for e in tento_evs) == [
+            (99.90, 16.0),
+            (139.90, 32.0),
+        ]
+        plec_chains = db.get_product_chains_map(["prod_plec"])["prod_plec"]
+        assert plec_chains == {"albert"}
+        rb_prods = [p for p in db.list_all_products() if "Red Bull" in p.canonical_name]
+        assert len(rb_prods) == 1
+        assert len(db.get_price_history(rb_prods[0].id)) == 2
+
+
+
 
 

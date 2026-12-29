@@ -441,6 +441,71 @@ class KompasDB:
         ).fetchall()
         return [ProductRecord(**dict(row)) for row in rows]
 
+    def list_products_by_categories(
+        self, category_slugs: list[str] | tuple[str, ...]
+    ) -> list[ProductRecord]:
+        unique = tuple(dict.fromkeys(category_slugs))
+        if not unique:
+            return []
+        if len(unique) == 1:
+            return self.list_products_by_category(unique[0])
+        placeholders = ", ".join("?" for _ in unique)
+        rows = self._conn.execute(
+            f"SELECT * FROM products WHERE category_slug IN ({placeholders}) "
+            "ORDER BY canonical_name ASC",
+            unique,
+        ).fetchall()
+        return [ProductRecord(**dict(row)) for row in rows]
+
+    def get_product_chains_map(
+        self, product_ids: list[str] | None = None
+    ) -> dict[str, set[str]]:
+        """Vrátí mapu `product_id -> množina chain_id` z aliasů i cenových událostí."""
+        result: dict[str, set[str]] = {}
+        if product_ids is not None:
+            unique_ids = list(dict.fromkeys(product_ids))
+            if not unique_ids:
+                return result
+            # Rozdělíme na dávky kvůli limitu počtu SQLite parametrů
+            for start in range(0, len(unique_ids), 500):
+                chunk = unique_ids[start : start + 500]
+                placeholders = ", ".join("?" for _ in chunk)
+                for row in self._conn.execute(
+                    f"SELECT product_id, chain_id FROM product_aliases "
+                    f"WHERE product_id IN ({placeholders})",
+                    chunk,
+                ).fetchall():
+                    result.setdefault(str(row["product_id"]), set()).add(
+                        str(row["chain_id"])
+                    )
+                for row in self._conn.execute(
+                    f"""
+                    SELECT DISTINCT pe.product_id, pz.chain_id
+                    FROM price_events pe
+                    JOIN price_zones pz ON pz.id = pe.price_zone_id
+                    WHERE pe.product_id IN ({placeholders})
+                    """,
+                    chunk,
+                ).fetchall():
+                    result.setdefault(str(row["product_id"]), set()).add(
+                        str(row["chain_id"])
+                    )
+            return result
+
+        for row in self._conn.execute(
+            "SELECT product_id, chain_id FROM product_aliases"
+        ).fetchall():
+            result.setdefault(str(row["product_id"]), set()).add(str(row["chain_id"]))
+        for row in self._conn.execute(
+            """
+            SELECT DISTINCT pe.product_id, pz.chain_id
+            FROM price_events pe
+            JOIN price_zones pz ON pz.id = pe.price_zone_id
+            """
+        ).fetchall():
+            result.setdefault(str(row["product_id"]), set()).add(str(row["chain_id"]))
+        return result
+
     def list_all_products(self) -> list[ProductRecord]:
         rows = self._conn.execute(
             "SELECT * FROM products ORDER BY canonical_name ASC"

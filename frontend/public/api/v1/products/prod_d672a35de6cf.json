@@ -9,7 +9,7 @@
     "current_package_unit": "g",
     "base_unit": "kg",
     "created_at": "2026-12-25T22:36:32+00:00",
-    "updated_at": "2026-12-25T22:35:06+00:00"
+    "updated_at": "2026-12-29T20:30:16+00:00"
   },
   "history_by_zone": {
     "lidl_national": [
@@ -30,90 +30,6 @@
         "price_type": "flyer_promo",
         "valid_from": "2026-12-21",
         "valid_to": "2026-12-24",
-        "last_verified_at": "2026-12-25T22:35:06+00:00"
-      }
-    ],
-    "kaufland_praha": [
-      {
-        "id": 4848,
-        "product_id": "prod_d672a35de6cf",
-        "price_zone_id": "kaufland_praha",
-        "flyer_id": 26,
-        "price_czk": 21.9,
-        "loyalty_price_czk": null,
-        "unit_price_czk": 219.0,
-        "loyalty_unit_price_czk": null,
-        "package_size": 100.0,
-        "package_unit": "g",
-        "is_per_100g": false,
-        "min_quantity": 1,
-        "loyalty_only": false,
-        "price_type": "flyer_promo",
-        "valid_from": "2026-12-21",
-        "valid_to": "2026-12-27",
-        "last_verified_at": "2026-12-25T22:35:06+00:00"
-      }
-    ],
-    "kaufland_stredni_cechy": [
-      {
-        "id": 5294,
-        "product_id": "prod_d672a35de6cf",
-        "price_zone_id": "kaufland_stredni_cechy",
-        "flyer_id": 27,
-        "price_czk": 21.9,
-        "loyalty_price_czk": null,
-        "unit_price_czk": 219.0,
-        "loyalty_unit_price_czk": null,
-        "package_size": 100.0,
-        "package_unit": "g",
-        "is_per_100g": false,
-        "min_quantity": 1,
-        "loyalty_only": false,
-        "price_type": "flyer_promo",
-        "valid_from": "2026-12-21",
-        "valid_to": "2026-12-27",
-        "last_verified_at": "2026-12-25T22:35:06+00:00"
-      }
-    ],
-    "kaufland_morava": [
-      {
-        "id": 5741,
-        "product_id": "prod_d672a35de6cf",
-        "price_zone_id": "kaufland_morava",
-        "flyer_id": 28,
-        "price_czk": 21.9,
-        "loyalty_price_czk": null,
-        "unit_price_czk": 219.0,
-        "loyalty_unit_price_czk": null,
-        "package_size": 100.0,
-        "package_unit": "g",
-        "is_per_100g": false,
-        "min_quantity": 1,
-        "loyalty_only": false,
-        "price_type": "flyer_promo",
-        "valid_from": "2026-12-21",
-        "valid_to": "2026-12-27",
-        "last_verified_at": "2026-12-25T22:35:06+00:00"
-      }
-    ],
-    "kaufland_zapad": [
-      {
-        "id": 6186,
-        "product_id": "prod_d672a35de6cf",
-        "price_zone_id": "kaufland_zapad",
-        "flyer_id": 29,
-        "price_czk": 21.9,
-        "loyalty_price_czk": null,
-        "unit_price_czk": 219.0,
-        "loyalty_unit_price_czk": null,
-        "package_size": 100.0,
-        "package_unit": "g",
-        "is_per_100g": false,
-        "min_quantity": 1,
-        "loyalty_only": false,
-        "price_type": "flyer_promo",
-        "valid_from": "2026-12-21",
-        "valid_to": "2026-12-27",
         "last_verified_at": "2026-12-25T22:35:06+00:00"
       }
     ]

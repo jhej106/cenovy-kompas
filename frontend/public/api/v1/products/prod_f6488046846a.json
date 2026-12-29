@@ -2,14 +2,14 @@
   "product": {
     "id": "prod_f6488046846a",
     "canonical_name": "Le&Co Anglická slanina",
-    "brand": "Le&Co",
+    "brand": "LE&CO",
     "category_slug": "meat",
     "ean_primary": null,
     "current_package_size": 200.0,
     "current_package_unit": "g",
     "base_unit": "kg",
     "created_at": "2026-12-29T19:57:13+00:00",
-    "updated_at": "2026-12-29T19:55:29+00:00"
+    "updated_at": "2026-12-29T20:30:16+00:00"
   },
   "history_by_zone": {
     "globus_hypermarket": [
@@ -39,7 +39,7 @@
       "offer_id": "globus_hypermarket:prod_f6488046846a:9136",
       "product_id": "prod_f6488046846a",
       "canonical_name": "Le&Co Anglická slanina",
-      "brand": "Le&Co",
+      "brand": "LE&CO",
       "category_slug": "meat",
       "subcategory_slug": "sausages_ham",
       "ean_primary": null,

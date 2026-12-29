@@ -19,13 +19,13 @@ flowchart TD
     v16 --> v161["v1.6.1 – Sleek redesign roadmapy a plán UI reworku v1.7 (Hotovo)"]
     v161 --> v17["v1.7 – Nordic Graphite rework UI (v1.7.0–v1.7.3 Hotovo)"]
     v17 --> v18["v1.8 – Přidání řetězce Globus (Hotovo)"]
-    v18 --> v19["v1.9 – Matcher v3 (přesnější párování produktů)"]
+    v18 --> v19["v1.9 – Matcher v3 (Hotovo)"]
     v19 --> v20["v2.0 – Kompletní rework UI 2.0 (Tactile Nordic Graphite)"]
 ```
 
 ---
 
-## Hotovo (`v1.0` až `v1.8.0`)
+## Hotovo (`v1.0` až `v1.9.0`)
 
 - [x] **`v1.0` – Jádro aplikace pro 5 českých řetězců:** Automatické 2× denní hlídání letáků (Albert, Lidl, Kaufland, Penny, Billa), Vision AI s finanční brzdou pod 80 Kč/měsíc, 5fázový Quality Gate, schůdkové grafy a Rating `A` až `D`.
 - [x] **`v1.1` – Pokročilé filtry (0 Kč) a sekce „O aplikaci“:** Deterministické podkategorie v rozbalovacím šuplíku (*Zmrzlina, Maso a uzeniny, Káva a čaj* atd.) bez nákladů na AI + přehled živých provozních nákladů a odkaz na dobrovolnou podporu přes Liberapay.
@@ -41,16 +41,12 @@ flowchart TD
 - [x] **`v1.7.1` – Mobilní doladění (360 px):** Oprava oříznutí názvu a zalamování tlačítka poboček v hlavičce, oprava přetékajícího `<select>` řazení, kompaktnější filtry a automatické doscrollování aktivní kategorie na úzkých telefonech.
 - [x] **`v1.7.2` – Nové minimalistické černobílé logo, favicon a PWA ikony:** Vlastní geometrický znak kompasu tvořící „C“ (`BrandMark.tsx`), SVG i ostré PNG ikony včetně Android `maskable` a iOS `apple-touch-icon` + barevná lišta `#111111`.
 - [x] **`v1.7.3` – Přesun věrnostního štítku na kartách & oprava legendy grafu:** Oddělení štítku věrnostního programu vedle jednotkové ceny (konec roztahování karet na mobilu), responzivní HTML legenda nad plátnem schůdkového grafu (bez překrývání bodů účtenek) a čitelný popisek 180d mediánu.
-- [x] **`v1.8.0` – Rozšíření o další český řetězec: Globus (`GL`):** Plná integrace 16 českých hypermarketů Globus (zóna `globus_hypermarket`, `#ea580c`) včetně věrnostního programu *Můj Globus*, čtení hlavního kompletního letáku přes Nuxt SSR (`__NUXT_DATA__` + `gapi.globus.cz`), respektování `robots.txt` a pravidla Zero-Retention.
+- [x] **`v1.8.0` – Rozšíření o další český řetězec: Globus (`GL`):** Plná integrace 16 českých hypermarketů Globus (zóna `globus_hypermarket`, `#ea580c`) včetně věrnostního programu *Můj Globus*, čtení hlavního kompletního letáku přes Cloudflare CDN (`action-offers.globus.cz` + `offer_etag` deduplikace), respektování `robots.txt` a pravidla Zero-Retention.
+- [x] **`v1.9.0` – Matcher v3 (přesnější párování produktů napříč 6 řetězci) · `0 Kč`:** Tvrdá zeď značek a izolace privátních řad (*Královské, Excellent, Dobré maso, Řezníkův talíř, Pikok, K-Classic, Jarmark, Globus* aj.), rozlišení variant (druhy masa, klobás, příchutě, stupně piva, káva, 5l sudy, kombo nabídky, vrstvy papíru), oprava metráže rolí (`16x18 m` -> `16 ks`), sjednocení Fáze 3 Quality Gate a zpětné vyčištění SQLite databáze bez volání Vision AI.
 
 ---
 
 ## Plánované verze
-
-### `v1.9` – Matcher v3 (přesnější párování produktů napříč řetězci) · `0 Kč`
-- [ ] **Zásadní zpřesnění slučování produktů mezi letáky různých obchodů:**
-  - Přísnější rozlišení variant (příchutě, procenta tuku, druhy masa, privátní značky a typy balení), aby nedocházelo ani k chybným sloučením, ani ke zbytečným duplicitám.
-  - Rozšíření sady testů na reálných chytácích z českých letáků a bezpečné zpětné vyčištění databáze bez nákladů na AI.
 
 ### `v2.0` – Kompletní rework UI 2.0 (Tactile Nordic Graphite) · `0 Kč`
 - [ ] **Fyzikální mikrointerakce (GPU 60 FPS, 0 kB těžkých animačních knihoven):**

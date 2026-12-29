@@ -9,7 +9,7 @@
     "current_package_unit": "g",
     "base_unit": "kg",
     "created_at": "2026-12-25T22:36:32+00:00",
-    "updated_at": "2026-12-29T19:55:29+00:00"
+    "updated_at": "2026-12-29T20:30:16+00:00"
   },
   "history_by_zone": {
     "lidl_national": [
@@ -31,6 +31,48 @@
         "valid_from": "2026-12-21",
         "valid_to": "2026-12-24",
         "last_verified_at": "2026-12-25T22:35:06+00:00"
+      }
+    ],
+    "albert_hypermarket": [
+      {
+        "id": 1452,
+        "product_id": "prod_f052adbf1036",
+        "price_zone_id": "albert_hypermarket",
+        "flyer_id": 17,
+        "price_czk": 9.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 66.0,
+        "loyalty_unit_price_czk": null,
+        "package_size": 150.0,
+        "package_unit": "g",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-27",
+        "valid_to": "2027-01-03",
+        "last_verified_at": "2026-12-25T21:18:50+00:00"
+      }
+    ],
+    "albert_supermarket": [
+      {
+        "id": 1884,
+        "product_id": "prod_f052adbf1036",
+        "price_zone_id": "albert_supermarket",
+        "flyer_id": 18,
+        "price_czk": 9.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 66.0,
+        "loyalty_unit_price_czk": null,
+        "package_size": 150.0,
+        "package_unit": "g",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-27",
+        "valid_to": "2027-01-03",
+        "last_verified_at": "2026-12-25T21:18:50+00:00"
       }
     ],
     "globus_hypermarket": [
@@ -56,6 +98,100 @@
     ]
   },
   "active_offers": [
+    {
+      "offer_id": "albert_hypermarket:prod_f052adbf1036:1452",
+      "product_id": "prod_f052adbf1036",
+      "canonical_name": "Olma Florian smetanový jogurt",
+      "brand": "Olma",
+      "category_slug": "dairy",
+      "subcategory_slug": "yogurt_desserts",
+      "ean_primary": null,
+      "chain_id": "albert",
+      "price_zone_id": "albert_hypermarket",
+      "price_czk": 9.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 66.0,
+      "loyalty_unit_price_czk": null,
+      "package_size": 150.0,
+      "package_unit": "g",
+      "base_unit": "kg",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-27",
+      "valid_to": "2027-01-03",
+      "last_verified_at": "2026-12-25T21:18:50+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
+      "offer_id": "albert_supermarket:prod_f052adbf1036:1884",
+      "product_id": "prod_f052adbf1036",
+      "canonical_name": "Olma Florian smetanový jogurt",
+      "brand": "Olma",
+      "category_slug": "dairy",
+      "subcategory_slug": "yogurt_desserts",
+      "ean_primary": null,
+      "chain_id": "albert",
+      "price_zone_id": "albert_supermarket",
+      "price_czk": 9.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 66.0,
+      "loyalty_unit_price_czk": null,
+      "package_size": 150.0,
+      "package_unit": "g",
+      "base_unit": "kg",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-27",
+      "valid_to": "2027-01-03",
+      "last_verified_at": "2026-12-25T21:18:50+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    },
     {
       "offer_id": "globus_hypermarket:prod_f052adbf1036:9123",
       "product_id": "prod_f052adbf1036",

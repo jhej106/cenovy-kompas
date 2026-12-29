@@ -25,9 +25,10 @@ from kompas.config import (
 from kompas.db import KompasDB
 from kompas.models import NormalizedOffer, ProductRecord, RawFlyerItem
 from kompas.normalizer import (
-    _extract_comparison_tokens,
-    normalize_key_for_alias,
-    token_sort_similarity,
+    get_compatible_categories,
+    infer_or_clean_brand,
+    is_private_label_brand,
+    score_product_match,
 )
 
 
@@ -57,7 +58,7 @@ def _find_existing_product_readonly(
     *,
     chain_id: str,
 ) -> ProductRecord | None:
-    """Vyhledá existující produkt v DB BEZ ohledu na `base_unit` (aby odhalil záměnu kg <-> ks)."""
+    """Vyhledá existující produkt v DB pomocí Matcheru v3 BEZ ohledu na `base_unit`."""
     if offer.ean_primary:
         by_ean = db.get_product_by_ean(offer.ean_primary)
         if by_ean is not None:
@@ -69,27 +70,44 @@ def _find_existing_product_readonly(
         if by_alias is not None:
             return by_alias
 
-    offer_brand_norm = normalize_key_for_alias(offer.brand or "")
-    offer_full = _extract_comparison_tokens(offer.canonical_name, brand=None)
-    offer_core = _extract_comparison_tokens(offer.canonical_name, brand=offer.brand)
+    resolved_brand = infer_or_clean_brand(offer.canonical_name, offer.brand)
+    search_categories = (
+        get_compatible_categories(offer.category_slug)
+        if resolved_brand
+        else (offer.category_slug,)
+    )
+    candidates = db.list_products_by_categories(search_categories)
+    chains_map = (
+        db.get_product_chains_map([c.id for c in candidates])
+        if is_private_label_brand(resolved_brand)
+        else {}
+    )
 
     best: ProductRecord | None = None
     best_score = 0.0
-    for cand in db.list_products_by_category(offer.category_slug):
-        cand_brand_norm = normalize_key_for_alias(cand.brand or "")
-        if offer_brand_norm and cand_brand_norm and offer_brand_norm != cand_brand_norm:
-            continue
-
-        cand_full = _extract_comparison_tokens(cand.canonical_name, brand=None)
-        cand_core = _extract_comparison_tokens(cand.canonical_name, brand=cand.brand)
-
-        if offer_brand_norm and offer_brand_norm == cand_brand_norm:
-            score = token_sort_similarity(offer_core, cand_core)
+    for cand in candidates:
+        cand_chains = chains_map.get(cand.id, set())
+        if cand_chains:
+            other_chains = cand_chains - {chain_id}
+            cand_chain = next(iter(other_chains)) if other_chains else chain_id
         else:
-            score = token_sort_similarity(offer_full, cand_full)
-            if min(len(offer_core), len(cand_core)) >= 2:
-                score = max(score, token_sort_similarity(offer_core, cand_core))
+            cand_chain = None
 
+        score = score_product_match(
+            name_a=offer.canonical_name,
+            brand_a=resolved_brand,
+            category_a=offer.category_slug,
+            base_unit_a=offer.base_unit,
+            name_b=cand.canonical_name,
+            brand_b=cand.brand,
+            category_b=cand.category_slug,
+            base_unit_b=cand.base_unit,
+            chain_a=chain_id,
+            chain_b=cand_chain,
+            package_size_a=offer.package_size,
+            package_size_b=cand.current_package_size,
+            ignore_base_unit=True,
+        )
         if score >= FUZZY_MATCH_THRESHOLD and score > best_score:
             best_score = score
             best = cand

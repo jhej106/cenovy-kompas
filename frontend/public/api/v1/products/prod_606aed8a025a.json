@@ -2,14 +2,14 @@
   "product": {
     "id": "prod_606aed8a025a",
     "canonical_name": "Bivoj Inovecký salám",
-    "brand": null,
+    "brand": "Bivoj",
     "category_slug": "meat",
     "ean_primary": null,
     "current_package_size": 100.0,
     "current_package_unit": "g",
     "base_unit": "kg",
     "created_at": "2026-12-28T13:37:59+00:00",
-    "updated_at": "2026-12-28T13:37:59+00:00"
+    "updated_at": "2026-12-29T20:30:16+00:00"
   },
   "history_by_zone": {
     "kaufland_praha": [
@@ -102,7 +102,7 @@
       "offer_id": "kaufland_morava:prod_606aed8a025a:8110",
       "product_id": "prod_606aed8a025a",
       "canonical_name": "Bivoj Inovecký salám",
-      "brand": null,
+      "brand": "Bivoj",
       "category_slug": "meat",
       "subcategory_slug": "sausages_ham",
       "ean_primary": null,
@@ -149,7 +149,7 @@
       "offer_id": "kaufland_praha:prod_606aed8a025a:7104",
       "product_id": "prod_606aed8a025a",
       "canonical_name": "Bivoj Inovecký salám",
-      "brand": null,
+      "brand": "Bivoj",
       "category_slug": "meat",
       "subcategory_slug": "sausages_ham",
       "ean_primary": null,
@@ -196,7 +196,7 @@
       "offer_id": "kaufland_stredni_cechy:prod_606aed8a025a:7607",
       "product_id": "prod_606aed8a025a",
       "canonical_name": "Bivoj Inovecký salám",
-      "brand": null,
+      "brand": "Bivoj",
       "category_slug": "meat",
       "subcategory_slug": "sausages_ham",
       "ean_primary": null,
@@ -243,7 +243,7 @@
       "offer_id": "kaufland_zapad:prod_606aed8a025a:8612",
       "product_id": "prod_606aed8a025a",
       "canonical_name": "Bivoj Inovecký salám",
-      "brand": null,
+      "brand": "Bivoj",
       "category_slug": "meat",
       "subcategory_slug": "sausages_ham",
       "ean_primary": null,

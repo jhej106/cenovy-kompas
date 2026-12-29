@@ -13,6 +13,7 @@ from kompas.db import KompasDB
 from kompas.exporter import export_static_api
 from kompas.notifier import AlertNotifier
 from kompas.pipeline import ingest_discovered_flyers, run_pipeline
+from kompas.reconciler import reconcile_database_with_matcher_v3
 from kompas.vision.ai_client import AIClient
 from kompas.vision.budget_guard import BudgetGuard
 
@@ -94,6 +95,17 @@ def build_cli_parser() -> argparse.ArgumentParser:
     sub.add_parser(
         "stats",
         help="Vypíše přehled stavu SQLite databáze, karantény a měsíčního rozpočtu AI.",
+    )
+
+    # 6. reconcile-products (Matcher v3 – 0 Kč)
+    p_rec_prod = sub.add_parser(
+        "reconcile-products",
+        help="Vyčistí a sjednotí produkty v SQLite pravidly Matcheru v3 (0 Kč, 0 AI volání).",
+    )
+    p_rec_prod.add_argument(
+        "--apply",
+        action="store_true",
+        help="Skutečně zapíše změny do databáze (bez tohoto přepínače běží jen dry-run).",
     )
 
     return parser
@@ -231,6 +243,32 @@ def main(argv: list[str] | None = None) -> int:
             f"AI rozpočet ({month_key}):  {spent:.2f} Kč / "
             f"{settings.max_monthly_estimated_czk:.2f} Kč"
         )
+        return 0
+
+    if args.command == "reconcile-products":
+        dry_run = not bool(args.apply)
+        with KompasDB(settings.sqlite_path) as db:
+            db.initialize()
+            report = reconcile_database_with_matcher_v3(db, dry_run=dry_run)
+        mode_label = "DRY-RUN (bez zápisu)" if dry_run else "APLIKOVÁNO"
+        print(f"=== MATCHER V3 RECONCILE – {mode_label} ===")
+        print(f"Produktů před / po:         {report.products_before} -> {report.products_after}")
+        print(
+            f"Účtenkových událostí:       {report.receipt_events_before} "
+            f"-> {report.receipt_events_after}"
+        )
+        print(f"Opravených rolí (NxY m):    {report.roll_events_fixed}")
+        print(f"Odpojených řetězců (split): {report.chains_split}")
+        print(f"Rozdělených událostí (vel.):{report.same_chain_events_split}")
+        print(f"Odstraněných konflikt. al.: {report.stale_aliases_removed}")
+        print(f"Sjednocených značek:        {report.brands_canonicalized}")
+        print(f"Opravených názvů:           {report.names_repaired}")
+        print(f"Sloučených duplicit:        {report.duplicates_merged}")
+        print(f"Odstraněných prázdných pr.: {report.orphans_deleted}")
+        if report.details:
+            print("\n--- Detaily změn ---")
+            for line in report.details:
+                print(f"  {line}")
         return 0
 
     return 1

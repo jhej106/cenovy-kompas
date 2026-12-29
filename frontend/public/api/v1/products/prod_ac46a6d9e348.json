@@ -9,169 +9,9 @@
     "current_package_unit": "ml",
     "base_unit": "l",
     "created_at": "2026-12-25T21:21:11+00:00",
-    "updated_at": "2026-12-28T13:33:08+00:00"
+    "updated_at": "2026-12-29T20:30:16+00:00"
   },
   "history_by_zone": {
-    "kaufland_praha": [
-      {
-        "id": 4501,
-        "product_id": "prod_ac46a6d9e348",
-        "price_zone_id": "kaufland_praha",
-        "flyer_id": 26,
-        "price_czk": 139.9,
-        "loyalty_price_czk": 109.9,
-        "unit_price_czk": 77.72,
-        "loyalty_unit_price_czk": 61.06,
-        "package_size": 1800.0,
-        "package_unit": "ml",
-        "is_per_100g": false,
-        "min_quantity": 1,
-        "loyalty_only": false,
-        "price_type": "flyer_promo",
-        "valid_from": "2026-12-21",
-        "valid_to": "2026-12-27",
-        "last_verified_at": "2026-12-25T22:35:06+00:00"
-      },
-      {
-        "id": 7423,
-        "product_id": "prod_ac46a6d9e348",
-        "price_zone_id": "kaufland_praha",
-        "flyer_id": 33,
-        "price_czk": 149.9,
-        "loyalty_price_czk": null,
-        "unit_price_czk": 66.62,
-        "loyalty_unit_price_czk": null,
-        "package_size": 2250.0,
-        "package_unit": "ml",
-        "is_per_100g": false,
-        "min_quantity": 1,
-        "loyalty_only": false,
-        "price_type": "flyer_promo",
-        "valid_from": "2026-12-28",
-        "valid_to": "2027-01-05",
-        "last_verified_at": "2026-12-28T13:33:08+00:00"
-      }
-    ],
-    "kaufland_stredni_cechy": [
-      {
-        "id": 4946,
-        "product_id": "prod_ac46a6d9e348",
-        "price_zone_id": "kaufland_stredni_cechy",
-        "flyer_id": 27,
-        "price_czk": 139.9,
-        "loyalty_price_czk": 109.9,
-        "unit_price_czk": 77.72,
-        "loyalty_unit_price_czk": 61.06,
-        "package_size": 1800.0,
-        "package_unit": "ml",
-        "is_per_100g": false,
-        "min_quantity": 1,
-        "loyalty_only": false,
-        "price_type": "flyer_promo",
-        "valid_from": "2026-12-21",
-        "valid_to": "2026-12-27",
-        "last_verified_at": "2026-12-25T22:35:06+00:00"
-      },
-      {
-        "id": 7928,
-        "product_id": "prod_ac46a6d9e348",
-        "price_zone_id": "kaufland_stredni_cechy",
-        "flyer_id": 34,
-        "price_czk": 149.9,
-        "loyalty_price_czk": null,
-        "unit_price_czk": 66.62,
-        "loyalty_unit_price_czk": null,
-        "package_size": 2250.0,
-        "package_unit": "ml",
-        "is_per_100g": false,
-        "min_quantity": 1,
-        "loyalty_only": false,
-        "price_type": "flyer_promo",
-        "valid_from": "2026-12-28",
-        "valid_to": "2027-01-05",
-        "last_verified_at": "2026-12-28T13:33:08+00:00"
-      }
-    ],
-    "kaufland_morava": [
-      {
-        "id": 5391,
-        "product_id": "prod_ac46a6d9e348",
-        "price_zone_id": "kaufland_morava",
-        "flyer_id": 28,
-        "price_czk": 139.9,
-        "loyalty_price_czk": 109.9,
-        "unit_price_czk": 77.72,
-        "loyalty_unit_price_czk": 61.06,
-        "package_size": 1800.0,
-        "package_unit": "ml",
-        "is_per_100g": false,
-        "min_quantity": 1,
-        "loyalty_only": false,
-        "price_type": "flyer_promo",
-        "valid_from": "2026-12-21",
-        "valid_to": "2026-12-27",
-        "last_verified_at": "2026-12-25T22:35:06+00:00"
-      },
-      {
-        "id": 8432,
-        "product_id": "prod_ac46a6d9e348",
-        "price_zone_id": "kaufland_morava",
-        "flyer_id": 35,
-        "price_czk": 149.9,
-        "loyalty_price_czk": null,
-        "unit_price_czk": 66.62,
-        "loyalty_unit_price_czk": null,
-        "package_size": 2250.0,
-        "package_unit": "ml",
-        "is_per_100g": false,
-        "min_quantity": 1,
-        "loyalty_only": false,
-        "price_type": "flyer_promo",
-        "valid_from": "2026-12-28",
-        "valid_to": "2027-01-05",
-        "last_verified_at": "2026-12-28T13:33:08+00:00"
-      }
-    ],
-    "kaufland_zapad": [
-      {
-        "id": 5836,
-        "product_id": "prod_ac46a6d9e348",
-        "price_zone_id": "kaufland_zapad",
-        "flyer_id": 29,
-        "price_czk": 139.9,
-        "loyalty_price_czk": 109.9,
-        "unit_price_czk": 77.72,
-        "loyalty_unit_price_czk": 61.06,
-        "package_size": 1800.0,
-        "package_unit": "ml",
-        "is_per_100g": false,
-        "min_quantity": 1,
-        "loyalty_only": false,
-        "price_type": "flyer_promo",
-        "valid_from": "2026-12-21",
-        "valid_to": "2026-12-27",
-        "last_verified_at": "2026-12-25T22:35:06+00:00"
-      },
-      {
-        "id": 8934,
-        "product_id": "prod_ac46a6d9e348",
-        "price_zone_id": "kaufland_zapad",
-        "flyer_id": 36,
-        "price_czk": 149.9,
-        "loyalty_price_czk": null,
-        "unit_price_czk": 66.62,
-        "loyalty_unit_price_czk": null,
-        "package_size": 2250.0,
-        "package_unit": "ml",
-        "is_per_100g": false,
-        "min_quantity": 1,
-        "loyalty_only": false,
-        "price_type": "flyer_promo",
-        "valid_from": "2026-12-28",
-        "valid_to": "2027-01-05",
-        "last_verified_at": "2026-12-28T13:33:08+00:00"
-      }
-    ],
     "albert_hypermarket": [
       {
         "id": 1563,
@@ -233,6 +73,90 @@
         "valid_from": "2026-12-28",
         "valid_to": "2026-12-31",
         "last_verified_at": "2026-12-29T12:55:43+00:00"
+      }
+    ],
+    "kaufland_praha": [
+      {
+        "id": 7423,
+        "product_id": "prod_ac46a6d9e348",
+        "price_zone_id": "kaufland_praha",
+        "flyer_id": 33,
+        "price_czk": 149.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 66.62,
+        "loyalty_unit_price_czk": null,
+        "package_size": 2250.0,
+        "package_unit": "ml",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-28",
+        "valid_to": "2027-01-05",
+        "last_verified_at": "2026-12-28T13:33:08+00:00"
+      }
+    ],
+    "kaufland_stredni_cechy": [
+      {
+        "id": 7928,
+        "product_id": "prod_ac46a6d9e348",
+        "price_zone_id": "kaufland_stredni_cechy",
+        "flyer_id": 34,
+        "price_czk": 149.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 66.62,
+        "loyalty_unit_price_czk": null,
+        "package_size": 2250.0,
+        "package_unit": "ml",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-28",
+        "valid_to": "2027-01-05",
+        "last_verified_at": "2026-12-28T13:33:08+00:00"
+      }
+    ],
+    "kaufland_morava": [
+      {
+        "id": 8432,
+        "product_id": "prod_ac46a6d9e348",
+        "price_zone_id": "kaufland_morava",
+        "flyer_id": 35,
+        "price_czk": 149.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 66.62,
+        "loyalty_unit_price_czk": null,
+        "package_size": 2250.0,
+        "package_unit": "ml",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-28",
+        "valid_to": "2027-01-05",
+        "last_verified_at": "2026-12-28T13:33:08+00:00"
+      }
+    ],
+    "kaufland_zapad": [
+      {
+        "id": 8934,
+        "product_id": "prod_ac46a6d9e348",
+        "price_zone_id": "kaufland_zapad",
+        "flyer_id": 36,
+        "price_czk": 149.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 66.62,
+        "loyalty_unit_price_czk": null,
+        "package_size": 2250.0,
+        "package_unit": "ml",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-28",
+        "valid_to": "2027-01-05",
+        "last_verified_at": "2026-12-28T13:33:08+00:00"
       }
     ]
   },
@@ -315,7 +239,7 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "loyalty_rating": {
@@ -326,7 +250,7 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "shrinkflation": null
@@ -362,7 +286,7 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "loyalty_rating": {
@@ -373,7 +297,7 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "shrinkflation": null
@@ -409,7 +333,7 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "loyalty_rating": {
@@ -420,7 +344,7 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "shrinkflation": null
@@ -456,7 +380,7 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "loyalty_rating": {
@@ -467,7 +391,7 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "shrinkflation": null

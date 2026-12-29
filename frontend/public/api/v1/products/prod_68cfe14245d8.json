@@ -2,14 +2,14 @@
   "product": {
     "id": "prod_68cfe14245d8",
     "canonical_name": "Krůtí prsní řízky Dobré maso",
-    "brand": null,
+    "brand": "Dobré maso",
     "category_slug": "meat",
     "ean_primary": null,
     "current_package_size": 400.0,
     "current_package_unit": "g",
     "base_unit": "kg",
     "created_at": "2026-12-25T22:46:51+00:00",
-    "updated_at": "2026-12-25T22:44:52+00:00"
+    "updated_at": "2026-12-29T20:30:16+00:00"
   },
   "history_by_zone": {
     "penny_national": [

@@ -18,7 +18,7 @@ interface RoadmapMilestone {
 const ROADMAP_CONTENT = {
   cs: {
     backBtn: 'Zpět na nabídky',
-    eyebrow: 'Roadmapa · v1.8.0',
+    eyebrow: 'Roadmapa · v1.9.0',
     heading: 'Kam směřuje Cenový Kompas',
     subtitle:
       'Minimalistický, nekomerční nástroj pro čistá matematická fakta o cenách potravin. Bez účtů, bez vizuálního smogu a s provozem serverů za 0 Kč.',
@@ -34,20 +34,10 @@ const ROADMAP_CONTENT = {
     sectionNever: 'Co sem záměrně nedáme',
     planned: [
       {
-        version: 'v1.9',
-        title: 'Matcher v3 – přesnější párování produktů',
-        cost: '0 Kč',
-        highlight: true,
-        summary:
-          'Zásadní zpřesnění slučování stejného zboží mezi letáky různých obchodů bez chybných sloučení i bez duplicit.',
-        items: [
-          'Přísnější rozlišení variant (příchutě, procenta tuku, druhy masa, privátní značky, balení) a bezpečné zpětné vyčištění databáze za 0 Kč.',
-        ],
-      },
-      {
         version: 'v2.0',
         title: 'Kompletní rework UI 2.0 – Tactile Nordic Graphite',
         cost: '0 Kč',
+        highlight: true,
         summary:
           'Celkové překopání rozhraní s fyzikálními mikrointerakcemi (60 FPS na GPU), palcovou ergonomií na mobilu a úklidem informačních sekcí.',
         items: [
@@ -60,11 +50,19 @@ const ROADMAP_CONTENT = {
     ] as RoadmapMilestone[],
     done: [
       {
+        version: 'v1.9',
+        title: 'Matcher v3 – přesnější párování produktů',
+        cost: '0 Kč',
+        items: [
+          'Tvrdá zeď značek a izolace privátních řad, rozlišení variant (druhy masa, klobás, příchutě, stupně piva, káva, 5l sudy, kombo nabídky, vrstvy papíru), oprava metráže rolí (16x18 m → 16 ks), sjednocení Fáze 3 Quality Gate a zpětné vyčištění databáze bez volání AI.',
+        ],
+      },
+      {
         version: 'v1.8',
         title: 'Rozšíření o další český řetězec: Globus',
         cost: '~ +5 až +8 Kč/měs.',
         items: [
-          'Šestý český řetězec (GL, #ea580c) se 16 hypermarkety, věrnostním programem Můj Globus, Nuxt SSR čtením hlavního potravinového letáku, respektováním robots.txt a pravidlem Zero-Retention.',
+          'Šestý český řetězec (GL, #ea580c) se 16 hypermarkety, věrnostním programem Můj Globus, čtením hlavního potravinového letáku přes Cloudflare CDN (offer_etag deduplikace), respektováním robots.txt a pravidlem Zero-Retention.',
         ],
       },
       {
@@ -178,7 +176,7 @@ const ROADMAP_CONTENT = {
 
   en: {
     backBtn: 'Back to deals',
-    eyebrow: 'Roadmap · v1.8.0',
+    eyebrow: 'Roadmap · v1.9.0',
     heading: 'Where Cenový Kompas is headed',
     subtitle:
       'A minimalist, non-commercial tool for pure mathematical grocery price facts. Zero accounts, zero visual clutter, and 0 CZK server costs.',
@@ -194,20 +192,10 @@ const ROADMAP_CONTENT = {
     sectionNever: 'Firmly out of scope',
     planned: [
       {
-        version: 'v1.9',
-        title: 'Matcher v3 – higher-precision product matching',
-        cost: '0 CZK',
-        highlight: true,
-        summary:
-          'Major accuracy upgrade for grouping identical groceries across chains with fewer wrong merges and fewer missed duplicates.',
-        items: [
-          'Stricter variant awareness (flavors, fat percentage, cuts, private labels, pack formats) plus safe zero-cost database cleanup.',
-        ],
-      },
-      {
         version: 'v2.0',
         title: 'Complete UI rework 2.0 – Tactile Nordic Graphite',
         cost: '0 CZK',
+        highlight: true,
         summary:
           'A ground-up interface overhaul with physical GPU-accelerated microinteractions (60 FPS), one-handed mobile ergonomics, and cleaner info drawers.',
         items: [
@@ -220,11 +208,19 @@ const ROADMAP_CONTENT = {
     ] as RoadmapMilestone[],
     done: [
       {
+        version: 'v1.9',
+        title: 'Matcher v3 – higher-precision product matching',
+        cost: '0 CZK',
+        items: [
+          'Strict brand wall and private-label isolation, variant awareness (meat cuts, sausages, flavors, beer degrees, coffee forms, 5L kegs, multi-brand combos, paper ply), roll-meter pack fix (16x18 m → 16 pcs), unified Stage 3 Quality Gate, and zero-cost database cleanup.',
+        ],
+      },
+      {
         version: 'v1.8',
         title: 'Adding a 6th Czech chain: Globus',
         cost: '~ +5 to +8 CZK/mo',
         items: [
-          'Sixth Czech chain (GL, #ea580c) with 16 hypermarkets, Můj Globus loyalty prices, Nuxt SSR main food flyer parsing, robots.txt compliance, and Zero-Retention processing.',
+          'Sixth Czech chain (GL, #ea580c) with 16 hypermarkets, Můj Globus loyalty prices, Cloudflare CDN main food flyer parsing (offer_etag deduplication), robots.txt compliance, and Zero-Retention processing.',
         ],
       },
       {

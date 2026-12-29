@@ -2,14 +2,14 @@
   "product": {
     "id": "prod_681276117f75",
     "canonical_name": "BILLA Premium Fuet Ibérico",
-    "brand": "BILLA Premium",
+    "brand": "Billa Premium",
     "category_slug": "meat",
     "ean_primary": null,
     "current_package_size": 150.0,
     "current_package_unit": "g",
     "base_unit": "kg",
     "created_at": "2026-12-25T22:00:56+00:00",
-    "updated_at": "2026-12-25T21:55:31+00:00"
+    "updated_at": "2026-12-29T20:30:16+00:00"
   },
   "history_by_zone": {
     "billa_standard": [
@@ -39,7 +39,7 @@
       "offer_id": "billa_standard:prod_681276117f75:3773",
       "product_id": "prod_681276117f75",
       "canonical_name": "BILLA Premium Fuet Ibérico",
-      "brand": "BILLA Premium",
+      "brand": "Billa Premium",
       "category_slug": "meat",
       "subcategory_slug": "sausages_ham",
       "ean_primary": null,

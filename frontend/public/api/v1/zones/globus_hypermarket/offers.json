@@ -4,7 +4,7 @@
   "zone_name": "Globus Hypermarket (celá ČR)",
   "format_type": "hypermarket",
   "as_of_date": "2026-12-29",
-  "offers_count": 250,
+  "offers_count": 249,
   "offers": [
     {
       "offer_id": "globus_hypermarket:prod_be191ad7ff47:9237",
@@ -477,9 +477,9 @@
       "shrinkflation": null
     },
     {
-      "offer_id": "globus_hypermarket:prod_d9d7667d268d:9071",
-      "product_id": "prod_d9d7667d268d",
-      "canonical_name": "Mattoni ochucená",
+      "offer_id": "globus_hypermarket:prod_04c075ce330a:9071",
+      "product_id": "prod_04c075ce330a",
+      "canonical_name": "Mattoni mineralni voda neochucena",
       "brand": "Mattoni",
       "category_slug": "beverages",
       "subcategory_slug": "water",
@@ -618,9 +618,9 @@
       "shrinkflation": null
     },
     {
-      "offer_id": "globus_hypermarket:prod_9bc922595887:9107",
-      "product_id": "prod_9bc922595887",
-      "canonical_name": "Limetka",
+      "offer_id": "globus_hypermarket:prod_9d586581c782:9107",
+      "product_id": "prod_9d586581c782",
+      "canonical_name": "Limetky",
       "brand": null,
       "category_slug": "produce",
       "subcategory_slug": "fruit",
@@ -759,10 +759,10 @@
       "shrinkflation": null
     },
     {
-      "offer_id": "globus_hypermarket:prod_d31e1cccc32a:8997",
-      "product_id": "prod_d31e1cccc32a",
-      "canonical_name": "Pepsi/Mirinda/7Up/Mountain Dew limonáda",
-      "brand": "Pepsi",
+      "offer_id": "globus_hypermarket:prod_7ac7443ae3f2:8997",
+      "product_id": "prod_7ac7443ae3f2",
+      "canonical_name": "Pepsi mirinda mountain dew",
+      "brand": "Mountain Dew",
       "category_slug": "beverages",
       "subcategory_slug": "soft_drinks",
       "ean_primary": null,
@@ -2310,9 +2310,9 @@
       "shrinkflation": null
     },
     {
-      "offer_id": "globus_hypermarket:prod_9e0a6d0aeeca:9206",
-      "product_id": "prod_9e0a6d0aeeca",
-      "canonical_name": "Coca-Cola/Fanta/Sprite Limonáda",
+      "offer_id": "globus_hypermarket:prod_e3aedb834fb6:9206",
+      "product_id": "prod_e3aedb834fb6",
+      "canonical_name": "Coca cola sprite fanta",
       "brand": "Coca-Cola",
       "category_slug": "beverages",
       "subcategory_slug": "soft_drinks",
@@ -4110,12 +4110,12 @@
       "shrinkflation": null
     },
     {
-      "offer_id": "globus_hypermarket:prod_508626b82f9c:9164",
-      "product_id": "prod_508626b82f9c",
-      "canonical_name": "Whiskas kapsičky pro kočky",
+      "offer_id": "globus_hypermarket:prod_bd6f51d42997:9164",
+      "product_id": "prod_bd6f51d42997",
+      "canonical_name": "Whiskas Kapsičky pro kočky",
       "brand": "Whiskas",
-      "category_slug": "pantry",
-      "subcategory_slug": "pantry_other",
+      "category_slug": "other",
+      "subcategory_slug": "other_other",
       "ean_primary": null,
       "chain_id": "globus",
       "price_zone_id": "globus_hypermarket",
@@ -4206,7 +4206,7 @@
     {
       "offer_id": "globus_hypermarket:prod_a6b88cfe8341:9010",
       "product_id": "prod_a6b88cfe8341",
-      "canonical_name": "Globus Vepřová pečeně s kostí",
+      "canonical_name": "Globus Vepřová plec s kosti",
       "brand": "Globus",
       "category_slug": "meat",
       "subcategory_slug": "pork_beef",
@@ -4533,9 +4533,9 @@
       "shrinkflation": null
     },
     {
-      "offer_id": "globus_hypermarket:prod_f57b0cf94ccc:9208",
-      "product_id": "prod_f57b0cf94ccc",
-      "canonical_name": "Red Bull",
+      "offer_id": "globus_hypermarket:prod_1a8a3cdd61e0:9208",
+      "product_id": "prod_1a8a3cdd61e0",
+      "canonical_name": "Red Bull Energetický nápoj",
       "brand": "Red Bull",
       "category_slug": "beverages",
       "subcategory_slug": "soft_drinks",
@@ -4563,7 +4563,7 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "loyalty_rating": {
@@ -4574,7 +4574,7 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "shrinkflation": null
@@ -4956,53 +4956,6 @@
       "shrinkflation": null
     },
     {
-      "offer_id": "globus_hypermarket:prod_1a8a3cdd61e0:9074",
-      "product_id": "prod_1a8a3cdd61e0",
-      "canonical_name": "Red Bull Energetický nápoj",
-      "brand": "Red Bull",
-      "category_slug": "beverages",
-      "subcategory_slug": "soft_drinks",
-      "ean_primary": null,
-      "chain_id": "globus",
-      "price_zone_id": "globus_hypermarket",
-      "price_czk": 32.9,
-      "loyalty_price_czk": null,
-      "loyalty_only": false,
-      "unit_price_czk": 131.6,
-      "loyalty_unit_price_czk": null,
-      "package_size": 250.0,
-      "package_unit": "ml",
-      "base_unit": "l",
-      "is_per_100g": false,
-      "min_quantity": 1,
-      "valid_from": "2026-12-27",
-      "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-29T19:55:29+00:00",
-      "standard_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "loyalty_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "shrinkflation": null
-    },
-    {
       "offer_id": "globus_hypermarket:prod_cd3ca41aa2d6:9167",
       "product_id": "prod_cd3ca41aa2d6",
       "canonical_name": "Perník",
@@ -5097,10 +5050,10 @@
       "shrinkflation": null
     },
     {
-      "offer_id": "globus_hypermarket:prod_1c9c5f5e2b01:9246",
-      "product_id": "prod_1c9c5f5e2b01",
-      "canonical_name": "DELIKA Česnekovo-sýrová pomazánka",
-      "brand": "DELIKA",
+      "offer_id": "globus_hypermarket:prod_36e453cf9878:9246",
+      "product_id": "prod_36e453cf9878",
+      "canonical_name": "Česneková sýrová pomazánka",
+      "brand": null,
       "category_slug": "pantry",
       "subcategory_slug": "pantry_other",
       "ean_primary": null,
@@ -5241,7 +5194,7 @@
       "offer_id": "globus_hypermarket:prod_e16707023cee:8993",
       "product_id": "prod_e16707023cee",
       "canonical_name": "Bohemia Sekt",
-      "brand": "Bohemia",
+      "brand": "Bohemia Sekt",
       "category_slug": "beverages",
       "subcategory_slug": "wine_sparkling",
       "ean_primary": null,
@@ -5523,7 +5476,7 @@
       "offer_id": "globus_hypermarket:prod_b53acea274e8:9230",
       "product_id": "prod_b53acea274e8",
       "canonical_name": "Palmolive Sprchový gel",
-      "brand": "PALMOLIVE",
+      "brand": "Palmolive",
       "category_slug": "drugstore",
       "subcategory_slug": "hygiene_cosmetics",
       "ean_primary": null,
@@ -6460,8 +6413,8 @@
       "shrinkflation": null
     },
     {
-      "offer_id": "globus_hypermarket:prod_3e6a23709fe5:9220",
-      "product_id": "prod_3e6a23709fe5",
+      "offer_id": "globus_hypermarket:prod_b2a91ddfe516:9220",
+      "product_id": "prod_b2a91ddfe516",
       "canonical_name": "Mucha Sekt",
       "brand": "Mucha Sekt",
       "category_slug": "beverages",
@@ -7212,12 +7165,12 @@
       "shrinkflation": null
     },
     {
-      "offer_id": "globus_hypermarket:prod_71e8fc92f38b:9138",
-      "product_id": "prod_71e8fc92f38b",
-      "canonical_name": "Varmuža Nakládaný camembert mix",
+      "offer_id": "globus_hypermarket:prod_ff8a825a76e9:9138",
+      "product_id": "prod_ff8a825a76e9",
+      "canonical_name": "Varmuža Nakládaný Camembert",
       "brand": "Varmuža",
-      "category_slug": "dairy",
-      "subcategory_slug": "cheese",
+      "category_slug": "pantry",
+      "subcategory_slug": "pantry_other",
       "ean_primary": null,
       "chain_id": "globus",
       "price_zone_id": "globus_hypermarket",
@@ -7497,7 +7450,7 @@
       "offer_id": "globus_hypermarket:prod_4b310379dd99:9006",
       "product_id": "prod_4b310379dd99",
       "canonical_name": "Le & Co Šunka nejvyšší jakosti",
-      "brand": "Le & Co",
+      "brand": "LE&CO",
       "category_slug": "meat",
       "subcategory_slug": "sausages_ham",
       "ean_primary": null,
@@ -7638,7 +7591,7 @@
       "offer_id": "globus_hypermarket:prod_f6488046846a:9136",
       "product_id": "prod_f6488046846a",
       "canonical_name": "Le&Co Anglická slanina",
-      "brand": "Le&Co",
+      "brand": "LE&CO",
       "category_slug": "meat",
       "subcategory_slug": "sausages_ham",
       "ean_primary": null,
@@ -8434,9 +8387,9 @@
       "shrinkflation": null
     },
     {
-      "offer_id": "globus_hypermarket:prod_a79baad5c0c9:9038",
-      "product_id": "prod_a79baad5c0c9",
-      "canonical_name": "Tokajský salám",
+      "offer_id": "globus_hypermarket:prod_6912dc2c8de9:9038",
+      "product_id": "prod_6912dc2c8de9",
+      "canonical_name": "Toskánský salám",
       "brand": null,
       "category_slug": "meat",
       "subcategory_slug": "sausages_ham",
@@ -8766,7 +8719,7 @@
       "offer_id": "globus_hypermarket:prod_87906ad8955f:9063",
       "product_id": "prod_87906ad8955f",
       "canonical_name": "Stará myslivecká žitný destilát",
-      "brand": "Stará myslivecká",
+      "brand": "Stará Myslivecká",
       "category_slug": "beverages",
       "subcategory_slug": "beverages_other",
       "ean_primary": null,
@@ -9327,12 +9280,12 @@
       "shrinkflation": null
     },
     {
-      "offer_id": "globus_hypermarket:prod_2b6bc89ad1aa:9148",
-      "product_id": "prod_2b6bc89ad1aa",
-      "canonical_name": "Jacobs Velvet Káva",
+      "offer_id": "globus_hypermarket:prod_d80e4a3c8678:9148",
+      "product_id": "prod_d80e4a3c8678",
+      "canonical_name": "Jacobs Velvet",
       "brand": "Jacobs",
-      "category_slug": "pantry",
-      "subcategory_slug": "pantry_other",
+      "category_slug": "beverages",
+      "subcategory_slug": "coffee_tea",
       "ean_primary": null,
       "chain_id": "globus",
       "price_zone_id": "globus_hypermarket",
@@ -9941,7 +9894,7 @@
       "offer_id": "globus_hypermarket:prod_0742afe7e202:9227",
       "product_id": "prod_0742afe7e202",
       "canonical_name": "Bacardi rum",
-      "brand": "Bacardi",
+      "brand": "Bacardí",
       "category_slug": "beverages",
       "subcategory_slug": "spirits",
       "ean_primary": null,
@@ -10223,7 +10176,7 @@
       "offer_id": "globus_hypermarket:prod_766c61f53ca1:9034",
       "product_id": "prod_766c61f53ca1",
       "canonical_name": "Obložená mísa šunka a sýr",
-      "brand": null,
+      "brand": "Míša",
       "category_slug": "other",
       "subcategory_slug": "other_other",
       "ean_primary": null,
@@ -10270,7 +10223,7 @@
       "offer_id": "globus_hypermarket:prod_7f64a625eceb:9033",
       "product_id": "prod_7f64a625eceb",
       "canonical_name": "Obložená mísa řízková",
-      "brand": null,
+      "brand": "Míša",
       "category_slug": "other",
       "subcategory_slug": "other_other",
       "ean_primary": null,
@@ -10458,7 +10411,7 @@
       "offer_id": "globus_hypermarket:prod_77de34c1cdaf:8994",
       "product_id": "prod_77de34c1cdaf",
       "canonical_name": "TULLAMORE DEW",
-      "brand": "TULLAMORE DEW",
+      "brand": "Tullamore D.E.W.",
       "category_slug": "beverages",
       "subcategory_slug": "spirits",
       "ean_primary": null,
@@ -10831,9 +10784,9 @@
       "shrinkflation": null
     },
     {
-      "offer_id": "globus_hypermarket:prod_4c9f19cc71b0:9069",
-      "product_id": "prod_4c9f19cc71b0",
-      "canonical_name": "Jack Daniel's whiskey",
+      "offer_id": "globus_hypermarket:prod_a9fe9daaa0d6:9069",
+      "product_id": "prod_a9fe9daaa0d6",
+      "canonical_name": "Jack Daniel's",
       "brand": "Jack Daniel's",
       "category_slug": "beverages",
       "subcategory_slug": "spirits",
@@ -10925,12 +10878,12 @@
       "shrinkflation": null
     },
     {
-      "offer_id": "globus_hypermarket:prod_42ed70521cec:9150",
-      "product_id": "prod_42ed70521cec",
-      "canonical_name": "Pickwick Čaj",
+      "offer_id": "globus_hypermarket:prod_9b5ddfd9faed:9150",
+      "product_id": "prod_9b5ddfd9faed",
+      "canonical_name": "Pickwick čaj",
       "brand": "Pickwick",
-      "category_slug": "beverages",
-      "subcategory_slug": "coffee_tea",
+      "category_slug": "pantry",
+      "subcategory_slug": "pantry_other",
       "ean_primary": null,
       "chain_id": "globus",
       "price_zone_id": "globus_hypermarket",

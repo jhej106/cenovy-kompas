@@ -2,37 +2,16 @@
   "product": {
     "id": "prod_1d9d48dd3bbc",
     "canonical_name": "ALESTO Makadamové ořechy",
-    "brand": "ALESTO",
+    "brand": "Alesto",
     "category_slug": "pantry",
     "ean_primary": null,
     "current_package_size": 125.0,
     "current_package_unit": "g",
     "base_unit": "kg",
     "created_at": "2026-12-25T22:37:42+00:00",
-    "updated_at": "2026-12-25T22:35:06+00:00"
+    "updated_at": "2026-12-29T20:30:16+00:00"
   },
   "history_by_zone": {
-    "penny_national": [
-      {
-        "id": 6507,
-        "product_id": "prod_1d9d48dd3bbc",
-        "price_zone_id": "penny_national",
-        "flyer_id": 30,
-        "price_czk": 59.9,
-        "loyalty_price_czk": null,
-        "unit_price_czk": 479.2,
-        "loyalty_unit_price_czk": null,
-        "package_size": 125.0,
-        "package_unit": "g",
-        "is_per_100g": false,
-        "min_quantity": 1,
-        "loyalty_only": false,
-        "price_type": "flyer_promo",
-        "valid_from": "2026-12-21",
-        "valid_to": "2026-12-27",
-        "last_verified_at": "2026-12-25T22:44:52+00:00"
-      }
-    ],
     "lidl_national": [
       {
         "id": 4327,
@@ -60,7 +39,7 @@
       "offer_id": "lidl_national:prod_1d9d48dd3bbc:4327",
       "product_id": "prod_1d9d48dd3bbc",
       "canonical_name": "ALESTO Makadamové ořechy",
-      "brand": "ALESTO",
+      "brand": "Alesto",
       "category_slug": "pantry",
       "subcategory_slug": "pantry_other",
       "ean_primary": null,

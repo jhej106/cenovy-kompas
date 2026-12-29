@@ -2,14 +2,14 @@
   "product": {
     "id": "prod_8255d3f6bd52",
     "canonical_name": "LAGRIS Čočka",
-    "brand": "LAGRIS",
+    "brand": "Lagris",
     "category_slug": "pantry",
     "ean_primary": null,
     "current_package_size": 500.0,
     "current_package_unit": "g",
     "base_unit": "kg",
     "created_at": "2026-12-28T13:38:02+00:00",
-    "updated_at": "2026-12-28T13:33:08+00:00"
+    "updated_at": "2026-12-29T20:30:16+00:00"
   },
   "history_by_zone": {
     "kaufland_praha": [
@@ -102,7 +102,7 @@
       "offer_id": "kaufland_morava:prod_8255d3f6bd52:8338",
       "product_id": "prod_8255d3f6bd52",
       "canonical_name": "LAGRIS Čočka",
-      "brand": "LAGRIS",
+      "brand": "Lagris",
       "category_slug": "pantry",
       "subcategory_slug": "pasta_rice_flour",
       "ean_primary": null,
@@ -149,7 +149,7 @@
       "offer_id": "kaufland_praha:prod_8255d3f6bd52:7333",
       "product_id": "prod_8255d3f6bd52",
       "canonical_name": "LAGRIS Čočka",
-      "brand": "LAGRIS",
+      "brand": "Lagris",
       "category_slug": "pantry",
       "subcategory_slug": "pasta_rice_flour",
       "ean_primary": null,
@@ -196,7 +196,7 @@
       "offer_id": "kaufland_stredni_cechy:prod_8255d3f6bd52:7835",
       "product_id": "prod_8255d3f6bd52",
       "canonical_name": "LAGRIS Čočka",
-      "brand": "LAGRIS",
+      "brand": "Lagris",
       "category_slug": "pantry",
       "subcategory_slug": "pasta_rice_flour",
       "ean_primary": null,
@@ -243,7 +243,7 @@
       "offer_id": "kaufland_zapad:prod_8255d3f6bd52:8840",
       "product_id": "prod_8255d3f6bd52",
       "canonical_name": "LAGRIS Čočka",
-      "brand": "LAGRIS",
+      "brand": "Lagris",
       "category_slug": "pantry",
       "subcategory_slug": "pasta_rice_flour",
       "ean_primary": null,

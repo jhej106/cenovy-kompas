@@ -2,14 +2,14 @@
   "product": {
     "id": "prod_e4d3cfd4e64a",
     "canonical_name": "Mucha Sekt Ice Šumivé víno",
-    "brand": "Mucha",
+    "brand": "Mucha Sekt",
     "category_slug": "beverages",
     "ean_primary": null,
     "current_package_size": 750.0,
     "current_package_unit": "ml",
     "base_unit": "l",
     "created_at": "2026-12-28T13:38:01+00:00",
-    "updated_at": "2026-12-28T13:33:08+00:00"
+    "updated_at": "2026-12-29T20:30:16+00:00"
   },
   "history_by_zone": {
     "kaufland_praha": [
@@ -102,7 +102,7 @@
       "offer_id": "kaufland_morava:prod_e4d3cfd4e64a:8261",
       "product_id": "prod_e4d3cfd4e64a",
       "canonical_name": "Mucha Sekt Ice Šumivé víno",
-      "brand": "Mucha",
+      "brand": "Mucha Sekt",
       "category_slug": "beverages",
       "subcategory_slug": "wine_sparkling",
       "ean_primary": null,
@@ -149,7 +149,7 @@
       "offer_id": "kaufland_praha:prod_e4d3cfd4e64a:7255",
       "product_id": "prod_e4d3cfd4e64a",
       "canonical_name": "Mucha Sekt Ice Šumivé víno",
-      "brand": "Mucha",
+      "brand": "Mucha Sekt",
       "category_slug": "beverages",
       "subcategory_slug": "wine_sparkling",
       "ean_primary": null,
@@ -196,7 +196,7 @@
       "offer_id": "kaufland_stredni_cechy:prod_e4d3cfd4e64a:7758",
       "product_id": "prod_e4d3cfd4e64a",
       "canonical_name": "Mucha Sekt Ice Šumivé víno",
-      "brand": "Mucha",
+      "brand": "Mucha Sekt",
       "category_slug": "beverages",
       "subcategory_slug": "wine_sparkling",
       "ean_primary": null,
@@ -243,7 +243,7 @@
       "offer_id": "kaufland_zapad:prod_e4d3cfd4e64a:8763",
       "product_id": "prod_e4d3cfd4e64a",
       "canonical_name": "Mucha Sekt Ice Šumivé víno",
-      "brand": "Mucha",
+      "brand": "Mucha Sekt",
       "category_slug": "beverages",
       "subcategory_slug": "wine_sparkling",
       "ean_primary": null,

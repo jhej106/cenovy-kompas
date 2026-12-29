@@ -2,17 +2,36 @@
   "product": {
     "id": "prod_edaca51488cd",
     "canonical_name": "Potravinová fólie Clina",
-    "brand": null,
+    "brand": "Clina",
     "category_slug": "pantry",
     "ean_primary": null,
     "current_package_size": 1.0,
     "current_package_unit": "ks",
     "base_unit": "ks",
     "created_at": "2026-12-25T22:49:12+00:00",
-    "updated_at": "2026-12-25T22:44:52+00:00"
+    "updated_at": "2026-12-29T20:30:16+00:00"
   },
   "history_by_zone": {
     "penny_national": [
+      {
+        "id": 6502,
+        "product_id": "prod_edaca51488cd",
+        "price_zone_id": "penny_national",
+        "flyer_id": 30,
+        "price_czk": 21.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 21.9,
+        "loyalty_unit_price_czk": null,
+        "package_size": 1.0,
+        "package_unit": "ks",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-21",
+        "valid_to": "2026-12-27",
+        "last_verified_at": "2026-12-25T22:44:52+00:00"
+      },
       {
         "id": 6921,
         "product_id": "prod_edaca51488cd",
@@ -39,7 +58,7 @@
       "offer_id": "penny_national:prod_edaca51488cd:6921",
       "product_id": "prod_edaca51488cd",
       "canonical_name": "Potravinová fólie Clina",
-      "brand": null,
+      "brand": "Clina",
       "category_slug": "pantry",
       "subcategory_slug": "pantry_other",
       "ean_primary": null,
@@ -66,7 +85,7 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "loyalty_rating": {
@@ -77,7 +96,7 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "shrinkflation": null

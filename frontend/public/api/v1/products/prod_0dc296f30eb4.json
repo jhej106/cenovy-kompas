@@ -2,14 +2,14 @@
   "product": {
     "id": "prod_0dc296f30eb4",
     "canonical_name": "FA Deospray/Roll-on",
-    "brand": "FA",
+    "brand": "Fa",
     "category_slug": "drugstore",
     "ean_primary": null,
     "current_package_size": 50.0,
     "current_package_unit": "ml",
     "base_unit": "l",
     "created_at": "2026-12-28T13:38:03+00:00",
-    "updated_at": "2026-12-28T13:33:08+00:00"
+    "updated_at": "2026-12-29T20:30:16+00:00"
   },
   "history_by_zone": {
     "kaufland_praha": [
@@ -102,7 +102,7 @@
       "offer_id": "kaufland_morava:prod_0dc296f30eb4:8416",
       "product_id": "prod_0dc296f30eb4",
       "canonical_name": "FA Deospray/Roll-on",
-      "brand": "FA",
+      "brand": "Fa",
       "category_slug": "drugstore",
       "subcategory_slug": "hygiene_cosmetics",
       "ean_primary": null,
@@ -149,7 +149,7 @@
       "offer_id": "kaufland_praha:prod_0dc296f30eb4:7407",
       "product_id": "prod_0dc296f30eb4",
       "canonical_name": "FA Deospray/Roll-on",
-      "brand": "FA",
+      "brand": "Fa",
       "category_slug": "drugstore",
       "subcategory_slug": "hygiene_cosmetics",
       "ean_primary": null,
@@ -196,7 +196,7 @@
       "offer_id": "kaufland_stredni_cechy:prod_0dc296f30eb4:7912",
       "product_id": "prod_0dc296f30eb4",
       "canonical_name": "FA Deospray/Roll-on",
-      "brand": "FA",
+      "brand": "Fa",
       "category_slug": "drugstore",
       "subcategory_slug": "hygiene_cosmetics",
       "ean_primary": null,
@@ -243,7 +243,7 @@
       "offer_id": "kaufland_zapad:prod_0dc296f30eb4:8918",
       "product_id": "prod_0dc296f30eb4",
       "canonical_name": "FA Deospray/Roll-on",
-      "brand": "FA",
+      "brand": "Fa",
       "category_slug": "drugstore",
       "subcategory_slug": "hygiene_cosmetics",
       "ean_primary": null,

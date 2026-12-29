@@ -9,9 +9,30 @@
     "current_package_unit": "g",
     "base_unit": "kg",
     "created_at": "2026-12-28T13:38:02+00:00",
-    "updated_at": "2026-12-28T13:33:08+00:00"
+    "updated_at": "2026-12-29T20:30:16+00:00"
   },
   "history_by_zone": {
+    "globus_hypermarket": [
+      {
+        "id": 9150,
+        "product_id": "prod_9b5ddfd9faed",
+        "price_zone_id": "globus_hypermarket",
+        "flyer_id": 38,
+        "price_czk": 34.9,
+        "loyalty_price_czk": 29.9,
+        "unit_price_czk": 758.7,
+        "loyalty_unit_price_czk": 650.0,
+        "package_size": 46.0,
+        "package_unit": "g",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-27",
+        "valid_to": "2026-12-31",
+        "last_verified_at": "2026-12-29T19:55:29+00:00"
+      }
+    ],
     "kaufland_praha": [
       {
         "id": 7368,
@@ -98,6 +119,53 @@
     ]
   },
   "active_offers": [
+    {
+      "offer_id": "globus_hypermarket:prod_9b5ddfd9faed:9150",
+      "product_id": "prod_9b5ddfd9faed",
+      "canonical_name": "Pickwick čaj",
+      "brand": "Pickwick",
+      "category_slug": "pantry",
+      "subcategory_slug": "pantry_other",
+      "ean_primary": null,
+      "chain_id": "globus",
+      "price_zone_id": "globus_hypermarket",
+      "price_czk": 34.9,
+      "loyalty_price_czk": 29.9,
+      "loyalty_only": false,
+      "unit_price_czk": 758.7,
+      "loyalty_unit_price_czk": 650.0,
+      "package_size": 46.0,
+      "package_unit": "g",
+      "base_unit": "kg",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-27",
+      "valid_to": "2026-12-31",
+      "last_verified_at": "2026-12-29T19:55:29+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    },
     {
       "offer_id": "kaufland_morava:prod_9b5ddfd9faed:8375",
       "product_id": "prod_9b5ddfd9faed",

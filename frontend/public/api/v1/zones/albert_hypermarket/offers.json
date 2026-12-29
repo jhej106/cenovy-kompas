@@ -4,7 +4,7 @@
   "zone_name": "Albert Hypermarket (celá ČR)",
   "format_type": "hypermarket",
   "as_of_date": "2026-12-29",
-  "offers_count": 1107,
+  "offers_count": 1102,
   "offers": [
     {
       "offer_id": "albert_hypermarket:prod_86cb7a5c7dfc:3225",
@@ -967,7 +967,7 @@
       "offer_id": "albert_hypermarket:prod_e16707023cee:3067",
       "product_id": "prod_e16707023cee",
       "canonical_name": "Bohemia Sekt",
-      "brand": "Bohemia",
+      "brand": "Bohemia Sekt",
       "category_slug": "beverages",
       "subcategory_slug": "wine_sparkling",
       "ean_primary": null,
@@ -1012,7 +1012,7 @@
       },
       "loyalty_rating": {
         "grade": "B",
-        "score": 69.5,
+        "score": 65.1,
         "label_cz": "Nadprůměrně výhodná cena oproti historii",
         "is_yearly_low": false,
         "history_mode": "flyer_only",
@@ -1020,18 +1020,18 @@
           "median_score": 61.3,
           "rarity_score": 100.0,
           "percentile_score": 62.5,
-          "market_score": 44.4,
+          "market_score": 0.0,
           "median_180d_unit_price_czk": 186.53,
           "regular_receipt_median_unit_price_czk": null,
           "promo_weeks_ratio_26w": 0.0385,
           "min_365d_unit_price_czk": 113.2,
-          "other_chains_median_unit_price_czk": 146.53,
+          "other_chains_median_unit_price_czk": 119.87,
           "sanity_cap_applied": false
         },
         "explanations": [
           "Jednotková cena 146,53 Kč/l je o 21,4 % nižší než 180denní medián (186,53 Kč/l).",
           "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů.",
-          "Medián aktuálních cen tohoto produktu v ostatních sledovaných řetězcích činí 146,53 Kč/l."
+          "Medián aktuálních cen tohoto produktu v ostatních sledovaných řetězcích činí 119,87 Kč/l."
         ]
       },
       "shrinkflation": null
@@ -1254,79 +1254,6 @@
       "shrinkflation": null
     },
     {
-      "offer_id": "albert_hypermarket:prod_f8d7200e1051:3050",
-      "product_id": "prod_f8d7200e1051",
-      "canonical_name": "Bohemia Chips",
-      "brand": "Bohemia",
-      "category_slug": "pantry",
-      "subcategory_slug": "sweets_snacks",
-      "ean_primary": null,
-      "chain_id": "albert",
-      "price_zone_id": "albert_hypermarket",
-      "price_czk": 29.9,
-      "loyalty_price_czk": 23.0,
-      "loyalty_only": false,
-      "unit_price_czk": 230.0,
-      "loyalty_unit_price_czk": 176.92,
-      "package_size": 130.0,
-      "package_unit": "g",
-      "base_unit": "kg",
-      "is_per_100g": false,
-      "min_quantity": 1,
-      "valid_from": "2026-12-27",
-      "valid_to": "2027-01-03",
-      "last_verified_at": "2026-12-25T21:18:50+00:00",
-      "standard_rating": {
-        "grade": "B",
-        "score": 66.8,
-        "label_cz": "Nadprůměrně výhodná cena oproti historii",
-        "is_yearly_low": true,
-        "history_mode": "flyer_only",
-        "components": {
-          "median_score": 40.9,
-          "rarity_score": 100.0,
-          "percentile_score": 66.7,
-          "market_score": 100.0,
-          "median_180d_unit_price_czk": 268.46,
-          "regular_receipt_median_unit_price_czk": null,
-          "promo_weeks_ratio_26w": 0.0385,
-          "min_365d_unit_price_czk": 230.0,
-          "other_chains_median_unit_price_czk": 306.73,
-          "sanity_cap_applied": false
-        },
-        "explanations": [
-          "Jednotková cena 230,00 Kč/kg je o 14,3 % nižší než 180denní medián (268,46 Kč/kg).",
-          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců.",
-          "Medián aktuálních cen tohoto produktu v ostatních sledovaných řetězcích činí 306,73 Kč/kg."
-        ]
-      },
-      "loyalty_rating": {
-        "grade": "A",
-        "score": 85.6,
-        "label_cz": "Historicky mimořádně výhodná cena",
-        "is_yearly_low": true,
-        "history_mode": "flyer_only",
-        "components": {
-          "median_score": 82.9,
-          "rarity_score": 100.0,
-          "percentile_score": 66.7,
-          "market_score": 100.0,
-          "median_180d_unit_price_czk": 249.23,
-          "regular_receipt_median_unit_price_czk": null,
-          "promo_weeks_ratio_26w": 0.0385,
-          "min_365d_unit_price_czk": 176.92,
-          "other_chains_median_unit_price_czk": 291.34,
-          "sanity_cap_applied": false
-        },
-        "explanations": [
-          "Jednotková cena 176,92 Kč/kg je o 29,0 % nižší než 180denní medián (249,23 Kč/kg).",
-          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců.",
-          "Medián aktuálních cen tohoto produktu v ostatních sledovaných řetězcích činí 291,34 Kč/kg."
-        ]
-      },
-      "shrinkflation": null
-    },
-    {
       "offer_id": "albert_hypermarket:prod_549c74f1eb3c:2833",
       "product_id": "prod_549c74f1eb3c",
       "canonical_name": "Česká Chuť Paprikáš",
@@ -1544,6 +1471,77 @@
       "shrinkflation": null
     },
     {
+      "offer_id": "albert_hypermarket:prod_7c1d7605746d:3455",
+      "product_id": "prod_7c1d7605746d",
+      "canonical_name": "Nature's Promise Bio Veggie Pomazánka",
+      "brand": "Nature's Promise",
+      "category_slug": "pantry",
+      "subcategory_slug": "pantry_other",
+      "ean_primary": null,
+      "chain_id": "albert",
+      "price_zone_id": "albert_hypermarket",
+      "price_czk": 24.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 199.2,
+      "loyalty_unit_price_czk": null,
+      "package_size": 125.0,
+      "package_unit": "g",
+      "base_unit": "kg",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-23",
+      "valid_to": "2026-12-29",
+      "last_verified_at": "2026-12-25T21:55:31+00:00",
+      "standard_rating": {
+        "grade": "C",
+        "score": 59.4,
+        "label_cz": "Často se opakující letáková cena",
+        "is_yearly_low": true,
+        "history_mode": "flyer_only",
+        "components": {
+          "median_score": 41.1,
+          "rarity_score": 100.0,
+          "percentile_score": 50.0,
+          "market_score": null,
+          "median_180d_unit_price_czk": 232.67,
+          "regular_receipt_median_unit_price_czk": null,
+          "promo_weeks_ratio_26w": 0.0385,
+          "min_365d_unit_price_czk": 199.2,
+          "other_chains_median_unit_price_czk": null,
+          "sanity_cap_applied": false
+        },
+        "explanations": [
+          "Jednotková cena 199,20 Kč/kg je o 14,4 % nižší než 180denní medián (232,67 Kč/kg).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "C",
+        "score": 59.4,
+        "label_cz": "Často se opakující letáková cena",
+        "is_yearly_low": true,
+        "history_mode": "flyer_only",
+        "components": {
+          "median_score": 41.1,
+          "rarity_score": 100.0,
+          "percentile_score": 50.0,
+          "market_score": null,
+          "median_180d_unit_price_czk": 232.67,
+          "regular_receipt_median_unit_price_czk": null,
+          "promo_weeks_ratio_26w": 0.0385,
+          "min_365d_unit_price_czk": 199.2,
+          "other_chains_median_unit_price_czk": null,
+          "sanity_cap_applied": false
+        },
+        "explanations": [
+          "Jednotková cena 199,20 Kč/kg je o 14,4 % nižší než 180denní medián (232,67 Kč/kg).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
       "offer_id": "albert_hypermarket:prod_d240b169a751:3223",
       "product_id": "prod_d240b169a751",
       "canonical_name": "Madeta Madeland plátky",
@@ -1617,10 +1615,83 @@
       "shrinkflation": null
     },
     {
-      "offer_id": "albert_hypermarket:prod_98aebf03897a:1321",
-      "product_id": "prod_98aebf03897a",
-      "canonical_name": "Velkopopovický Kozel Birgo ochucené nealkoholické pivo",
-      "brand": "Velkopopovický Kozel",
+      "offer_id": "albert_hypermarket:prod_f8d7200e1051:3050",
+      "product_id": "prod_f8d7200e1051",
+      "canonical_name": "Bohemia Chips",
+      "brand": "Bohemia",
+      "category_slug": "pantry",
+      "subcategory_slug": "sweets_snacks",
+      "ean_primary": null,
+      "chain_id": "albert",
+      "price_zone_id": "albert_hypermarket",
+      "price_czk": 29.9,
+      "loyalty_price_czk": 23.0,
+      "loyalty_only": false,
+      "unit_price_czk": 230.0,
+      "loyalty_unit_price_czk": 176.92,
+      "package_size": 130.0,
+      "package_unit": "g",
+      "base_unit": "kg",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-27",
+      "valid_to": "2027-01-03",
+      "last_verified_at": "2026-12-25T21:18:50+00:00",
+      "standard_rating": {
+        "grade": "C",
+        "score": 57.8,
+        "label_cz": "Často se opakující letáková cena",
+        "is_yearly_low": true,
+        "history_mode": "flyer_only",
+        "components": {
+          "median_score": 40.9,
+          "rarity_score": 100.0,
+          "percentile_score": 66.7,
+          "market_score": 10.6,
+          "median_180d_unit_price_czk": 268.46,
+          "regular_receipt_median_unit_price_czk": null,
+          "promo_weeks_ratio_26w": 0.0385,
+          "min_365d_unit_price_czk": 230.0,
+          "other_chains_median_unit_price_czk": 199.6,
+          "sanity_cap_applied": false
+        },
+        "explanations": [
+          "Jednotková cena 230,00 Kč/kg je o 14,3 % nižší než 180denní medián (268,46 Kč/kg).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců.",
+          "Medián aktuálních cen tohoto produktu v ostatních sledovaných řetězcích činí 199,60 Kč/kg."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "A",
+        "score": 82.6,
+        "label_cz": "Historicky mimořádně výhodná cena",
+        "is_yearly_low": true,
+        "history_mode": "flyer_only",
+        "components": {
+          "median_score": 82.9,
+          "rarity_score": 100.0,
+          "percentile_score": 66.7,
+          "market_score": 69.7,
+          "median_180d_unit_price_czk": 249.23,
+          "regular_receipt_median_unit_price_czk": null,
+          "promo_weeks_ratio_26w": 0.0385,
+          "min_365d_unit_price_czk": 176.92,
+          "other_chains_median_unit_price_czk": 199.6,
+          "sanity_cap_applied": false
+        },
+        "explanations": [
+          "Jednotková cena 176,92 Kč/kg je o 29,0 % nižší než 180denní medián (249,23 Kč/kg).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců.",
+          "Medián aktuálních cen tohoto produktu v ostatních sledovaných řetězcích činí 199,60 Kč/kg."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
+      "offer_id": "albert_hypermarket:prod_a505d0c59cd0:1321",
+      "product_id": "prod_a505d0c59cd0",
+      "canonical_name": "Birgo ochucené nealkoholické pivo",
+      "brand": "Birgo",
       "category_slug": "beverages",
       "subcategory_slug": "beer",
       "ean_primary": null,
@@ -1850,8 +1921,8 @@
     {
       "offer_id": "albert_hypermarket:prod_8d6bd01513c4:3138",
       "product_id": "prod_8d6bd01513c4",
-      "canonical_name": "Jihočeské pomazánkové tradiční",
-      "brand": "Jihočeské",
+      "canonical_name": "Madeta Jihočeské pomazánkové tradiční",
+      "brand": "Madeta",
       "category_slug": "dairy",
       "subcategory_slug": "curd_spreads",
       "ean_primary": null,
@@ -1872,7 +1943,7 @@
       "last_verified_at": "2026-12-25T21:18:50+00:00",
       "standard_rating": {
         "grade": "C",
-        "score": 46.5,
+        "score": 45.8,
         "label_cz": "Často se opakující letáková cena",
         "is_yearly_low": true,
         "history_mode": "flyer_only",
@@ -1880,23 +1951,22 @@
           "median_score": 21.2,
           "rarity_score": 100.0,
           "percentile_score": 33.3,
-          "market_score": 53.0,
+          "market_score": null,
           "median_180d_unit_price_czk": 179.33,
           "regular_receipt_median_unit_price_czk": null,
           "promo_weeks_ratio_26w": 0.0385,
           "min_365d_unit_price_czk": 166.0,
-          "other_chains_median_unit_price_czk": 172.67,
+          "other_chains_median_unit_price_czk": null,
           "sanity_cap_applied": false
         },
         "explanations": [
           "Jednotková cena 166,00 Kč/kg je o 7,4 % nižší než 180denní medián (179,33 Kč/kg).",
-          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců.",
-          "Medián aktuálních cen tohoto produktu v ostatních sledovaných řetězcích činí 172,67 Kč/kg."
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců."
         ]
       },
       "loyalty_rating": {
         "grade": "C",
-        "score": 46.5,
+        "score": 45.8,
         "label_cz": "Často se opakující letáková cena",
         "is_yearly_low": true,
         "history_mode": "flyer_only",
@@ -1904,18 +1974,17 @@
           "median_score": 21.2,
           "rarity_score": 100.0,
           "percentile_score": 33.3,
-          "market_score": 53.0,
+          "market_score": null,
           "median_180d_unit_price_czk": 179.33,
           "regular_receipt_median_unit_price_czk": null,
           "promo_weeks_ratio_26w": 0.0385,
           "min_365d_unit_price_czk": 166.0,
-          "other_chains_median_unit_price_czk": 172.67,
+          "other_chains_median_unit_price_czk": null,
           "sanity_cap_applied": false
         },
         "explanations": [
           "Jednotková cena 166,00 Kč/kg je o 7,4 % nižší než 180denní medián (179,33 Kč/kg).",
-          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců.",
-          "Medián aktuálních cen tohoto produktu v ostatních sledovaných řetězcích činí 172,67 Kč/kg."
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců."
         ]
       },
       "shrinkflation": null
@@ -2017,51 +2086,49 @@
       "valid_to": "2026-12-29",
       "last_verified_at": "2026-12-25T21:55:31+00:00",
       "standard_rating": {
-        "grade": "C",
-        "score": 35.0,
-        "label_cz": "Často se opakující letáková cena",
+        "grade": "D",
+        "score": 31.7,
+        "label_cz": "Běžná nebo vyšší cena oproti 6měsíčnímu mediánu",
         "is_yearly_low": true,
         "history_mode": "flyer_only",
         "components": {
           "median_score": 0.0,
           "rarity_score": 100.0,
           "percentile_score": 17.6,
-          "market_score": 81.6,
+          "market_score": null,
           "median_180d_unit_price_czk": 199.0,
           "regular_receipt_median_unit_price_czk": null,
           "promo_weeks_ratio_26w": 0.0385,
           "min_365d_unit_price_czk": 199.0,
-          "other_chains_median_unit_price_czk": 239.0,
-          "sanity_cap_applied": true
+          "other_chains_median_unit_price_czk": null,
+          "sanity_cap_applied": false
         },
         "explanations": [
           "Jednotková cena 199,00 Kč/kg odpovídá 180dennímu mediánu (199,00 Kč/kg).",
-          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců.",
-          "Medián aktuálních cen tohoto produktu v ostatních sledovaných řetězcích činí 239,00 Kč/kg."
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců."
         ]
       },
       "loyalty_rating": {
-        "grade": "C",
-        "score": 35.0,
-        "label_cz": "Často se opakující letáková cena",
+        "grade": "D",
+        "score": 31.7,
+        "label_cz": "Běžná nebo vyšší cena oproti 6měsíčnímu mediánu",
         "is_yearly_low": true,
         "history_mode": "flyer_only",
         "components": {
           "median_score": 0.0,
           "rarity_score": 100.0,
           "percentile_score": 17.6,
-          "market_score": 81.6,
+          "market_score": null,
           "median_180d_unit_price_czk": 199.0,
           "regular_receipt_median_unit_price_czk": null,
           "promo_weeks_ratio_26w": 0.0385,
           "min_365d_unit_price_czk": 199.0,
-          "other_chains_median_unit_price_czk": 239.0,
-          "sanity_cap_applied": true
+          "other_chains_median_unit_price_czk": null,
+          "sanity_cap_applied": false
         },
         "explanations": [
           "Jednotková cena 199,00 Kč/kg odpovídá 180dennímu mediánu (199,00 Kč/kg).",
-          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců.",
-          "Medián aktuálních cen tohoto produktu v ostatních sledovaných řetězcích činí 239,00 Kč/kg."
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců."
         ]
       },
       "shrinkflation": null
@@ -3785,12 +3852,12 @@
       "shrinkflation": null
     },
     {
-      "offer_id": "albert_hypermarket:prod_538d91a0adc4:1487",
-      "product_id": "prod_538d91a0adc4",
-      "canonical_name": "Starbucks Kapsle",
+      "offer_id": "albert_hypermarket:prod_a679dea327f2:1487",
+      "product_id": "prod_a679dea327f2",
+      "canonical_name": "Starbucks kávové kapsle",
       "brand": "Starbucks",
-      "category_slug": "beverages",
-      "subcategory_slug": "beverages_other",
+      "category_slug": "pantry",
+      "subcategory_slug": "pantry_other",
       "ean_primary": null,
       "chain_id": "albert",
       "price_zone_id": "albert_hypermarket",
@@ -3973,10 +4040,10 @@
       "shrinkflation": null
     },
     {
-      "offer_id": "albert_hypermarket:prod_9481c93d9868:2304",
-      "product_id": "prod_9481c93d9868",
-      "canonical_name": "Pepsi/Mirinda",
-      "brand": "Pepsi",
+      "offer_id": "albert_hypermarket:prod_cd1dae7ec607:2304",
+      "product_id": "prod_cd1dae7ec607",
+      "canonical_name": "Pepsi mirinda",
+      "brand": "Mirinda",
       "category_slug": "beverages",
       "subcategory_slug": "soft_drinks",
       "ean_primary": null,
@@ -4018,7 +4085,7 @@
         ]
       },
       "shrinkflation": {
-        "product_id": "prod_9481c93d9868",
+        "product_id": "prod_cd1dae7ec607",
         "price_zone_id": "albert_hypermarket",
         "old_valid_from": "2026-12-23",
         "new_valid_from": "2026-12-27",
@@ -4269,9 +4336,9 @@
       "shrinkflation": null
     },
     {
-      "offer_id": "albert_hypermarket:prod_13275e7df90d:1541",
-      "product_id": "prod_13275e7df90d",
-      "canonical_name": "Kofola/Vinea",
+      "offer_id": "albert_hypermarket:prod_f4a44b053112:1541",
+      "product_id": "prod_f4a44b053112",
+      "canonical_name": "Kofola vinea",
       "brand": "Kofola",
       "category_slug": "beverages",
       "subcategory_slug": "soft_drinks",
@@ -4722,7 +4789,7 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "loyalty_rating": {
@@ -4733,7 +4800,7 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "shrinkflation": null
@@ -5961,53 +6028,6 @@
       "shrinkflation": null
     },
     {
-      "offer_id": "albert_hypermarket:prod_d16896d78180:1331",
-      "product_id": "prod_d16896d78180",
-      "canonical_name": "Zubr Grand světlý ležák",
-      "brand": null,
-      "category_slug": "beverages",
-      "subcategory_slug": "beer",
-      "ean_primary": null,
-      "chain_id": "albert",
-      "price_zone_id": "albert_hypermarket",
-      "price_czk": 14.9,
-      "loyalty_price_czk": null,
-      "loyalty_only": false,
-      "unit_price_czk": 29.8,
-      "loyalty_unit_price_czk": null,
-      "package_size": 500.0,
-      "package_unit": "ml",
-      "base_unit": "l",
-      "is_per_100g": false,
-      "min_quantity": 1,
-      "valid_from": "2026-12-27",
-      "valid_to": "2027-01-03",
-      "last_verified_at": "2026-12-25T21:18:50+00:00",
-      "standard_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "loyalty_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "shrinkflation": null
-    },
-    {
       "offer_id": "albert_hypermarket:prod_312d65c91cab:3109",
       "product_id": "prod_312d65c91cab",
       "canonical_name": "Albert Celer řapíkatý",
@@ -7166,7 +7186,7 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "loyalty_rating": {
@@ -7177,7 +7197,7 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "shrinkflation": null
@@ -7749,8 +7769,8 @@
     {
       "offer_id": "albert_hypermarket:prod_6decbfba7849:1459",
       "product_id": "prod_6decbfba7849",
-      "canonical_name": "Florian Drink",
-      "brand": "Florian",
+      "canonical_name": "Olma Florian Drink",
+      "brand": "Olma",
       "category_slug": "dairy",
       "subcategory_slug": "dairy_other",
       "ean_primary": null,
@@ -7935,12 +7955,12 @@
       "shrinkflation": null
     },
     {
-      "offer_id": "albert_hypermarket:prod_9c5673ab2970:3182",
-      "product_id": "prod_9c5673ab2970",
-      "canonical_name": "Big Shock!",
+      "offer_id": "albert_hypermarket:prod_dfaf9855d055:3182",
+      "product_id": "prod_dfaf9855d055",
+      "canonical_name": "Big Shock! energetický nápoj",
       "brand": "Big Shock!",
       "category_slug": "beverages",
-      "subcategory_slug": "beverages_other",
+      "subcategory_slug": "soft_drinks",
       "ean_primary": null,
       "chain_id": "albert",
       "price_zone_id": "albert_hypermarket",
@@ -7965,7 +7985,7 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "loyalty_rating": {
@@ -7976,7 +7996,7 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "shrinkflation": null
@@ -7999,53 +8019,6 @@
       "package_size": 500.0,
       "package_unit": "g",
       "base_unit": "kg",
-      "is_per_100g": false,
-      "min_quantity": 1,
-      "valid_from": "2026-12-27",
-      "valid_to": "2027-01-03",
-      "last_verified_at": "2026-12-25T21:18:50+00:00",
-      "standard_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "loyalty_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "shrinkflation": null
-    },
-    {
-      "offer_id": "albert_hypermarket:prod_dfaf9855d055:1514",
-      "product_id": "prod_dfaf9855d055",
-      "canonical_name": "Big Shock! energetický nápoj",
-      "brand": "Big Shock!",
-      "category_slug": "beverages",
-      "subcategory_slug": "soft_drinks",
-      "ean_primary": null,
-      "chain_id": "albert",
-      "price_zone_id": "albert_hypermarket",
-      "price_czk": 22.9,
-      "loyalty_price_czk": null,
-      "loyalty_only": false,
-      "unit_price_czk": 45.8,
-      "loyalty_unit_price_czk": null,
-      "package_size": 500.0,
-      "package_unit": "ml",
-      "base_unit": "l",
       "is_per_100g": false,
       "min_quantity": 1,
       "valid_from": "2026-12-27",
@@ -8499,10 +8472,10 @@
       "shrinkflation": null
     },
     {
-      "offer_id": "albert_hypermarket:prod_e8fda149bf40:1602",
-      "product_id": "prod_e8fda149bf40",
-      "canonical_name": "Albert Pure Juicy 100% šťáva",
-      "brand": "Albert Pure",
+      "offer_id": "albert_hypermarket:prod_97fcb733e26a:1602",
+      "product_id": "prod_97fcb733e26a",
+      "canonical_name": "Albert pure juicy 100% stava",
+      "brand": "Albert",
       "category_slug": "beverages",
       "subcategory_slug": "beverages_other",
       "ean_primary": null,
@@ -9533,10 +9506,10 @@
       "shrinkflation": null
     },
     {
-      "offer_id": "albert_hypermarket:prod_ee436871f646:1452",
-      "product_id": "prod_ee436871f646",
-      "canonical_name": "Florian Smetanový jogurt",
-      "brand": "Florian",
+      "offer_id": "albert_hypermarket:prod_f052adbf1036:1452",
+      "product_id": "prod_f052adbf1036",
+      "canonical_name": "Olma Florian smetanový jogurt",
+      "brand": "Olma",
       "category_slug": "dairy",
       "subcategory_slug": "yogurt_desserts",
       "ean_primary": null,
@@ -9956,10 +9929,10 @@
       "shrinkflation": null
     },
     {
-      "offer_id": "albert_hypermarket:prod_ad8b20d1cbf4:3052",
-      "product_id": "prod_ad8b20d1cbf4",
-      "canonical_name": "Bon Via Paprika červená",
-      "brand": "Bon Via",
+      "offer_id": "albert_hypermarket:prod_1711c1b23436:3052",
+      "product_id": "prod_1711c1b23436",
+      "canonical_name": "Paprika červená",
+      "brand": null,
       "category_slug": "produce",
       "subcategory_slug": "vegetables",
       "ean_primary": null,
@@ -10259,6 +10232,53 @@
       "min_quantity": 1,
       "valid_from": "2026-12-27",
       "valid_to": "2027-01-03",
+      "last_verified_at": "2026-12-25T21:18:50+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
+      "offer_id": "albert_hypermarket:prod_c7b51d2847b1:2441",
+      "product_id": "prod_c7b51d2847b1",
+      "canonical_name": "Heineken (5 l sud)",
+      "brand": "Heineken",
+      "category_slug": "beverages",
+      "subcategory_slug": "beer",
+      "ean_primary": null,
+      "chain_id": "albert",
+      "price_zone_id": "albert_hypermarket",
+      "price_czk": 369.0,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 73.8,
+      "loyalty_unit_price_czk": null,
+      "package_size": 5000.0,
+      "package_unit": "ml",
+      "base_unit": "l",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-23",
+      "valid_to": "2026-12-29",
       "last_verified_at": "2026-12-25T21:18:50+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
@@ -10802,10 +10822,10 @@
       "shrinkflation": null
     },
     {
-      "offer_id": "albert_hypermarket:prod_2ad9bb5a34bb:3145",
-      "product_id": "prod_2ad9bb5a34bb",
-      "canonical_name": "Salát bramborový",
-      "brand": null,
+      "offer_id": "albert_hypermarket:prod_8c52d9e896f0:3145",
+      "product_id": "prod_8c52d9e896f0",
+      "canonical_name": "Albert bramborový salát",
+      "brand": "Albert",
       "category_slug": "pantry",
       "subcategory_slug": "pantry_other",
       "ean_primary": null,
@@ -10899,7 +10919,7 @@
       "offer_id": "albert_hypermarket:prod_439a3161f1bc:2194",
       "product_id": "prod_439a3161f1bc",
       "canonical_name": "Česká Chuť Bramborový salát",
-      "brand": null,
+      "brand": "Česká chuť",
       "category_slug": "pantry",
       "subcategory_slug": "pantry_other",
       "ean_primary": null,
@@ -12027,7 +12047,7 @@
       "offer_id": "albert_hypermarket:prod_53f077635bb4:3082",
       "product_id": "prod_53f077635bb4",
       "canonical_name": "Corona",
-      "brand": null,
+      "brand": "Corona",
       "category_slug": "beverages",
       "subcategory_slug": "beer",
       "ean_primary": null,
@@ -12054,7 +12074,7 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "loyalty_rating": {
@@ -12065,7 +12085,7 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "shrinkflation": null
@@ -12088,53 +12108,6 @@
       "package_size": 330.0,
       "package_unit": "g",
       "base_unit": "kg",
-      "is_per_100g": false,
-      "min_quantity": 1,
-      "valid_from": "2026-12-27",
-      "valid_to": "2027-01-03",
-      "last_verified_at": "2026-12-25T21:18:50+00:00",
-      "standard_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "loyalty_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "shrinkflation": null
-    },
-    {
-      "offer_id": "albert_hypermarket:prod_8d1de7fbe762:1332",
-      "product_id": "prod_8d1de7fbe762",
-      "canonical_name": "Corona světlý ležák",
-      "brand": null,
-      "category_slug": "beverages",
-      "subcategory_slug": "beer",
-      "ean_primary": null,
-      "chain_id": "albert",
-      "price_zone_id": "albert_hypermarket",
-      "price_czk": 29.9,
-      "loyalty_price_czk": null,
-      "loyalty_only": false,
-      "unit_price_czk": 90.61,
-      "loyalty_unit_price_czk": null,
-      "package_size": 330.0,
-      "package_unit": "ml",
-      "base_unit": "l",
       "is_per_100g": false,
       "min_quantity": 1,
       "valid_from": "2026-12-27",
@@ -12309,7 +12282,7 @@
       "offer_id": "albert_hypermarket:prod_5689ce8a9895:3150",
       "product_id": "prod_5689ce8a9895",
       "canonical_name": "Farm Frites Hranolky",
-      "brand": null,
+      "brand": "Farm Frites",
       "category_slug": "frozen",
       "subcategory_slug": "ready_meals",
       "ean_primary": null,
@@ -12450,7 +12423,7 @@
       "offer_id": "albert_hypermarket:prod_01d53b25407d:2878",
       "product_id": "prod_01d53b25407d",
       "canonical_name": "Česká Chuť Vlašský salát",
-      "brand": "Česká Chuť",
+      "brand": "Česká chuť",
       "category_slug": "pantry",
       "subcategory_slug": "pantry_other",
       "ean_primary": null,
@@ -12497,7 +12470,7 @@
       "offer_id": "albert_hypermarket:prod_bbd7da93959a:2877",
       "product_id": "prod_bbd7da93959a",
       "canonical_name": "Česká Chuť Pochoutkový salát",
-      "brand": "Česká Chuť",
+      "brand": "Česká chuť",
       "category_slug": "pantry",
       "subcategory_slug": "pantry_other",
       "ean_primary": null,
@@ -12544,7 +12517,7 @@
       "offer_id": "albert_hypermarket:prod_65d75fed6953:2193",
       "product_id": "prod_65d75fed6953",
       "canonical_name": "Česká Chuť Pařížský salát",
-      "brand": null,
+      "brand": "Česká chuť",
       "category_slug": "meat",
       "subcategory_slug": "meat_other",
       "ean_primary": null,
@@ -12823,9 +12796,9 @@
       "shrinkflation": null
     },
     {
-      "offer_id": "albert_hypermarket:prod_f57b0cf94ccc:1669",
-      "product_id": "prod_f57b0cf94ccc",
-      "canonical_name": "Red Bull",
+      "offer_id": "albert_hypermarket:prod_1a8a3cdd61e0:1669",
+      "product_id": "prod_1a8a3cdd61e0",
+      "canonical_name": "Red Bull Energetický nápoj",
       "brand": "Red Bull",
       "category_slug": "beverages",
       "subcategory_slug": "soft_drinks",
@@ -13813,7 +13786,7 @@
       "offer_id": "albert_hypermarket:prod_819f26a52f98:3133",
       "product_id": "prod_819f26a52f98",
       "canonical_name": "Milko zakysaná smetana 15%",
-      "brand": null,
+      "brand": "Milko",
       "category_slug": "dairy",
       "subcategory_slug": "yogurt_desserts",
       "ean_primary": null,
@@ -13954,7 +13927,7 @@
       "offer_id": "albert_hypermarket:prod_47b15e7ace8a:1635",
       "product_id": "prod_47b15e7ace8a",
       "canonical_name": "efko Dětské okurky",
-      "brand": "efko",
+      "brand": "Efko",
       "category_slug": "pantry",
       "subcategory_slug": "canned_sauces",
       "ean_primary": null,
@@ -16442,10 +16415,10 @@
       "shrinkflation": null
     },
     {
-      "offer_id": "albert_hypermarket:prod_5a05f928cefb:1381",
-      "product_id": "prod_5a05f928cefb",
-      "canonical_name": "PIKOK Šunkový salám",
-      "brand": "Pikok",
+      "offer_id": "albert_hypermarket:prod_3ea8defe1633:1381",
+      "product_id": "prod_3ea8defe1633",
+      "canonical_name": "Sunkovy salám",
+      "brand": null,
       "category_slug": "meat",
       "subcategory_slug": "sausages_ham",
       "ean_primary": null,
@@ -16586,7 +16559,7 @@
       "offer_id": "albert_hypermarket:prod_1a9eacf05514:3130",
       "product_id": "prod_1a9eacf05514",
       "canonical_name": "Bohemilk Opočenský jogurt",
-      "brand": null,
+      "brand": "Bohemilk",
       "category_slug": "dairy",
       "subcategory_slug": "yogurt_desserts",
       "ean_primary": null,
@@ -16915,7 +16888,7 @@
       "offer_id": "albert_hypermarket:prod_b2a91ddfe516:3064",
       "product_id": "prod_b2a91ddfe516",
       "canonical_name": "Mucha Sekt",
-      "brand": "Mucha",
+      "brand": "Mucha Sekt",
       "category_slug": "beverages",
       "subcategory_slug": "wine_sparkling",
       "ean_primary": null,
@@ -17385,7 +17358,7 @@
       "offer_id": "albert_hypermarket:prod_121a16117fde:1374",
       "product_id": "prod_121a16117fde",
       "canonical_name": "Česká Chuť Česneková pomazánka se sýrem",
-      "brand": "Česká Chuť",
+      "brand": "Česká chuť",
       "category_slug": "pantry",
       "subcategory_slug": "pantry_other",
       "ean_primary": null,
@@ -17573,7 +17546,7 @@
       "offer_id": "albert_hypermarket:prod_5872b43962e3:1375",
       "product_id": "prod_5872b43962e3",
       "canonical_name": "Česká Chuť Sýrová pikantní pomazánka",
-      "brand": "Česká Chuť",
+      "brand": "Česká chuť",
       "category_slug": "pantry",
       "subcategory_slug": "pantry_other",
       "ean_primary": null,
@@ -17664,10 +17637,10 @@
       "shrinkflation": null
     },
     {
-      "offer_id": "albert_hypermarket:prod_d7a7adfaa641:3095",
-      "product_id": "prod_d7a7adfaa641",
-      "canonical_name": "Řezníkův talíř Ostravská klobása",
-      "brand": "Řezníkův talíř",
+      "offer_id": "albert_hypermarket:prod_01ff6e263c00:3095",
+      "product_id": "prod_01ff6e263c00",
+      "canonical_name": "Ostravská klobása",
+      "brand": null,
       "category_slug": "meat",
       "subcategory_slug": "sausages_ham",
       "ean_primary": null,
@@ -18560,7 +18533,7 @@
       "offer_id": "albert_hypermarket:prod_5a1722d1ac99:2885",
       "product_id": "prod_5a1722d1ac99",
       "canonical_name": "Excellent Plněné gnocchi",
-      "brand": null,
+      "brand": "Excellent",
       "category_slug": "pantry",
       "subcategory_slug": "pantry_other",
       "ean_primary": null,
@@ -19876,7 +19849,7 @@
       "offer_id": "albert_hypermarket:prod_7904c0fe3957:3099",
       "product_id": "prod_7904c0fe3957",
       "canonical_name": "Albertovo uzenářství Mini párečky",
-      "brand": null,
+      "brand": "Albertovo Uzenářství",
       "category_slug": "meat",
       "subcategory_slug": "meat_other",
       "ean_primary": null,
@@ -20111,7 +20084,7 @@
       "offer_id": "albert_hypermarket:prod_7dc02cc9570c:1355",
       "product_id": "prod_7dc02cc9570c",
       "canonical_name": "KK Arašídy",
-      "brand": "KK",
+      "brand": "K&K",
       "category_slug": "pantry",
       "subcategory_slug": "pantry_other",
       "ean_primary": null,
@@ -21004,7 +20977,7 @@
       "offer_id": "albert_hypermarket:prod_38d6aa3335a5:1476",
       "product_id": "prod_38d6aa3335a5",
       "canonical_name": "JOJO Želé bonbony",
-      "brand": "JOJO",
+      "brand": "Jojo",
       "category_slug": "pantry",
       "subcategory_slug": "sweets_snacks",
       "ean_primary": null,
@@ -21283,10 +21256,10 @@
       "shrinkflation": null
     },
     {
-      "offer_id": "albert_hypermarket:prod_9f5ce797fadd:3096",
-      "product_id": "prod_9f5ce797fadd",
-      "canonical_name": "Ponnath Debrecínské párky",
-      "brand": "Ponnath",
+      "offer_id": "albert_hypermarket:prod_2f7b3b9b53ad:3096",
+      "product_id": "prod_2f7b3b9b53ad",
+      "canonical_name": "Debrecinske parky",
+      "brand": null,
       "category_slug": "meat",
       "subcategory_slug": "sausages_ham",
       "ean_primary": null,
@@ -21313,7 +21286,7 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "loyalty_rating": {
@@ -21324,7 +21297,7 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "shrinkflation": null
@@ -21377,10 +21350,10 @@
       "shrinkflation": null
     },
     {
-      "offer_id": "albert_hypermarket:prod_f254db537a47:2859",
-      "product_id": "prod_f254db537a47",
-      "canonical_name": "Kostelecké uzeniny Salám Rio Ebro",
-      "brand": "Kostelecké uzeniny",
+      "offer_id": "albert_hypermarket:prod_b9022072b265:2859",
+      "product_id": "prod_b9022072b265",
+      "canonical_name": "Salám rio ebro",
+      "brand": null,
       "category_slug": "meat",
       "subcategory_slug": "sausages_ham",
       "ean_primary": null,
@@ -21565,10 +21538,10 @@
       "shrinkflation": null
     },
     {
-      "offer_id": "albert_hypermarket:prod_99d3cfc6be0c:1448",
-      "product_id": "prod_99d3cfc6be0c",
-      "canonical_name": "Madeta Jihočeské žervé",
-      "brand": "Madeta",
+      "offer_id": "albert_hypermarket:prod_d2bb613ee219:1448",
+      "product_id": "prod_d2bb613ee219",
+      "canonical_name": "Jihoceske zerve",
+      "brand": null,
       "category_slug": "dairy",
       "subcategory_slug": "dairy_other",
       "ean_primary": null,
@@ -22458,10 +22431,10 @@
       "shrinkflation": null
     },
     {
-      "offer_id": "albert_hypermarket:prod_3aba354464a1:3440",
-      "product_id": "prod_3aba354464a1",
-      "canonical_name": "Jarmark Šunková klobása",
-      "brand": "Jarmark",
+      "offer_id": "albert_hypermarket:prod_5b6e1d99042d:3440",
+      "product_id": "prod_5b6e1d99042d",
+      "canonical_name": "Šunková klobása",
+      "brand": null,
       "category_slug": "meat",
       "subcategory_slug": "sausages_ham",
       "ean_primary": null,
@@ -22864,7 +22837,7 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "loyalty_rating": {
@@ -22875,24 +22848,10 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
-      "shrinkflation": {
-        "product_id": "prod_0a52b465ba74",
-        "price_zone_id": "albert_hypermarket",
-        "old_valid_from": "2026-12-23",
-        "new_valid_from": "2026-12-23",
-        "old_package_size": 210.0,
-        "new_package_size": 160.0,
-        "package_unit": "g",
-        "base_unit": "kg",
-        "size_drop_pct": 23.8,
-        "old_unit_price_czk": 190.0,
-        "new_unit_price_czk": 218.12,
-        "unit_price_change_pct": 14.8,
-        "factual_summary_cz": "Zaznamenaná změna velikosti balení z 210 g na 160 g (-23,8 %); jednotková cena se změnila z 190,00 na 218,12 Kč/kg (+14,8 %)."
-      }
+      "shrinkflation": null
     },
     {
       "offer_id": "albert_hypermarket:prod_904c58667009:1550",
@@ -23462,7 +23421,7 @@
       "offer_id": "albert_hypermarket:prod_e4197cf13661:3098",
       "product_id": "prod_e4197cf13661",
       "canonical_name": "Albertovo uzenářství Anglická slanina",
-      "brand": null,
+      "brand": "Albertovo Uzenářství",
       "category_slug": "meat",
       "subcategory_slug": "sausages_ham",
       "ean_primary": null,
@@ -23509,7 +23468,7 @@
       "offer_id": "albert_hypermarket:prod_4b310379dd99:3091",
       "product_id": "prod_4b310379dd99",
       "canonical_name": "Le & Co Šunka nejvyšší jakosti",
-      "brand": "Le & Co",
+      "brand": "LE&CO",
       "category_slug": "meat",
       "subcategory_slug": "sausages_ham",
       "ean_primary": null,
@@ -23788,10 +23747,10 @@
       "shrinkflation": null
     },
     {
-      "offer_id": "albert_hypermarket:prod_0abab9d7f840:2191",
-      "product_id": "prod_0abab9d7f840",
-      "canonical_name": "Varmuža Tuňáková pomazánka",
-      "brand": "Varmuža",
+      "offer_id": "albert_hypermarket:prod_9b63b6208c3d:2191",
+      "product_id": "prod_9b63b6208c3d",
+      "canonical_name": "Tuňáková pomazánka",
+      "brand": null,
       "category_slug": "pantry",
       "subcategory_slug": "canned_sauces",
       "ean_primary": null,
@@ -24023,10 +23982,10 @@
       "shrinkflation": null
     },
     {
-      "offer_id": "albert_hypermarket:prod_6f483238b002:1382",
-      "product_id": "prod_6f483238b002",
-      "canonical_name": "PIKOK Anglická slanina",
-      "brand": "Pikok",
+      "offer_id": "albert_hypermarket:prod_64f917520c2f:1382",
+      "product_id": "prod_64f917520c2f",
+      "canonical_name": "Anglická slanina",
+      "brand": null,
       "category_slug": "meat",
       "subcategory_slug": "sausages_ham",
       "ean_primary": null,
@@ -24164,10 +24123,10 @@
       "shrinkflation": null
     },
     {
-      "offer_id": "albert_hypermarket:prod_2fbedb6286cd:1245",
-      "product_id": "prod_2fbedb6286cd",
-      "canonical_name": "Řezníkův talíř Šunka od kosti",
-      "brand": "Řezníkův talíř",
+      "offer_id": "albert_hypermarket:prod_94bdbbdcfdaf:1245",
+      "product_id": "prod_94bdbbdcfdaf",
+      "canonical_name": "Šunka od kosti",
+      "brand": null,
       "category_slug": "meat",
       "subcategory_slug": "sausages_ham",
       "ean_primary": null,
@@ -24206,100 +24165,6 @@
         "components": null,
         "explanations": [
           "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "shrinkflation": null
-    },
-    {
-      "offer_id": "albert_hypermarket:prod_55fbfd7d6469:3455",
-      "product_id": "prod_55fbfd7d6469",
-      "canonical_name": "Nature's Promise Veggie Bio Pomazánka",
-      "brand": "Nature's Promise",
-      "category_slug": "dairy",
-      "subcategory_slug": "curd_spreads",
-      "ean_primary": null,
-      "chain_id": "albert",
-      "price_zone_id": "albert_hypermarket",
-      "price_czk": 24.9,
-      "loyalty_price_czk": null,
-      "loyalty_only": false,
-      "unit_price_czk": 199.2,
-      "loyalty_unit_price_czk": null,
-      "package_size": 125.0,
-      "package_unit": "g",
-      "base_unit": "kg",
-      "is_per_100g": false,
-      "min_quantity": 1,
-      "valid_from": "2026-12-23",
-      "valid_to": "2026-12-29",
-      "last_verified_at": "2026-12-25T21:55:31+00:00",
-      "standard_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "loyalty_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "shrinkflation": null
-    },
-    {
-      "offer_id": "albert_hypermarket:prod_7c1d7605746d:1613",
-      "product_id": "prod_7c1d7605746d",
-      "canonical_name": "Nature's Promise Bio Veggie Pomazánka",
-      "brand": "Nature's Promise",
-      "category_slug": "pantry",
-      "subcategory_slug": "pantry_other",
-      "ean_primary": null,
-      "chain_id": "albert",
-      "price_zone_id": "albert_hypermarket",
-      "price_czk": 24.9,
-      "loyalty_price_czk": null,
-      "loyalty_only": false,
-      "unit_price_czk": 199.2,
-      "loyalty_unit_price_czk": null,
-      "package_size": 125.0,
-      "package_unit": "g",
-      "base_unit": "kg",
-      "is_per_100g": false,
-      "min_quantity": 1,
-      "valid_from": "2026-12-27",
-      "valid_to": "2027-01-03",
-      "last_verified_at": "2026-12-25T21:18:50+00:00",
-      "standard_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "loyalty_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "shrinkflation": null
@@ -24496,7 +24361,7 @@
       "offer_id": "albert_hypermarket:prod_cb2e07a5bb39:1388",
       "product_id": "prod_cb2e07a5bb39",
       "canonical_name": "Albertovo uzenářství Šunka nejvyšší jakosti MAXI",
-      "brand": "Albertovo uzenářství",
+      "brand": "Albertovo Uzenářství",
       "category_slug": "meat",
       "subcategory_slug": "sausages_ham",
       "ean_primary": null,
@@ -24916,10 +24781,10 @@
       "shrinkflation": null
     },
     {
-      "offer_id": "albert_hypermarket:prod_16106f1b50c5:1412",
-      "product_id": "prod_16106f1b50c5",
-      "canonical_name": "Nowaco Kuřecí stripsy",
-      "brand": "Nowaco",
+      "offer_id": "albert_hypermarket:prod_f77f0ee79408:1412",
+      "product_id": "prod_f77f0ee79408",
+      "canonical_name": "Kuřecí stripsy",
+      "brand": null,
       "category_slug": "frozen",
       "subcategory_slug": "frozen_meat_fish",
       "ean_primary": null,
@@ -25715,9 +25580,9 @@
       "shrinkflation": null
     },
     {
-      "offer_id": "albert_hypermarket:prod_068b66b2db46:1304",
-      "product_id": "prod_068b66b2db46",
-      "canonical_name": "Canti Prosecco",
+      "offer_id": "albert_hypermarket:prod_39ceb8b9c4fc:1304",
+      "product_id": "prod_39ceb8b9c4fc",
+      "canonical_name": "Canti Prosecco DOC",
       "brand": "Canti",
       "category_slug": "beverages",
       "subcategory_slug": "wine_sparkling",
@@ -26232,6 +26097,53 @@
       "shrinkflation": null
     },
     {
+      "offer_id": "albert_hypermarket:prod_0616cc8698b2:3457",
+      "product_id": "prod_0616cc8698b2",
+      "canonical_name": "Nature s promise healthy life hummus",
+      "brand": "Nature's Promise",
+      "category_slug": "dairy",
+      "subcategory_slug": "dairy_other",
+      "ean_primary": null,
+      "chain_id": "albert",
+      "price_zone_id": "albert_hypermarket",
+      "price_czk": 34.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 218.12,
+      "loyalty_unit_price_czk": null,
+      "package_size": 160.0,
+      "package_unit": "g",
+      "base_unit": "kg",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-23",
+      "valid_to": "2026-12-29",
+      "last_verified_at": "2026-12-25T21:55:31+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
       "offer_id": "albert_hypermarket:prod_a8b4bd9a4fa0:3681",
       "product_id": "prod_a8b4bd9a4fa0",
       "canonical_name": "Česneková kýta",
@@ -26376,7 +26288,7 @@
       "offer_id": "albert_hypermarket:prod_dd3d2a277055:2195",
       "product_id": "prod_dd3d2a277055",
       "canonical_name": "Česká Chuť Herkules",
-      "brand": null,
+      "brand": "Česká chuť",
       "category_slug": "meat",
       "subcategory_slug": "sausages_ham",
       "ean_primary": null,
@@ -26423,7 +26335,7 @@
       "offer_id": "albert_hypermarket:prod_e04909773d8e:1384",
       "product_id": "prod_e04909773d8e",
       "canonical_name": "Královské párky",
-      "brand": null,
+      "brand": "Královské",
       "category_slug": "meat",
       "subcategory_slug": "sausages_ham",
       "ean_primary": null,
@@ -26937,6 +26849,53 @@
       "shrinkflation": null
     },
     {
+      "offer_id": "albert_hypermarket:prod_9f5ce797fadd:1387",
+      "product_id": "prod_9f5ce797fadd",
+      "canonical_name": "Ponnath Debrecínské párky",
+      "brand": "Ponnath",
+      "category_slug": "meat",
+      "subcategory_slug": "sausages_ham",
+      "ean_primary": null,
+      "chain_id": "albert",
+      "price_zone_id": "albert_hypermarket",
+      "price_czk": 44.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 224.5,
+      "loyalty_unit_price_czk": null,
+      "package_size": 200.0,
+      "package_unit": "g",
+      "base_unit": "kg",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-27",
+      "valid_to": "2027-01-03",
+      "last_verified_at": "2026-12-25T21:18:50+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
       "offer_id": "albert_hypermarket:prod_0220ca1aa566:3448",
       "product_id": "prod_0220ca1aa566",
       "canonical_name": "Albertovo Uzenářství Pikantní klobása",
@@ -27092,10 +27051,10 @@
       "shrinkflation": null
     },
     {
-      "offer_id": "albert_hypermarket:prod_83c099e5ead4:2209",
-      "product_id": "prod_83c099e5ead4",
-      "canonical_name": "Řezníkův talíř Dunajská klobása",
-      "brand": "Řezníkův talíř",
+      "offer_id": "albert_hypermarket:prod_f2aa65fd7dae:2209",
+      "product_id": "prod_f2aa65fd7dae",
+      "canonical_name": "Dunajska klobása",
+      "brand": null,
       "category_slug": "meat",
       "subcategory_slug": "sausages_ham",
       "ean_primary": null,
@@ -29022,7 +28981,7 @@
       "offer_id": "albert_hypermarket:ean_8594002001995:1210",
       "product_id": "ean_8594002001995",
       "canonical_name": "Božkov Vaječný likér tradiční",
-      "brand": null,
+      "brand": "Božkov",
       "category_slug": "beverages",
       "subcategory_slug": "spirits",
       "ean_primary": "8594002001995",
@@ -32970,7 +32929,7 @@
       "offer_id": "albert_hypermarket:prod_bd59c3838838:3121",
       "product_id": "prod_bd59c3838838",
       "canonical_name": "Primator Tavený sýr",
-      "brand": "Primator",
+      "brand": "Primátor",
       "category_slug": "dairy",
       "subcategory_slug": "cheese",
       "ean_primary": null,
@@ -33628,7 +33587,7 @@
       "offer_id": "albert_hypermarket:prod_388607a70a7d:1252",
       "product_id": "prod_388607a70a7d",
       "canonical_name": "Král Sýrů duopack",
-      "brand": null,
+      "brand": "Král Sýrů",
       "category_slug": "dairy",
       "subcategory_slug": "cheese",
       "ean_primary": null,
@@ -33675,7 +33634,7 @@
       "offer_id": "albert_hypermarket:prod_bd1e0df0b381:2371",
       "product_id": "prod_bd1e0df0b381",
       "canonical_name": "Martini",
-      "brand": null,
+      "brand": "Martini",
       "category_slug": "beverages",
       "subcategory_slug": "wine_sparkling",
       "ean_primary": null,
@@ -34756,7 +34715,7 @@
       "offer_id": "albert_hypermarket:prod_643e6ddd78f6:3148",
       "product_id": "prod_643e6ddd78f6",
       "canonical_name": "Zmrzlina Magnum",
-      "brand": null,
+      "brand": "Magnum",
       "category_slug": "frozen",
       "subcategory_slug": "ice_cream",
       "ean_primary": null,
@@ -34897,7 +34856,7 @@
       "offer_id": "albert_hypermarket:prod_8eb61cab64cb:3682",
       "product_id": "prod_8eb61cab64cb",
       "canonical_name": "Excellent Nakládaný Camembert s česnekem",
-      "brand": null,
+      "brand": "Excellent",
       "category_slug": "dairy",
       "subcategory_slug": "cheese",
       "ean_primary": null,
@@ -35176,10 +35135,10 @@
       "shrinkflation": null
     },
     {
-      "offer_id": "albert_hypermarket:prod_1fdd88611234:1276",
-      "product_id": "prod_1fdd88611234",
-      "canonical_name": "Stará žitná myslivecká",
-      "brand": "Stará žitná myslivecká",
+      "offer_id": "albert_hypermarket:prod_c3cc4a0c8c0f:1276",
+      "product_id": "prod_c3cc4a0c8c0f",
+      "canonical_name": "Stará Myslivecká",
+      "brand": "Stará Myslivecká",
       "category_slug": "beverages",
       "subcategory_slug": "beverages_other",
       "ean_primary": null,
@@ -35646,9 +35605,9 @@
       "shrinkflation": null
     },
     {
-      "offer_id": "albert_hypermarket:prod_6fd1ae45188d:1498",
-      "product_id": "prod_6fd1ae45188d",
-      "canonical_name": "Franz Josef Tuňákový salát",
+      "offer_id": "albert_hypermarket:prod_cb1614da878c:1498",
+      "product_id": "prod_cb1614da878c",
+      "canonical_name": "FRANZ JOSEF KAISER Tuňákový salát",
       "brand": "Franz Josef",
       "category_slug": "pantry",
       "subcategory_slug": "canned_sauces",
@@ -36304,10 +36263,10 @@
       "shrinkflation": null
     },
     {
-      "offer_id": "albert_hypermarket:prod_a62c7e1ed55e:2866",
-      "product_id": "prod_a62c7e1ed55e",
-      "canonical_name": "Krahulík Svatební Chorizo klobása",
-      "brand": "Krahulík",
+      "offer_id": "albert_hypermarket:prod_204b34f2736e:2866",
+      "product_id": "prod_204b34f2736e",
+      "canonical_name": "Svatebni chorizo klobása",
+      "brand": null,
       "category_slug": "meat",
       "subcategory_slug": "sausages_ham",
       "ean_primary": null,
@@ -36633,10 +36592,10 @@
       "shrinkflation": null
     },
     {
-      "offer_id": "albert_hypermarket:prod_b135ba875ac3:1447",
-      "product_id": "prod_b135ba875ac3",
-      "canonical_name": "AW Olomoucké tvarůžky malé",
-      "brand": "AW",
+      "offer_id": "albert_hypermarket:prod_f0a7aebd0e66:1447",
+      "product_id": "prod_f0a7aebd0e66",
+      "canonical_name": "Olomoucke tvaruzky male",
+      "brand": null,
       "category_slug": "dairy",
       "subcategory_slug": "cheese",
       "ean_primary": null,
@@ -37697,7 +37656,7 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "loyalty_rating": {
@@ -37708,54 +37667,7 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "shrinkflation": null
-    },
-    {
-      "offer_id": "albert_hypermarket:prod_39daf43967e3:1363",
-      "product_id": "prod_39daf43967e3",
-      "canonical_name": "Excellent Paštika ve skle",
-      "brand": "Excellent",
-      "category_slug": "meat",
-      "subcategory_slug": "sausages_ham",
-      "ean_primary": null,
-      "chain_id": "albert",
-      "price_zone_id": "albert_hypermarket",
-      "price_czk": 44.9,
-      "loyalty_price_czk": null,
-      "loyalty_only": false,
-      "unit_price_czk": 359.2,
-      "loyalty_unit_price_czk": null,
-      "package_size": 125.0,
-      "package_unit": "g",
-      "base_unit": "kg",
-      "is_per_100g": false,
-      "min_quantity": 1,
-      "valid_from": "2026-12-23",
-      "valid_to": "2027-01-03",
-      "last_verified_at": "2026-12-25T21:55:31+00:00",
-      "standard_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "loyalty_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "shrinkflation": null
@@ -38731,7 +38643,7 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "loyalty_rating": {
@@ -38742,7 +38654,7 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "shrinkflation": null
@@ -39550,7 +39462,7 @@
       "offer_id": "albert_hypermarket:prod_469a692890f3:3192",
       "product_id": "prod_469a692890f3",
       "canonical_name": "Albert Excellent Batátová pomazánka",
-      "brand": "Albert Excellent",
+      "brand": "Excellent",
       "category_slug": "pantry",
       "subcategory_slug": "pantry_other",
       "ean_primary": null,
@@ -39597,7 +39509,7 @@
       "offer_id": "albert_hypermarket:prod_c3c6970b8d10:3191",
       "product_id": "prod_c3c6970b8d10",
       "canonical_name": "Albert Excellent Hummus s citronem",
-      "brand": "Albert Excellent",
+      "brand": "Excellent",
       "category_slug": "pantry",
       "subcategory_slug": "pantry_other",
       "ean_primary": null,
@@ -39644,7 +39556,7 @@
       "offer_id": "albert_hypermarket:prod_ac8cde396c03:3190",
       "product_id": "prod_ac8cde396c03",
       "canonical_name": "Albert Excellent Hummus s grilovanou zeleninou",
-      "brand": "Albert Excellent",
+      "brand": "Excellent",
       "category_slug": "pantry",
       "subcategory_slug": "pantry_other",
       "ean_primary": null,
@@ -41521,9 +41433,9 @@
       "shrinkflation": null
     },
     {
-      "offer_id": "albert_hypermarket:prod_d93604257fde:3531",
-      "product_id": "prod_d93604257fde",
-      "canonical_name": "Ballantine's Whisky",
+      "offer_id": "albert_hypermarket:prod_77358b4f5498:3531",
+      "product_id": "prod_77358b4f5498",
+      "canonical_name": "Ballantine's",
       "brand": "Ballantine's",
       "category_slug": "beverages",
       "subcategory_slug": "spirits",
@@ -41551,7 +41463,7 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "loyalty_rating": {
@@ -41562,7 +41474,7 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "shrinkflation": null
@@ -41664,55 +41576,8 @@
     {
       "offer_id": "albert_hypermarket:prod_f1341541391a:2413",
       "product_id": "prod_f1341541391a",
-      "canonical_name": "Stará žitná myslivecká Bourbon Cask",
-      "brand": "Stará žitná myslivecká",
-      "category_slug": "beverages",
-      "subcategory_slug": "spirits",
-      "ean_primary": null,
-      "chain_id": "albert",
-      "price_zone_id": "albert_hypermarket",
-      "price_czk": 299.0,
-      "loyalty_price_czk": null,
-      "loyalty_only": false,
-      "unit_price_czk": 427.14,
-      "loyalty_unit_price_czk": null,
-      "package_size": 700.0,
-      "package_unit": "ml",
-      "base_unit": "l",
-      "is_per_100g": false,
-      "min_quantity": 1,
-      "valid_from": "2026-12-23",
-      "valid_to": "2026-12-29",
-      "last_verified_at": "2026-12-25T21:18:50+00:00",
-      "standard_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "loyalty_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "shrinkflation": null
-    },
-    {
-      "offer_id": "albert_hypermarket:prod_77358b4f5498:2408",
-      "product_id": "prod_77358b4f5498",
-      "canonical_name": "Ballantine's",
-      "brand": "Ballantine's",
+      "canonical_name": "Stará Myslivecká Stará žitná myslivecká Bourbon Cask",
+      "brand": "Stará Myslivecká",
       "category_slug": "beverages",
       "subcategory_slug": "spirits",
       "ean_primary": null,
@@ -41947,7 +41812,7 @@
       "offer_id": "albert_hypermarket:prod_77de34c1cdaf:1243",
       "product_id": "prod_77de34c1cdaf",
       "canonical_name": "TULLAMORE DEW",
-      "brand": "TULLAMORE DEW",
+      "brand": "Tullamore D.E.W.",
       "category_slug": "beverages",
       "subcategory_slug": "spirits",
       "ean_primary": null,
@@ -42370,53 +42235,6 @@
       "offer_id": "albert_hypermarket:prod_4c16b5cb62d8:3154",
       "product_id": "prod_4c16b5cb62d8",
       "canonical_name": "Perla Origins",
-      "brand": "Perla",
-      "category_slug": "beverages",
-      "subcategory_slug": "spirits",
-      "ean_primary": null,
-      "chain_id": "albert",
-      "price_zone_id": "albert_hypermarket",
-      "price_czk": 109.9,
-      "loyalty_price_czk": null,
-      "loyalty_only": false,
-      "unit_price_czk": 439.6,
-      "loyalty_unit_price_czk": null,
-      "package_size": 250.0,
-      "package_unit": "g",
-      "base_unit": "kg",
-      "is_per_100g": false,
-      "min_quantity": 1,
-      "valid_from": "2026-12-27",
-      "valid_to": "2027-01-03",
-      "last_verified_at": "2026-12-25T21:18:50+00:00",
-      "standard_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "loyalty_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "shrinkflation": null
-    },
-    {
-      "offer_id": "albert_hypermarket:prod_568e7816bdbb:1489",
-      "product_id": "prod_568e7816bdbb",
-      "canonical_name": "PERLA ORIGINS mletá káva",
       "brand": "Perla",
       "category_slug": "beverages",
       "subcategory_slug": "spirits",
@@ -43028,7 +42846,7 @@
       "offer_id": "albert_hypermarket:prod_387b3779bc1d:1611",
       "product_id": "prod_387b3779bc1d",
       "canonical_name": "Albert Excellent Hummus s černým česnekem",
-      "brand": "Albert Excellent",
+      "brand": "Excellent",
       "category_slug": "pantry",
       "subcategory_slug": "pantry_other",
       "ean_primary": null,
@@ -44344,7 +44162,7 @@
       "offer_id": "albert_hypermarket:prod_761f76351911:1607",
       "product_id": "prod_761f76351911",
       "canonical_name": "Albert Excellent Párty talíř",
-      "brand": "Albert Excellent",
+      "brand": "Excellent",
       "category_slug": "meat",
       "subcategory_slug": "meat_other",
       "ean_primary": null,
@@ -47493,7 +47311,7 @@
       "offer_id": "albert_hypermarket:prod_93b0aaf95468:3194",
       "product_id": "prod_93b0aaf95468",
       "canonical_name": "Albert Excellent S hořčičným semínkem - sýrové kostky",
-      "brand": "Albert Excellent",
+      "brand": "Excellent",
       "category_slug": "dairy",
       "subcategory_slug": "cheese",
       "ean_primary": null,
@@ -47634,7 +47452,7 @@
       "offer_id": "albert_hypermarket:prod_82719a11e00c:1608",
       "product_id": "prod_82719a11e00c",
       "canonical_name": "Albert Excellent Vánoční talíř",
-      "brand": "Albert Excellent",
+      "brand": "Excellent",
       "category_slug": "meat",
       "subcategory_slug": "meat_other",
       "ean_primary": null,
@@ -47725,10 +47543,10 @@
       "shrinkflation": null
     },
     {
-      "offer_id": "albert_hypermarket:prod_54d8723a1401:1403",
-      "product_id": "prod_54d8723a1401",
-      "canonical_name": "Albert Excellent Hovězí rumpsteak",
-      "brand": "Albert Excellent",
+      "offer_id": "albert_hypermarket:prod_e7a8c3a53666:1403",
+      "product_id": "prod_e7a8c3a53666",
+      "canonical_name": "Excellent Hovezi rumpsteak",
+      "brand": "Excellent",
       "category_slug": "meat",
       "subcategory_slug": "pork_beef",
       "ean_primary": null,
@@ -47960,12 +47778,12 @@
       "shrinkflation": null
     },
     {
-      "offer_id": "albert_hypermarket:prod_b86daae6a85b:1484",
-      "product_id": "prod_b86daae6a85b",
+      "offer_id": "albert_hypermarket:prod_0d075f31b587:1484",
+      "product_id": "prod_0d075f31b587",
       "canonical_name": "Pickwick Ranní čaj",
       "brand": "Pickwick",
-      "category_slug": "beverages",
-      "subcategory_slug": "coffee_tea",
+      "category_slug": "pantry",
+      "subcategory_slug": "pantry_other",
       "ean_primary": null,
       "chain_id": "albert",
       "price_zone_id": "albert_hypermarket",
@@ -48762,7 +48580,7 @@
       "offer_id": "albert_hypermarket:prod_90a8f33742aa:1610",
       "product_id": "prod_90a8f33742aa",
       "canonical_name": "Albert Excellent Zaanlander starý - kostky",
-      "brand": "Albert Excellent",
+      "brand": "Excellent",
       "category_slug": "dairy",
       "subcategory_slug": "dairy_other",
       "ean_primary": null,
@@ -49044,7 +48862,7 @@
       "offer_id": "albert_hypermarket:prod_58c4288b6449:1609",
       "product_id": "prod_58c4288b6449",
       "canonical_name": "Albert Excellent Sýr Manchego - plátky",
-      "brand": "Albert Excellent",
+      "brand": "Excellent",
       "category_slug": "dairy",
       "subcategory_slug": "cheese",
       "ean_primary": null,
@@ -49326,7 +49144,7 @@
       "offer_id": "albert_hypermarket:prod_73e5f622250c:1612",
       "product_id": "prod_73e5f622250c",
       "canonical_name": "Albert Excellent Papričky plněné sýrem",
-      "brand": "Albert Excellent",
+      "brand": "Excellent",
       "category_slug": "pantry",
       "subcategory_slug": "pantry_other",
       "ean_primary": null,
@@ -49981,10 +49799,10 @@
       "shrinkflation": null
     },
     {
-      "offer_id": "albert_hypermarket:prod_5d3ba61ef49d:3453",
-      "product_id": "prod_5d3ba61ef49d",
-      "canonical_name": "Nekton Sardel očka s kapary",
-      "brand": "Nekton",
+      "offer_id": "albert_hypermarket:prod_5237eddbec2c:3453",
+      "product_id": "prod_5237eddbec2c",
+      "canonical_name": "Sardel ocka s kapary",
+      "brand": null,
       "category_slug": "pantry",
       "subcategory_slug": "pantry_other",
       "ean_primary": null,
@@ -50031,7 +49849,7 @@
       "offer_id": "albert_hypermarket:prod_234ba45c0cb8:3193",
       "product_id": "prod_234ba45c0cb8",
       "canonical_name": "Albert Excellent Duo - Gouda kostky/fuet",
-      "brand": "Albert Excellent",
+      "brand": "Excellent",
       "category_slug": "dairy",
       "subcategory_slug": "cheese",
       "ean_primary": null,
@@ -50468,7 +50286,7 @@
       "offer_id": "albert_hypermarket:prod_1e03e13f2d86:3197",
       "product_id": "prod_1e03e13f2d86",
       "canonical_name": "Albert Excellent Salám v pepřové krustě",
-      "brand": "Albert Excellent",
+      "brand": "Excellent",
       "category_slug": "meat",
       "subcategory_slug": "sausages_ham",
       "ean_primary": null,
@@ -51220,7 +51038,7 @@
       "offer_id": "albert_hypermarket:prod_0f39021fe3b3:1606",
       "product_id": "prod_0f39021fe3b3",
       "canonical_name": "Albert Excellent Chorizo",
-      "brand": "Albert Excellent",
+      "brand": "Excellent",
       "category_slug": "meat",
       "subcategory_slug": "sausages_ham",
       "ean_primary": null,
@@ -51690,7 +51508,7 @@
       "offer_id": "albert_hypermarket:prod_26a2a2e85717:3196",
       "product_id": "prod_26a2a2e85717",
       "canonical_name": "Albert Excellent Krevety v chilli",
-      "brand": "Albert Excellent",
+      "brand": "Excellent",
       "category_slug": "frozen",
       "subcategory_slug": "frozen_meat_fish",
       "ean_primary": null,
@@ -51737,7 +51555,7 @@
       "offer_id": "albert_hypermarket:prod_16f76e822434:1605",
       "product_id": "prod_16f76e822434",
       "canonical_name": "Albert Excellent Plněná coppa s krémovým sýrem a lanýžem",
-      "brand": "Albert Excellent",
+      "brand": "Excellent",
       "category_slug": "meat",
       "subcategory_slug": "meat_other",
       "ean_primary": null,
@@ -52301,7 +52119,7 @@
       "offer_id": "albert_hypermarket:prod_091acaa88cdd:1604",
       "product_id": "prod_091acaa88cdd",
       "canonical_name": "Albert Excellent Spianata Romana",
-      "brand": "Albert Excellent",
+      "brand": "Excellent",
       "category_slug": "meat",
       "subcategory_slug": "meat_other",
       "ean_primary": null,
@@ -52469,7 +52287,7 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "loyalty_rating": {
@@ -52480,54 +52298,7 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "shrinkflation": null
-    },
-    {
-      "offer_id": "albert_hypermarket:prod_7f3a7f59d708:2274",
-      "product_id": "prod_7f3a7f59d708",
-      "canonical_name": "Davidoff instantní káva",
-      "brand": "Davidoff",
-      "category_slug": "beverages",
-      "subcategory_slug": "coffee_tea",
-      "ean_primary": null,
-      "chain_id": "albert",
-      "price_zone_id": "albert_hypermarket",
-      "price_czk": 149.9,
-      "loyalty_price_czk": null,
-      "loyalty_only": false,
-      "unit_price_czk": 1499.0,
-      "loyalty_unit_price_czk": null,
-      "package_size": 100.0,
-      "package_unit": "g",
-      "base_unit": "kg",
-      "is_per_100g": false,
-      "min_quantity": 1,
-      "valid_from": "2026-12-23",
-      "valid_to": "2026-12-29",
-      "last_verified_at": "2026-12-25T21:18:50+00:00",
-      "standard_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "loyalty_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "shrinkflation": null
@@ -52630,7 +52401,7 @@
       "offer_id": "albert_hypermarket:prod_f0969b352846:3195",
       "product_id": "prod_f0969b352846",
       "canonical_name": "Albert Excellent Jamón Serrano Reserva",
-      "brand": "Albert Excellent",
+      "brand": "Excellent",
       "category_slug": "meat",
       "subcategory_slug": "meat_other",
       "ean_primary": null,

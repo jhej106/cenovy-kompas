@@ -5,11 +5,11 @@
     "brand": "Bohemia",
     "category_slug": "pantry",
     "ean_primary": "8594004480019",
-    "current_package_size": 250.0,
+    "current_package_size": 140.0,
     "current_package_unit": "g",
     "base_unit": "kg",
     "created_at": "2026-12-25T08:37:47+00:00",
-    "updated_at": "2026-12-25T22:44:52+00:00"
+    "updated_at": "2026-12-29T20:30:16+00:00"
   },
   "history_by_zone": {
     "billa_express_city": [
@@ -986,77 +986,9 @@
         "valid_to": "2026-12-30",
         "last_verified_at": "2026-12-25T08:53:39+00:00"
       }
-    ],
-    "penny_national": [
-      {
-        "id": 6538,
-        "product_id": "ean_8594004480019",
-        "price_zone_id": "penny_national",
-        "flyer_id": 31,
-        "price_czk": 34.9,
-        "loyalty_price_czk": null,
-        "unit_price_czk": 139.6,
-        "loyalty_unit_price_czk": null,
-        "package_size": 250.0,
-        "package_unit": "g",
-        "is_per_100g": false,
-        "min_quantity": 1,
-        "loyalty_only": false,
-        "price_type": "flyer_promo",
-        "valid_from": "2026-12-27",
-        "valid_to": "2027-01-02",
-        "last_verified_at": "2026-12-25T22:44:52+00:00"
-      }
     ]
   },
   "active_offers": [
-    {
-      "offer_id": "penny_national:ean_8594004480019:6538",
-      "product_id": "ean_8594004480019",
-      "canonical_name": "Bohemia Chips Solené",
-      "brand": "Bohemia",
-      "category_slug": "pantry",
-      "subcategory_slug": "sweets_snacks",
-      "ean_primary": "8594004480019",
-      "chain_id": "penny",
-      "price_zone_id": "penny_national",
-      "price_czk": 34.9,
-      "loyalty_price_czk": null,
-      "loyalty_only": false,
-      "unit_price_czk": 139.6,
-      "loyalty_unit_price_czk": null,
-      "package_size": 250.0,
-      "package_unit": "g",
-      "base_unit": "kg",
-      "is_per_100g": false,
-      "min_quantity": 1,
-      "valid_from": "2026-12-27",
-      "valid_to": "2027-01-02",
-      "last_verified_at": "2026-12-25T22:44:52+00:00",
-      "standard_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "loyalty_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "shrinkflation": null
-    },
     {
       "offer_id": "billa_standard:ean_8594004480019:803",
       "product_id": "ean_8594004480019",
@@ -1082,7 +1014,7 @@
       "last_verified_at": "2026-12-25T08:53:39+00:00",
       "standard_rating": {
         "grade": "D",
-        "score": 5.6,
+        "score": 10.6,
         "label_cz": "Běžná nebo vyšší cena oproti 6měsíčnímu mediánu",
         "is_yearly_low": false,
         "history_mode": "combined",
@@ -1090,12 +1022,12 @@
           "median_score": 0.0,
           "rarity_score": 20.2,
           "percentile_score": 2.5,
-          "market_score": 0.0,
+          "market_score": 50.5,
           "median_180d_unit_price_czk": 220.71,
           "regular_receipt_median_unit_price_czk": 342.14,
           "promo_weeks_ratio_26w": 0.4231,
           "min_365d_unit_price_czk": 206.43,
-          "other_chains_median_unit_price_czk": 201.58,
+          "other_chains_median_unit_price_czk": 263.57,
           "sanity_cap_applied": false
         },
         "explanations": [
@@ -1106,7 +1038,7 @@
       },
       "loyalty_rating": {
         "grade": "D",
-        "score": 5.6,
+        "score": 10.7,
         "label_cz": "Běžná nebo vyšší cena oproti 6měsíčnímu mediánu",
         "is_yearly_low": false,
         "history_mode": "combined",
@@ -1114,12 +1046,12 @@
           "median_score": 0.0,
           "rarity_score": 20.2,
           "percentile_score": 2.5,
-          "market_score": 0.0,
+          "market_score": 51.0,
           "median_180d_unit_price_czk": 206.43,
           "regular_receipt_median_unit_price_czk": 342.14,
           "promo_weeks_ratio_26w": 0.4231,
           "min_365d_unit_price_czk": 192.14,
-          "other_chains_median_unit_price_czk": 190.87,
+          "other_chains_median_unit_price_czk": 242.14,
           "sanity_cap_applied": false
         },
         "explanations": [
@@ -1155,7 +1087,7 @@
       "last_verified_at": "2026-12-25T08:53:39+00:00",
       "standard_rating": {
         "grade": "D",
-        "score": 0.3,
+        "score": 4.2,
         "label_cz": "Běžná nebo vyšší cena oproti 6měsíčnímu mediánu",
         "is_yearly_low": false,
         "history_mode": "combined",
@@ -1163,12 +1095,12 @@
           "median_score": 0.0,
           "rarity_score": 0.0,
           "percentile_score": 1.6,
-          "market_score": 0.0,
+          "market_score": 38.3,
           "median_180d_unit_price_czk": 227.86,
           "regular_receipt_median_unit_price_czk": 349.29,
           "promo_weeks_ratio_26w": 0.6538,
           "min_365d_unit_price_czk": 213.57,
-          "other_chains_median_unit_price_czk": 198.01,
+          "other_chains_median_unit_price_czk": 256.43,
           "sanity_cap_applied": false
         },
         "explanations": [
@@ -1179,7 +1111,7 @@
       },
       "loyalty_rating": {
         "grade": "D",
-        "score": 0.3,
+        "score": 4.1,
         "label_cz": "Běžná nebo vyšší cena oproti 6měsíčnímu mediánu",
         "is_yearly_low": false,
         "history_mode": "combined",
@@ -1187,12 +1119,12 @@
           "median_score": 0.0,
           "rarity_score": 0.0,
           "percentile_score": 1.6,
-          "market_score": 0.0,
+          "market_score": 37.7,
           "median_180d_unit_price_czk": 213.57,
           "regular_receipt_median_unit_price_czk": 349.29,
           "promo_weeks_ratio_26w": 0.6538,
           "min_365d_unit_price_czk": 199.29,
-          "other_chains_median_unit_price_czk": 187.3,
+          "other_chains_median_unit_price_czk": 235.0,
           "sanity_cap_applied": false
         },
         "explanations": [
@@ -1228,7 +1160,7 @@
       "last_verified_at": "2026-12-25T08:53:39+00:00",
       "standard_rating": {
         "grade": "D",
-        "score": 10.7,
+        "score": 13.9,
         "label_cz": "Běžná nebo vyšší cena oproti 6měsíčnímu mediánu",
         "is_yearly_low": false,
         "history_mode": "combined",
@@ -1236,12 +1168,12 @@
           "median_score": 0.0,
           "rarity_score": 40.5,
           "percentile_score": 2.7,
-          "market_score": 0.0,
+          "market_score": 32.4,
           "median_180d_unit_price_czk": 256.43,
           "regular_receipt_median_unit_price_czk": 363.57,
           "promo_weeks_ratio_26w": 0.3462,
           "min_365d_unit_price_czk": 227.86,
-          "other_chains_median_unit_price_czk": 201.58,
+          "other_chains_median_unit_price_czk": 263.57,
           "sanity_cap_applied": false
         },
         "explanations": [
@@ -1252,7 +1184,7 @@
       },
       "loyalty_rating": {
         "grade": "D",
-        "score": 10.7,
+        "score": 13.8,
         "label_cz": "Běžná nebo vyšší cena oproti 6měsíčnímu mediánu",
         "is_yearly_low": false,
         "history_mode": "combined",
@@ -1260,12 +1192,12 @@
           "median_score": 0.0,
           "rarity_score": 40.5,
           "percentile_score": 2.7,
-          "market_score": 0.0,
+          "market_score": 31.3,
           "median_180d_unit_price_czk": 242.14,
           "regular_receipt_median_unit_price_czk": 363.57,
           "promo_weeks_ratio_26w": 0.3462,
           "min_365d_unit_price_czk": 213.57,
-          "other_chains_median_unit_price_czk": 190.87,
+          "other_chains_median_unit_price_czk": 242.14,
           "sanity_cap_applied": false
         },
         "explanations": [

@@ -1,15 +1,15 @@
 {
   "product": {
     "id": "prod_58762d7b1c29",
-    "canonical_name": "Madeland sýr holandského typu",
-    "brand": null,
+    "canonical_name": "Madeta Madeland sýr holandského typu",
+    "brand": "Madeta",
     "category_slug": "dairy",
     "ean_primary": null,
     "current_package_size": 100.0,
     "current_package_unit": "g",
     "base_unit": "kg",
     "created_at": "2026-12-25T22:40:12+00:00",
-    "updated_at": "2026-12-25T22:40:12+00:00"
+    "updated_at": "2026-12-29T20:30:16+00:00"
   },
   "history_by_zone": {
     "kaufland_praha": [
