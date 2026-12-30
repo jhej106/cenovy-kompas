@@ -1,5 +1,6 @@
 import { Check, ChevronDown, X } from 'lucide-react';
 import {
+  useCallback,
   useEffect,
   useLayoutEffect,
   useRef,
@@ -32,12 +33,22 @@ interface CustomSelectProps<T extends string> {
   icon?: ReactNode;
   className?: string;
   closeLabel?: string;
+  align?: 'left' | 'right' | 'auto';
+}
+
+interface PopoverRect {
+  top: number;
+  left: number;
+  width: number;
+  maxHeight: number;
+  originX: 'left' | 'right';
+  originY: 'top' | 'bottom';
 }
 
 /**
  * Plně stylovaná náhrada za nativní `<select>` (0 systémových bílých dialogů v Dark Mode).
- * Desktop (>= 640 px): pružný plovoucí popover (#21 Spring Modal).
- * Mobil (< 640 px): tématický Bottom Sheet se zachováním aktivního tématu a bezpečných okrajů.
+ * Desktop/tablet (>= 768 px): matematicky zarovnaný plovoucí popover k triggeru a hranicím modalu.
+ * Mobil (< 768 px): tématický Bottom Sheet se zachováním aktivního tématu a bezpečných okrajů.
  */
 export function CustomSelect<T extends string>({
   id,
@@ -50,14 +61,11 @@ export function CustomSelect<T extends string>({
   icon,
   className = '',
   closeLabel = 'Zavřít',
+  align = 'auto',
 }: CustomSelectProps<T>) {
   const [open, setOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
-  const [popoverRect, setPopoverRect] = useState<{
-    top: number;
-    left: number;
-    width: number;
-  } | null>(null);
+  const [popoverRect, setPopoverRect] = useState<PopoverRect | null>(null);
 
   const triggerRef = useRef<HTMLButtonElement | null>(null);
   const menuRef = useRef<HTMLDivElement | null>(null);
@@ -65,38 +73,95 @@ export function CustomSelect<T extends string>({
 
   const selected = options.find((opt) => opt.value === value) ?? options[0];
 
-  useLayoutEffect(() => {
-    if (!open) return;
-    const mobile = window.innerWidth < 640;
-    setIsMobile(mobile);
-    if (!mobile && triggerRef.current) {
-      const rect = triggerRef.current.getBoundingClientRect();
-      const width = Math.min(Math.max(rect.width, 280), window.innerWidth - 24);
-      const left = Math.max(
-        12,
-        Math.min(rect.left, window.innerWidth - width - 12)
-      );
-      const estHeight = Math.min(360, options.length * 48 + 16);
-      const spaceBelow = window.innerHeight - rect.bottom - 12;
-      const top =
-        spaceBelow < estHeight && rect.top > estHeight
-          ? Math.max(12, rect.top - estHeight - 6)
-          : Math.min(rect.bottom + 6, window.innerHeight - estHeight - 12);
-      setPopoverRect({ top, left, width });
+  const computePopoverRect = useCallback((): PopoverRect | null => {
+    const trigger = triggerRef.current;
+    if (!trigger) return null;
+    const rect = trigger.getBoundingClientRect();
+    const dialogEl = trigger.closest('[role="dialog"]');
+    const dialogRect = dialogEl ? dialogEl.getBoundingClientRect() : null;
+
+    const boundLeft = dialogRect ? Math.max(12, dialogRect.left + 8) : 12;
+    const boundRight = dialogRect
+      ? Math.min(window.innerWidth - 12, dialogRect.right - 8)
+      : window.innerWidth - 12;
+    const maxAvailW = Math.max(180, boundRight - boundLeft);
+
+    // Šířka přesně sleduje trigger (min. 240 px jen pokud je trigger užší)
+    const desiredWidth = Math.max(rect.width, Math.min(240, maxAvailW));
+    const width = Math.min(desiredWidth, maxAvailW);
+
+    const preferRight =
+      align === 'right' || (align === 'auto' && rect.left + width > boundRight);
+
+    let left: number;
+    let originX: 'left' | 'right';
+    if (preferRight) {
+      left = Math.max(boundLeft, Math.min(rect.right - width, boundRight - width));
+      originX = 'right';
+    } else {
+      left = Math.max(boundLeft, Math.min(rect.left, boundRight - width));
+      originX = 'left';
     }
-  }, [open, options.length]);
+
+    const gap = 6;
+    const measuredH = menuRef.current?.offsetHeight;
+    const estHeight =
+      measuredH && measuredH > 0
+        ? Math.min(360, measuredH)
+        : Math.min(340, options.length * 44 + 14);
+    const spaceBelow = window.innerHeight - rect.bottom - gap - 12;
+    const spaceAbove = rect.top - gap - 12;
+
+    if (spaceBelow >= estHeight || spaceBelow >= spaceAbove) {
+      const top = Math.max(12, rect.bottom + gap);
+      return {
+        top,
+        left,
+        width,
+        maxHeight: Math.max(160, Math.min(360, window.innerHeight - top - 12)),
+        originX,
+        originY: 'top',
+      };
+    }
+
+    const maxHeight = Math.max(160, Math.min(360, spaceAbove));
+    const usedH = Math.min(estHeight, maxHeight);
+    return {
+      top: Math.max(12, rect.top - gap - usedH),
+      left,
+      width,
+      maxHeight,
+      originX,
+      originY: 'bottom',
+    };
+  }, [align, options.length]);
+
+  useLayoutEffect(() => {
+    if (!mounted) return;
+    const mobile = window.innerWidth < 768;
+    setIsMobile(mobile);
+    if (!mobile) {
+      const next = computePopoverRect();
+      if (next) setPopoverRect(next);
+    }
+  }, [computePopoverRect, mounted, open]);
 
   useEffect(() => {
     if (!open) return;
 
-    const handleResizeOrScroll = () => {
-      if (window.innerWidth >= 640) {
-        setOpen(false);
+    const handleViewportChange = () => {
+      if (window.innerWidth < 768) {
+        setIsMobile(true);
+        return;
       }
+      setIsMobile(false);
+      const next = computePopoverRect();
+      if (next) setPopoverRect(next);
     };
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
+        e.stopImmediatePropagation();
         e.stopPropagation();
         e.preventDefault();
         setOpen(false);
@@ -104,17 +169,29 @@ export function CustomSelect<T extends string>({
       }
     };
 
-    document.addEventListener('keydown', handleKeyDown, true);
-    window.addEventListener('resize', handleResizeOrScroll);
+    // window capture běží vždy před document capture (useModalBehavior rodičovského modalu)
+    window.addEventListener('keydown', handleKeyDown, true);
+    window.addEventListener('resize', handleViewportChange);
+    // Capture fáze sleduje i scroll uvnitř ProductDetailModal
+    window.addEventListener('scroll', handleViewportChange, true);
     return () => {
-      document.removeEventListener('keydown', handleKeyDown, true);
-      window.removeEventListener('resize', handleResizeOrScroll);
+      window.removeEventListener('keydown', handleKeyDown, true);
+      window.removeEventListener('resize', handleViewportChange);
+      window.removeEventListener('scroll', handleViewportChange, true);
     };
-  }, [open]);
+  }, [computePopoverRect, open]);
 
   const handleToggle = () => {
     triggerHaptic(6);
     triggerJelly(triggerRef.current);
+    if (!open) {
+      const mobile = window.innerWidth < 768;
+      setIsMobile(mobile);
+      if (!mobile) {
+        const next = computePopoverRect();
+        if (next) setPopoverRect(next);
+      }
+    }
     setOpen((prev) => !prev);
   };
 
@@ -135,7 +212,7 @@ export function CustomSelect<T extends string>({
         aria-expanded={open}
         aria-label={ariaLabel}
         onClick={handleToggle}
-        className={`tactile-press flex min-h-[42px] w-full min-w-0 items-center justify-between gap-2 rounded-lg border px-3 text-left text-xs font-medium ${
+        className={`tactile-press flex min-h-[40px] w-full min-w-0 items-center justify-between gap-1.5 rounded-lg border px-2.5 text-left text-xs font-medium md:min-h-[42px] md:gap-2 md:px-3 ${
           open
             ? 'border-emerald-500/70 bg-emerald-50/70 text-emerald-950 ring-2 ring-emerald-500/20 dark:border-emerald-500/50 dark:bg-emerald-950/35 dark:text-emerald-100'
             : 'border-neutral-200 bg-neutral-50 text-neutral-800 hover:border-neutral-400 dark:border-neutral-800 dark:bg-[#0E0E0E] dark:text-neutral-200 dark:hover:border-neutral-600'
@@ -144,19 +221,19 @@ export function CustomSelect<T extends string>({
         <span className="flex min-w-0 flex-1 items-center gap-1.5">
           {icon && <span className="shrink-0 text-neutral-500 dark:text-neutral-400">{icon}</span>}
           {prefixLabel && (
-            <span className="hidden shrink-0 font-normal text-neutral-500 sm:inline dark:text-neutral-400">
+            <span className="hidden shrink-0 font-normal text-neutral-500 md:inline dark:text-neutral-400">
               {prefixLabel}
             </span>
           )}
-          <span className="truncate font-semibold sm:hidden">
+          <span className="truncate font-semibold md:hidden">
             {selected?.shortLabel ?? selected?.label}
           </span>
-          <span className="hidden truncate font-semibold sm:inline">
+          <span className="hidden truncate font-semibold md:inline">
             {selected?.label}
           </span>
         </span>
         <ChevronDown
-          className={`h-4 w-4 shrink-0 text-neutral-500 transition-transform duration-300 dark:text-neutral-400 ${
+          className={`h-3.5 w-3.5 shrink-0 text-neutral-500 transition-transform duration-300 md:h-4 md:w-4 dark:text-neutral-400 ${
             open ? 'rotate-180 text-emerald-600 dark:text-emerald-400' : ''
           }`}
         />
@@ -244,7 +321,7 @@ export function CustomSelect<T extends string>({
                 </div>
               </div>
             ) : (
-              /* Desktopový plovoucí Popover (#21 Spring Popover) */
+              /* Desktopový/tabletový přesně zarovnaný Popover (#21 Spring Popover) */
               <div
                 ref={menuRef}
                 role="listbox"
@@ -252,13 +329,15 @@ export function CustomSelect<T extends string>({
                 style={
                   popoverRect
                     ? {
-                        top: `${popoverRect.top}px`,
-                        left: `${popoverRect.left}px`,
-                        width: `${popoverRect.width}px`,
+                        top: `${Math.round(popoverRect.top)}px`,
+                        left: `${Math.round(popoverRect.left)}px`,
+                        width: `${Math.round(popoverRect.width)}px`,
+                        maxHeight: `${Math.round(popoverRect.maxHeight)}px`,
+                        transformOrigin: `${popoverRect.originY} ${popoverRect.originX}`,
                       }
-                    : { top: '64px', left: '16px', width: '280px' }
+                    : { visibility: 'hidden' }
                 }
-                className={`fixed z-10 max-h-[360px] space-y-1 overflow-y-auto overscroll-contain rounded-xl border border-neutral-200 bg-white p-1.5 shadow-2xl dark:border-neutral-700/90 dark:bg-[#161616] ${
+                className={`fixed z-10 space-y-1 overflow-y-auto overscroll-contain rounded-xl border border-neutral-200 bg-white p-1.5 shadow-2xl dark:border-neutral-700/90 dark:bg-[#161616] ${
                   isExiting ? 'v2-popover-exit' : 'v2-popover-enter'
                 }`}
               >
@@ -271,7 +350,7 @@ export function CustomSelect<T extends string>({
                       role="option"
                       aria-selected={isSelected}
                       onClick={() => handleSelect(opt.value)}
-                      className={`flex min-h-[42px] w-full items-center justify-between rounded-lg px-3 py-2 text-left text-xs ${
+                      className={`flex min-h-[40px] w-full items-center justify-between rounded-lg px-3 py-2 text-left text-xs ${
                         isSelected
                           ? 'bg-emerald-50 font-semibold text-emerald-950 dark:bg-emerald-950/60 dark:text-emerald-200'
                           : 'font-medium text-neutral-800 hover:bg-neutral-100 dark:text-neutral-200 dark:hover:bg-neutral-800/80'

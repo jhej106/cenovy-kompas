@@ -9,7 +9,7 @@ import {
   Search,
   X,
 } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import {
   ALL_CATEGORIES,
   getCategoryLabel,
@@ -72,6 +72,11 @@ interface FilterSortBarProps {
   totalResultsCount: number;
 }
 
+interface WaveState {
+  origin: number;
+  seq: number;
+}
+
 function InlineSquishTrack({
   checked,
   animClass,
@@ -91,7 +96,7 @@ function InlineSquishTrack({
         {
           '--squish-x': checked ? '12px' : '0px',
           '--squish-dist': '12px',
-        } as React.CSSProperties
+        } as CSSProperties
       }
     >
       <span
@@ -139,14 +144,17 @@ export function FilterSortBar({
   const [advancedOpen, setAdvancedOpen] = useState(false);
   const catBtnRefs = useRef<Record<string, HTMLButtonElement | null>>({});
 
+  // Mexická vlna napříč řetězci a kategoriemi (oběma směry od kliknuté pilulky)
+  const [chainWave, setChainWave] = useState<WaveState | null>(null);
+  const [catWave, setCatWave] = useState<WaveState | null>(null);
+
   // #1 Toggle Squish animace pro Věrnostní a Seskupit
   const mountedRef = useRef(false);
   const [loyaltyAnim, setLoyaltyAnim] = useState('');
   const [groupAnim, setGroupAnim] = useState('');
 
   useEffect(() => {
-    if (!mountedRef.current) return;
-    if (prefersReducedMotion()) return;
+    if (!mountedRef.current || prefersReducedMotion()) return;
     setLoyaltyAnim(loyaltyMode ? 'v2-squish-anim-on' : 'v2-squish-anim-off');
     const timer = window.setTimeout(() => setLoyaltyAnim(''), 340);
     return () => window.clearTimeout(timer);
@@ -216,90 +224,136 @@ export function FilterSortBar({
       ? 'border-emerald-500/70 bg-emerald-50/90 text-emerald-950 dark:border-emerald-500/55 dark:bg-emerald-950/50 dark:text-emerald-200'
       : 'border-neutral-200 bg-neutral-50 text-neutral-700 hover:border-neutral-400 dark:border-neutral-800 dark:bg-[#0E0E0E] dark:text-neutral-300 dark:hover:border-neutral-600';
 
+  const getWaveProps = (wave: WaveState | null, idx: number) => {
+    if (!wave || prefersReducedMotion()) {
+      return { className: 'inline-flex shrink-0', style: undefined };
+    }
+    const dist = Math.abs(idx - wave.origin);
+    return {
+      className: `inline-flex shrink-0 ${
+        wave.seq % 2 === 1 ? 'v2-mexican-wave-a' : 'v2-mexican-wave-b'
+      }`,
+      style: { '--wave-delay': `${dist * 45}ms` } as CSSProperties,
+    };
+  };
+
+  const triggerChainWave = (origin: number) => {
+    if (prefersReducedMotion()) return;
+    setChainWave((prev) => ({ origin, seq: (prev?.seq ?? 0) + 1 }));
+  };
+
+  const triggerCatWave = (origin: number) => {
+    if (prefersReducedMotion()) return;
+    setCatWave((prev) => ({ origin, seq: (prev?.seq ?? 0) + 1 }));
+  };
+
   return (
     <section
       aria-label={t.filterSectionAria}
-      className="min-w-0 space-y-3 rounded-xl border border-neutral-200 bg-white p-4 dark:border-neutral-800 dark:bg-[#141414]"
+      className="min-w-0 space-y-2 md:space-y-3 md:rounded-xl md:border md:border-neutral-200 md:bg-white md:p-4 md:dark:border-neutral-800 md:dark:bg-[#141414]"
     >
-      {/* 1. Řádek: Široké vyhledávání + CustomSelect (desktop) + Karty/Řádky */}
-      <div className="flex flex-col gap-2.5 lg:flex-row lg:items-center">
-        <div className="flex min-w-0 flex-1 items-center gap-2">
-          <FloatingInput
-            id="input-offer-search"
-            type="search"
-            label={t.searchFieldLabel}
-            value={searchQuery}
-            onChange={onSearchChange}
-            placeholder={t.searchPlaceholder}
-            leadingIcon={<Search className="h-4 w-4" />}
-            renderTrailing={({ focused, hasValue }) =>
-              hasValue ? (
-                <button
-                  type="button"
-                  onClick={() => onSearchChange('')}
-                  aria-label={t.clearSearchAria}
-                  className="tactile-press inline-flex h-11 w-11 items-center justify-center text-neutral-500 hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white"
-                >
-                  <X className="h-4 w-4" />
-                </button>
-              ) : (
-                <kbd
-                  aria-hidden="true"
-                  className={`pointer-events-none mr-3 hidden rounded border border-neutral-200 bg-white px-1.5 py-0.5 font-mono text-[10px] text-neutral-500 transition-all duration-150 lg:inline-flex dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-400 ${
-                    focused ? 'scale-75 opacity-0' : 'scale-100 opacity-100'
-                  }`}
-                >
-                  /
-                </kbd>
-              )
-            }
-            className="min-w-0 flex-[1_1_280px] sm:min-w-[260px]"
+      {/* 1. Řádek: Vyhledávání + tlačítko Filtry (mobil) | Vyhledávání + CustomSelect + Filtry + Karty/Řádky (desktop) */}
+      <div className="flex flex-wrap items-center gap-2">
+        <FloatingInput
+          id="input-offer-search"
+          type="search"
+          label={
+            <>
+              <span className="sm:hidden">{t.searchShortLabel}</span>
+              <span className="hidden sm:inline">{t.searchFieldLabel}</span>
+            </>
+          }
+          value={searchQuery}
+          onChange={onSearchChange}
+          placeholder={t.searchPlaceholder}
+          leadingIcon={<Search className="h-4 w-4" />}
+          renderTrailing={({ focused, hasValue }) =>
+            hasValue ? (
+              <button
+                type="button"
+                onClick={() => onSearchChange('')}
+                aria-label={t.clearSearchAria}
+                className="tactile-press inline-flex h-11 w-11 items-center justify-center text-neutral-500 hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            ) : (
+              <kbd
+                aria-hidden="true"
+                className={`pointer-events-none mr-3 hidden rounded border border-neutral-200 bg-white px-1.5 py-0.5 font-mono text-[10px] text-neutral-500 transition-all duration-150 lg:inline-flex dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-400 ${
+                  focused ? 'scale-75 opacity-0' : 'scale-100 opacity-100'
+                }`}
+              >
+                /
+              </kbd>
+            )
+          }
+          className="order-1 min-w-0 flex-[1_1_160px] lg:min-w-[260px] lg:flex-[1_1_280px]"
+        />
+
+        {/* Tablet/Desktop: zarovnaný CustomSelect řazení */}
+        <CustomSelect<SortMode>
+          id="select-sort-mode-desktop"
+          value={sortMode}
+          options={sortOptions}
+          onChange={onSortChange}
+          ariaLabel={t.sortAria}
+          prefixLabel={t.sortPrefix}
+          sheetTitle={t.sortSheetTitle}
+          closeLabel={t.detailCloseAria}
+          icon={<ArrowUpDown className="h-3.5 w-3.5" />}
+          className="order-2 hidden shrink-0 md:block md:w-[230px] lg:w-[300px] xl:w-[330px]"
+        />
+
+        <button
+          id="btn-toggle-advanced-filters"
+          type="button"
+          aria-expanded={advancedOpen}
+          aria-controls="panel-advanced-filters"
+          onClick={(e) => {
+            triggerHaptic(5);
+            triggerJelly(e.currentTarget);
+            setAdvancedOpen((prev) => !prev);
+          }}
+          className={`tactile-press order-2 inline-flex min-h-[44px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border px-3 text-xs font-semibold md:order-3 md:min-h-[42px] ${
+            advancedOpen || activeAdvancedCount > 0
+              ? 'border-emerald-500/70 bg-emerald-50/90 text-emerald-950 dark:border-emerald-500/55 dark:bg-emerald-950/50 dark:text-emerald-200'
+              : 'border-neutral-200 bg-white text-neutral-700 hover:border-neutral-400 md:bg-neutral-50 dark:border-neutral-800 dark:bg-[#141414] dark:text-neutral-300 dark:hover:border-neutral-600 md:dark:bg-[#0E0E0E]'
+          }`}
+        >
+          <MorphingIcon
+            active={advancedOpen}
+            className="h-3.5 w-3.5"
+            inactiveIcon={<Filter className="h-3.5 w-3.5" />}
+            activeIcon={<X className="h-3.5 w-3.5" />}
           />
+          <span className="sm:hidden">{shortFiltersLabel}</span>
+          <span className="hidden sm:inline">{t.advancedFiltersBtn}</span>
+          {activeAdvancedCount > 0 ? (
+            <PopBadge
+              triggerKey={activeAdvancedCount}
+              className="rounded-full bg-emerald-600 px-1.5 py-0.5 font-mono text-[10px] font-bold leading-none text-white dark:bg-emerald-500 dark:text-neutral-950"
+            >
+              {activeAdvancedCount}
+            </PopBadge>
+          ) : (
+            loyaltyMode && (
+              <span
+                aria-hidden="true"
+                className="h-2 w-2 rounded-full bg-emerald-500 md:hidden"
+              />
+            )
+          )}
+        </button>
 
-          <div className="lg:hidden">
-            <SlidingSegmentedControl<OfferViewMode>
-              ariaLabel={t.viewModeAria}
-              value={viewMode}
-              onChange={onChangeViewMode}
-              size="sm"
-              options={[
-                {
-                  id: 'btn-view-cards-mob',
-                  value: 'cards',
-                  ariaLabel: t.viewCardsLabel,
-                  label: <LayoutGrid className="h-3.5 w-3.5" />,
-                },
-                {
-                  id: 'btn-view-rows-mob',
-                  value: 'rows',
-                  ariaLabel: t.viewRowsLabel,
-                  label: <List className="h-3.5 w-3.5" />,
-                },
-              ]}
-            />
-          </div>
-        </div>
-
-        {/* Desktop: CustomSelect řazení + Karty/Řádky */}
-        <div className="hidden shrink-0 items-center gap-2 lg:flex">
-          <CustomSelect<SortMode>
-            id="select-sort-mode-desktop"
-            value={sortMode}
-            options={sortOptions}
-            onChange={onSortChange}
-            ariaLabel={t.sortAria}
-            prefixLabel={t.sortPrefix}
-            sheetTitle={t.sortSheetTitle}
-            closeLabel={t.detailCloseAria}
-            icon={<ArrowUpDown className="h-3.5 w-3.5" />}
-            className="w-[310px] xl:w-[340px]"
-          />
-
+        {/* Desktop: kontrastní přepínač Karty / Řádky */}
+        <div className="order-4 hidden shrink-0 lg:block">
           <SlidingSegmentedControl<OfferViewMode>
             ariaLabel={t.viewModeAria}
             value={viewMode}
             onChange={onChangeViewMode}
             size="sm"
+            tone="contrast"
             options={[
               {
                 id: 'btn-view-cards',
@@ -328,9 +382,9 @@ export function FilterSortBar({
         </div>
       </div>
 
-      {/* 2. Řádek: Vyvážená mřížka přepínačů + mobilní řazení + Pokročilé filtry + Scramble počítadlo */}
-      <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
-        <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center">
+      {/* Desktop/tablet: přepínače Věrnostní + Seskupit + počítadlo (na mobilu uvnitř panelu Filtry) */}
+      <div className="hidden items-center justify-between gap-2 md:flex">
+        <div className="flex flex-wrap items-center gap-2">
           <button
             id="btn-toggle-loyalty-mode"
             type="button"
@@ -341,15 +395,12 @@ export function FilterSortBar({
               triggerJelly(e.currentTarget);
               onToggleLoyalty();
             }}
-            className={`tactile-press inline-flex min-h-[42px] items-center justify-between gap-2 whitespace-nowrap rounded-lg border px-3 text-xs font-semibold sm:justify-start ${toggleSurface(
+            className={`tactile-press inline-flex min-h-[40px] items-center gap-2 whitespace-nowrap rounded-lg border px-3 text-xs font-semibold ${toggleSurface(
               loyaltyMode
             )}`}
           >
-            <span className="inline-flex min-w-0 items-center gap-1.5">
-              <CreditCard className="h-3.5 w-3.5 shrink-0" />
-              <span className="truncate sm:hidden">{shortLoyaltyLabel}</span>
-              <span className="hidden sm:inline">{t.loyaltyToggleLabel}</span>
-            </span>
+            <CreditCard className="h-3.5 w-3.5 shrink-0" />
+            <span>{t.loyaltyToggleLabel}</span>
             <InlineSquishTrack checked={loyaltyMode} animClass={loyaltyAnim} />
           </button>
 
@@ -365,111 +416,82 @@ export function FilterSortBar({
               triggerJelly(e.currentTarget);
               onToggleGrouping();
             }}
-            className={`tactile-press inline-flex min-h-[42px] items-center justify-between gap-2 whitespace-nowrap rounded-lg border px-3 text-xs font-semibold sm:justify-start ${toggleSurface(
+            className={`tactile-press inline-flex min-h-[40px] items-center gap-2 whitespace-nowrap rounded-lg border px-3 text-xs font-semibold ${toggleSurface(
               groupingEnabled
             )}`}
           >
-            <span className="inline-flex min-w-0 items-center gap-1.5">
-              <Layers className="h-3.5 w-3.5 shrink-0" />
-              <span className="truncate sm:hidden">{t.groupingShortLabel}</span>
-              <span className="hidden sm:inline">{t.groupingToggleLabel}</span>
-            </span>
+            <Layers className="h-3.5 w-3.5 shrink-0" />
+            <span>{t.groupingToggleLabel}</span>
             <InlineSquishTrack checked={groupingEnabled} animClass={groupAnim} />
           </button>
         </div>
 
-        <div className="flex min-w-0 items-center gap-2 sm:flex-1 sm:justify-end">
-          <CustomSelect<SortMode>
-            id="select-sort-mode"
-            value={sortMode}
-            options={sortOptions}
-            onChange={onSortChange}
-            ariaLabel={t.sortAria}
-            prefixLabel={t.sortPrefix}
-            sheetTitle={t.sortSheetTitle}
-            closeLabel={t.detailCloseAria}
-            icon={<ArrowUpDown className="h-3.5 w-3.5" />}
-            className="min-w-0 flex-1 sm:max-w-[260px] lg:hidden"
-          />
-
-          <button
-            id="btn-toggle-advanced-filters"
-            type="button"
-            aria-expanded={advancedOpen}
-            aria-controls="panel-advanced-filters"
-            onClick={(e) => {
-              triggerHaptic(5);
-              triggerJelly(e.currentTarget);
-              setAdvancedOpen((prev) => !prev);
-            }}
-            className={`tactile-press inline-flex min-h-[42px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border px-3 text-xs font-semibold ${
-              advancedOpen || activeAdvancedCount > 0
-                ? 'border-emerald-500/70 bg-emerald-50/90 text-emerald-950 dark:border-emerald-500/55 dark:bg-emerald-950/50 dark:text-emerald-200'
-                : 'border-neutral-200 bg-neutral-50 text-neutral-700 hover:border-neutral-400 dark:border-neutral-800 dark:bg-[#0E0E0E] dark:text-neutral-300 dark:hover:border-neutral-600'
-            }`}
-          >
-            <MorphingIcon
-              active={advancedOpen}
-              className="h-3.5 w-3.5"
-              inactiveIcon={<Filter className="h-3.5 w-3.5" />}
-              activeIcon={<X className="h-3.5 w-3.5" />}
-            />
-            <span className="sm:hidden">{shortFiltersLabel}</span>
-            <span className="hidden sm:inline">{t.advancedFiltersBtn}</span>
-            {activeAdvancedCount > 0 && (
-              <PopBadge
-                triggerKey={activeAdvancedCount}
-                className="rounded-full bg-emerald-600 px-1.5 py-0.5 font-mono text-[10px] font-bold leading-none text-white dark:bg-emerald-500 dark:text-neutral-950"
-              >
-                {activeAdvancedCount}
-              </PopBadge>
-            )}
-          </button>
-
-          <span className="hidden shrink-0 whitespace-nowrap font-mono text-[11px] font-semibold tabular-nums text-neutral-600 lg:inline dark:text-neutral-400">
-            <ScrambleText text={resultsLabel} />
-          </span>
-        </div>
+        <span className="hidden shrink-0 whitespace-nowrap font-mono text-[11px] font-semibold tabular-nums text-neutral-600 lg:inline dark:text-neutral-400">
+          <ScrambleText text={resultsLabel} />
+        </span>
       </div>
 
-      {/* Pás obchodních řetězců s #24 Rubber Band + #2 Jelly Bounce + #7 Ripple */}
-      <div className="flex min-w-0 items-center justify-between gap-2 border-t border-neutral-100 pt-2.5 dark:border-neutral-800/80">
+      {/* Plná šířka: Pás obchodních řetězců s Mexickou vlnou + #24 Rubber Band + #2 Jelly + #7 Ripple */}
+      <div className="md:border-t md:border-neutral-100 md:pt-2.5 md:dark:border-neutral-800/80">
         <RubberBandStrip
-          className="flex-1"
-          innerClassName="gap-1.5 py-0.5"
+          dataStrip="chains"
+          className="w-full"
+          innerClassName="gap-1.5"
           ariaLabel={t.filterSectionAria}
         >
-          <RippleJellyButton
-            type="button"
-            onClick={() => onSelectChainFilter('all')}
-            className={`min-h-[38px] shrink-0 whitespace-nowrap rounded-full border px-3 text-xs font-semibold ${
-              selectedChainFilter === 'all'
-                ? 'border-emerald-600 bg-emerald-600 text-white shadow-sm dark:border-emerald-500 dark:bg-emerald-600 dark:text-white'
-                : 'border-neutral-200 bg-transparent text-neutral-700 hover:border-neutral-400 dark:border-neutral-800 dark:text-neutral-300'
-            }`}
-          >
-            {t.allMyStores}
-          </RippleJellyButton>
-          {availableChains.map((c) => {
+          {(() => {
+            const wp = getWaveProps(chainWave, 0);
+            return (
+              <span data-wave-item="true" className={wp.className} style={wp.style}>
+                <RippleJellyButton
+                  type="button"
+                  onClick={() => {
+                    triggerChainWave(0);
+                    onSelectChainFilter('all');
+                  }}
+                  className={`min-h-[38px] shrink-0 whitespace-nowrap rounded-full border px-3 text-xs font-semibold ${
+                    selectedChainFilter === 'all'
+                      ? 'border-emerald-600 bg-emerald-600 text-white shadow-sm dark:border-emerald-500 dark:bg-emerald-600 dark:text-white'
+                      : 'border-neutral-200 bg-white text-neutral-700 hover:border-neutral-400 md:bg-transparent dark:border-neutral-800 dark:bg-[#141414] dark:text-neutral-300 md:dark:bg-transparent'
+                  }`}
+                >
+                  {t.allMyStores}
+                </RippleJellyButton>
+              </span>
+            );
+          })()}
+
+          {availableChains.map((c, idx) => {
             const badgeStyle = getChainBadgeStyle(c.id, c.accent_color);
             const active = selectedChainFilter === c.id;
+            const waveIdx = idx + 1;
+            const wp = getWaveProps(chainWave, waveIdx);
             return (
-              <RippleJellyButton
+              <span
                 key={c.id}
-                type="button"
-                onClick={() => onSelectChainFilter(active ? 'all' : c.id)}
-                className={`min-h-[38px] shrink-0 whitespace-nowrap rounded-full border px-3 text-xs font-semibold ${
-                  active
-                    ? 'border-emerald-500/80 bg-emerald-50 text-emerald-950 shadow-sm dark:border-emerald-400/70 dark:bg-emerald-950/60 dark:text-emerald-100'
-                    : 'border-neutral-200 bg-transparent text-neutral-700 hover:border-neutral-400 dark:border-neutral-800 dark:text-neutral-300'
-                }`}
+                data-wave-item="true"
+                className={wp.className}
+                style={wp.style}
               >
-                <span
-                  className="inline-block h-2.5 w-2.5 rounded-full ring-1 ring-black/15"
-                  style={{ backgroundColor: badgeStyle.backgroundColor }}
-                />
-                <span>{c.name}</span>
-              </RippleJellyButton>
+                <RippleJellyButton
+                  type="button"
+                  onClick={() => {
+                    triggerChainWave(waveIdx);
+                    onSelectChainFilter(active ? 'all' : c.id);
+                  }}
+                  className={`min-h-[38px] shrink-0 whitespace-nowrap rounded-full border px-3 text-xs font-semibold ${
+                    active
+                      ? 'border-emerald-500/80 bg-emerald-50 text-emerald-950 shadow-sm dark:border-emerald-400/70 dark:bg-emerald-950/60 dark:text-emerald-100'
+                      : 'border-neutral-200 bg-white text-neutral-700 hover:border-neutral-400 md:bg-transparent dark:border-neutral-800 dark:bg-[#141414] dark:text-neutral-300 md:dark:bg-transparent'
+                  }`}
+                >
+                  <span
+                    className="inline-block h-2.5 w-2.5 rounded-full ring-1 ring-black/15"
+                    style={{ backgroundColor: badgeStyle.backgroundColor }}
+                  />
+                  <span>{c.name}</span>
+                </RippleJellyButton>
+              </span>
             );
           })}
 
@@ -496,50 +518,120 @@ export function FilterSortBar({
             </RippleJellyButton>
           )}
         </RubberBandStrip>
-
-        <span className="shrink-0 whitespace-nowrap font-mono text-[11px] font-semibold tabular-nums text-neutral-600 lg:hidden dark:text-neutral-400">
-          <ScrambleText text={resultsLabel} />
-        </span>
       </div>
 
-      {/* Pás kategorií s #24 Rubber Band + #2 Jelly + #7 Ripple */}
-      <RubberBandStrip innerClassName="gap-1 py-0.5">
-        <RippleJellyButton
-          ref={(el) => {
-            catBtnRefs.current.all = el;
-          }}
-          type="button"
-          onClick={() => onSelectCategory('all')}
-          className={`min-h-[36px] shrink-0 whitespace-nowrap rounded-md px-2.5 text-xs font-semibold ${
-            selectedCategory === 'all'
-              ? 'bg-neutral-900 text-white dark:bg-neutral-800 dark:text-emerald-300 dark:ring-1 dark:ring-emerald-500/40'
-              : 'text-neutral-700 hover:bg-neutral-100 hover:text-neutral-950 dark:text-neutral-400 dark:hover:bg-neutral-800 dark:hover:text-neutral-100'
-          }`}
-        >
-          {t.allCategories}
-        </RippleJellyButton>
-        {visibleCategories.map((cat) => (
-          <RippleJellyButton
-            key={cat}
-            ref={(el) => {
-              catBtnRefs.current[cat] = el;
-            }}
-            type="button"
-            onClick={() => onSelectCategory(selectedCategory === cat ? 'all' : cat)}
-            className={`min-h-[36px] shrink-0 whitespace-nowrap rounded-md px-2.5 text-xs font-semibold ${
-              selectedCategory === cat
-                ? 'bg-neutral-900 text-white dark:bg-neutral-800 dark:text-emerald-300 dark:ring-1 dark:ring-emerald-500/40'
-                : 'text-neutral-700 hover:bg-neutral-100 hover:text-neutral-950 dark:text-neutral-400 dark:hover:bg-neutral-800 dark:hover:text-neutral-100'
-            }`}
-          >
-            {getCategoryLabel(cat, lang)}
-          </RippleJellyButton>
-        ))}
+      {/* Plná šířka: Pás kategorií s Mexickou vlnou + #24 Rubber Band + #2 Jelly + #7 Ripple */}
+      <RubberBandStrip dataStrip="categories" className="w-full" innerClassName="gap-1">
+        {(() => {
+          const wp = getWaveProps(catWave, 0);
+          return (
+            <span data-wave-item="true" className={wp.className} style={wp.style}>
+              <RippleJellyButton
+                ref={(el) => {
+                  catBtnRefs.current.all = el;
+                }}
+                type="button"
+                onClick={() => {
+                  triggerCatWave(0);
+                  onSelectCategory('all');
+                }}
+                className={`min-h-[36px] shrink-0 whitespace-nowrap rounded-md px-2.5 text-xs font-semibold ${
+                  selectedCategory === 'all'
+                    ? 'bg-neutral-900 text-white dark:bg-neutral-800 dark:text-emerald-300 dark:ring-1 dark:ring-emerald-500/40'
+                    : 'text-neutral-700 hover:bg-neutral-100 hover:text-neutral-950 dark:text-neutral-400 dark:hover:bg-neutral-800 dark:hover:text-neutral-100'
+                }`}
+              >
+                {t.allCategories}
+              </RippleJellyButton>
+            </span>
+          );
+        })()}
+        {visibleCategories.map((cat, idx) => {
+          const waveIdx = idx + 1;
+          const wp = getWaveProps(catWave, waveIdx);
+          return (
+            <span
+              key={cat}
+              data-wave-item="true"
+              className={wp.className}
+              style={wp.style}
+            >
+              <RippleJellyButton
+                ref={(el) => {
+                  catBtnRefs.current[cat] = el;
+                }}
+                type="button"
+                onClick={() => {
+                  triggerCatWave(waveIdx);
+                  onSelectCategory(selectedCategory === cat ? 'all' : cat);
+                }}
+                className={`min-h-[36px] shrink-0 whitespace-nowrap rounded-md px-2.5 text-xs font-semibold ${
+                  selectedCategory === cat
+                    ? 'bg-neutral-900 text-white dark:bg-neutral-800 dark:text-emerald-300 dark:ring-1 dark:ring-emerald-500/40'
+                    : 'text-neutral-700 hover:bg-neutral-100 hover:text-neutral-950 dark:text-neutral-400 dark:hover:bg-neutral-800 dark:hover:text-neutral-100'
+                }`}
+              >
+                {getCategoryLabel(cat, lang)}
+              </RippleJellyButton>
+            </span>
+          );
+        })}
       </RubberBandStrip>
 
       {/* Rozbalovací panel pokročilých filtrů (#14 Accordion Smooth, 320 ms) */}
       <SmoothAccordion open={advancedOpen} id="panel-advanced-filters">
-        <div className="space-y-3 rounded-lg border border-neutral-200 bg-[#FAFAFA] p-4 dark:border-neutral-800 dark:bg-[#0F0F0F]">
+        <div className="space-y-3 rounded-xl border border-neutral-200 bg-white p-3.5 md:rounded-lg md:bg-[#FAFAFA] md:p-4 dark:border-neutral-800 dark:bg-[#141414] md:dark:bg-[#0F0F0F]">
+          {/* Mobil (< 768 px): Věrnostní + Seskupit uvnitř panelu Filtry */}
+          <div className="border-b border-neutral-200/80 pb-3 md:hidden dark:border-neutral-800">
+            <span className="mb-2 block font-mono text-[10px] font-semibold uppercase tracking-widest text-neutral-600 dark:text-neutral-400">
+              {t.displayOptionsHeader}
+            </span>
+            <div className="grid grid-cols-2 gap-2">
+              <button
+                id="btn-toggle-loyalty-mode-mob"
+                type="button"
+                role="switch"
+                aria-checked={loyaltyMode}
+                onClick={(e) => {
+                  triggerHaptic(8);
+                  triggerJelly(e.currentTarget);
+                  onToggleLoyalty();
+                }}
+                className={`tactile-press inline-flex min-h-[42px] items-center justify-between gap-2 whitespace-nowrap rounded-lg border px-2.5 text-xs font-semibold ${toggleSurface(
+                  loyaltyMode
+                )}`}
+              >
+                <span className="inline-flex min-w-0 items-center gap-1.5">
+                  <CreditCard className="h-3.5 w-3.5 shrink-0" />
+                  <span className="truncate">{shortLoyaltyLabel}</span>
+                </span>
+                <InlineSquishTrack checked={loyaltyMode} animClass={loyaltyAnim} />
+              </button>
+
+              <button
+                id="btn-toggle-grouping-mob"
+                type="button"
+                role="switch"
+                aria-checked={groupingEnabled}
+                aria-label={t.groupingToggleLabel}
+                onClick={(e) => {
+                  triggerHaptic(8);
+                  triggerJelly(e.currentTarget);
+                  onToggleGrouping();
+                }}
+                className={`tactile-press inline-flex min-h-[42px] items-center justify-between gap-2 whitespace-nowrap rounded-lg border px-2.5 text-xs font-semibold ${toggleSurface(
+                  groupingEnabled
+                )}`}
+              >
+                <span className="inline-flex min-w-0 items-center gap-1.5">
+                  <Layers className="h-3.5 w-3.5 shrink-0" />
+                  <span className="truncate">{t.groupingShortLabel}</span>
+                </span>
+                <InlineSquishTrack checked={groupingEnabled} animClass={groupAnim} />
+              </button>
+            </div>
+          </div>
+
           <div>
             <div className="mb-2 flex items-center justify-between gap-2">
               <span className="min-w-0 truncate font-mono text-[10px] font-semibold uppercase tracking-widest text-neutral-600 dark:text-neutral-400">
@@ -693,6 +785,51 @@ export function FilterSortBar({
           </div>
         </div>
       </SmoothAccordion>
+
+      {/* Tenký utility řádek přímo nad seznamem produktů (mobil a tablet < 1024 px) */}
+      <div className="flex items-center justify-between gap-2 pt-0.5 lg:hidden">
+        <span className="shrink-0 whitespace-nowrap font-mono text-[11px] font-semibold tabular-nums text-neutral-600 dark:text-neutral-400">
+          <ScrambleText text={resultsLabel} />
+        </span>
+
+        <div className="flex min-w-0 items-center gap-1.5">
+          <CustomSelect<SortMode>
+            id="select-sort-mode"
+            align="right"
+            value={sortMode}
+            options={sortOptions}
+            onChange={onSortChange}
+            ariaLabel={t.sortAria}
+            prefixLabel={t.sortPrefix}
+            sheetTitle={t.sortSheetTitle}
+            closeLabel={t.detailCloseAria}
+            icon={<ArrowUpDown className="h-3.5 w-3.5" />}
+            className="min-w-0 max-w-[168px] sm:max-w-[220px] md:hidden"
+          />
+
+          <SlidingSegmentedControl<OfferViewMode>
+            ariaLabel={t.viewModeAria}
+            value={viewMode}
+            onChange={onChangeViewMode}
+            size="xs"
+            tone="contrast"
+            options={[
+              {
+                id: 'btn-view-cards-mob',
+                value: 'cards',
+                ariaLabel: t.viewCardsLabel,
+                label: <LayoutGrid className="h-3.5 w-3.5" />,
+              },
+              {
+                id: 'btn-view-rows-mob',
+                value: 'rows',
+                ariaLabel: t.viewRowsLabel,
+                label: <List className="h-3.5 w-3.5" />,
+              },
+            ]}
+          />
+        </div>
+      </div>
     </section>
   );
 }

@@ -34,6 +34,7 @@ import {
   useModalBehavior,
   usePresence,
 } from '../utils/tactile';
+import { LiquidFillAnchor, LiquidFillButton } from './LiquidFill';
 import { LiquidProgressBar, SmoothAccordion } from './MotionPrimitives';
 import { SlidingSegmentedControl, SquishToggle } from './TactileControls';
 
@@ -694,16 +695,18 @@ export function LegalMethodologyModal({
 
                       <div className="flex flex-wrap items-center gap-2">
                         {AUTHOR_PROFILE.liberapayUrl.trim() !== '' && (
-                          <a
+                          <LiquidFillAnchor
                             href={AUTHOR_PROFILE.liberapayUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="btn-ink-fill btn-ink-fill-amber tactile-press inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-amber-500 px-3 text-xs font-bold text-neutral-950 shadow-sm hover:bg-amber-400"
+                            tone="amber"
+                            invertTextOnFill
+                            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-amber-500 bg-amber-50 px-3 text-xs font-bold text-amber-950 shadow-sm dark:border-amber-500/80 dark:bg-amber-950/50 dark:text-amber-200"
                           >
                             <Heart className="h-3.5 w-3.5 fill-current" />
                             <span>{authorLiberapayLabel}</span>
                             <ExternalLink className="h-3 w-3 opacity-80" />
-                          </a>
+                          </LiquidFillAnchor>
                         )}
 
                         {AUTHOR_PROFILE.links.map((item) => (
@@ -977,27 +980,30 @@ export function LegalMethodologyModal({
                       <div className="flex flex-wrap items-end justify-between gap-3 border-t border-neutral-200 pt-3 dark:border-neutral-700/70">
                         <div className="flex flex-col items-start gap-2">
                           {AUTHOR_PROFILE.liberapayUrl.trim() !== '' && (
-                            <a
+                            <LiquidFillAnchor
                               href={AUTHOR_PROFILE.liberapayUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="btn-ink-fill btn-ink-fill-amber tactile-press inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-amber-500 px-3 text-xs font-bold text-neutral-950 shadow-sm hover:bg-amber-400"
+                              tone="amber"
+                              invertTextOnFill
+                              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-amber-500 bg-amber-50 px-3 text-xs font-bold text-amber-950 shadow-sm dark:border-amber-500/80 dark:bg-amber-950/50 dark:text-amber-200"
                             >
                               <Heart className="h-3.5 w-3.5 fill-current" />
                               <span>{t.aboutAppSupportBtn}</span>
                               <ExternalLink className="h-3 w-3 opacity-80" />
-                            </a>
+                            </LiquidFillAnchor>
                           )}
                           <div className="flex flex-wrap items-center gap-2">
-                            <button
+                            <LiquidFillButton
                               id="btn-open-roadmap"
                               type="button"
+                              tone="emerald"
                               onClick={onOpenRoadmap}
-                              className="btn-ink-fill btn-ink-fill-neutral tactile-press inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-neutral-300 bg-white px-3 text-xs font-semibold text-neutral-700 hover:border-neutral-500 hover:text-neutral-950 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200 dark:hover:border-neutral-400"
+                              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-neutral-300 bg-white px-3 text-xs font-semibold text-neutral-800 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200"
                             >
-                              <MapIcon className="h-3.5 w-3.5 text-neutral-900 dark:text-neutral-100" />
+                              <MapIcon className="h-3.5 w-3.5" />
                               <span>{t.aboutAppRoadmapBtn}</span>
-                            </button>
+                            </LiquidFillButton>
                             <a
                               id="link-about-app-github"
                               href="https://github.com/jhej106/cenovy-kompas"

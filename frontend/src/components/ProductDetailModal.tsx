@@ -1,8 +1,10 @@
 import {
   BarChart3,
+  BellRing,
   Bookmark,
   Check,
   ChevronDown,
+  ChevronUp,
   Flag,
   Loader2,
   RefreshCw,
@@ -37,16 +39,17 @@ import {
 import {
   MOTION_MS,
   triggerHaptic,
-  triggerJelly,
   useDoubleTapGuard,
   useModalBehavior,
   usePresence,
 } from '../utils/tactile';
 import { CrossStoreCompare } from './CrossStoreCompare';
+import { LiquidFillButton } from './LiquidFill';
 import {
   ConfettiBurst,
   FloatingInput,
   MorphingIcon,
+  PopBadge,
   ProgressMorphButton,
   ScrambleText,
   SmoothAccordion,
@@ -113,6 +116,7 @@ export function ProductDetailModal({
   const [shareCopied, setShareCopied] = useState(false);
 
   // Výbalné sekce jsou ve výchozím stavu sbalené, aby uživatel nebyl zahlcen čísly
+  const [isWatchPanelOpen, setIsWatchPanelOpen] = useState(false);
   const [isBreakdownOpen, setIsBreakdownOpen] = useState(false);
   const [isStoresOpen, setIsStoresOpen] = useState(false);
 
@@ -144,6 +148,7 @@ export function ProductDetailModal({
     setLoading(true);
     setError(null);
     setShareCopied(false);
+    setIsWatchPanelOpen(false);
     setIsBreakdownOpen(false);
     setIsStoresOpen(false);
 
@@ -598,96 +603,39 @@ export function ProductDetailModal({
 
           {detail && !loading && !error && (
             <>
-              {/* Stručný přehled nejlepší ceny + 6M range + Hlídání cílové ceny (Watchlist + slingshot slider) */}
-              <div className="space-y-3 rounded-xl border border-neutral-200 bg-neutral-50 p-4 dark:border-neutral-800 dark:bg-neutral-800/40">
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <div className="flex flex-wrap items-center gap-3">
-                    {highlightedOffer &&
-                      effHighlightPrice !== null &&
-                      effHighlightUnit !== null && (
-                        <div className="flex flex-wrap items-baseline gap-2 pr-1">
-                          <span className="text-lg font-extrabold tabular-nums text-neutral-950 dark:text-white">
-                            <ScrambleText
-                              text={formatCzk(effHighlightPrice, lang)}
-                              scrambleOnMount
-                              durationMs={300}
-                            />
-                          </span>
-                          <span className="font-mono text-xs font-medium tabular-nums text-neutral-600 dark:text-neutral-400">
-                            ({formatUnitCzk(effHighlightUnit, detail.product.base_unit, lang)})
-                          </span>
-                        </div>
-                      )}
+              {/* Stručný přehled nejlepší ceny + 6M range (čistý content-first úvod) */}
+              <div className="space-y-2.5 rounded-xl border border-neutral-200 bg-neutral-50 p-3.5 sm:p-4 dark:border-neutral-800 dark:bg-neutral-800/40">
+                <div className="flex flex-wrap items-center justify-between gap-2.5">
+                  {highlightedOffer &&
+                    effHighlightPrice !== null &&
+                    effHighlightUnit !== null && (
+                      <div className="flex flex-wrap items-baseline gap-2">
+                        <span className="text-xl font-extrabold tabular-nums text-neutral-950 dark:text-white">
+                          <ScrambleText
+                            text={formatCzk(effHighlightPrice, lang)}
+                            scrambleOnMount
+                            durationMs={300}
+                          />
+                        </span>
+                        <span className="font-mono text-xs font-medium tabular-nums text-neutral-600 dark:text-neutral-400">
+                          ({formatUnitCzk(effHighlightUnit, detail.product.base_unit, lang)})
+                        </span>
+                      </div>
+                    )}
 
-                    <span className="relative inline-flex">
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          triggerJelly(e.currentTarget);
-                          guardTap(() => {
-                            const willWatch = !watchEntry;
-                            onToggleWatch(detail.product.id, effHighlightPrice);
-                            if (willWatch) setWatchConfettiKey((k) => k + 1);
-                          });
-                        }}
-                        className={`tactile-press inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border px-3.5 text-xs font-bold ${
-                          watchEntry
-                            ? 'border-emerald-500/60 bg-emerald-50 text-emerald-900 dark:border-emerald-500/50 dark:bg-emerald-950/60 dark:text-emerald-200'
-                            : 'border-neutral-300 bg-white text-neutral-700 hover:border-emerald-500/60 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200'
-                        }`}
-                      >
-                        <MorphingIcon
-                          active={Boolean(watchEntry)}
-                          className="h-3.5 w-3.5"
-                          inactiveIcon={<Bookmark className="h-3.5 w-3.5" />}
-                          activeIcon={<Bookmark className="h-3.5 w-3.5 fill-current" />}
-                        />
-                        <span>{watchEntry ? t.watchingBtn : t.watchBtn}</span>
-                      </button>
-                      <ConfettiBurst burstKey={watchConfettiKey} />
-                    </span>
+                  <div className="flex flex-wrap items-center gap-2">
+                    {highlightedOffer && (
+                      <span className="inline-flex items-center gap-1 rounded-md border border-neutral-200 bg-white px-2 py-1 text-[11px] font-medium text-neutral-700 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-300">
+                        <Store className="h-3 w-3 shrink-0 text-neutral-500 dark:text-neutral-400" />
+                        <span>
+                          {chainsMap.get(highlightedOffer.chain_id)?.name ??
+                            highlightedOffer.chain_id}
+                        </span>
+                      </span>
+                    )}
+                    {activeRating && <RatingBadge rating={activeRating} compact />}
                   </div>
-
-                  <form
-                    onSubmit={handleSaveTargetSubmit}
-                    className="flex min-w-0 flex-wrap items-end gap-2 text-xs"
-                  >
-                    <FloatingInput
-                      id="input-target-price"
-                      label={t.targetPriceShortLabel}
-                      inputMode="decimal"
-                      value={targetInput}
-                      onChange={(next) => {
-                        setTargetInput(next);
-                        if (targetError) setTargetError(null);
-                      }}
-                      placeholder={
-                        effHighlightPrice !== null
-                          ? formatCzk(effHighlightPrice, lang)
-                          : t.targetPricePlaceholder
-                      }
-                      hasError={Boolean(targetError)}
-                      errorShakeKey={targetShakeKey}
-                      className="w-32"
-                      inputClassName="font-semibold tabular-nums"
-                    />
-                    <ProgressMorphButton
-                      type="submit"
-                      state={targetSaveState}
-                      confettiKey={saveConfettiKey}
-                      idleLabel={t.saveLimitBtn}
-                      loadingLabel="…"
-                      successLabel={t.watchlistSaved}
-                      className="btn-ink-fill-emerald bg-emerald-600 text-white hover:bg-emerald-500 dark:bg-emerald-600 dark:text-white dark:hover:bg-emerald-500"
-                    />
-                  </form>
                 </div>
-
-                {targetError && (
-                  <p role="alert" className="text-[11px] font-medium text-rose-700 dark:text-rose-400">
-                    {targetError}
-                  </p>
-                )}
 
                 {effHighlightUnit !== null &&
                   activeRating?.components?.min_180d_unit_price_czk &&
@@ -703,24 +651,6 @@ export function ProductDetailModal({
                       tooltipTemplate={t.range6mTooltip}
                     />
                   )}
-
-                {effHighlightPrice !== null && (
-                  <SlingshotSlider
-                    id="slider-target-price-detail"
-                    min={sliderMin}
-                    max={sliderMax}
-                    step={1}
-                    value={sliderValue}
-                    onChange={(nextVal) => {
-                      setTargetInput(String(nextVal));
-                      if (targetError) setTargetError(null);
-                    }}
-                    label={t.targetPriceSliderLabel}
-                    valueDisplay={formatCzk(sliderValue, lang)}
-                    minLabel={formatCzk(sliderMin, lang)}
-                    maxLabel={formatCzk(sliderMax, lang)}
-                  />
-                )}
               </div>
 
               {/* V2: Nejvýhodnější varianta napříč aktivními obchody při více velikostech balení */}
@@ -781,7 +711,7 @@ export function ProductDetailModal({
               <ShrinkflationNotice events={detail.shrinkflation_events} />
 
               {/* Schůdkový graf Apache ECharts */}
-              <div>
+              <div id="detail-price-chart-section">
                 <h3 className="mb-2 text-sm font-bold text-neutral-900 dark:text-white">
                   {t.chartHeading}
                 </h3>
@@ -802,7 +732,163 @@ export function ProductDetailModal({
                 />
               </div>
 
-              {/* 1. VÝBALNÝ ROZKLIK: Matematický rozbor 4 složek ratingu (#14 Accordion Smooth) */}
+              {/* 1. VÝBALNÝ ROZKLIK (POD GRAFEM): Hlídání ceny a nastavení limitu (#14 Accordion Smooth + #12 SVG Liquid Fill) */}
+              <div className="overflow-hidden rounded-xl border border-neutral-200 bg-white dark:border-neutral-800 dark:bg-neutral-900/70">
+                <button
+                  id="btn-toggle-watch-panel"
+                  type="button"
+                  aria-expanded={isWatchPanelOpen}
+                  aria-controls="panel-watch-limit"
+                  onClick={() => {
+                    triggerHaptic(5);
+                    setIsWatchPanelOpen((prev) => !prev);
+                  }}
+                  className="tactile-press flex min-h-[50px] w-full items-center justify-between gap-3 px-4 py-3 text-left transition hover:bg-neutral-50 dark:hover:bg-neutral-800/60"
+                >
+                  <div className="flex min-w-0 items-center gap-2.5">
+                    {watchEntry ? (
+                      <BellRing className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
+                    ) : (
+                      <Bookmark className="h-4 w-4 shrink-0 text-neutral-900 dark:text-neutral-100" />
+                    )}
+                    <div className="min-w-0">
+                      <span className="block text-sm font-bold text-neutral-900 dark:text-white">
+                        {t.watchAccordionTitle}
+                      </span>
+                      <span className="block truncate text-xs text-neutral-600 dark:text-neutral-400">
+                        {watchEntry
+                          ? watchEntry.target_price_czk !== null
+                            ? t.watchAccordionSubtitleActive.replace(
+                                '{price}',
+                                formatCzk(watchEntry.target_price_czk, lang)
+                              )
+                            : t.watchAccordionSubtitleNoTarget
+                          : t.watchAccordionSubtitleIdle}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="flex shrink-0 items-center gap-2">
+                    {watchEntry && (
+                      <PopBadge
+                        triggerKey={`watch-${watchEntry.target_price_czk ?? 'on'}`}
+                        className="rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-bold text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300"
+                      >
+                        {watchEntry.target_price_czk !== null
+                          ? formatCzk(watchEntry.target_price_czk, lang)
+                          : t.watchAccordionBadgeOn}
+                      </PopBadge>
+                    )}
+                    <MorphingIcon
+                      active={isWatchPanelOpen}
+                      className="h-4 w-4 text-neutral-500 dark:text-neutral-400"
+                      inactiveIcon={<ChevronDown className="h-4 w-4" />}
+                      activeIcon={<ChevronUp className="h-4 w-4" />}
+                    />
+                  </div>
+                </button>
+
+                <SmoothAccordion open={isWatchPanelOpen} id="panel-watch-limit">
+                  <div className="space-y-3 border-t border-neutral-200 p-4 dark:border-neutral-800">
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <span className="relative inline-flex">
+                        <LiquidFillButton
+                          id="btn-detail-watch"
+                          type="button"
+                          tone="emerald"
+                          filled={Boolean(watchEntry)}
+                          onClick={() => {
+                            guardTap(() => {
+                              const willWatch = !watchEntry;
+                              onToggleWatch(detail.product.id, effHighlightPrice);
+                              if (willWatch) setWatchConfettiKey((k) => k + 1);
+                            });
+                          }}
+                          className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border px-3.5 text-xs font-bold ${
+                            watchEntry
+                              ? 'border-emerald-600 bg-emerald-600 text-white'
+                              : 'border-emerald-600/60 bg-white text-emerald-900 dark:border-emerald-500/50 dark:bg-neutral-900 dark:text-emerald-200'
+                          }`}
+                        >
+                          <MorphingIcon
+                            active={Boolean(watchEntry)}
+                            className="h-3.5 w-3.5"
+                            inactiveIcon={<Bookmark className="h-3.5 w-3.5" />}
+                            activeIcon={<Bookmark className="h-3.5 w-3.5 fill-current" />}
+                          />
+                          <span>{watchEntry ? t.watchingBtn : t.watchBtn}</span>
+                        </LiquidFillButton>
+                        <ConfettiBurst burstKey={watchConfettiKey} />
+                      </span>
+
+                      <form
+                        onSubmit={handleSaveTargetSubmit}
+                        className="flex min-w-0 flex-wrap items-end gap-2 text-xs"
+                      >
+                        <FloatingInput
+                          id="input-target-price"
+                          label={t.targetPriceShortLabel}
+                          inputMode="decimal"
+                          value={targetInput}
+                          onChange={(next) => {
+                            setTargetInput(next);
+                            if (targetError) setTargetError(null);
+                          }}
+                          placeholder={
+                            effHighlightPrice !== null
+                              ? formatCzk(effHighlightPrice, lang)
+                              : t.targetPricePlaceholder
+                          }
+                          hasError={Boolean(targetError)}
+                          errorShakeKey={targetShakeKey}
+                          className="w-32"
+                          inputClassName="font-semibold tabular-nums"
+                        />
+                        <ProgressMorphButton
+                          id="btn-detail-save-limit"
+                          type="submit"
+                          state={targetSaveState}
+                          confettiKey={saveConfettiKey}
+                          liquidTone="emerald"
+                          idleLabel={t.saveLimitBtn}
+                          loadingLabel="…"
+                          successLabel={t.watchlistSaved}
+                          className="border border-emerald-600 bg-emerald-50 text-emerald-900 dark:border-emerald-500/80 dark:bg-emerald-950/50 dark:text-emerald-200"
+                        />
+                      </form>
+                    </div>
+
+                    {targetError && (
+                      <p
+                        role="alert"
+                        className="text-[11px] font-medium text-rose-700 dark:text-rose-400"
+                      >
+                        {targetError}
+                      </p>
+                    )}
+
+                    {effHighlightPrice !== null && (
+                      <SlingshotSlider
+                        id="slider-target-price-detail"
+                        min={sliderMin}
+                        max={sliderMax}
+                        step={1}
+                        value={sliderValue}
+                        onChange={(nextVal) => {
+                          setTargetInput(String(nextVal));
+                          if (targetError) setTargetError(null);
+                        }}
+                        label={t.targetPriceSliderLabel}
+                        valueDisplay={formatCzk(sliderValue, lang)}
+                        minLabel={formatCzk(sliderMin, lang)}
+                        maxLabel={formatCzk(sliderMax, lang)}
+                      />
+                    )}
+                  </div>
+                </SmoothAccordion>
+              </div>
+
+              {/* 2. VÝBALNÝ ROZKLIK: Matematický rozbor 4 složek ratingu (#14 Accordion Smooth) */}
               {activeRating && (
                 <div className="overflow-hidden rounded-xl border border-neutral-200 bg-white dark:border-neutral-800 dark:bg-neutral-900/70">
                   <button
@@ -831,10 +917,11 @@ export function ProductDetailModal({
 
                     <div className="flex shrink-0 items-center gap-2.5">
                       <RatingBadge rating={activeRating} compact />
-                      <ChevronDown
-                        className={`h-4 w-4 text-neutral-500 transition-transform duration-200 dark:text-neutral-400 ${
-                          isBreakdownOpen ? 'rotate-180' : ''
-                        }`}
+                      <MorphingIcon
+                        active={isBreakdownOpen}
+                        className="h-4 w-4 text-neutral-500 dark:text-neutral-400"
+                        inactiveIcon={<ChevronDown className="h-4 w-4" />}
+                        activeIcon={<ChevronUp className="h-4 w-4" />}
                       />
                     </div>
                   </button>
@@ -851,7 +938,7 @@ export function ProductDetailModal({
                 </div>
               )}
 
-              {/* 2. VÝBALNÝ ROZKLIK: Srovnání cen ve všech obchodech a cenových zónách (#14 Accordion Smooth) */}
+              {/* 3. VÝBALNÝ ROZKLIK: Srovnání cen ve všech obchodech a cenových zónách (#14 Accordion Smooth) */}
               <div className="overflow-hidden rounded-xl border border-neutral-200 bg-white dark:border-neutral-800 dark:bg-neutral-900/70">
                 <button
                   id="btn-toggle-all-stores"
@@ -886,10 +973,11 @@ export function ProductDetailModal({
                         {formatCzk(getEffectivePrice(cheapestOffer, loyaltyMode), lang)}
                       </span>
                     )}
-                    <ChevronDown
-                      className={`h-4 w-4 text-neutral-500 transition-transform duration-200 dark:text-neutral-400 ${
-                        isStoresOpen ? 'rotate-180' : ''
-                      }`}
+                    <MorphingIcon
+                      active={isStoresOpen}
+                      className="h-4 w-4 text-neutral-500 dark:text-neutral-400"
+                      inactiveIcon={<ChevronDown className="h-4 w-4" />}
+                      activeIcon={<ChevronUp className="h-4 w-4" />}
                     />
                   </div>
                 </button>

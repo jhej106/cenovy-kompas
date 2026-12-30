@@ -1,5 +1,5 @@
 import { Bookmark, CreditCard, Rotate3d } from 'lucide-react';
-import { memo, useState } from 'react';
+import { memo, useEffect, useRef, useState } from 'react';
 import { getCategoryLabel } from '../constants/categories';
 import { useI18n } from '../i18n/I18nContext';
 import type { ChainInfo, OfferItem, PriceZoneInfo } from '../types';
@@ -21,6 +21,7 @@ import {
   triggerJelly,
 } from '../utils/tactile';
 import { CategoryVisual } from './GroupedOfferCard';
+import { LiquidFillButton } from './LiquidFill';
 import {
   LiquidProgressBar,
   MorphingIcon,
@@ -56,6 +57,16 @@ export const SingleOfferCard = memo(function SingleOfferCard({
 }: SingleOfferCardProps) {
   const { lang, t } = useI18n();
   const [flipped, setFlipped] = useState(false);
+  const hostRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const el = hostRef.current;
+    if (!el || !flipped) return;
+    el.style.setProperty('--tilt-rx', '0deg');
+    el.style.setProperty('--tilt-ry', '0deg');
+    el.style.setProperty('--tilt-lift', '0px');
+    el.dataset.tilting = 'false';
+  }, [flipped]);
 
   const effPrice = getEffectivePrice(offer, loyaltyMode);
   const effUnit = getEffectiveUnitPrice(offer, loyaltyMode);
@@ -124,6 +135,13 @@ export const SingleOfferCard = memo(function SingleOfferCard({
       }
       className={`v2-flip-scene v2-cv-card min-w-0 ${staggerCls}`}
     >
+      <div
+        ref={hostRef}
+        data-flipped={flipped ? 'true' : 'false'}
+        onPointerMove={(e) => handleCardPointerMove(e, flipped)}
+        onPointerLeave={handleCardPointerLeave}
+        className="v2-card-tilt-host"
+      >
       <div className="v2-flip-inner" data-flipped={flipped ? 'true' : 'false'}>
         <article
           data-offer-card="true"
@@ -131,9 +149,7 @@ export const SingleOfferCard = memo(function SingleOfferCard({
           onClick={() => {
             if (!flipped) onSelectProduct(offer.product_id, offer.price_zone_id);
           }}
-          onPointerMove={(e) => handleCardPointerMove(e, flipped)}
-          onPointerLeave={handleCardPointerLeave}
-          className={`v2-flip-face v2-tilt-card v2-spotlight-card group flex min-w-0 cursor-pointer flex-col justify-between rounded-xl border border-neutral-200 bg-white p-4 hover:border-emerald-400/70 dark:border-neutral-800 dark:bg-[#141414] dark:hover:border-emerald-500/50 ${
+          className={`v2-flip-face v2-tilt-card v2-spotlight-card group flex min-w-0 cursor-pointer select-none flex-col justify-between rounded-xl border border-neutral-200 bg-white p-4 dark:border-neutral-800 dark:bg-[#141414] ${
             flipped ? 'pointer-events-none' : ''
           }`}
         >
@@ -337,19 +353,21 @@ export const SingleOfferCard = memo(function SingleOfferCard({
             >
               {t.quickFlipBackBtn}
             </button>
-            <button
+            <LiquidFillButton
               type="button"
+              tone="emerald"
               tabIndex={flipped ? 0 : -1}
               onClick={(e) => {
                 e.stopPropagation();
                 onSelectProduct(offer.product_id, offer.price_zone_id);
               }}
-              className="btn-ink-fill btn-ink-fill-emerald tactile-press inline-flex min-h-[40px] flex-1 items-center justify-center rounded-lg bg-emerald-600 px-3 text-xs font-semibold text-white hover:bg-emerald-500"
+              className="inline-flex min-h-[40px] flex-1 items-center justify-center rounded-lg border border-emerald-600 bg-emerald-50 px-3 text-xs font-semibold text-emerald-900 dark:border-emerald-500/80 dark:bg-emerald-950/50 dark:text-emerald-200"
             >
-              <span>{t.quickFlipDetailBtn}</span>
-            </button>
+              {t.quickFlipDetailBtn}
+            </LiquidFillButton>
           </div>
         </div>
+      </div>
       </div>
     </div>
   );

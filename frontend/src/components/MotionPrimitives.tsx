@@ -24,6 +24,9 @@ import {
   triggerJelly,
   usePresence,
 } from '../utils/tactile';
+import { LiquidFillOverlay, LiquidProgressBar, type LiquidTone } from './LiquidFill';
+
+export { LiquidProgressBar };
 
 /**
  * #14 Accordion Smooth – plynulé rozbalení/sbalení pomocí CSS Grid + translateY(-8px -> 0), 320 ms.
@@ -314,44 +317,6 @@ export function MagneticButton({
 }
 
 /**
- * #12 Liquid Fill – plynulé zaplnění vodorovného ukazatele přes GPU scaleX(0 -> ratio).
- */
-export function LiquidProgressBar({
-  ratio,
-  barClassName = 'bg-emerald-600 dark:bg-emerald-500',
-  trackClassName = 'bg-neutral-200/80 dark:bg-neutral-800',
-  heightClassName = 'h-1.5',
-}: {
-  ratio: number;
-  barClassName?: string;
-  trackClassName?: string;
-  heightClassName?: string;
-}) {
-  const clamped = Number.isFinite(ratio) ? Math.max(0, Math.min(1, ratio)) : 0;
-  const [rendered, setRendered] = useState(() => (prefersReducedMotion() ? clamped : 0));
-
-  useEffect(() => {
-    if (prefersReducedMotion()) {
-      setRendered(clamped);
-      return;
-    }
-    const raf = window.requestAnimationFrame(() => {
-      setRendered(clamped);
-    });
-    return () => window.cancelAnimationFrame(raf);
-  }, [clamped]);
-
-  return (
-    <div className={`w-full overflow-hidden rounded-full ${heightClassName} ${trackClassName}`}>
-      <div
-        className={`v2-liquid-bar h-full w-full rounded-full ${barClassName}`}
-        style={{ transform: `scaleX(${rendered})` }}
-      />
-    </div>
-  );
-}
-
-/**
  * #15 Floating Label + #11 Shake Error pro textová pole, vyhledávání a cílovou cenu.
  */
 export function FloatingInput({
@@ -372,7 +337,7 @@ export function FloatingInput({
   autoComplete = 'off',
 }: {
   id: string;
-  label: string;
+  label: ReactNode;
   value: string;
   onChange: (next: string) => void;
   type?: 'text' | 'search';
@@ -526,7 +491,8 @@ export function ConfettiBurst({ burstKey }: { burstKey: number }) {
 }
 
 /**
- * #22 Progress Morph – tlačítko s fázemi idle -> loading -> success a volitelným #16 Confetti Burst.
+ * #22 Progress Morph + #12 Liquid Fill – tlačítko s fázemi idle -> loading -> success,
+ * reálnou dvouvrstvou SVG vlnou a volitelným #16 Confetti Burst.
  */
 export function ProgressMorphButton({
   id,
@@ -539,6 +505,8 @@ export function ProgressMorphButton({
   onClick,
   disabled = false,
   confettiKey = 0,
+  liquidTone = 'emerald',
+  invertTextOnFill = true,
   className = '',
 }: {
   id?: string;
@@ -551,21 +519,42 @@ export function ProgressMorphButton({
   onClick?: () => void;
   disabled?: boolean;
   confettiKey?: number;
+  liquidTone?: LiquidTone;
+  invertTextOnFill?: boolean;
   className?: string;
 }) {
+  const [tapActive, setTapActive] = useState(false);
+  const timerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current !== null) window.clearTimeout(timerRef.current);
+    };
+  }, []);
+
+  const isLiquidActive = state !== 'idle' || tapActive;
+
   return (
     <span className="relative inline-flex shrink-0">
       <button
         id={id}
         type={type}
         disabled={disabled || state === 'loading'}
+        data-liquid-active={isLiquidActive ? 'true' : 'false'}
+        data-liquid-invert={invertTextOnFill ? 'white' : undefined}
         onClick={(e) => {
           triggerJelly(e.currentTarget);
+          if (!prefersReducedMotion()) {
+            setTapActive(true);
+            if (timerRef.current !== null) window.clearTimeout(timerRef.current);
+            timerRef.current = window.setTimeout(() => setTapActive(false), 720);
+          }
           onClick?.();
         }}
-        className={`btn-ink-fill tactile-press inline-flex min-h-[44px] items-center justify-center gap-1.5 whitespace-nowrap rounded-lg px-3.5 text-xs font-semibold transition-colors disabled:opacity-60 ${className}`}
+        className={`v2-liquid-btn tactile-press inline-flex min-h-[44px] items-center justify-center gap-1.5 whitespace-nowrap rounded-lg px-3.5 text-xs font-semibold transition-colors duration-300 disabled:opacity-60 ${className}`}
       >
-        <span className="inline-flex items-center justify-center gap-1.5">
+        <LiquidFillOverlay tone={liquidTone} />
+        <span className="relative z-10 inline-flex items-center justify-center gap-1.5">
           {state === 'loading' ? (
             <Loader2 className="h-3.5 w-3.5 shrink-0 animate-spin" />
           ) : state === 'success' ? (
@@ -761,11 +750,13 @@ export function RubberBandStrip({
   className = '',
   innerClassName = '',
   ariaLabel,
+  dataStrip,
 }: {
   children: ReactNode;
   className?: string;
   innerClassName?: string;
   ariaLabel?: string;
+  dataStrip?: string;
 }) {
   const scrollRef = useRef<HTMLDivElement | null>(null);
   const [stretchX, setStretchX] = useState(0);
@@ -823,7 +814,11 @@ export function RubberBandStrip({
     : undefined;
 
   return (
-    <div className={`min-w-0 overflow-hidden ${className}`} aria-label={ariaLabel}>
+    <div
+      data-strip={dataStrip}
+      className={`-my-2 min-w-0 overflow-x-clip overflow-y-visible ${className}`}
+      aria-label={ariaLabel}
+    >
       <div
         ref={scrollRef}
         onTouchStart={handleTouchStart}
@@ -831,7 +826,7 @@ export function RubberBandStrip({
         onTouchEnd={handleTouchEnd}
         onTouchCancel={handleTouchEnd}
         style={maskStyle}
-        className="no-scrollbar flex min-w-0 touch-pan-x items-center overflow-x-auto overscroll-x-contain"
+        className="no-scrollbar flex min-w-0 touch-pan-x items-center overflow-x-auto overscroll-x-contain py-2.5"
       >
         <div
           className={`flex items-center ${innerClassName}`}

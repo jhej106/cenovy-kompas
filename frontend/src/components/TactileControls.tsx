@@ -121,7 +121,7 @@ export function SlidingSegmentedControl<T extends string>({
   const pillColor =
     tone === 'contrast'
       ? 'bg-emerald-600 shadow-sm dark:bg-emerald-500'
-      : 'bg-white shadow-sm dark:bg-neutral-800';
+      : 'bg-white shadow-sm ring-1 ring-black/5 dark:bg-neutral-700 dark:ring-1 dark:ring-white/15';
 
   const padCls =
     size === 'sm' ? 'min-h-[40px] px-2.5 py-1.5 text-xs' : 'min-h-[36px] px-2 py-1 text-xs';
@@ -146,10 +146,12 @@ export function SlidingSegmentedControl<T extends string>({
         const active = opt.value === value;
         const activeText =
           tone === 'contrast'
-            ? 'text-white'
+            ? 'text-white dark:text-neutral-950'
             : 'text-neutral-950 dark:text-white';
         const inactiveText =
-          'text-neutral-600 hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-neutral-100';
+          tone === 'contrast'
+            ? 'text-neutral-600 hover:text-neutral-950 dark:text-neutral-300 dark:hover:text-white'
+            : 'text-neutral-600 hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-neutral-100';
 
         return (
           <button

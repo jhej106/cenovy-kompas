@@ -451,6 +451,14 @@ export interface TranslationDict {
   quickMenuTop: string;
   quickMenuLoyalty: string;
   quickMenuStores: string;
+  searchShortLabel: string;
+  watchAccordionTitle: string;
+  watchAccordionSubtitleIdle: string;
+  watchAccordionSubtitleActive: string;
+  watchAccordionSubtitleNoTarget: string;
+  watchAccordionBadgeOn: string;
+  displayOptionsHeader: string;
+  watchlistHitsSectionTitle: string;
 }
 
 export const TRANSLATIONS: Record<Language, TranslationDict> = {
@@ -835,6 +843,14 @@ export const TRANSLATIONS: Record<Language, TranslationDict> = {
     quickMenuTop: 'Nahoru a hledat',
     quickMenuLoyalty: 'Věrnostní ceny',
     quickMenuStores: 'Moje prodejny',
+    searchShortLabel: 'Hledat produkt…',
+    watchAccordionTitle: 'Hlídat cenu a nastavit limit',
+    watchAccordionSubtitleIdle: 'Nastavte si cílovou cenu pro upozornění v záložce Hlídané',
+    watchAccordionSubtitleActive: 'Sledováno · limit {price}',
+    watchAccordionSubtitleNoTarget: 'Sledováno ve Watchlistu · bez nastaveného limitu',
+    watchAccordionBadgeOn: 'Hlídané',
+    displayOptionsHeader: 'Režim cen a seskupení',
+    watchlistHitsSectionTitle: 'Aktuálně pod vaší cílovou cenou',
   },
 
   en: {
@@ -1218,5 +1234,13 @@ export const TRANSLATIONS: Record<Language, TranslationDict> = {
     quickMenuTop: 'Top & search',
     quickMenuLoyalty: 'Loyalty prices',
     quickMenuStores: 'My stores',
+    searchShortLabel: 'Search product…',
+    watchAccordionTitle: 'Watch price & set target',
+    watchAccordionSubtitleIdle: 'Set a target price for alerts in the Watchlist tab',
+    watchAccordionSubtitleActive: 'Watching · target {price}',
+    watchAccordionSubtitleNoTarget: 'In your Watchlist · no target set',
+    watchAccordionBadgeOn: 'Watching',
+    displayOptionsHeader: 'Pricing & grouping',
+    watchlistHitsSectionTitle: 'Currently below your target price',
   },
 };

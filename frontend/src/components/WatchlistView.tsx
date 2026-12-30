@@ -1,6 +1,7 @@
 import {
   Bell,
   BellOff,
+  BellRing,
   Bookmark,
   CheckCircle2,
   ChevronDown,
@@ -9,6 +10,7 @@ import {
 } from 'lucide-react';
 import { useState, type CSSProperties } from 'react';
 import { getCategoryLabel } from '../constants/categories';
+import type { WatchlistHitSummary } from '../hooks/useWatchlistNotifications';
 import { useI18n } from '../i18n/I18nContext';
 import type {
   CatalogProduct,
@@ -31,10 +33,12 @@ import {
 } from '../utils/formatters';
 import { triggerHaptic, useDoubleTapGuard } from '../utils/tactile';
 import { CategoryVisual } from './GroupedOfferCard';
+import { LiquidFillButton } from './LiquidFill';
 import {
   FloatingInput,
   PopBadge,
   ProgressMorphButton,
+  RippleJellyButton,
   SmoothAccordion,
   SwipeToActionRow,
 } from './MotionPrimitives';
@@ -43,6 +47,7 @@ import { SlingshotSlider } from './TactileControls';
 
 interface WatchlistViewProps {
   watchlist: WatchlistEntry[];
+  watchlistHits: WatchlistHitSummary[];
   catalogMap: Map<string, CatalogProduct>;
   activeOffers: OfferItem[];
   chainsMap: Map<ChainId, ChainInfo>;
@@ -334,10 +339,11 @@ function WatchlistRow({
                   type="submit"
                   state={saveState}
                   confettiKey={confettiKey}
+                  liquidTone="emerald"
                   idleLabel={t.watchlistSave}
                   loadingLabel="…"
                   successLabel={t.watchlistSaved}
-                  className="btn-ink-fill-emerald bg-emerald-600 text-white hover:bg-emerald-500 dark:bg-emerald-600 dark:text-white dark:hover:bg-emerald-500"
+                  className="border border-emerald-600 bg-emerald-50 text-emerald-900 dark:border-emerald-500/80 dark:bg-emerald-950/50 dark:text-emerald-200"
                 />
               </form>
 
@@ -392,6 +398,7 @@ function WatchlistRow({
 
 export function WatchlistView({
   watchlist,
+  watchlistHits,
   catalogMap,
   activeOffers,
   chainsMap,
@@ -419,13 +426,14 @@ export function WatchlistView({
         <p className="mt-1 max-w-md text-xs text-neutral-600 dark:text-neutral-400">
           {t.watchlistEmptyDesc}
         </p>
-        <button
+        <LiquidFillButton
           type="button"
+          tone="emerald"
           onClick={onSwitchToOffers}
-          className="btn-ink-fill tactile-press mt-4 inline-flex min-h-[44px] items-center rounded-xl bg-neutral-950 px-4 text-xs font-semibold text-white hover:bg-neutral-800 dark:bg-neutral-100 dark:text-neutral-950 dark:hover:bg-white"
+          className="mt-4 inline-flex min-h-[44px] items-center rounded-xl border border-emerald-600/70 bg-emerald-50/70 px-4 text-xs font-semibold text-emerald-900 dark:border-emerald-500/50 dark:bg-emerald-950/35 dark:text-emerald-200"
         >
-          <span>{t.watchlistBrowseOffersBtn}</span>
-        </button>
+          {t.watchlistBrowseOffersBtn}
+        </LiquidFillButton>
       </div>
     );
   }
@@ -440,6 +448,13 @@ export function WatchlistView({
     }
   }
 
+  const hitProductIds = new Set(watchlistHits.map((h) => h.product_id));
+  const sortedWatchlist = [...watchlist].sort((a, b) => {
+    const aHit = hitProductIds.has(a.product_id) ? 0 : 1;
+    const bHit = hitProductIds.has(b.product_id) ? 0 : 1;
+    return aHit - bHit;
+  });
+
   const watchedLabel = formatCounted(
     watchlist.length,
     lang,
@@ -449,6 +464,41 @@ export function WatchlistView({
 
   return (
     <section aria-label={t.watchlistSectionAria} className="space-y-3">
+      {watchlistHits.length > 0 && (
+        <div
+          id="watchlist-hits-panel"
+          role="status"
+          className="v2-pulse-glow-emerald space-y-2.5 rounded-xl border border-emerald-400/70 bg-emerald-50/90 p-4 text-xs text-emerald-950 dark:border-emerald-700/80 dark:bg-emerald-950/45 dark:text-emerald-100"
+        >
+          <div className="flex items-center gap-2">
+            <BellRing className="h-4 w-4 shrink-0 text-emerald-700 dark:text-emerald-400" />
+            <span className="font-bold">
+              {t.watchlistHitsSectionTitle} ({watchlistHits.length})
+            </span>
+          </div>
+          <div className="flex flex-wrap gap-1.5">
+            {watchlistHits.map((hit) => (
+              <RippleJellyButton
+                key={hit.product_id}
+                type="button"
+                onClick={() => onSelectProduct(hit.product_id, hit.preferred_zone_id)}
+                className="min-h-[38px] max-w-full rounded-lg border border-emerald-300 bg-white px-2.5 text-[11px] font-semibold text-emerald-950 hover:border-emerald-600 dark:border-emerald-800 dark:bg-[#141414] dark:text-emerald-200"
+              >
+                <span className="max-w-[170px] truncate">
+                  {sanitizeDisplayText(hit.canonical_name)}
+                </span>
+                <span className="font-bold tabular-nums text-emerald-700 dark:text-emerald-400">
+                  {formatCzk(hit.best_price_czk, lang)}
+                </span>
+                <span className="text-[10px] text-neutral-600 dark:text-neutral-400">
+                  ({hit.chain_name})
+                </span>
+              </RippleJellyButton>
+            ))}
+          </div>
+        </div>
+      )}
+
       <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-neutral-200 bg-white px-4 py-3 text-xs text-neutral-700 dark:border-neutral-800 dark:bg-[#141414] dark:text-neutral-300">
         <span>
           <strong className="text-neutral-950 dark:text-white">{watchedLabel}</strong> ·{' '}
@@ -495,7 +545,7 @@ export function WatchlistView({
       </div>
 
       <div className="space-y-3">
-        {watchlist.map((entry, idx) => (
+        {sortedWatchlist.map((entry, idx) => (
           <WatchlistRow
             key={entry.product_id}
             entry={entry}

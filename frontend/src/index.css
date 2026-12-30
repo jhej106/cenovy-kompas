@@ -334,7 +334,20 @@ button:active:not(:disabled) .v2-squish-thumb {
   transform: rotateY(180deg);
 }
 
-/* #9 Parallax Tilt – plynulý 3D náklon podle kurzoru (desktop) */
+/* #9 Parallax Tilt – stabilní netransformovaný host proti blikání kurzoru */
+.v2-card-tilt-host {
+  position: relative;
+  height: 100%;
+  width: 100%;
+}
+.v2-card-tilt-host[data-flipped="false"],
+.v2-card-tilt-host[data-flipped="false"] * {
+  cursor: pointer;
+}
+.v2-card-tilt-host[data-flipped="false"] {
+  user-select: none;
+  -webkit-user-select: none;
+}
 .tactile-card,
 .v2-tilt-card {
   position: relative;
@@ -346,14 +359,20 @@ button:active:not(:disabled) .v2-squish-thumb {
   will-change: transform;
 }
 @media (hover: hover) and (pointer: fine) {
-  .v2-tilt-card {
+  .v2-card-tilt-host .v2-tilt-card {
     transform: perspective(900px) rotateX(var(--tilt-rx, 0deg)) rotateY(var(--tilt-ry, 0deg)) translateY(var(--tilt-lift, 0px));
   }
-  .v2-tilt-card[data-tilting="true"] {
+  .v2-card-tilt-host[data-tilting="true"] .v2-tilt-card {
     transition:
       transform 90ms ease-out,
       border-color 180ms ease,
       background-color 180ms ease;
+  }
+  .v2-card-tilt-host[data-flipped="false"]:hover .v2-tilt-card {
+    border-color: rgba(16, 185, 129, 0.55);
+  }
+  .dark .v2-card-tilt-host[data-flipped="false"]:hover .v2-tilt-card {
+    border-color: rgba(52, 211, 153, 0.45);
   }
   .tactile-card:not(.v2-tilt-card):hover {
     transform: translateY(-3px);
@@ -437,7 +456,150 @@ button:active:not(:disabled) .v2-squish-thumb {
   animation: v2-shake-error 380ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* #12 Liquid Fill – vlnový efekt zaplnění tlačítek i ukazatelů skóre/rozpočtu */
+/* #12 Liquid Fill – realistická dvouvrstvá animovaná SVG vlna + bublinky */
+@keyframes v2-liquid-wave-fwd {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+@keyframes v2-liquid-wave-rev {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+@keyframes v2-liquid-bubble-rise {
+  0% {
+    transform: translate3d(0, 14px, 0) scale(0.45);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.78;
+  }
+  80% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(var(--bx, 3px), -26px, 0) scale(1.05);
+    opacity: 0;
+  }
+}
+.v2-liquid-btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.v2-liquid-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 0;
+}
+.v2-liquid-rise {
+  position: absolute;
+  inset: -4px 0 0 0;
+  transform: translate3d(0, 112%, 0);
+  transition: transform 540ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+.v2-liquid-btn[data-liquid-active="true"] .v2-liquid-rise,
+.v2-liquid-btn:active:not(:disabled) .v2-liquid-rise {
+  transform: translate3d(0, -14%, 0);
+}
+@media (hover: hover) and (pointer: fine) {
+  .v2-liquid-btn:hover:not(:disabled) .v2-liquid-rise,
+  .v2-liquid-btn:focus-visible:not(:disabled) .v2-liquid-rise {
+    transform: translate3d(0, -14%, 0);
+  }
+}
+.v2-liquid-wave-track {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 200%;
+  height: 135%;
+  will-change: transform;
+}
+.v2-liquid-wave-back {
+  top: -5px;
+  animation: v2-liquid-wave-fwd 2.3s linear infinite;
+  animation-play-state: paused;
+}
+.v2-liquid-wave-front {
+  top: 0;
+  animation: v2-liquid-wave-rev 1.65s linear infinite;
+  animation-play-state: paused;
+}
+.v2-liquid-btn[data-liquid-active="true"] .v2-liquid-wave-back,
+.v2-liquid-btn[data-liquid-active="true"] .v2-liquid-wave-front,
+.v2-liquid-btn:active:not(:disabled) .v2-liquid-wave-back,
+.v2-liquid-btn:active:not(:disabled) .v2-liquid-wave-front {
+  animation-play-state: running;
+}
+@media (hover: hover) and (pointer: fine) {
+  .v2-liquid-btn:hover:not(:disabled) .v2-liquid-wave-back,
+  .v2-liquid-btn:hover:not(:disabled) .v2-liquid-wave-front,
+  .v2-liquid-btn:focus-visible:not(:disabled) .v2-liquid-wave-back,
+  .v2-liquid-btn:focus-visible:not(:disabled) .v2-liquid-wave-front {
+    animation-play-state: running;
+  }
+}
+.v2-liquid-bubble {
+  position: absolute;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.55);
+  pointer-events: none;
+  opacity: 0;
+  animation: v2-liquid-bubble-rise 1.35s ease-in infinite;
+  animation-play-state: paused;
+}
+.v2-liquid-btn[data-liquid-active="true"] .v2-liquid-bubble,
+.v2-liquid-btn:active:not(:disabled) .v2-liquid-bubble {
+  animation-play-state: running;
+}
+@media (hover: hover) and (pointer: fine) {
+  .v2-liquid-btn:hover:not(:disabled) .v2-liquid-bubble {
+    animation-play-state: running;
+  }
+}
+.v2-liquid-btn[data-liquid-invert="white"][data-liquid-active="true"],
+.v2-liquid-btn[data-liquid-invert="white"]:active:not(:disabled) {
+  color: #ffffff;
+  border-color: transparent;
+}
+@media (hover: hover) and (pointer: fine) {
+  .v2-liquid-btn[data-liquid-invert="white"]:hover:not(:disabled),
+  .v2-liquid-btn[data-liquid-invert="white"]:focus-visible:not(:disabled) {
+    color: #ffffff;
+    border-color: transparent;
+  }
+}
+
+.v2-liquid-gauge-fill {
+  transition: transform 520ms cubic-bezier(0.34, 1.25, 0.64, 1);
+  will-change: transform;
+}
+.v2-liquid-gauge-wave {
+  animation: v2-liquid-wave-fwd 2.8s linear infinite;
+  will-change: transform;
+}
+.v2-liquid-gauge-shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 100%
+  );
+  animation: v2-shimmer 2.4s ease-in-out infinite;
+}
+
 .btn-ink-fill {
   position: relative;
   overflow: hidden;
@@ -498,6 +660,46 @@ button:active:not(:disabled) .v2-squish-thumb {
   will-change: transform;
 }
 
+/* Mexická vlna napříč kategoriemi a řetězci (450 ms, pružná křivka, a/b restart) */
+@keyframes v2-mexican-wave-a {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+  35% {
+    transform: translateY(-9px) scale(1.07);
+  }
+  65% {
+    transform: translateY(3px) scale(0.97);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes v2-mexican-wave-b {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+  35% {
+    transform: translateY(-9px) scale(1.07);
+  }
+  65% {
+    transform: translateY(3px) scale(0.97);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+.v2-mexican-wave-a {
+  animation: v2-mexican-wave-a 450ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  animation-delay: var(--wave-delay, 0ms);
+  will-change: transform;
+}
+.v2-mexican-wave-b {
+  animation: v2-mexican-wave-b 450ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  animation-delay: var(--wave-delay, 0ms);
+  will-change: transform;
+}
+
 /* #13 Pop-in Badge – výrazný doskok dovnitř (340 ms) i zmizení ven (200 ms) */
 @keyframes v2-badge-pop {
   0% {
@@ -528,6 +730,11 @@ button:active:not(:disabled) .v2-squish-thumb {
 }
 .v2-badge-pop {
   animation: v2-badge-pop 340ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+.v2-badge-pop-glow {
+  animation:
+    v2-badge-pop 340ms cubic-bezier(0.34, 1.56, 0.64, 1) both,
+    v2-pulse-glow-emerald 1.8s ease-in-out 360ms infinite;
 }
 .v2-badge-pop-exit {
   animation: v2-badge-pop-out 200ms cubic-bezier(0.4, 0, 1, 1) forwards;
@@ -788,7 +995,8 @@ button:active:not(:disabled) .v2-squish-thumb {
       transparent 72%
     );
   }
-  .v2-spotlight-card:hover::after {
+  .v2-card-tilt-host[data-flipped="false"]:hover .v2-spotlight-card::after,
+  .v2-card-tilt-host[data-tilting="true"] .v2-spotlight-card::after {
     opacity: 1;
   }
 }
@@ -852,6 +1060,7 @@ button:active:not(:disabled) .v2-squish-thumb {
   .v2-magnetic,
   .tactile-card,
   .v2-tilt-card,
+  .v2-card-tilt-host .v2-tilt-card,
   .v2-flip-inner,
   .v2-morph-layer,
   .v2-stagger-in,
@@ -863,7 +1072,17 @@ button:active:not(:disabled) .v2-squish-thumb {
   .v2-shake-error,
   .btn-ink-fill::before,
   .v2-liquid-bar,
+  .v2-liquid-rise,
+  .v2-liquid-wave-back,
+  .v2-liquid-wave-front,
+  .v2-liquid-bubble,
+  .v2-liquid-gauge-fill,
+  .v2-liquid-gauge-wave,
+  .v2-liquid-gauge-shimmer,
+  .v2-mexican-wave-a,
+  .v2-mexican-wave-b,
   .v2-badge-pop,
+  .v2-badge-pop-glow,
   .v2-badge-pop-exit,
   .v2-accordion,
   .v2-accordion-inner,
@@ -890,6 +1109,7 @@ button:active:not(:disabled) .v2-squish-thumb {
   .tactile-card:hover,
   .tactile-card:active,
   .v2-tilt-card,
+  .v2-card-tilt-host .v2-tilt-card,
   .v2-magnetic,
   button:active:not(:disabled) .v2-squish-thumb {
     transform: none !important;

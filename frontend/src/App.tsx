@@ -18,6 +18,7 @@ import { FilterSortBar } from './components/FilterSortBar';
 import { GroupedOfferCard } from './components/GroupedOfferCard';
 import { Header } from './components/Header';
 import { LegalMethodologyModal, type LegalModalTab } from './components/LegalMethodologyModal';
+import { LiquidFillButton } from './components/LiquidFill';
 import { GooeyQuickMenu } from './components/MotionPrimitives';
 import { RoadmapPage } from './components/RoadmapPage';
 import { SingleOfferCard } from './components/SingleOfferCard';
@@ -26,7 +27,6 @@ import {
   ToastStack,
   type ToastItem,
 } from './components/TactileControls';
-import { WatchlistAlertBanner } from './components/WatchlistAlertBanner';
 import { WatchlistView } from './components/WatchlistView';
 import { useGrouping } from './hooks/useGrouping';
 import { useLoyaltyMode } from './hooks/useLoyaltyMode';
@@ -141,7 +141,6 @@ export function App() {
   const [detailEverOpened, setDetailEverOpened] = useState(() =>
     Boolean(readDeepLinkTarget())
   );
-  const [watchlistBannerDismissed, setWatchlistBannerDismissed] = useState(false);
   const [scrolledDown, setScrolledDown] = useState(false);
   const [feedWave, setFeedWave] = useState(0);
   const isFirstWaveRef = useRef(true);
@@ -783,7 +782,7 @@ export function App() {
         </div>
       )}
 
-      <main className="safe-x mx-auto w-full max-w-6xl flex-1 space-y-4 py-5">
+      <main className="safe-x mx-auto w-full max-w-6xl flex-1 space-y-3 py-3 md:space-y-4 md:py-5">
         {fatalErrorText && (
           <div
             role="alert"
@@ -818,6 +817,7 @@ export function App() {
         ) : activeTab === 'watchlist' ? (
           <WatchlistView
             watchlist={watchlist}
+            watchlistHits={watchlistHits}
             catalogMap={catalogMap}
             activeOffers={activeOffers}
             chainsMap={chainsMap}
@@ -835,49 +835,39 @@ export function App() {
           />
         ) : (
           <>
-            <div>
-              <WatchlistAlertBanner
-                isOpen={!watchlistBannerDismissed && watchlistHits.length > 0}
-                hits={watchlistHits}
-                onSelectProduct={handleSelectProduct}
-                onOpenWatchlist={() => handleTabChange('watchlist')}
-                onDismiss={() => setWatchlistBannerDismissed(true)}
-              />
-
-              <FilterSortBar
-                searchQuery={searchQuery}
-                onSearchChange={setSearchQuery}
-                sortMode={sortMode}
-                onSortChange={setSortMode}
-                viewMode={viewMode}
-                onChangeViewMode={handleViewModeChange}
-                loyaltyMode={loyaltyMode}
-                onToggleLoyalty={toggleLoyaltyMode}
-                groupingEnabled={groupingEnabled}
-                onToggleGrouping={handleToggleGrouping}
-                availableChains={availableChains}
-                selectedChainFilter={selectedChainFilter}
-                onSelectChainFilter={setSelectedChainFilter}
-                selectedCategory={selectedCategory}
-                onSelectCategory={handleSelectCategory}
-                hiddenCategories={hiddenCategories}
-                selectedSubcategory={selectedSubcategory}
-                onSelectSubcategory={handleSelectSubcategory}
-                subcategoryCounts={subcategoryCounts}
-                onlyGradesAB={onlyGradesAB}
-                onToggleOnlyGradesAB={() => setOnlyGradesAB((v) => !v)}
-                onlyYearlyLows={onlyYearlyLows}
-                onToggleOnlyYearlyLows={() => setOnlyYearlyLows((v) => !v)}
-                onlyShrinkflation={onlyShrinkflation}
-                onToggleOnlyShrinkflation={() => setOnlyShrinkflation((v) => !v)}
-                onlySinglePieceNoMin={onlySinglePieceNoMin}
-                onToggleOnlySinglePieceNoMin={() => setOnlySinglePieceNoMin((v) => !v)}
-                minScore={minScore}
-                onMinScoreChange={setMinScore}
-                onResetAdvancedFilters={resetAdvancedFilters}
-                totalResultsCount={totalDisplayed}
-              />
-            </div>
+            <FilterSortBar
+              searchQuery={searchQuery}
+              onSearchChange={setSearchQuery}
+              sortMode={sortMode}
+              onSortChange={setSortMode}
+              viewMode={viewMode}
+              onChangeViewMode={handleViewModeChange}
+              loyaltyMode={loyaltyMode}
+              onToggleLoyalty={toggleLoyaltyMode}
+              groupingEnabled={groupingEnabled}
+              onToggleGrouping={handleToggleGrouping}
+              availableChains={availableChains}
+              selectedChainFilter={selectedChainFilter}
+              onSelectChainFilter={setSelectedChainFilter}
+              selectedCategory={selectedCategory}
+              onSelectCategory={handleSelectCategory}
+              hiddenCategories={hiddenCategories}
+              selectedSubcategory={selectedSubcategory}
+              onSelectSubcategory={handleSelectSubcategory}
+              subcategoryCounts={subcategoryCounts}
+              onlyGradesAB={onlyGradesAB}
+              onToggleOnlyGradesAB={() => setOnlyGradesAB((v) => !v)}
+              onlyYearlyLows={onlyYearlyLows}
+              onToggleOnlyYearlyLows={() => setOnlyYearlyLows((v) => !v)}
+              onlyShrinkflation={onlyShrinkflation}
+              onToggleOnlyShrinkflation={() => setOnlyShrinkflation((v) => !v)}
+              onlySinglePieceNoMin={onlySinglePieceNoMin}
+              onToggleOnlySinglePieceNoMin={() => setOnlySinglePieceNoMin((v) => !v)}
+              minScore={minScore}
+              onMinScoreChange={setMinScore}
+              onResetAdvancedFilters={resetAdvancedFilters}
+              totalResultsCount={totalDisplayed}
+            />
 
             {zonesLoading && (
               <div className="space-y-2" aria-label={t.updatingZones}>
@@ -978,19 +968,18 @@ export function App() {
 
             {remainingCount > 0 && (
               <div ref={loadMoreRef} className="flex justify-center pt-2">
-                <button
+                <LiquidFillButton
                   id="btn-load-more"
                   type="button"
+                  tone="emerald"
                   onClick={() => {
                     triggerHaptic(5);
                     setVisibleCount((prev) => prev + PAGE_BATCH);
                   }}
-                  className="btn-ink-fill btn-ink-fill-neutral tactile-press inline-flex min-h-[44px] items-center rounded-xl border border-neutral-300 bg-white px-5 text-xs font-semibold text-neutral-800 hover:border-neutral-500 dark:border-neutral-700 dark:bg-[#141414] dark:text-neutral-200"
+                  className="inline-flex min-h-[44px] items-center rounded-xl border border-emerald-600/55 bg-white px-5 text-xs font-semibold text-emerald-900 shadow-sm dark:border-emerald-500/45 dark:bg-[#141414] dark:text-emerald-200"
                 >
-                  <span>
-                    {t.loadMoreBtn.replace('{remaining}', String(remainingCount))}
-                  </span>
-                </button>
+                  {t.loadMoreBtn.replace('{remaining}', String(remainingCount))}
+                </LiquidFillButton>
               </div>
             )}
           </>

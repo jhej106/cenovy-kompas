@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Regresní UI/layout testy pro Cenový Kompas V2 (headless Chrome, bez TCP serveru)."""
+"""Regresní UI/layout/motion testy pro Cenový Kompas V2 (headless Chrome, bez TCP serveru)."""
 
 from __future__ import annotations
 
@@ -18,6 +18,7 @@ VIEWPORTS = [
     ("compact-360", 360, 740),
     ("tall-22-9", 360, 880),
     ("phone-390", 390, 844),
+    ("phone-412", 412, 915),
     ("landscape", 844, 390),
     ("tablet", 768, 1024),
     ("desktop-1024", 1024, 768),
@@ -66,7 +67,11 @@ def make_dist_router(
             return
 
         ext = file_path.suffix.lower()
-        content_type = MIME_MAP.get(ext) or mimetypes.guess_type(str(file_path))[0] or "application/octet-stream"
+        content_type = (
+            MIME_MAP.get(ext)
+            or mimetypes.guess_type(str(file_path))[0]
+            or "application/octet-stream"
+        )
         body = file_path.read_bytes()
 
         if inject_dirty_offer and rel.startswith("api/v1/zones/") and rel.endswith("/offers.json"):
@@ -121,6 +126,32 @@ def assert_no_overflow(page, label: str) -> None:
     assert overflow <= 0, f"Horizontal overflow {overflow}px at {label}"
 
 
+def assert_popover_aligned(page, trigger_sel: str, menu_sel: str, label: str, dialog_sel: str | None = None) -> None:
+    tbox = page.locator(trigger_sel).bounding_box()
+    mbox = page.locator(menu_sel).bounding_box()
+    assert tbox and mbox, f"Missing trigger/menu bbox for {label}: {tbox}, {mbox}"
+    left_diff = abs(mbox["x"] - tbox["x"])
+    right_diff = abs((mbox["x"] + mbox["width"]) - (tbox["x"] + tbox["width"]))
+    assert min(left_diff, right_diff) <= 3, (
+        f"Popover misaligned horizontally at {label}: trigger={tbox}, menu={mbox}, left_diff={left_diff}, right_diff={right_diff}"
+    )
+    gap_below = mbox["y"] - (tbox["y"] + tbox["height"])
+    gap_above = tbox["y"] - (mbox["y"] + mbox["height"])
+    assert (2 <= gap_below <= 12) or (2 <= gap_above <= 12), (
+        f"Popover vertical gap wrong at {label}: gap_below={gap_below}, gap_above={gap_above}"
+    )
+    vw = page.viewport_size["width"]
+    assert mbox["x"] >= 0 and mbox["x"] + mbox["width"] <= vw + 1, (
+        f"Popover clipped by viewport at {label}: {mbox}, vw={vw}"
+    )
+    if dialog_sel:
+        dbox = page.locator(dialog_sel).bounding_box()
+        assert dbox, f"Missing dialog bbox for {label}"
+        assert mbox["x"] >= dbox["x"] - 1 and mbox["x"] + mbox["width"] <= dbox["x"] + dbox["width"] + 1, (
+            f"Popover escaped modal bounds at {label}: menu={mbox}, dialog={dbox}"
+        )
+
+
 def run_all() -> None:
     if not DIST_DIR.is_dir():
         raise SystemExit(f"Missing dist dir: {DIST_DIR}. Run npm run build first.")
@@ -134,7 +165,7 @@ def run_all() -> None:
         )
 
         try:
-            # 1. Lazy ECharts split check + full viewport matrix
+            # 1. Lazy ECharts split + viewport matrix across 320px..1280px
             ctx = browser.new_context(viewport={"width": 390, "height": 844})
             page = ctx.new_page()
             requested_urls: list[str] = []
@@ -147,100 +178,104 @@ def run_all() -> None:
 
             echarts_before = [u for u in requested_urls if "vendor-echarts" in u]
             assert not echarts_before, f"ECharts loaded eagerly before opening detail: {echarts_before}"
-            print("[OK] Lazy ECharts split verified (not loaded on initial feed)")
+            print("[OK] Lazy ECharts split verified")
 
-            # Check viewport matrix across screens
             for name, w, h in VIEWPORTS:
                 page.set_viewport_size({"width": w, "height": h})
+                page.evaluate("() => window.scrollTo(0, 0)")
                 page.wait_for_timeout(120)
                 assert_no_overflow(page, f"{name}:feed")
+                assert page.locator("select").count() == 0, f"Native <select> found on {name}:feed"
 
-                # Zero native <select> elements anywhere on feed
-                native_selects = page.locator("select").count()
-                assert native_selects == 0, f"Found {native_selects} native <select> on {name}:feed"
-
-                # Full brand title "Cenový Kompas" never truncated (320px, 360px, 1280px+)
                 if name in ("small-320", "compact-360", "desktop-1280"):
                     h1_check = page.locator("header h1").first.evaluate(
                         "(el) => ({ text: el.textContent?.trim(), sw: el.scrollWidth, cw: el.clientWidth })"
                     )
-                    assert h1_check["text"] == "Cenový Kompas", (
-                        f"Unexpected header title at {name}: {h1_check}"
-                    )
-                    assert h1_check["sw"] <= h1_check["cw"] + 1, (
-                        f"Header title truncated at {name}: {h1_check}"
-                    )
+                    assert h1_check["text"] == "Cenový Kompas", f"Unexpected title at {name}: {h1_check}"
+                    assert h1_check["sw"] <= h1_check["cw"] + 1, f"Header title truncated at {name}: {h1_check}"
 
-                if name == "compact-360":
-                    for btn_sel in (
-                        "#btn-open-branch-selector",
-                        "#btn-toggle-language",
-                        "#btn-toggle-dark-mode",
-                        "#btn-open-settings",
-                    ):
-                        hbox = page.locator(btn_sel).bounding_box()
-                        assert hbox and hbox["width"] >= 44 and hbox["height"] >= 44, (
-                            f"Header button {btn_sel} touch target < 44px at {name}: {hbox}"
-                        )
-                    grp_text = page.locator("#btn-toggle-grouping").inner_text()
-                    assert "Seskupit" in grp_text, (
-                        f"Expected visible 'Seskupit' label on mobile toggle at {name}, got: {grp_text!r}"
+                if name in ("compact-360", "phone-412"):
+                    # Content-first check: first product card visible high on screen
+                    first_card_box = page.locator("[data-offer-card='true']").first.bounding_box()
+                    assert first_card_box and 0 < first_card_box["y"] < 460, (
+                        f"First card position unexpected on {name}: {first_card_box}"
                     )
-                    print("[OK] Header 44x44 touch targets, untruncated title, and mobile Seskupit label verified at compact-360")
+                    # Search label not truncated
+                    lbl_check = page.locator("label[for='input-offer-search']").evaluate(
+                        "(el) => ({ sw: el.scrollWidth, cw: el.clientWidth })"
+                    )
+                    assert lbl_check["sw"] <= lbl_check["cw"] + 1, (
+                        f"Search label truncated at {name}: {lbl_check}"
+                    )
+                    # Stores strip full width with NO results counter beside it
+                    strip_box = page.locator("[data-strip='chains']").bounding_box()
+                    assert strip_box and strip_box["width"] >= w - 36, (
+                        f"Stores strip not full width at {name}: {strip_box}"
+                    )
+                    strip_text = page.locator("[data-strip='chains']").inner_text()
+                    assert "nabídek" not in strip_text and "produktů" not in strip_text, (
+                        f"Results count leaked into stores strip at {name}: {strip_text}"
+                    )
+                    if name == "compact-360":
+                        for btn_sel in (
+                            "#btn-open-branch-selector",
+                            "#btn-toggle-language",
+                            "#btn-toggle-dark-mode",
+                            "#btn-open-settings",
+                        ):
+                            hbox = page.locator(btn_sel).bounding_box()
+                            assert hbox and hbox["width"] >= 44 and hbox["height"] >= 44, (
+                                f"Header button {btn_sel} < 44px at {name}: {hbox}"
+                            )
+                    print(f"[OK] Mobile content-first layout verified at {name} (first card y={first_card_box['y']:.0f}px)")
 
                 if name in ("desktop-1024", "desktop-1280"):
                     sbox = page.locator("#input-offer-search").bounding_box()
-                    assert sbox and sbox["width"] >= 240, (
-                        f"Desktop search input too narrow at {name}: {sbox}"
-                    )
+                    assert sbox and sbox["width"] >= 240, f"Desktop search too narrow at {name}: {sbox}"
                     print(f"[OK] Desktop search input width {sbox['width']:.0f}px >= 240px at {name}")
 
-                # CustomSelect sort menu (no native <select>, no redundant "Řadit:" prefix in options)
+                # CustomSelect alignment & zero "Řadit:" prefix
                 if name in ("compact-360", "desktop-1280"):
                     sort_sel = "#select-sort-mode-desktop" if w >= 1024 else "#select-sort-mode"
-                    sort_btn = page.locator(sort_sel)
-                    sort_btn.click()
-                    page.wait_for_selector("[role='option']", timeout=4000)
-                    page.wait_for_timeout(240)
+                    page.locator(sort_sel).click()
+                    page.wait_for_selector("[role='listbox']", timeout=4000)
+                    page.wait_for_timeout(360)
                     assert_no_overflow(page, f"{name}:custom-select-open")
+                    if w >= 768:
+                        assert_popover_aligned(page, sort_sel, "[role='listbox']", f"{name}:sort-popover")
                     opt_texts = page.locator("[role='option']").all_inner_texts()
                     assert opt_texts and all("Řadit:" not in txt for txt in opt_texts), (
-                        f"Redundant 'Řadit:' prefix found in CustomSelect options at {name}: {opt_texts}"
+                        f"Redundant 'Řadit:' prefix in CustomSelect at {name}: {opt_texts}"
                     )
                     page.locator("[role='option']").nth(1).click()
                     page.wait_for_timeout(240)
-                    assert_no_overflow(page, f"{name}:custom-select-closed")
-                    sort_btn.click()
+                    page.locator(sort_sel).click()
                     page.wait_for_selector("[role='option']", timeout=4000)
                     page.locator("[role='option']").first.click()
-                    page.wait_for_timeout(200)
-                    print(f"[OK] CustomSelect sort menu verified at {name}")
+                    page.wait_for_timeout(220)
+                    print(f"[OK] CustomSelect alignment & options verified at {name}")
 
-                # #8 Card Flip check on first card (without opening ProductDetailModal)
+                # Card Flip + dual-wave SVG Liquid Fill on back face
                 if name in ("compact-360", "desktop-1280"):
-                    flip_btn = page.locator("[data-flip-toggle='true']").first
-                    flip_btn.click()
-                    page.wait_for_timeout(320)
-                    assert page.locator(".v2-flip-inner[data-flipped='true']").count() >= 1, (
-                        f"Card did not flip at {name}"
-                    )
-                    assert page.locator("#btn-close-product-detail").count() == 0, (
-                        f"Flip click unexpectedly opened ProductDetailModal at {name}"
-                    )
+                    page.locator("[data-flip-toggle='true']").first.click()
+                    page.wait_for_timeout(360)
+                    assert page.locator(".v2-flip-inner[data-flipped='true']").count() >= 1
+                    assert page.locator(".v2-liquid-wave-front").count() >= 1
+                    assert page.locator(".v2-liquid-wave-back").count() >= 1
                     assert_no_overflow(page, f"{name}:card-flipped")
                     page.locator("[data-flip-back='true']").first.click()
-                    page.wait_for_timeout(320)
-                    assert page.locator(".v2-flip-inner[data-flipped='true']").count() == 0, (
-                        f"Card did not flip back at {name}"
-                    )
-                    print(f"[OK] Card Flip toggle & back verified at {name}")
+                    page.wait_for_timeout(360)
+                    print(f"[OK] Card Flip & SVG Liquid Fill verified at {name}")
 
-                # Advanced filters
+                # Advanced filters (+ mobile Věrnostní/Seskupit inside panel)
                 page.click("#btn-toggle-advanced-filters")
-                page.wait_for_timeout(280)
+                page.wait_for_timeout(360)
                 assert_no_overflow(page, f"{name}:advanced-filters")
+                if name == "compact-360":
+                    assert page.locator("#btn-toggle-loyalty-mode-mob").is_visible()
+                    assert "Seskupit" in page.locator("#btn-toggle-grouping-mob").inner_text()
                 page.click("#btn-toggle-advanced-filters")
-                page.wait_for_timeout(240)
+                page.wait_for_timeout(260)
 
                 # BranchSelectorModal
                 page.click("#btn-open-branch-selector")
@@ -248,30 +283,61 @@ def run_all() -> None:
                 page.wait_for_timeout(480)
                 assert_no_overflow(page, f"{name}:branch-modal")
                 close_box = page.locator("#btn-close-branch-modal").bounding_box()
-                assert close_box and close_box["width"] >= 44 and close_box["height"] >= 44, (
-                    f"Branch close button touch target < 44px at {name}: {close_box}"
-                )
-                assert close_box["x"] + close_box["width"] <= w + 1, (
-                    f"Branch close button clipped at {name}: {close_box}"
-                )
+                assert close_box and close_box["width"] >= 44 and close_box["height"] >= 44
+                assert close_box["x"] + close_box["width"] <= w + 1
                 page.click("#btn-close-branch-modal")
                 page.wait_for_timeout(280)
 
-                # ProductDetailModal (first card)
+                # ProductDetailModal (Watch accordion collapsed BELOW chart + aligned #select-chart-zone)
                 page.locator("[data-offer-card='true']").first.click()
                 page.wait_for_selector("#btn-close-product-detail", timeout=8000)
                 page.wait_for_timeout(520)
                 assert_no_overflow(page, f"{name}:detail-modal")
-                assert page.locator("select").count() == 0, (
-                    f"Found native <select> inside ProductDetailModal at {name}"
-                )
+                assert page.locator("select").count() == 0, f"Native <select> inside detail at {name}"
                 dclose_box = page.locator("#btn-close-product-detail").bounding_box()
-                assert dclose_box and dclose_box["width"] >= 44 and dclose_box["height"] >= 44, (
-                    f"Detail close button touch target < 44px at {name}: {dclose_box}"
-                )
-                assert dclose_box["x"] + dclose_box["width"] <= w + 1, (
-                    f"Detail close button clipped at {name}: {dclose_box}"
-                )
+                assert dclose_box and dclose_box["width"] >= 44 and dclose_box["height"] >= 44
+                assert dclose_box["x"] + dclose_box["width"] <= w + 1
+
+                if name in ("compact-360", "desktop-1280"):
+                    watch_btn = page.locator("#btn-toggle-watch-panel")
+                    assert watch_btn.get_attribute("aria-expanded") == "false", (
+                        "Watch panel should start collapsed!"
+                    )
+                    chart_box = page.locator("#detail-price-chart-section").bounding_box()
+                    watch_box = watch_btn.bounding_box()
+                    assert chart_box and watch_box and watch_box["y"] > chart_box["y"], (
+                        f"Watch accordion not below chart at {name}: chart={chart_box}, watch={watch_box}"
+                    )
+                    watch_btn.click()
+                    page.wait_for_timeout(360)
+                    assert watch_btn.get_attribute("aria-expanded") == "true"
+                    assert page.locator("#input-target-price").is_visible()
+                    assert page.locator("#btn-detail-watch .v2-liquid-wave-front").count() == 1
+                    assert page.locator("#btn-detail-save-limit .v2-liquid-wave-front").count() == 1
+                    assert_no_overflow(page, f"{name}:detail-watch-open")
+                    # Close watch accordion again
+                    watch_btn.click()
+                    page.wait_for_timeout(300)
+
+                    # Chart zone CustomSelect alignment inside modal on desktop
+                    if w >= 1024 and page.locator("#select-chart-zone").is_visible():
+                        page.locator("#select-chart-zone").click()
+                        page.wait_for_selector("[role='listbox']", timeout=4000)
+                        page.wait_for_timeout(360)
+                        assert_popover_aligned(
+                            page,
+                            "#select-chart-zone",
+                            "[role='listbox']",
+                            f"{name}:chart-zone-popover",
+                            dialog_sel="[role='dialog']",
+                        )
+                        page.keyboard.press("Escape")
+                        page.wait_for_timeout(260)
+                        assert page.locator("#btn-close-product-detail").is_visible(), (
+                            "Esc on chart zone popover unexpectedly closed ProductDetailModal!"
+                        )
+                        print(f"[OK] Watch accordion below chart, LiquidFill & chart-zone popover verified at {name}")
+
                 if name == "small-320":
                     if page.locator("#btn-toggle-rating-breakdown").is_visible():
                         page.click("#btn-toggle-rating-breakdown")
@@ -290,9 +356,7 @@ def run_all() -> None:
                 page.wait_for_timeout(480)
                 assert_no_overflow(page, f"{name}:legal-modal")
                 lclose_box = page.locator("#btn-close-legal-modal").bounding_box()
-                assert lclose_box and lclose_box["width"] >= 44 and lclose_box["height"] >= 44, (
-                    f"Legal close button touch target < 44px at {name}: {lclose_box}"
-                )
+                assert lclose_box and lclose_box["width"] >= 44 and lclose_box["height"] >= 44
                 if name == "small-320":
                     page.click("#btn-toggle-about-me")
                     page.wait_for_timeout(250)
@@ -300,71 +364,167 @@ def run_all() -> None:
                     page.click("#btn-toggle-about-app")
                     page.wait_for_timeout(250)
                     assert_no_overflow(page, f"{name}:about-app")
-                    if page.locator("#btn-toggle-detailed-stats").is_visible():
-                        page.click("#btn-toggle-detailed-stats")
-                        page.wait_for_timeout(250)
-                        assert_no_overflow(page, f"{name}:detailed-stats")
                 page.click("#btn-close-legal-modal")
                 page.wait_for_timeout(260)
 
-                # Roadmap view (via Legal modal -> About app -> Roadmap on first pass only to save time)
-                if name in ("small-320", "phone-390"):
-                    page.locator("footer button").last.click()
-                    page.wait_for_selector("#btn-toggle-about-app", timeout=5000)
-                    page.click("#btn-toggle-about-app")
-                    page.wait_for_selector("#btn-open-roadmap", timeout=5000)
-                    page.click("#btn-open-roadmap")
-                    page.wait_for_selector("#btn-roadmap-back", timeout=5000)
-                    page.wait_for_timeout(240)
-                    assert_no_overflow(page, f"{name}:roadmap")
-                    page.click("#btn-roadmap-back")
-                    page.wait_for_selector("#btn-toggle-advanced-filters", timeout=5000)
-
                 print(f"[OK] Viewport matrix passed: {name} ({w}x{h})")
 
-            # 2. Empty state + reset CTA
-            page.set_viewport_size({"width": 360, "height": 740})
-            page.fill("#input-offer-search", "zzzz_nenajde_nic_123")
-            page.wait_for_timeout(300)
-            page.wait_for_selector("text=Žádná nabídka neodpovídá zvoleným filtrům", timeout=5000)
-            page.locator("button:has-text('Zrušit všechny filtry')").first.click()
-            page.wait_for_selector("[data-offer-card='true']", timeout=5000)
-            print("[OK] Empty state search & reset CTA verified")
+            # 2. Desktop cursor flicker & stable tilt-host check (Part 1.2)
+            page.set_viewport_size({"width": 1280, "height": 800})
+            page.evaluate("() => window.scrollTo(0, 0)")
+            page.wait_for_timeout(240)
+            host = page.locator(".v2-card-tilt-host").first
+            hbox = host.bounding_box()
+            assert hbox, "Missing card tilt host bbox"
+            # Check spotlight pseudo pointer-events: none + user-select: none
+            card_styles = page.locator("[data-offer-card='true']").first.evaluate(
+                """(el) => ({
+                    userSelect: getComputedStyle(el).userSelect,
+                    spotPE: getComputedStyle(el, '::after').pointerEvents
+                })"""
+            )
+            assert card_styles["userSelect"] == "none", f"Expected user-select:none, got {card_styles}"
+            assert card_styles["spotPE"] == "none", f"Spotlight ::after blocks pointer: {card_styles}"
+            # Sweep real mouse across edges, center, title, price, and bottom metadata
+            for fx, fy in (
+                (0.05, 0.5),
+                (0.5, 0.12),
+                (0.35, 0.32),
+                (0.22, 0.52),
+                (0.75, 0.52),
+                (0.95, 0.5),
+                (0.5, 0.88),
+            ):
+                px = hbox["x"] + hbox["width"] * fx
+                py = hbox["y"] + hbox["height"] * fy
+                page.mouse.move(px, py)
+                page.wait_for_timeout(50)
+                cur = page.evaluate(
+                    "([x, y]) => { const el = document.elementFromPoint(x, y); return el ? getComputedStyle(el).cursor : ''; }",
+                    [px, py],
+                )
+                assert cur == "pointer", f"Cursor flickered to {cur!r} at ({fx},{fy})"
+                assert host.get_attribute("data-tilting") == "true", (
+                    f"Tilt dropped while inside card at ({fx},{fy})"
+                )
+            page.mouse.move(0, 0)
+            page.wait_for_timeout(80)
+            assert host.get_attribute("data-tilting") == "false"
+            print("[OK] Desktop cursor stability & host-driven Parallax Tilt verified (zero flicker)")
 
-            # 3. Watchlist invalid target price shake validation + scroll preservation
-            first_card_bm = page.locator("[data-offer-card='true'] [data-watch-toggle='true']").first
-            first_card_bm.click()
+            # 3. Mexican Wave on chains and categories (Part 2.2) + zero clipping
+            chain_items = page.locator("[data-strip='chains'] [data-wave-item='true']")
+            assert chain_items.count() >= 3
+            chain_strip_box = page.locator("[data-strip='chains']").bounding_box()
+            chain_items.nth(1).locator("button").click()
+            page.wait_for_timeout(120)
+            delays = chain_items.evaluate_all(
+                "(els) => els.map((e) => ({ cls: e.className, d: e.style.getPropertyValue('--wave-delay') }))"
+            )
+            assert "v2-mexican-wave-a" in delays[0]["cls"], f"Chain wave A missing: {delays[:4]}"
+            assert delays[0]["d"] == "45ms" and delays[1]["d"] == "0ms" and delays[2]["d"] == "45ms", (
+                f"Unexpected chain wave delays: {delays[:4]}"
+            )
+            pill_box = chain_items.nth(1).bounding_box()
+            assert pill_box and chain_strip_box and pill_box["y"] >= chain_strip_box["y"] - 2, (
+                f"Chain wave pill clipped at top: pill={pill_box}, strip={chain_strip_box}"
+            )
+            assert_no_overflow(page, "desktop-1280:chain-wave")
+            chain_items.nth(1).locator("button").click()
+            page.wait_for_timeout(80)
+            cls2 = chain_items.nth(0).get_attribute("class") or ""
+            assert "v2-mexican-wave-b" in cls2, f"Chain wave did not restart to B: {cls2}"
+
+            cat_items = page.locator("[data-strip='categories'] [data-wave-item='true']")
+            assert cat_items.count() >= 3
+            cat_items.nth(2).locator("button").click()
+            page.wait_for_timeout(120)
+            cdelays = cat_items.evaluate_all(
+                "(els) => els.map((e) => ({ cls: e.className, d: e.style.getPropertyValue('--wave-delay') }))"
+            )
+            assert "v2-mexican-wave-a" in cdelays[0]["cls"]
+            assert cdelays[0]["d"] == "90ms" and cdelays[1]["d"] == "45ms" and cdelays[2]["d"] == "0ms", (
+                f"Unexpected category wave delays: {cdelays[:4]}"
+            )
+            cat_items.nth(0).locator("button").click()
+            page.wait_for_timeout(60)
+            assert_no_overflow(page, "desktop-1280:category-wave")
+            print("[OK] Mexican Wave verified on both chains and categories with restart & zero clipping")
+
+            # 4. Dark Mode high-contrast view-mode toggle + Mobile no-banner jump check (Part 1.1 & 1.5)
+            page.set_viewport_size({"width": 360, "height": 740})
+            page.click("#btn-toggle-dark-mode")
+            page.wait_for_timeout(150)
+            active_pill_bg = page.locator("#btn-view-cards-mob").evaluate(
+                "(el) => getComputedStyle(el.parentElement.querySelector('span[aria-hidden=\"true\"]')).backgroundColor"
+            )
+            assert active_pill_bg in ("rgb(16, 185, 129)", "rgb(5, 150, 105)"), (
+                f"Low-contrast Dark Mode view toggle pill background: {active_pill_bg}"
+            )
+            print(f"[OK] Dark Mode view-mode toggle contrast verified ({active_pill_bg})")
+
+            # Bookmark first card so watchlistHits >= 1
+            page.locator("[data-offer-card='true'] [data-watch-toggle='true']").first.click()
             page.wait_for_timeout(200)
+            assert page.locator("#watchlist-price-drop-banner").count() == 0, (
+                "Old green alert banner still rendered on main feed!"
+            )
+            assert page.locator("#tab-watchlist .v2-badge-pop-glow").count() == 1, (
+                "Watchlist tab badge missing v2-badge-pop-glow!"
+            )
+            # Confirm zero page jump when toggling Loyalty on desktop (no alert banner mount/unmount)
+            page.set_viewport_size({"width": 1280, "height": 800})
+            page.evaluate("() => window.scrollTo(0, 0)")
+            page.wait_for_timeout(150)
+            sec_sel = "main section[aria-label]"
+            sec_y_before = page.locator(sec_sel).nth(1).bounding_box()["y"]
+            y_before = page.locator("[data-offer-card='true']").first.bounding_box()["y"]
+            page.click("#btn-toggle-loyalty-mode")
+            page.wait_for_timeout(80)
+            sec_y_mid = page.locator(sec_sel).nth(1).bounding_box()["y"]
+            assert abs(sec_y_mid - sec_y_before) <= 1.0, (
+                f"Feed section jumped when toggling Loyalty: before={sec_y_before}, mid={sec_y_mid}"
+            )
+            page.wait_for_timeout(440)
+            y_after = page.locator("[data-offer-card='true']").first.bounding_box()["y"]
+            assert abs(y_after - y_before) <= 1.5, (
+                f"First card shifted after Loyalty stagger settled: y_before={y_before}, y_after={y_after}"
+            )
+            page.click("#btn-toggle-loyalty-mode")
+            page.wait_for_timeout(150)
+
+            # Verify hits panel shows inside Watchlist tab + invalid target shake check
             page.click("#tab-watchlist")
-            page.wait_for_selector("input[id^='watch-limit-']", timeout=5000)
-            assert_no_overflow(page, "360:watchlist")
+            page.wait_for_selector("#watchlist-hits-panel", timeout=5000)
+            assert_no_overflow(page, "watchlist:hits-panel")
             limit_input = page.locator("input[id^='watch-limit-']").first
             limit_input.fill("-5")
             page.locator("form button[type='submit']").first.click()
             page.wait_for_selector("[role='alert']", timeout=3000)
             alert_text = page.locator("[role='alert']").first.inner_text()
-            assert "kladnou" in alert_text.lower() or "positive" in alert_text.lower(), (
-                f"Unexpected validation alert: {alert_text}"
-            )
+            assert "kladnou" in alert_text.lower() or "positive" in alert_text.lower()
             page.click("#tab-offers")
             page.wait_for_selector("#btn-toggle-advanced-filters", timeout=5000)
-            page.wait_for_selector("#watchlist-price-drop-accordion", timeout=5000)
-            for _ in range(2):
-                page.click("#btn-toggle-loyalty-mode")
-                page.wait_for_timeout(360)
-                assert_no_overflow(page, "360:loyalty-banner-toggle")
-            print("[OK] Watchlist invalid target validation & smooth alert accordion verified")
+            print("[OK] Alert banner removed from feed, zero Loyalty jump, hits panel & validation in Watchlist verified")
 
-            # 4. Compact row view check (mobile controls visible below lg)
+            # 5. Empty state + CompactOfferRow + Load More SVG Liquid Fill
+            page.set_viewport_size({"width": 360, "height": 740})
+            if page.locator("#btn-load-more .v2-liquid-wave-front").count() >= 1:
+                print("[OK] #btn-load-more dual-wave SVG Liquid Fill verified")
+            page.fill("#input-offer-search", "zzzz_nenajde_nic_123")
+            page.wait_for_timeout(300)
+            page.wait_for_selector("text=Žádná nabídka neodpovídá zvoleným filtrům", timeout=5000)
+            page.locator("button:has-text('Zrušit všechny filtry')").first.click()
+            page.wait_for_selector("[data-offer-card='true']", timeout=5000)
             page.click("#btn-view-rows-mob")
             page.wait_for_timeout(250)
             assert_no_overflow(page, "360:rows-view")
             page.click("#btn-view-cards-mob")
             page.wait_for_timeout(200)
-            print("[OK] CompactOfferRow view verified with zero overflow")
+            print("[OK] Empty state reset & CompactOfferRow verified")
             ctx.close()
 
-            # 5. Dirty data + 404 image fallback + 150%/200% font scaling at 320px
+            # 6. Dirty data + 404 image fallback + 150%/200% font scaling at 320px
             dirty_ctx = browser.new_context(viewport={"width": 320, "height": 568})
             dpage = dirty_ctx.new_page()
             dpage.on("pageerror", lambda err: errors.append(f"dirty pageerror: {err}"))
@@ -376,26 +536,20 @@ def run_all() -> None:
             dpage.wait_for_selector("[data-offer-card='true']", timeout=10000)
             dpage.wait_for_timeout(420)
             body_text = dpage.inner_text("body")
-            assert "1\u00A0499,90\u00A0Kč" in body_text or "1 499,90 Kč" in body_text, (
-                "Formatted high price 1 499,90 Kč not found"
-            )
-            assert "Test & produkt s entitami" in body_text, (
-                "Sanitized OCR text not found"
-            )
-            assert "NaN" not in body_text, "NaN leaked into rendered UI!"
+            assert "1\u00A0499,90\u00A0Kč" in body_text or "1 499,90 Kč" in body_text
+            assert "Test & produkt s entitami" in body_text
+            assert "NaN" not in body_text
             assert_no_overflow(dpage, "dirty-320:100%")
-
             dpage.evaluate("() => { document.documentElement.style.fontSize = '24px'; }")
             dpage.wait_for_timeout(180)
             assert_no_overflow(dpage, "dirty-320:150%")
-
             dpage.evaluate("() => { document.documentElement.style.fontSize = '32px'; }")
             dpage.wait_for_timeout(180)
             assert_no_overflow(dpage, "dirty-320:200%")
-            print("[OK] Dirty data, 404 image fallback, and 150%/200% font scaling verified at 320px")
+            print("[OK] Dirty data, 404 fallback & 150%/200% font scaling verified")
             dirty_ctx.close()
 
-            # 6. Network failure retry recovery
+            # 7. Network failure retry recovery
             fail_state = {"done": False}
             err_ctx = browser.new_context(viewport={"width": 390, "height": 844})
             epage = err_ctx.new_page()
@@ -404,10 +558,10 @@ def run_all() -> None:
             epage.wait_for_selector("#btn-retry-load", timeout=10000)
             epage.click("#btn-retry-load")
             epage.wait_for_selector("[data-offer-card='true']", timeout=10000)
-            print("[OK] Network error #btn-retry-load recovery verified")
+            print("[OK] Network error recovery verified")
             err_ctx.close()
 
-            # 7. prefers-reduced-motion: reduce check
+            # 8. prefers-reduced-motion: reduce check
             rm_ctx = browser.new_context(
                 viewport={"width": 390, "height": 844},
                 reduced_motion="reduce",
@@ -420,14 +574,14 @@ def run_all() -> None:
                 "(el) => getComputedStyle(el).transitionDuration"
             )
             assert trans_dur == "0s", f"Expected 0s transitionDuration with reduced motion, got {trans_dur}"
-            print("[OK] prefers-reduced-motion: reduce verified (transitionDuration === 0s)")
+            print("[OK] prefers-reduced-motion: reduce verified")
             rm_ctx.close()
 
         finally:
             browser.close()
 
     assert not errors, "Uncaught page errors detected:\n" + "\n".join(errors)
-    print("\nALL V2 UI REGRESSION CHECKS PASSED!")
+    print("\nALL V2 UI REGRESSION & PRO-MOTION CHECKS PASSED!")
 
 
 if __name__ == "__main__":

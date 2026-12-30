@@ -25,6 +25,7 @@ import {
   useModalBehavior,
   usePresence,
 } from '../utils/tactile';
+import { LiquidFillButton } from './LiquidFill';
 import {
   FloatingInput,
   PopBadge,
@@ -429,16 +430,15 @@ export function BranchSelectorModal({
             <ProgressMorphButton
               id="btn-find-nearest-branches"
               state={locating ? 'loading' : 'idle'}
+              liquidTone="neutral"
               idleLabel={t.findNearestBtn}
               loadingLabel={t.locatingBtn}
-              idleIcon={
-                <Navigation className="h-3.5 w-3.5 text-neutral-900 dark:text-neutral-100" />
-              }
+              idleIcon={<Navigation className="h-3.5 w-3.5" />}
               onClick={handleFindNearest}
-              className={`btn-ink-fill-neutral shrink-0 border ${
+              className={`shrink-0 border ${
                 userCoords
-                  ? 'border-neutral-900 bg-neutral-100 text-neutral-950 dark:border-neutral-300 dark:bg-neutral-800 dark:text-white'
-                  : 'border-neutral-300 bg-white text-neutral-700 hover:border-neutral-500 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-200'
+                  ? 'border-emerald-500/70 bg-emerald-50 text-emerald-950 dark:border-emerald-500/50 dark:bg-emerald-950/50 dark:text-emerald-200'
+                  : 'border-neutral-300 bg-white text-neutral-700 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-200'
               }`}
             />
           </div>
@@ -810,14 +810,15 @@ export function BranchSelectorModal({
               Cenový Kompas V2 · by jhej106
             </span>
           </div>
-          <button
+          <LiquidFillButton
             id="btn-confirm-branches"
             type="button"
+            tone="emerald"
             onClick={onClose}
-            className="btn-ink-fill tactile-press inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-lg bg-neutral-950 px-4 text-xs font-semibold text-white hover:bg-neutral-800 dark:bg-neutral-100 dark:text-neutral-950 dark:hover:bg-white"
+            className="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-lg border border-emerald-600/70 bg-emerald-50/70 px-4 text-xs font-semibold text-emerald-900 dark:border-emerald-500/50 dark:bg-emerald-950/35 dark:text-emerald-200"
           >
-            <span>{t.branchConfirmBtn}</span>
-          </button>
+            {t.branchConfirmBtn}
+          </LiquidFillButton>
         </div>
       </div>
     </div>

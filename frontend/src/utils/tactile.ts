@@ -230,13 +230,13 @@ export function handleCardPointerMove(
     return;
   }
 
-  const nx = (x / rect.width - 0.5) * 2; // -1 .. 1
-  const ny = (y / rect.height - 0.5) * 2; // -1 .. 1
-  const rx = (-ny * 5.2).toFixed(2);
-  const ry = (nx * 5.2).toFixed(2);
+  const nx = Math.max(-1, Math.min(1, (x / rect.width - 0.5) * 2));
+  const ny = Math.max(-1, Math.min(1, (y / rect.height - 0.5) * 2));
+  const rx = (-ny * 4.8).toFixed(2);
+  const ry = (nx * 4.8).toFixed(2);
   el.style.setProperty('--tilt-rx', `${rx}deg`);
   el.style.setProperty('--tilt-ry', `${ry}deg`);
-  el.style.setProperty('--tilt-lift', '-4px');
+  el.style.setProperty('--tilt-lift', '-3px');
   el.dataset.tilting = 'true';
 }
 

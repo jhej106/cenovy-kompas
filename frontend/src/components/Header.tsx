@@ -218,7 +218,7 @@ export function Header({
                   <PopPresenceBadge
                     visible={watchlistHitsCount > 0}
                     triggerKey={watchlistHitsCount}
-                    className="shrink-0 rounded-full bg-emerald-600 px-1.5 py-0.5 font-mono text-[10px] font-bold leading-none text-white dark:bg-emerald-500 dark:text-neutral-950"
+                    className="v2-badge-pop-glow shrink-0 rounded-full bg-emerald-600 px-1.5 py-0.5 font-mono text-[10px] font-bold leading-none text-white dark:bg-emerald-500 dark:text-neutral-950"
                   >
                     {watchlistHitsCount}
                   </PopPresenceBadge>
