@@ -1,16 +1,23 @@
 import { useCallback, useEffect, useRef, useState, type RefObject } from 'react';
 
 /**
- * Centrální konstanty časování a lehké pomocné hooky pro V2 motion systém (0 kB závislostí).
+ * Centrální konstanty časování a fyziky pro V2 high-impact motion systém (0 kB závislostí).
  * Všechny efekty respektují `prefers-reduced-motion: reduce`.
  */
 export const MOTION_MS = {
-  micro: 200,
-  accordion: 230,
-  modalEnter: 280,
-  modalExit: 200,
-  toastVisible: 2400,
-  toastExit: 190,
+  micro: 320,
+  jelly: 400,
+  ripple: 420,
+  flip: 440,
+  accordion: 320,
+  modalEnter: 400,
+  modalExit: 240,
+  popoverEnter: 340,
+  popoverExit: 190,
+  toastVisible: 2500,
+  toastExit: 220,
+  confetti: 680,
+  scramble: 290,
 } as const;
 
 export function prefersReducedMotion(): boolean {
@@ -31,13 +38,23 @@ export function triggerHaptic(durationMs = 8): void {
   }
 }
 
+/**
+ * #2 Jelly Bounce – okamžité znovuspustitelné želatinové zhoupnutí prvku (400 ms).
+ */
+export function triggerJelly(el: HTMLElement | null): void {
+  if (!el || prefersReducedMotion()) return;
+  el.classList.remove('v2-jelly-pop');
+  void el.offsetWidth;
+  el.classList.add('v2-jelly-pop');
+}
+
 type DocumentWithTransition = Document & {
   startViewTransition?: (callback: () => void) => unknown;
 };
 
 /**
  * Spustí View Transition pouze pro malé DOM stromy (itemCount <= 80),
- * aby na velkých seznamech (2 482+ karet) nezablokoval hlavní vlákno.
+ * aby na velkých seznamech nezablokoval hlavní vlákno.
  */
 export function runViewTransition(update: () => void, itemCount = 0): void {
   if (itemCount > 80 || prefersReducedMotion() || typeof document === 'undefined') {
@@ -57,7 +74,7 @@ export function runViewTransition(update: () => void, itemCount = 0): void {
 }
 
 /**
- * Udrží komponentu v DOM po dobu výstupní animace před jejím unmountem (#21 Spring Modal).
+ * Udrží komponentu v DOM po dobu výstupní animace před jejím unmountem (#21 Spring Modal, #13 Pop-in Badge).
  */
 export function usePresence(
   isOpen: boolean,
@@ -96,7 +113,6 @@ const FOCUSABLE_SELECTOR = [
   'a[href]',
   'button:not([disabled])',
   'input:not([disabled])',
-  'select:not([disabled])',
   'textarea:not([disabled])',
   '[tabindex]:not([tabindex="-1"])',
 ].join(',');
@@ -190,11 +206,48 @@ export function useDoubleTapGuard(cooldownMs = 320): (fn: () => void) => void {
 }
 
 /**
- * Nastaví CSS proměnné `--spot-x` a `--spot-y` pro #25 Spotlight Hover na myši.
+ * #25 Spotlight Hover + #9 Parallax Tilt (±5°) pro desktopové karty s myší.
  */
-export function handleSpotlightPointerMove(e: React.PointerEvent<HTMLElement>): void {
+export function handleCardPointerMove(
+  e: React.PointerEvent<HTMLElement>,
+  disableTilt = false
+): void {
   if (e.pointerType !== 'mouse' || prefersReducedMotion()) return;
-  const rect = e.currentTarget.getBoundingClientRect();
-  e.currentTarget.style.setProperty('--spot-x', `${Math.round(e.clientX - rect.left)}px`);
-  e.currentTarget.style.setProperty('--spot-y', `${Math.round(e.clientY - rect.top)}px`);
+  const el = e.currentTarget;
+  const rect = el.getBoundingClientRect();
+  if (rect.width <= 0 || rect.height <= 0) return;
+
+  const x = e.clientX - rect.left;
+  const y = e.clientY - rect.top;
+  el.style.setProperty('--spot-x', `${Math.round(x)}px`);
+  el.style.setProperty('--spot-y', `${Math.round(y)}px`);
+
+  if (disableTilt) {
+    el.style.setProperty('--tilt-rx', '0deg');
+    el.style.setProperty('--tilt-ry', '0deg');
+    el.style.setProperty('--tilt-lift', '0px');
+    el.dataset.tilting = 'false';
+    return;
+  }
+
+  const nx = (x / rect.width - 0.5) * 2; // -1 .. 1
+  const ny = (y / rect.height - 0.5) * 2; // -1 .. 1
+  const rx = (-ny * 5.2).toFixed(2);
+  const ry = (nx * 5.2).toFixed(2);
+  el.style.setProperty('--tilt-rx', `${rx}deg`);
+  el.style.setProperty('--tilt-ry', `${ry}deg`);
+  el.style.setProperty('--tilt-lift', '-4px');
+  el.dataset.tilting = 'true';
+}
+
+export function handleCardPointerLeave(e: React.PointerEvent<HTMLElement>): void {
+  const el = e.currentTarget;
+  el.style.setProperty('--tilt-rx', '0deg');
+  el.style.setProperty('--tilt-ry', '0deg');
+  el.style.setProperty('--tilt-lift', '0px');
+  el.dataset.tilting = 'false';
+}
+
+export function handleSpotlightPointerMove(e: React.PointerEvent<HTMLElement>): void {
+  handleCardPointerMove(e, true);
 }

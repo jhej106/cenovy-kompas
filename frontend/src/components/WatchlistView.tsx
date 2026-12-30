@@ -91,7 +91,8 @@ function WatchlistRow({
   );
   const [limitError, setLimitError] = useState<string | null>(null);
   const [shakeKey, setShakeKey] = useState(0);
-  const [saveState, setSaveState] = useState<'idle' | 'success'>('idle');
+  const [saveState, setSaveState] = useState<'idle' | 'loading' | 'success'>('idle');
+  const [confettiKey, setConfettiKey] = useState(0);
   const [storesOpen, setStoresOpen] = useState(false);
 
   const sortedOffers = [...matchingOffers].sort(
@@ -143,22 +144,31 @@ function WatchlistRow({
     const trimmed = limitText.trim();
     if (!trimmed) {
       setLimitError(null);
+      setSaveState('loading');
       onUpdateTargetPrice(entry.product_id, null);
-    } else {
-      const parsed = parseFloat(trimmed.replace(',', '.'));
-      if (!Number.isFinite(parsed) || parsed <= 0) {
-        // Neplatný vstup nikdy tiše neukládá ani nesmaže předchozí limit (#11 Shake Error)
-        setLimitError(t.invalidTargetError);
-        setShakeKey((k) => k + 1);
-        triggerHaptic(14);
-        return;
-      }
-      setLimitError(null);
-      onUpdateTargetPrice(entry.product_id, parsed);
+      window.setTimeout(() => {
+        setSaveState('success');
+        window.setTimeout(() => setSaveState('idle'), 1400);
+      }, 160);
+      return;
     }
+    const parsed = parseFloat(trimmed.replace(',', '.'));
+    if (!Number.isFinite(parsed) || parsed <= 0) {
+      // Neplatný vstup nikdy tiše neukládá ani nesmaže předchozí limit (#11 Shake Error)
+      setLimitError(t.invalidTargetError);
+      setShakeKey((k) => k + 1);
+      triggerHaptic(14);
+      return;
+    }
+    setLimitError(null);
+    setSaveState('loading');
+    onUpdateTargetPrice(entry.product_id, parsed);
     triggerHaptic(8);
-    setSaveState('success');
-    window.setTimeout(() => setSaveState('idle'), 1500);
+    window.setTimeout(() => {
+      setSaveState('success');
+      setConfettiKey((k) => k + 1);
+      window.setTimeout(() => setSaveState('idle'), 1500);
+    }, 160);
   };
 
   return (
@@ -323,9 +333,11 @@ function WatchlistRow({
                 <ProgressMorphButton
                   type="submit"
                   state={saveState}
+                  confettiKey={confettiKey}
                   idleLabel={t.watchlistSave}
+                  loadingLabel="…"
                   successLabel={t.watchlistSaved}
-                  className="bg-neutral-900 text-white dark:bg-neutral-100 dark:text-neutral-950"
+                  className="btn-ink-fill-emerald bg-emerald-600 text-white hover:bg-emerald-500 dark:bg-emerald-600 dark:text-white dark:hover:bg-emerald-500"
                 />
               </form>
 

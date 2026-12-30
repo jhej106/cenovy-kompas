@@ -37,15 +37,18 @@ import {
 import {
   MOTION_MS,
   triggerHaptic,
+  triggerJelly,
   useDoubleTapGuard,
   useModalBehavior,
   usePresence,
 } from '../utils/tactile';
 import { CrossStoreCompare } from './CrossStoreCompare';
 import {
+  ConfettiBurst,
   FloatingInput,
   MorphingIcon,
   ProgressMorphButton,
+  ScrambleText,
   SmoothAccordion,
 } from './MotionPrimitives';
 import { PriceStepChart } from './PriceStepChart';
@@ -104,7 +107,9 @@ export function ProductDetailModal({
   const [targetInput, setTargetInput] = useState<string>('');
   const [targetError, setTargetError] = useState<string | null>(null);
   const [targetShakeKey, setTargetShakeKey] = useState(0);
-  const [targetSaveState, setTargetSaveState] = useState<'idle' | 'success'>('idle');
+  const [targetSaveState, setTargetSaveState] = useState<'idle' | 'loading' | 'success'>('idle');
+  const [saveConfettiKey, setSaveConfettiKey] = useState(0);
+  const [watchConfettiKey, setWatchConfettiKey] = useState(0);
   const [shareCopied, setShareCopied] = useState(false);
 
   // Výbalné sekce jsou ve výchozím stavu sbalené, aby uživatel nebyl zahlcen čísly
@@ -323,9 +328,12 @@ export function ProductDetailModal({
     const trimmed = targetInput.trim();
     if (!trimmed) {
       setTargetError(null);
+      setTargetSaveState('loading');
       onUpdateTargetPrice(detail.product.id, null);
-      setTargetSaveState('success');
-      window.setTimeout(() => setTargetSaveState('idle'), 1400);
+      window.setTimeout(() => {
+        setTargetSaveState('success');
+        window.setTimeout(() => setTargetSaveState('idle'), 1400);
+      }, 160);
       return;
     }
     const parsed = parseFloat(trimmed.replace(',', '.'));
@@ -337,9 +345,13 @@ export function ProductDetailModal({
       return;
     }
     setTargetError(null);
+    setTargetSaveState('loading');
     onUpdateTargetPrice(detail.product.id, parsed);
-    setTargetSaveState('success');
-    window.setTimeout(() => setTargetSaveState('idle'), 1400);
+    window.setTimeout(() => {
+      setTargetSaveState('success');
+      setSaveConfettiKey((k) => k + 1);
+      window.setTimeout(() => setTargetSaveState('idle'), 1500);
+    }, 160);
   };
 
   const handleShareProduct = () => {
@@ -476,27 +488,33 @@ export function ProductDetailModal({
           className="cursor-grab select-none active:cursor-grabbing sm:cursor-auto"
         >
           <div className="mx-auto mb-1 mt-2.5 h-1.5 w-11 rounded-full bg-neutral-300 sm:hidden dark:bg-neutral-700" />
-          {/* Záhlaví detailu */}
-          <div className="flex items-start justify-between gap-3 border-b border-neutral-200 px-4 py-3 sm:px-5 sm:py-4 [@media(max-height:500px)]:py-2 dark:border-neutral-800">
-            <div className="min-w-0 flex-1">
+          {/* Záhlaví detailu – oddělený breadcrumb bez kolize s tlačítky */}
+          <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3 border-b border-neutral-200 px-4 py-3 sm:gap-4 sm:px-5 sm:py-4 [@media(max-height:500px)]:py-2 dark:border-neutral-800">
+            <div className="min-w-0">
               {detail && (
-                <p className="truncate font-mono text-[11px] text-neutral-600 dark:text-neutral-400 [@media(max-height:500px)]:hidden">
-                  {getCategoryLabel(detail.product.category_slug, lang)}
-                  {detail.product.brand
-                    ? ` · ${sanitizeDisplayText(detail.product.brand)}`
-                    : ''}
-                  {detail.product.ean_primary ? ` · EAN ${detail.product.ean_primary}` : ''}
-                </p>
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 font-mono text-[11px] text-neutral-600 dark:text-neutral-400 [@media(max-height:500px)]:hidden">
+                  <span className="truncate">
+                    {getCategoryLabel(detail.product.category_slug, lang)}
+                    {detail.product.brand
+                      ? ` · ${sanitizeDisplayText(detail.product.brand)}`
+                      : ''}
+                  </span>
+                  {detail.product.ean_primary && (
+                    <span className="rounded bg-neutral-100 px-1.5 py-0.5 text-[10px] leading-none text-neutral-600 dark:bg-neutral-800/80 dark:text-neutral-400">
+                      EAN {detail.product.ean_primary}
+                    </span>
+                  )}
+                </div>
               )}
               <h2
                 id="product-detail-title"
-                className="mt-0.5 break-words text-base font-bold tracking-tight text-neutral-950 [overflow-wrap:anywhere] sm:text-lg dark:text-neutral-50"
+                className="mt-1 break-words text-base font-bold tracking-tight text-neutral-950 [overflow-wrap:anywhere] sm:text-lg dark:text-neutral-50"
               >
                 {detail ? cleanName : t.detailLoadingTitle}
               </h2>
             </div>
 
-            <div className="flex shrink-0 items-center gap-1.5">
+            <div className="flex shrink-0 items-center gap-1.5 pt-0.5">
               {detail && (
                 <button
                   id="btn-share-product"
@@ -589,7 +607,11 @@ export function ProductDetailModal({
                       effHighlightUnit !== null && (
                         <div className="flex flex-wrap items-baseline gap-2 pr-1">
                           <span className="text-lg font-extrabold tabular-nums text-neutral-950 dark:text-white">
-                            {formatCzk(effHighlightPrice, lang)}
+                            <ScrambleText
+                              text={formatCzk(effHighlightPrice, lang)}
+                              scrambleOnMount
+                              durationMs={300}
+                            />
                           </span>
                           <span className="font-mono text-xs font-medium tabular-nums text-neutral-600 dark:text-neutral-400">
                             ({formatUnitCzk(effHighlightUnit, detail.product.base_unit, lang)})
@@ -597,27 +619,33 @@ export function ProductDetailModal({
                         </div>
                       )}
 
-                    <button
-                      type="button"
-                      onClick={() =>
-                        guardTap(() =>
-                          onToggleWatch(detail.product.id, effHighlightPrice)
-                        )
-                      }
-                      className={`tactile-press inline-flex min-h-[44px] items-center gap-1.5 rounded-lg px-3.5 text-xs font-bold ${
-                        watchEntry
-                          ? 'bg-neutral-950 text-white dark:bg-neutral-100 dark:text-neutral-950'
-                          : 'border border-neutral-300 bg-white text-neutral-700 hover:border-neutral-500 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200'
-                      }`}
-                    >
-                      <MorphingIcon
-                        active={Boolean(watchEntry)}
-                        className="h-3.5 w-3.5"
-                        inactiveIcon={<Bookmark className="h-3.5 w-3.5" />}
-                        activeIcon={<Bookmark className="h-3.5 w-3.5 fill-current" />}
-                      />
-                      <span>{watchEntry ? t.watchingBtn : t.watchBtn}</span>
-                    </button>
+                    <span className="relative inline-flex">
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          triggerJelly(e.currentTarget);
+                          guardTap(() => {
+                            const willWatch = !watchEntry;
+                            onToggleWatch(detail.product.id, effHighlightPrice);
+                            if (willWatch) setWatchConfettiKey((k) => k + 1);
+                          });
+                        }}
+                        className={`tactile-press inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border px-3.5 text-xs font-bold ${
+                          watchEntry
+                            ? 'border-emerald-500/60 bg-emerald-50 text-emerald-900 dark:border-emerald-500/50 dark:bg-emerald-950/60 dark:text-emerald-200'
+                            : 'border-neutral-300 bg-white text-neutral-700 hover:border-emerald-500/60 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200'
+                        }`}
+                      >
+                        <MorphingIcon
+                          active={Boolean(watchEntry)}
+                          className="h-3.5 w-3.5"
+                          inactiveIcon={<Bookmark className="h-3.5 w-3.5" />}
+                          activeIcon={<Bookmark className="h-3.5 w-3.5 fill-current" />}
+                        />
+                        <span>{watchEntry ? t.watchingBtn : t.watchBtn}</span>
+                      </button>
+                      <ConfettiBurst burstKey={watchConfettiKey} />
+                    </span>
                   </div>
 
                   <form
@@ -646,9 +674,11 @@ export function ProductDetailModal({
                     <ProgressMorphButton
                       type="submit"
                       state={targetSaveState}
+                      confettiKey={saveConfettiKey}
                       idleLabel={t.saveLimitBtn}
+                      loadingLabel="…"
                       successLabel={t.watchlistSaved}
-                      className="bg-neutral-900 text-white dark:bg-neutral-100 dark:text-neutral-950"
+                      className="btn-ink-fill-emerald bg-emerald-600 text-white hover:bg-emerald-500 dark:bg-emerald-600 dark:text-white dark:hover:bg-emerald-500"
                     />
                   </form>
                 </div>

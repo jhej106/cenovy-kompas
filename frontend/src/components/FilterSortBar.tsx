@@ -1,5 +1,5 @@
 import {
-  ChevronDown,
+  ArrowUpDown,
   CreditCard,
   Filter,
   Layers,
@@ -25,11 +25,15 @@ import type { OfferViewMode } from '../hooks/usePreferences';
 import { useI18n } from '../i18n/I18nContext';
 import type { CategorySlug, ChainId, ChainInfo, SortMode } from '../types';
 import { formatCounted, getChainBadgeStyle } from '../utils/formatters';
-import { triggerHaptic } from '../utils/tactile';
+import { prefersReducedMotion, triggerHaptic, triggerJelly } from '../utils/tactile';
+import { CustomSelect } from './CustomSelect';
 import {
   FloatingInput,
+  MorphingIcon,
   PopBadge,
+  RippleJellyButton,
   RubberBandStrip,
+  ScrambleText,
   SmoothAccordion,
 } from './MotionPrimitives';
 import { SlidingSegmentedControl, SlingshotSlider } from './TactileControls';
@@ -68,6 +72,36 @@ interface FilterSortBarProps {
   totalResultsCount: number;
 }
 
+function InlineSquishTrack({
+  checked,
+  animClass,
+}: {
+  checked: boolean;
+  animClass: string;
+}) {
+  return (
+    <span
+      aria-hidden="true"
+      className={`relative inline-flex h-4 w-7 shrink-0 items-center rounded-full p-0.5 transition-colors duration-200 ${
+        checked
+          ? 'bg-emerald-600 dark:bg-emerald-500'
+          : 'bg-neutral-300 dark:bg-neutral-700'
+      }`}
+      style={
+        {
+          '--squish-x': checked ? '12px' : '0px',
+          '--squish-dist': '12px',
+        } as React.CSSProperties
+      }
+    >
+      <span
+        className={`v2-squish-thumb block h-3 w-3 rounded-full bg-white shadow-sm ${animClass}`}
+        style={{ transform: `translateX(${checked ? 12 : 0}px)` }}
+      />
+    </span>
+  );
+}
+
 export function FilterSortBar({
   searchQuery,
   onSearchChange,
@@ -104,6 +138,30 @@ export function FilterSortBar({
   const { lang, t } = useI18n();
   const [advancedOpen, setAdvancedOpen] = useState(false);
   const catBtnRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+
+  // #1 Toggle Squish animace pro Věrnostní a Seskupit
+  const mountedRef = useRef(false);
+  const [loyaltyAnim, setLoyaltyAnim] = useState('');
+  const [groupAnim, setGroupAnim] = useState('');
+
+  useEffect(() => {
+    if (!mountedRef.current) return;
+    if (prefersReducedMotion()) return;
+    setLoyaltyAnim(loyaltyMode ? 'v2-squish-anim-on' : 'v2-squish-anim-off');
+    const timer = window.setTimeout(() => setLoyaltyAnim(''), 340);
+    return () => window.clearTimeout(timer);
+  }, [loyaltyMode]);
+
+  useEffect(() => {
+    if (!mountedRef.current) {
+      mountedRef.current = true;
+      return;
+    }
+    if (prefersReducedMotion()) return;
+    setGroupAnim(groupingEnabled ? 'v2-squish-anim-on' : 'v2-squish-anim-off');
+    const timer = window.setTimeout(() => setGroupAnim(''), 340);
+    return () => window.clearTimeout(timer);
+  }, [groupingEnabled]);
 
   useEffect(() => {
     const el = catBtnRefs.current[selectedCategory];
@@ -153,12 +211,17 @@ export function FilterSortBar({
         ['offer', 'offers']
       );
 
+  const toggleSurface = (active: boolean) =>
+    active
+      ? 'border-emerald-500/70 bg-emerald-50/90 text-emerald-950 dark:border-emerald-500/55 dark:bg-emerald-950/50 dark:text-emerald-200'
+      : 'border-neutral-200 bg-neutral-50 text-neutral-700 hover:border-neutral-400 dark:border-neutral-800 dark:bg-[#0E0E0E] dark:text-neutral-300 dark:hover:border-neutral-600';
+
   return (
     <section
       aria-label={t.filterSectionAria}
       className="min-w-0 space-y-3 rounded-xl border border-neutral-200 bg-white p-4 dark:border-neutral-800 dark:bg-[#141414]"
     >
-      {/* 1. Řádek: Vyhledávání s Floating Label + posuvný přepínač Karty/Řádky */}
+      {/* 1. Řádek: Široké vyhledávání + CustomSelect (desktop) + Karty/Řádky */}
       <div className="flex flex-col gap-2.5 lg:flex-row lg:items-center">
         <div className="flex min-w-0 flex-1 items-center gap-2">
           <FloatingInput
@@ -169,8 +232,8 @@ export function FilterSortBar({
             onChange={onSearchChange}
             placeholder={t.searchPlaceholder}
             leadingIcon={<Search className="h-4 w-4" />}
-            trailingSlot={
-              searchQuery ? (
+            renderTrailing={({ focused, hasValue }) =>
+              hasValue ? (
                 <button
                   type="button"
                   onClick={() => onSearchChange('')}
@@ -180,12 +243,56 @@ export function FilterSortBar({
                   <X className="h-4 w-4" />
                 </button>
               ) : (
-                <kbd className="pointer-events-none mr-2.5 hidden rounded border border-neutral-200 bg-white px-1.5 py-0.5 font-mono text-[10px] text-neutral-500 sm:inline-block dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-400">
+                <kbd
+                  aria-hidden="true"
+                  className={`pointer-events-none mr-3 hidden rounded border border-neutral-200 bg-white px-1.5 py-0.5 font-mono text-[10px] text-neutral-500 transition-all duration-150 lg:inline-flex dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-400 ${
+                    focused ? 'scale-75 opacity-0' : 'scale-100 opacity-100'
+                  }`}
+                >
                   /
                 </kbd>
               )
             }
-            className="flex-1"
+            className="min-w-0 flex-[1_1_280px] sm:min-w-[260px]"
+          />
+
+          <div className="lg:hidden">
+            <SlidingSegmentedControl<OfferViewMode>
+              ariaLabel={t.viewModeAria}
+              value={viewMode}
+              onChange={onChangeViewMode}
+              size="sm"
+              options={[
+                {
+                  id: 'btn-view-cards-mob',
+                  value: 'cards',
+                  ariaLabel: t.viewCardsLabel,
+                  label: <LayoutGrid className="h-3.5 w-3.5" />,
+                },
+                {
+                  id: 'btn-view-rows-mob',
+                  value: 'rows',
+                  ariaLabel: t.viewRowsLabel,
+                  label: <List className="h-3.5 w-3.5" />,
+                },
+              ]}
+            />
+          </div>
+        </div>
+
+        {/* Desktop: CustomSelect řazení + Karty/Řádky */}
+        <div className="hidden shrink-0 items-center gap-2 lg:flex">
+          <CustomSelect<SortMode>
+            id="select-sort-mode-desktop"
+            value={sortMode}
+            options={sortOptions}
+            onChange={onSortChange}
+            ariaLabel={t.sortAria}
+            prefixLabel={t.sortPrefix}
+            sheetTitle={t.sortSheetTitle}
+            closeLabel={t.detailCloseAria}
+            icon={<ArrowUpDown className="h-3.5 w-3.5" />}
+            className="w-[310px] xl:w-[340px]"
           />
 
           <SlidingSegmentedControl<OfferViewMode>
@@ -201,7 +308,7 @@ export function FilterSortBar({
                 label: (
                   <>
                     <LayoutGrid className="h-3.5 w-3.5" />
-                    <span className="hidden sm:inline">{t.viewCardsLabel}</span>
+                    <span>{t.viewCardsLabel}</span>
                   </>
                 ),
               },
@@ -212,52 +319,38 @@ export function FilterSortBar({
                 label: (
                   <>
                     <List className="h-3.5 w-3.5" />
-                    <span className="hidden sm:inline">{t.viewRowsLabel}</span>
+                    <span>{t.viewRowsLabel}</span>
                   </>
                 ),
               },
             ]}
           />
         </div>
+      </div>
 
-        {/* 2. Řádek: Věrnostní + Seskupit (přerušitelný #1 Toggle Squish) + Filtry */}
-        <div className="flex min-w-0 flex-wrap items-center gap-2">
+      {/* 2. Řádek: Vyvážená mřížka přepínačů + mobilní řazení + Pokročilé filtry + Scramble počítadlo */}
+      <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+        <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center">
           <button
             id="btn-toggle-loyalty-mode"
             type="button"
             role="switch"
             aria-checked={loyaltyMode}
-            onClick={() => {
+            onClick={(e) => {
               triggerHaptic(8);
+              triggerJelly(e.currentTarget);
               onToggleLoyalty();
             }}
-            className={`tactile-press inline-flex min-h-[40px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border px-2.5 text-xs font-medium ${
+            className={`tactile-press inline-flex min-h-[42px] items-center justify-between gap-2 whitespace-nowrap rounded-lg border px-3 text-xs font-semibold sm:justify-start ${toggleSurface(
               loyaltyMode
-                ? 'border-neutral-950 bg-neutral-950 text-white dark:border-neutral-100 dark:bg-neutral-100 dark:text-neutral-950'
-                : 'border-neutral-200 bg-neutral-50 text-neutral-700 hover:border-neutral-400 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300'
-            }`}
+            )}`}
           >
-            <CreditCard className="h-3.5 w-3.5 shrink-0" />
-            <span className="sm:hidden">{shortLoyaltyLabel}</span>
-            <span className="hidden sm:inline">{t.loyaltyToggleLabel}</span>
-            <span
-              aria-hidden="true"
-              className={`relative ml-0.5 inline-flex h-3.5 w-6 shrink-0 items-center rounded-full p-0.5 transition-colors duration-150 ${
-                loyaltyMode
-                  ? 'bg-white/25 dark:bg-neutral-950/20'
-                  : 'bg-neutral-300/90 dark:bg-neutral-700'
-              }`}
-              style={{ '--squish-x': loyaltyMode ? '10px' : '0px' } as React.CSSProperties}
-            >
-              <span
-                className={`v2-squish-thumb block h-2.5 w-2.5 rounded-full ${
-                  loyaltyMode
-                    ? 'bg-white dark:bg-neutral-950'
-                    : 'bg-white dark:bg-neutral-300'
-                }`}
-                style={{ transform: `translateX(${loyaltyMode ? 10 : 0}px)` }}
-              />
+            <span className="inline-flex min-w-0 items-center gap-1.5">
+              <CreditCard className="h-3.5 w-3.5 shrink-0" />
+              <span className="truncate sm:hidden">{shortLoyaltyLabel}</span>
+              <span className="hidden sm:inline">{t.loyaltyToggleLabel}</span>
             </span>
+            <InlineSquishTrack checked={loyaltyMode} animClass={loyaltyAnim} />
           </button>
 
           <button
@@ -267,233 +360,184 @@ export function FilterSortBar({
             aria-checked={groupingEnabled}
             title={t.groupingToggleLabel}
             aria-label={t.groupingToggleLabel}
-            onClick={() => {
+            onClick={(e) => {
               triggerHaptic(8);
+              triggerJelly(e.currentTarget);
               onToggleGrouping();
             }}
-            className={`tactile-press inline-flex min-h-[40px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border px-2.5 text-xs font-medium ${
+            className={`tactile-press inline-flex min-h-[42px] items-center justify-between gap-2 whitespace-nowrap rounded-lg border px-3 text-xs font-semibold sm:justify-start ${toggleSurface(
               groupingEnabled
-                ? 'border-neutral-900 bg-neutral-900 text-white dark:border-neutral-200 dark:bg-neutral-200 dark:text-neutral-950'
-                : 'border-neutral-200 bg-neutral-50 text-neutral-700 hover:border-neutral-400 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300'
-            }`}
+            )}`}
           >
-            <Layers className="h-3.5 w-3.5 shrink-0" />
-            <span className="hidden sm:inline">{t.groupingToggleLabel}</span>
-            <span
-              aria-hidden="true"
-              className={`relative ml-0.5 inline-flex h-3.5 w-6 shrink-0 items-center rounded-full p-0.5 transition-colors duration-150 ${
-                groupingEnabled
-                  ? 'bg-white/25 dark:bg-neutral-950/20'
-                  : 'bg-neutral-300/90 dark:bg-neutral-700'
-              }`}
-              style={
-                { '--squish-x': groupingEnabled ? '10px' : '0px' } as React.CSSProperties
-              }
-            >
-              <span
-                className={`v2-squish-thumb block h-2.5 w-2.5 rounded-full ${
-                  groupingEnabled
-                    ? 'bg-white dark:bg-neutral-950'
-                    : 'bg-white dark:bg-neutral-300'
-                }`}
-                style={{ transform: `translateX(${groupingEnabled ? 10 : 0}px)` }}
-              />
+            <span className="inline-flex min-w-0 items-center gap-1.5">
+              <Layers className="h-3.5 w-3.5 shrink-0" />
+              <span className="truncate sm:hidden">{t.groupingShortLabel}</span>
+              <span className="hidden sm:inline">{t.groupingToggleLabel}</span>
             </span>
+            <InlineSquishTrack checked={groupingEnabled} animClass={groupAnim} />
           </button>
+        </div>
+
+        <div className="flex min-w-0 items-center gap-2 sm:flex-1 sm:justify-end">
+          <CustomSelect<SortMode>
+            id="select-sort-mode"
+            value={sortMode}
+            options={sortOptions}
+            onChange={onSortChange}
+            ariaLabel={t.sortAria}
+            prefixLabel={t.sortPrefix}
+            sheetTitle={t.sortSheetTitle}
+            closeLabel={t.detailCloseAria}
+            icon={<ArrowUpDown className="h-3.5 w-3.5" />}
+            className="min-w-0 flex-1 sm:max-w-[260px] lg:hidden"
+          />
 
           <button
             id="btn-toggle-advanced-filters"
             type="button"
             aria-expanded={advancedOpen}
             aria-controls="panel-advanced-filters"
-            onClick={() => {
+            onClick={(e) => {
               triggerHaptic(5);
+              triggerJelly(e.currentTarget);
               setAdvancedOpen((prev) => !prev);
             }}
-            className={`tactile-press ml-auto inline-flex min-h-[40px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border px-2.5 text-xs font-medium lg:ml-0 ${
+            className={`tactile-press inline-flex min-h-[42px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border px-3 text-xs font-semibold ${
               advancedOpen || activeAdvancedCount > 0
-                ? 'border-neutral-900 bg-neutral-100 text-neutral-950 dark:border-neutral-300 dark:bg-neutral-800 dark:text-white'
-                : 'border-neutral-200 bg-neutral-50 text-neutral-700 hover:border-neutral-400 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300'
+                ? 'border-emerald-500/70 bg-emerald-50/90 text-emerald-950 dark:border-emerald-500/55 dark:bg-emerald-950/50 dark:text-emerald-200'
+                : 'border-neutral-200 bg-neutral-50 text-neutral-700 hover:border-neutral-400 dark:border-neutral-800 dark:bg-[#0E0E0E] dark:text-neutral-300 dark:hover:border-neutral-600'
             }`}
           >
-            <Filter className="h-3.5 w-3.5 shrink-0" />
+            <MorphingIcon
+              active={advancedOpen}
+              className="h-3.5 w-3.5"
+              inactiveIcon={<Filter className="h-3.5 w-3.5" />}
+              activeIcon={<X className="h-3.5 w-3.5" />}
+            />
             <span className="sm:hidden">{shortFiltersLabel}</span>
             <span className="hidden sm:inline">{t.advancedFiltersBtn}</span>
             {activeAdvancedCount > 0 && (
               <PopBadge
                 triggerKey={activeAdvancedCount}
-                className="rounded-full bg-neutral-950 px-1.5 py-0.5 font-mono text-[10px] font-bold leading-none text-white dark:bg-neutral-100 dark:text-neutral-950"
+                className="rounded-full bg-emerald-600 px-1.5 py-0.5 font-mono text-[10px] font-bold leading-none text-white dark:bg-emerald-500 dark:text-neutral-950"
               >
                 {activeAdvancedCount}
               </PopBadge>
             )}
-            <ChevronDown
-              className={`h-3.5 w-3.5 shrink-0 transition-transform duration-200 ${
-                advancedOpen ? 'rotate-180' : ''
-              }`}
-            />
           </button>
 
-          <select
-            id="select-sort-mode-desktop"
-            value={sortMode}
-            onChange={(e) => onSortChange(e.target.value as SortMode)}
-            aria-label={t.sortAria}
-            className="hidden h-10 max-w-[260px] rounded-lg border border-neutral-200 bg-white px-2.5 text-xs font-medium text-neutral-700 focus:border-neutral-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400/50 lg:block dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-200"
-          >
-            {sortOptions.map((opt) => (
-              <option key={opt.value} value={opt.value}>
-                {t.sortPrefix} {opt.label}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        {/* Mobilní řádek řazení + počet výsledků */}
-        <div className="flex min-w-0 items-center gap-2 lg:hidden">
-          <select
-            id="select-sort-mode"
-            value={sortMode}
-            onChange={(e) => onSortChange(e.target.value as SortMode)}
-            aria-label={t.sortAria}
-            className="h-10 min-w-0 flex-1 truncate rounded-lg border border-neutral-200 bg-white px-2.5 text-xs font-medium text-neutral-700 focus:border-neutral-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400/50 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-200"
-          >
-            {sortOptions.map((opt) => (
-              <option key={opt.value} value={opt.value}>
-                {t.sortPrefix} {opt.label}
-              </option>
-            ))}
-          </select>
-          <span className="shrink-0 whitespace-nowrap font-mono text-[11px] text-neutral-600 dark:text-neutral-400">
-            {resultsLabel}
+          <span className="hidden shrink-0 whitespace-nowrap font-mono text-[11px] font-semibold tabular-nums text-neutral-600 lg:inline dark:text-neutral-400">
+            <ScrambleText text={resultsLabel} />
           </span>
         </div>
       </div>
 
-      {/* Pás obchodních řetězců s #24 Rubber Band a rychlým 1-klik resetem */}
+      {/* Pás obchodních řetězců s #24 Rubber Band + #2 Jelly Bounce + #7 Ripple */}
       <div className="flex min-w-0 items-center justify-between gap-2 border-t border-neutral-100 pt-2.5 dark:border-neutral-800/80">
         <RubberBandStrip
           className="flex-1"
           innerClassName="gap-1.5 py-0.5"
           ariaLabel={t.filterSectionAria}
         >
-          <button
+          <RippleJellyButton
             type="button"
-            onClick={() => {
-              triggerHaptic(5);
-              onSelectChainFilter('all');
-            }}
-            className={`tactile-press min-h-[36px] shrink-0 whitespace-nowrap rounded-full border px-3 text-xs font-medium ${
+            onClick={() => onSelectChainFilter('all')}
+            className={`min-h-[38px] shrink-0 whitespace-nowrap rounded-full border px-3 text-xs font-semibold ${
               selectedChainFilter === 'all'
-                ? 'border-neutral-950 bg-neutral-950 text-white dark:border-neutral-100 dark:bg-neutral-100 dark:text-neutral-950'
+                ? 'border-emerald-600 bg-emerald-600 text-white shadow-sm dark:border-emerald-500 dark:bg-emerald-600 dark:text-white'
                 : 'border-neutral-200 bg-transparent text-neutral-700 hover:border-neutral-400 dark:border-neutral-800 dark:text-neutral-300'
             }`}
           >
             {t.allMyStores}
-          </button>
+          </RippleJellyButton>
           {availableChains.map((c) => {
             const badgeStyle = getChainBadgeStyle(c.id, c.accent_color);
             const active = selectedChainFilter === c.id;
             return (
-              <button
+              <RippleJellyButton
                 key={c.id}
                 type="button"
-                onClick={() => {
-                  triggerHaptic(5);
-                  onSelectChainFilter(active ? 'all' : c.id);
-                }}
-                className={`tactile-press inline-flex min-h-[36px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3 text-xs font-medium ${
+                onClick={() => onSelectChainFilter(active ? 'all' : c.id)}
+                className={`min-h-[38px] shrink-0 whitespace-nowrap rounded-full border px-3 text-xs font-semibold ${
                   active
-                    ? 'border-neutral-950 bg-neutral-950 text-white dark:border-neutral-100 dark:bg-neutral-100 dark:text-neutral-950'
+                    ? 'border-emerald-500/80 bg-emerald-50 text-emerald-950 shadow-sm dark:border-emerald-400/70 dark:bg-emerald-950/60 dark:text-emerald-100'
                     : 'border-neutral-200 bg-transparent text-neutral-700 hover:border-neutral-400 dark:border-neutral-800 dark:text-neutral-300'
                 }`}
               >
                 <span
-                  className="inline-block h-2 w-2 rounded-full ring-1 ring-black/10"
+                  className="inline-block h-2.5 w-2.5 rounded-full ring-1 ring-black/15"
                   style={{ backgroundColor: badgeStyle.backgroundColor }}
                 />
                 <span>{c.name}</span>
-              </button>
+              </RippleJellyButton>
             );
           })}
 
           {!advancedOpen && selectedSubcategory !== 'all' && (
-            <button
+            <RippleJellyButton
               type="button"
-              onClick={() => {
-                triggerHaptic(5);
-                onSelectSubcategory('all');
-              }}
-              className="tactile-press inline-flex min-h-[36px] shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-neutral-900 px-3 text-xs font-medium text-white dark:bg-neutral-100 dark:text-neutral-950"
+              onClick={() => onSelectSubcategory('all')}
+              className="min-h-[38px] shrink-0 whitespace-nowrap rounded-full bg-emerald-600 px-3 text-xs font-semibold text-white"
             >
               <span>{getSubcategoryLabel(selectedSubcategory, lang)}</span>
               <X className="h-3 w-3" />
-            </button>
+            </RippleJellyButton>
           )}
 
           {!advancedOpen && activeAdvancedCount > 0 && (
-            <button
+            <RippleJellyButton
               id="btn-quick-reset-advanced"
               type="button"
-              onClick={() => {
-                triggerHaptic(6);
-                onResetAdvancedFilters();
-              }}
-              className="tactile-press inline-flex min-h-[36px] shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-neutral-300 bg-neutral-50 px-3 text-xs font-medium text-neutral-700 hover:border-neutral-500 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200"
+              onClick={onResetAdvancedFilters}
+              className="min-h-[38px] shrink-0 whitespace-nowrap rounded-full border border-neutral-300 bg-neutral-50 px-3 text-xs font-medium text-neutral-700 hover:border-neutral-500 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200"
             >
               <X className="h-3 w-3" />
               <span>{t.clearBtn}</span>
-            </button>
+            </RippleJellyButton>
           )}
         </RubberBandStrip>
 
-        <span className="hidden shrink-0 whitespace-nowrap font-mono text-[11px] text-neutral-600 lg:inline dark:text-neutral-400">
-          {resultsLabel}
+        <span className="shrink-0 whitespace-nowrap font-mono text-[11px] font-semibold tabular-nums text-neutral-600 lg:hidden dark:text-neutral-400">
+          <ScrambleText text={resultsLabel} />
         </span>
       </div>
 
-      {/* Pás kategorií s #24 Rubber Band */}
+      {/* Pás kategorií s #24 Rubber Band + #2 Jelly + #7 Ripple */}
       <RubberBandStrip innerClassName="gap-1 py-0.5">
-        <button
+        <RippleJellyButton
           ref={(el) => {
             catBtnRefs.current.all = el;
           }}
           type="button"
-          onClick={() => {
-            triggerHaptic(5);
-            onSelectCategory('all');
-          }}
-          className={`tactile-press min-h-[36px] shrink-0 whitespace-nowrap rounded-md px-2.5 text-xs font-medium ${
+          onClick={() => onSelectCategory('all')}
+          className={`min-h-[36px] shrink-0 whitespace-nowrap rounded-md px-2.5 text-xs font-semibold ${
             selectedCategory === 'all'
-              ? 'bg-neutral-900 text-white dark:bg-neutral-100 dark:text-neutral-950'
+              ? 'bg-neutral-900 text-white dark:bg-neutral-800 dark:text-emerald-300 dark:ring-1 dark:ring-emerald-500/40'
               : 'text-neutral-700 hover:bg-neutral-100 hover:text-neutral-950 dark:text-neutral-400 dark:hover:bg-neutral-800 dark:hover:text-neutral-100'
           }`}
         >
           {t.allCategories}
-        </button>
+        </RippleJellyButton>
         {visibleCategories.map((cat) => (
-          <button
+          <RippleJellyButton
             key={cat}
             ref={(el) => {
               catBtnRefs.current[cat] = el;
             }}
             type="button"
-            onClick={() => {
-              triggerHaptic(5);
-              onSelectCategory(selectedCategory === cat ? 'all' : cat);
-            }}
-            className={`tactile-press min-h-[36px] shrink-0 whitespace-nowrap rounded-md px-2.5 text-xs font-medium ${
+            onClick={() => onSelectCategory(selectedCategory === cat ? 'all' : cat)}
+            className={`min-h-[36px] shrink-0 whitespace-nowrap rounded-md px-2.5 text-xs font-semibold ${
               selectedCategory === cat
-                ? 'bg-neutral-900 text-white dark:bg-neutral-100 dark:text-neutral-950'
+                ? 'bg-neutral-900 text-white dark:bg-neutral-800 dark:text-emerald-300 dark:ring-1 dark:ring-emerald-500/40'
                 : 'text-neutral-700 hover:bg-neutral-100 hover:text-neutral-950 dark:text-neutral-400 dark:hover:bg-neutral-800 dark:hover:text-neutral-100'
             }`}
           >
             {getCategoryLabel(cat, lang)}
-          </button>
+          </RippleJellyButton>
         ))}
       </RubberBandStrip>
 
-      {/* Rozbalovací panel pokročilých filtrů (#14 Accordion Smooth) */}
+      {/* Rozbalovací panel pokročilých filtrů (#14 Accordion Smooth, 320 ms) */}
       <SmoothAccordion open={advancedOpen} id="panel-advanced-filters">
         <div className="space-y-3 rounded-lg border border-neutral-200 bg-[#FAFAFA] p-4 dark:border-neutral-800 dark:bg-[#0F0F0F]">
           <div>
@@ -522,46 +566,42 @@ export function FilterSortBar({
             {visibleSubcategories.length > 0 ? (
               <div className="flex flex-wrap gap-1.5">
                 {selectedSubcategory !== 'all' && (
-                  <button
+                  <RippleJellyButton
                     type="button"
-                    onClick={() => {
-                      triggerHaptic(5);
-                      onSelectSubcategory('all');
-                    }}
-                    className="tactile-press min-h-[36px] rounded-md border border-neutral-300 bg-white px-2.5 text-xs font-medium text-neutral-700 hover:border-neutral-500 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200"
+                    onClick={() => onSelectSubcategory('all')}
+                    className="min-h-[36px] rounded-md border border-neutral-300 bg-white px-2.5 text-xs font-medium text-neutral-700 hover:border-neutral-500 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200"
                   >
                     {t.allInCategory}
-                  </button>
+                  </RippleJellyButton>
                 )}
                 {visibleSubcategories.map((sub) => {
                   const isActive = selectedSubcategory === sub.slug;
                   const count = subcategoryCounts[sub.slug] ?? 0;
                   return (
-                    <button
+                    <RippleJellyButton
                       key={sub.slug}
                       type="button"
-                      onClick={() => {
-                        triggerHaptic(5);
+                      onClick={() =>
                         onSelectSubcategory(
                           isActive ? 'all' : sub.slug,
                           sub.parentCategory
-                        );
-                      }}
-                      className={`tactile-press inline-flex min-h-[36px] items-center gap-1.5 rounded-md border px-2.5 text-xs font-medium ${
+                        )
+                      }
+                      className={`min-h-[36px] rounded-md border px-2.5 text-xs font-medium ${
                         isActive
-                          ? 'border-neutral-950 bg-neutral-950 text-white dark:border-neutral-100 dark:bg-neutral-100 dark:text-neutral-950'
+                          ? 'border-emerald-600 bg-emerald-600 text-white'
                           : 'border-neutral-200 bg-white text-neutral-700 hover:border-neutral-400 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-200'
                       }`}
                     >
                       <span>{getSubcategoryLabel(sub.slug, lang)}</span>
                       <span
                         className={`font-mono text-[10px] ${
-                          isActive ? 'opacity-80' : 'text-neutral-500 dark:text-neutral-400'
+                          isActive ? 'opacity-85' : 'text-neutral-500 dark:text-neutral-400'
                         }`}
                       >
                         {count}
                       </span>
-                    </button>
+                    </RippleJellyButton>
                   );
                 })}
               </div>
@@ -578,69 +618,57 @@ export function FilterSortBar({
                 {t.ratingAndTermsHeader}
               </span>
               <div className="flex flex-wrap items-center gap-1.5">
-                <button
+                <RippleJellyButton
                   id="filter-only-ab"
                   type="button"
-                  onClick={() => {
-                    triggerHaptic(6);
-                    onToggleOnlyGradesAB();
-                  }}
-                  className={`tactile-press min-h-[36px] rounded-md border px-2.5 text-xs font-medium ${
+                  onClick={onToggleOnlyGradesAB}
+                  className={`min-h-[36px] rounded-md border px-2.5 text-xs font-medium ${
                     onlyGradesAB
-                      ? 'border-neutral-950 bg-neutral-950 text-white dark:border-neutral-100 dark:bg-neutral-100 dark:text-neutral-950'
+                      ? 'border-emerald-600 bg-emerald-600 text-white'
                       : 'border-neutral-200 bg-white text-neutral-700 hover:border-neutral-400 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300'
                   }`}
                 >
                   {t.filterOnlyAB}
-                </button>
+                </RippleJellyButton>
 
-                <button
+                <RippleJellyButton
                   id="filter-yearly-lows"
                   type="button"
-                  onClick={() => {
-                    triggerHaptic(6);
-                    onToggleOnlyYearlyLows();
-                  }}
-                  className={`tactile-press min-h-[36px] rounded-md border px-2.5 text-xs font-medium ${
+                  onClick={onToggleOnlyYearlyLows}
+                  className={`min-h-[36px] rounded-md border px-2.5 text-xs font-medium ${
                     onlyYearlyLows
-                      ? 'border-neutral-950 bg-neutral-950 text-white dark:border-neutral-100 dark:bg-neutral-100 dark:text-neutral-950'
+                      ? 'border-emerald-600 bg-emerald-600 text-white'
                       : 'border-neutral-200 bg-white text-neutral-700 hover:border-neutral-400 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300'
                   }`}
                 >
                   {t.filterYearlyLows}
-                </button>
+                </RippleJellyButton>
 
-                <button
+                <RippleJellyButton
                   id="filter-shrinkflation"
                   type="button"
-                  onClick={() => {
-                    triggerHaptic(6);
-                    onToggleOnlyShrinkflation();
-                  }}
-                  className={`tactile-press min-h-[36px] rounded-md border px-2.5 text-xs font-medium ${
+                  onClick={onToggleOnlyShrinkflation}
+                  className={`min-h-[36px] rounded-md border px-2.5 text-xs font-medium ${
                     onlyShrinkflation
-                      ? 'border-neutral-950 bg-neutral-950 text-white dark:border-neutral-100 dark:bg-neutral-100 dark:text-neutral-950'
+                      ? 'border-emerald-600 bg-emerald-600 text-white'
                       : 'border-neutral-200 bg-white text-neutral-700 hover:border-neutral-400 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300'
                   }`}
                 >
                   {t.filterShrinkflation}
-                </button>
+                </RippleJellyButton>
 
-                <button
+                <RippleJellyButton
                   id="filter-no-min-qty"
                   type="button"
-                  onClick={() => {
-                    triggerHaptic(6);
-                    onToggleOnlySinglePieceNoMin();
-                  }}
-                  className={`tactile-press min-h-[36px] rounded-md border px-2.5 text-xs font-medium ${
+                  onClick={onToggleOnlySinglePieceNoMin}
+                  className={`min-h-[36px] rounded-md border px-2.5 text-xs font-medium ${
                     onlySinglePieceNoMin
-                      ? 'border-neutral-950 bg-neutral-950 text-white dark:border-neutral-100 dark:bg-neutral-100 dark:text-neutral-950'
+                      ? 'border-emerald-600 bg-emerald-600 text-white'
                       : 'border-neutral-200 bg-white text-neutral-700 hover:border-neutral-400 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300'
                   }`}
                 >
                   {t.filterNoMinQty}
-                </button>
+                </RippleJellyButton>
               </div>
             </div>
 

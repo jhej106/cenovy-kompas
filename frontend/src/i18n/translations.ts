@@ -442,6 +442,15 @@ export interface TranslationDict {
   branchSearchLabel: string;
   searchFieldLabel: string;
   targetPriceShortLabel: string;
+  groupingShortLabel: string;
+  sortSheetTitle: string;
+  quickFlipAria: string;
+  quickFlipBackBtn: string;
+  quickFlipDetailBtn: string;
+  quickMenuAria: string;
+  quickMenuTop: string;
+  quickMenuLoyalty: string;
+  quickMenuStores: string;
 }
 
 export const TRANSLATIONS: Record<Language, TranslationDict> = {
@@ -817,6 +826,15 @@ export const TRANSLATIONS: Record<Language, TranslationDict> = {
     branchSearchLabel: 'Hledat město nebo ulici',
     searchFieldLabel: 'Hledat produkt nebo značku',
     targetPriceShortLabel: 'Cíl (Kč)',
+    groupingShortLabel: 'Seskupit',
+    sortSheetTitle: 'Řazení nabídek',
+    quickFlipAria: 'Otočit kartu na rychlý rozbor',
+    quickFlipBackBtn: 'Zpět',
+    quickFlipDetailBtn: 'Graf a detail',
+    quickMenuAria: 'Rychlé akce',
+    quickMenuTop: 'Nahoru a hledat',
+    quickMenuLoyalty: 'Věrnostní ceny',
+    quickMenuStores: 'Moje prodejny',
   },
 
   en: {
@@ -1191,5 +1209,14 @@ export const TRANSLATIONS: Record<Language, TranslationDict> = {
     branchSearchLabel: 'Search city or street',
     searchFieldLabel: 'Search product or brand',
     targetPriceShortLabel: 'Target (CZK)',
+    groupingShortLabel: 'Group',
+    sortSheetTitle: 'Sort offers',
+    quickFlipAria: 'Flip card for quick breakdown',
+    quickFlipBackBtn: 'Back',
+    quickFlipDetailBtn: 'Chart & detail',
+    quickMenuAria: 'Quick actions',
+    quickMenuTop: 'Top & search',
+    quickMenuLoyalty: 'Loyalty prices',
+    quickMenuStores: 'My stores',
   },
 };

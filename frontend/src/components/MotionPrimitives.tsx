@@ -1,15 +1,32 @@
-import { Check, Loader2, Trash2 } from 'lucide-react';
 import {
+  ArrowUp,
+  Check,
+  CreditCard,
+  Loader2,
+  MapPin,
+  Plus,
+  Trash2,
+  X,
+} from 'lucide-react';
+import {
+  forwardRef,
   useEffect,
   useRef,
   useState,
+  type ButtonHTMLAttributes,
   type CSSProperties,
   type ReactNode,
 } from 'react';
-import { MOTION_MS, prefersReducedMotion, triggerHaptic } from '../utils/tactile';
+import {
+  MOTION_MS,
+  prefersReducedMotion,
+  triggerHaptic,
+  triggerJelly,
+  usePresence,
+} from '../utils/tactile';
 
 /**
- * #14 Accordion Smooth – plynulé rozbalení/sbalení pomocí GPU/CSS Grid bez skoků výšky.
+ * #14 Accordion Smooth – plynulé rozbalení/sbalení pomocí CSS Grid + translateY(-8px -> 0), 320 ms.
  */
 export function SmoothAccordion({
   open,
@@ -35,7 +52,7 @@ export function SmoothAccordion({
 }
 
 /**
- * #4 Morphing Icon – plynulá prostorová výměna dvou překrytých SVG ikon.
+ * #4 Morphing Icon – zřetelná rotace ±90° a prostorové zvětšení/zmenšení SVG (320 ms spring).
  */
 export function MorphingIcon({
   active,
@@ -52,14 +69,14 @@ export function MorphingIcon({
     <span className={`v2-morph-icon shrink-0 ${className}`} aria-hidden="true">
       <span
         className={`v2-morph-layer absolute inset-0 flex items-center justify-center ${
-          active ? 'rotate-45 scale-50 opacity-0' : 'rotate-0 scale-100 opacity-100'
+          active ? 'rotate-90 scale-50 opacity-0' : 'rotate-0 scale-100 opacity-100'
         }`}
       >
         {inactiveIcon}
       </span>
       <span
         className={`v2-morph-layer absolute inset-0 flex items-center justify-center ${
-          active ? 'rotate-0 scale-100 opacity-100' : '-rotate-45 scale-50 opacity-0'
+          active ? 'rotate-0 scale-100 opacity-100' : '-rotate-90 scale-50 opacity-0'
         }`}
       >
         {activeIcon}
@@ -69,7 +86,7 @@ export function MorphingIcon({
 }
 
 /**
- * #13 Pop-in Badge – jemné vyskočení odznaku při prvním zobrazení nebo změně hodnoty.
+ * #13 Pop-in Badge – výrazný doskok dovnitř (scale 0.42 -> 1.22 -> 1, 340 ms).
  */
 export function PopBadge({
   triggerKey,
@@ -99,6 +116,35 @@ export function PopBadge({
   );
 }
 
+/**
+ * #13 Pop-in Badge s plynulým zmizením (scale 1 -> 0.35, 200 ms) místo tvrdého zmizení z DOMu.
+ */
+export function PopPresenceBadge({
+  visible,
+  triggerKey,
+  className = '',
+  children,
+  ariaLabel,
+}: {
+  visible: boolean;
+  triggerKey: string | number;
+  className?: string;
+  children: ReactNode;
+  ariaLabel?: string;
+}) {
+  const { mounted, isExiting } = usePresence(visible, 200);
+  if (!mounted) return null;
+  return (
+    <span
+      key={String(triggerKey)}
+      aria-label={ariaLabel}
+      className={`inline-flex ${isExiting ? 'v2-badge-pop-exit' : 'v2-badge-pop'} ${className}`}
+    >
+      {children}
+    </span>
+  );
+}
+
 interface RippleEntry {
   id: number;
   x: number;
@@ -106,7 +152,7 @@ interface RippleEntry {
 }
 
 /**
- * #7 Ripple Effect – lehká dotyková vlna uvnitř řádku bez zvětšování obsahu.
+ * #7 Ripple Effect – kruhová vlna z místa dotyku / kliknutí (420 ms).
  */
 export function RippleSurface({
   onClick,
@@ -131,7 +177,7 @@ export function RippleSurface({
     setRipples((prev) => [...prev.slice(-2), { id, x, y }]);
     window.setTimeout(() => {
       setRipples((prev) => prev.filter((item) => item.id !== id));
-    }, 340);
+    }, MOTION_MS.ripple + 30);
   };
 
   return (
@@ -155,12 +201,125 @@ export function RippleSurface({
 }
 
 /**
+ * #2 Jelly Bounce + #7 Ripple Effect – výrazné pružné tlačítko/pilulka s vlnou z místa kliku.
+ */
+export const RippleJellyButton = forwardRef<
+  HTMLButtonElement,
+  ButtonHTMLAttributes<HTMLButtonElement> & {
+    hapticMs?: number;
+  }
+>(function RippleJellyButton(
+  {
+    className = '',
+    children,
+    onClick,
+    onPointerDown,
+    disabled,
+    hapticMs = 6,
+    ...rest
+  },
+  ref
+) {
+  const [ripples, setRipples] = useState<RippleEntry[]>([]);
+  const nextIdRef = useRef(1);
+
+  const handlePointerDown = (e: React.PointerEvent<HTMLButtonElement>) => {
+    if (!disabled && !prefersReducedMotion()) {
+      const rect = e.currentTarget.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const id = nextIdRef.current++;
+      setRipples((prev) => [...prev.slice(-2), { id, x, y }]);
+      window.setTimeout(() => {
+        setRipples((prev) => prev.filter((item) => item.id !== id));
+      }, MOTION_MS.ripple + 30);
+    }
+    onPointerDown?.(e);
+  };
+
+  const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
+    if (!disabled) {
+      triggerHaptic(hapticMs);
+      triggerJelly(e.currentTarget);
+    }
+    onClick?.(e);
+  };
+
+  return (
+    <button
+      {...rest}
+      ref={ref}
+      disabled={disabled}
+      onPointerDown={handlePointerDown}
+      onClick={handleClick}
+      className={`tactile-press relative overflow-hidden ${className}`}
+    >
+      {ripples.map((r) => (
+        <span
+          key={r.id}
+          aria-hidden="true"
+          className="v2-ripple-wave"
+          style={{ left: `${r.x}px`, top: `${r.y}px` }}
+        />
+      ))}
+      <span className="relative z-10 inline-flex min-w-0 items-center justify-center gap-1.5">
+        {children}
+      </span>
+    </button>
+  );
+});
+
+/**
+ * #3 Magnetic Pull – jemné přitahování ikonových tlačítek ke kurzoru (pouze myš na desktopu).
+ */
+export function MagneticButton({
+  children,
+  className = '',
+  strength = 0.28,
+}: {
+  children: ReactNode;
+  className?: string;
+  strength?: number;
+}) {
+  const wrapRef = useRef<HTMLSpanElement | null>(null);
+
+  const handleMove = (e: React.PointerEvent<HTMLSpanElement>) => {
+    if (e.pointerType !== 'mouse' || prefersReducedMotion()) return;
+    const el = wrapRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const dx = Math.max(-6, Math.min(6, (e.clientX - (rect.left + rect.width / 2)) * strength));
+    const dy = Math.max(-6, Math.min(6, (e.clientY - (rect.top + rect.height / 2)) * strength));
+    el.dataset.magnetActive = 'true';
+    el.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+  };
+
+  const handleLeave = () => {
+    const el = wrapRef.current;
+    if (!el) return;
+    el.dataset.magnetActive = 'false';
+    el.style.transform = 'translate3d(0px, 0px, 0)';
+  };
+
+  return (
+    <span
+      ref={wrapRef}
+      onPointerMove={handleMove}
+      onPointerLeave={handleLeave}
+      className={`v2-magnetic ${className}`}
+    >
+      {children}
+    </span>
+  );
+}
+
+/**
  * #12 Liquid Fill – plynulé zaplnění vodorovného ukazatele přes GPU scaleX(0 -> ratio).
  */
 export function LiquidProgressBar({
   ratio,
-  barClassName = 'bg-neutral-900 dark:bg-neutral-200',
-  trackClassName = 'bg-neutral-100 dark:bg-neutral-800',
+  barClassName = 'bg-emerald-600 dark:bg-emerald-500',
+  trackClassName = 'bg-neutral-200/80 dark:bg-neutral-800',
   heightClassName = 'h-1.5',
 }: {
   ratio: number;
@@ -193,7 +352,7 @@ export function LiquidProgressBar({
 }
 
 /**
- * #15 Floating Label + #11 Shake Error pro textová pole a cílovou cenu.
+ * #15 Floating Label + #11 Shake Error pro textová pole, vyhledávání a cílovou cenu.
  */
 export function FloatingInput({
   id,
@@ -207,6 +366,7 @@ export function FloatingInput({
   hasError = false,
   leadingIcon,
   trailingSlot,
+  renderTrailing,
   className = '',
   inputClassName = '',
   autoComplete = 'off',
@@ -222,6 +382,7 @@ export function FloatingInput({
   hasError?: boolean;
   leadingIcon?: ReactNode;
   trailingSlot?: ReactNode;
+  renderTrailing?: (ctx: { focused: boolean; hasValue: boolean }) => ReactNode;
   className?: string;
   inputClassName?: string;
   autoComplete?: string;
@@ -232,19 +393,26 @@ export function FloatingInput({
   useEffect(() => {
     if (errorShakeKey <= 0 || prefersReducedMotion()) return;
     setShaking(true);
-    const t = window.setTimeout(() => setShaking(false), 300);
+    const t = window.setTimeout(() => setShaking(false), 400);
     return () => window.clearTimeout(t);
   }, [errorShakeKey]);
 
-  const floated = focused || value.length > 0;
+  const hasValue = value.length > 0;
+  const floated = focused || hasValue;
   const labelLeft = leadingIcon ? 'left-9' : 'left-3';
+  const renderedTrailing = renderTrailing ? renderTrailing({ focused, hasValue }) : trailingSlot;
+  const hasTrailing = Boolean(renderedTrailing);
 
   return (
     <div
       className={`relative min-w-0 ${shaking ? 'v2-shake-error' : ''} ${className}`}
     >
       {leadingIcon && (
-        <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400">
+        <span
+          className={`pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 transition-colors duration-150 ${
+            focused ? 'text-emerald-600 dark:text-emerald-400' : 'text-neutral-400'
+          }`}
+        >
           {leadingIcon}
         </span>
       )}
@@ -258,35 +426,107 @@ export function FloatingInput({
         onFocus={() => setFocused(true)}
         onBlur={() => setFocused(false)}
         onChange={(e) => onChange(e.target.value)}
-        className={`peer min-h-[44px] w-full min-w-0 rounded-lg border bg-[#FAFAFA] pb-1.5 pt-4 text-sm text-neutral-950 placeholder:text-neutral-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-neutral-400/40 dark:bg-[#0A0A0A] dark:text-neutral-100 ${
+        className={`peer min-h-[44px] w-full min-w-0 rounded-lg border bg-[#FAFAFA] pb-1 pt-4 text-sm text-neutral-950 placeholder:text-neutral-400 focus:bg-white focus:outline-none focus:ring-2 dark:bg-[#0A0A0A] dark:text-neutral-100 dark:focus:bg-[#111111] ${
           leadingIcon ? 'pl-9' : 'pl-3'
-        } ${trailingSlot ? 'pr-11' : 'pr-3'} ${
+        } ${hasTrailing ? 'pr-12' : 'pr-3'} ${
           hasError
-            ? 'border-rose-500 focus:border-rose-600 dark:border-rose-500'
-            : 'border-neutral-200 focus:border-neutral-500 dark:border-neutral-800 dark:focus:border-neutral-500'
+            ? 'border-rose-500 focus:border-rose-600 focus:ring-rose-500/30 dark:border-rose-500'
+            : 'border-neutral-200 focus:border-emerald-500 focus:ring-emerald-500/25 dark:border-neutral-800 dark:focus:border-emerald-500'
         } ${inputClassName}`}
       />
       <label
         htmlFor={id}
-        className={`v2-floating-label pointer-events-none absolute top-1/2 max-w-[calc(100%-3rem)] truncate ${labelLeft} ${
+        className={`v2-floating-label pointer-events-none absolute top-1/2 truncate ${labelLeft} ${
+          hasTrailing ? 'max-w-[calc(100%-5.25rem)]' : 'max-w-[calc(100%-3rem)]'
+        } ${
           floated
-            ? '-translate-y-[1.15rem] scale-[0.76] text-neutral-600 dark:text-neutral-400'
+            ? focused
+              ? '-translate-y-[1.18rem] scale-[0.76] text-emerald-700 dark:text-emerald-400'
+              : '-translate-y-[1.18rem] scale-[0.76] text-neutral-600 dark:text-neutral-400'
             : '-translate-y-1/2 scale-100 text-neutral-500 dark:text-neutral-400'
         } text-xs font-medium`}
       >
         {label}
       </label>
-      {trailingSlot && (
+      {hasTrailing && (
         <div className="absolute right-0 top-1/2 flex -translate-y-1/2 items-center">
-          {trailingSlot}
+          {renderedTrailing}
         </div>
       )}
     </div>
   );
 }
 
+const CONFETTI_COLORS = [
+  '#10b981',
+  '#34d399',
+  '#0ea5e9',
+  '#f59e0b',
+  '#f43f5e',
+  '#a855f7',
+];
+
+const CONFETTI_PIECES = Array.from({ length: 18 }, (_, i) => {
+  const angle = (i / 18) * Math.PI * 2 + (i % 2 === 0 ? 0.12 : -0.1);
+  const dist = 36 + (i % 3) * 16;
+  const tx = Math.round(Math.cos(angle) * dist);
+  const ty = Math.round(Math.sin(angle) * dist - 18);
+  const rot = (i % 2 === 0 ? 1 : -1) * (140 + (i % 4) * 55);
+  return {
+    id: i,
+    tx: `${tx}px`,
+    ty: `${ty}px`,
+    rot: `${rot}deg`,
+    color: CONFETTI_COLORS[i % CONFETTI_COLORS.length],
+    size: i % 3 === 0 ? 7 : 5,
+    delay: `${(i % 4) * 18}ms`,
+  };
+});
+
 /**
- * #22 Progress Morph – stabilní tlačítko přecházející plynule mezi idle / loading / success.
+ * #16 Confetti Burst – krátké slavnostní vystřelení barevných konfet (680 ms, GPU).
+ */
+export function ConfettiBurst({ burstKey }: { burstKey: number }) {
+  const [activeKey, setActiveKey] = useState(0);
+
+  useEffect(() => {
+    if (burstKey <= 0 || prefersReducedMotion()) return;
+    setActiveKey(burstKey);
+    const t = window.setTimeout(() => setActiveKey(0), MOTION_MS.confetti + 120);
+    return () => window.clearTimeout(t);
+  }, [burstKey]);
+
+  if (activeKey === 0) return null;
+
+  return (
+    <span
+      key={activeKey}
+      aria-hidden="true"
+      className="pointer-events-none absolute left-1/2 top-1/2 z-30 h-0 w-0"
+    >
+      {CONFETTI_PIECES.map((p) => (
+        <span
+          key={p.id}
+          className="v2-confetti-piece"
+          style={
+            {
+              width: `${p.size}px`,
+              height: `${p.size}px`,
+              backgroundColor: p.color,
+              animationDelay: p.delay,
+              '--tx': p.tx,
+              '--ty': p.ty,
+              '--rot': p.rot,
+            } as CSSProperties
+          }
+        />
+      ))}
+    </span>
+  );
+}
+
+/**
+ * #22 Progress Morph – tlačítko s fázemi idle -> loading -> success a volitelným #16 Confetti Burst.
  */
 export function ProgressMorphButton({
   id,
@@ -298,6 +538,7 @@ export function ProgressMorphButton({
   idleIcon,
   onClick,
   disabled = false,
+  confettiKey = 0,
   className = '',
 }: {
   id?: string;
@@ -309,34 +550,101 @@ export function ProgressMorphButton({
   idleIcon?: ReactNode;
   onClick?: () => void;
   disabled?: boolean;
+  confettiKey?: number;
   className?: string;
 }) {
   return (
-    <button
-      id={id}
-      type={type}
-      disabled={disabled || state === 'loading'}
-      onClick={onClick}
-      className={`btn-ink-fill tactile-press inline-flex min-h-[44px] items-center justify-center gap-1.5 whitespace-nowrap rounded-lg px-3.5 text-xs font-semibold transition-colors disabled:opacity-60 ${className}`}
-    >
-      <span className="inline-flex items-center justify-center gap-1.5">
-        {state === 'loading' ? (
-          <Loader2 className="h-3.5 w-3.5 shrink-0 animate-spin" />
-        ) : state === 'success' ? (
-          <Check className="v2-badge-pop h-3.5 w-3.5 shrink-0" />
-        ) : (
-          idleIcon
-        )}
-        <span>
-          {state === 'loading'
-            ? (loadingLabel ?? idleLabel)
-            : state === 'success'
-              ? (successLabel ?? idleLabel)
-              : idleLabel}
+    <span className="relative inline-flex shrink-0">
+      <button
+        id={id}
+        type={type}
+        disabled={disabled || state === 'loading'}
+        onClick={(e) => {
+          triggerJelly(e.currentTarget);
+          onClick?.();
+        }}
+        className={`btn-ink-fill tactile-press inline-flex min-h-[44px] items-center justify-center gap-1.5 whitespace-nowrap rounded-lg px-3.5 text-xs font-semibold transition-colors disabled:opacity-60 ${className}`}
+      >
+        <span className="inline-flex items-center justify-center gap-1.5">
+          {state === 'loading' ? (
+            <Loader2 className="h-3.5 w-3.5 shrink-0 animate-spin" />
+          ) : state === 'success' ? (
+            <Check className="v2-badge-pop h-4 w-4 shrink-0" />
+          ) : (
+            idleIcon
+          )}
+          <span>
+            {state === 'loading'
+              ? (loadingLabel ?? idleLabel)
+              : state === 'success'
+                ? (successLabel ?? idleLabel)
+                : idleLabel}
+          </span>
         </span>
-      </span>
-    </button>
+      </button>
+      <ConfettiBurst burstKey={confettiKey} />
+    </span>
   );
+}
+
+/**
+ * #20 Text Scramble – svižné protočení číslic při změně počtu výsledků nebo cenovky (260–320 ms).
+ */
+export function ScrambleText({
+  text,
+  scrambleOnMount = false,
+  durationMs = MOTION_MS.scramble,
+  className = '',
+}: {
+  text: string;
+  scrambleOnMount?: boolean;
+  durationMs?: number;
+  className?: string;
+}) {
+  const [display, setDisplay] = useState(text);
+  const prevTextRef = useRef<string | null>(scrambleOnMount ? null : text);
+
+  useEffect(() => {
+    if (prevTextRef.current === text) {
+      setDisplay(text);
+      return;
+    }
+    prevTextRef.current = text;
+    if (prefersReducedMotion()) {
+      setDisplay(text);
+      return;
+    }
+
+    const start = performance.now();
+    const chars = text.split('');
+    const digitIndices = chars
+      .map((ch, idx) => (/[0-9]/.test(ch) ? idx : -1))
+      .filter((idx) => idx >= 0);
+
+    if (digitIndices.length === 0) {
+      setDisplay(text);
+      return;
+    }
+
+    const timer = window.setInterval(() => {
+      const progress = Math.min(1, (performance.now() - start) / durationMs);
+      if (progress >= 1) {
+        setDisplay(text);
+        window.clearInterval(timer);
+        return;
+      }
+      const resolvedCount = Math.floor(progress * digitIndices.length);
+      const next = [...chars];
+      for (let i = resolvedCount; i < digitIndices.length; i++) {
+        next[digitIndices[i]] = String(Math.floor(Math.random() * 10));
+      }
+      setDisplay(next.join(''));
+    }, 32);
+
+    return () => window.clearInterval(timer);
+  }, [durationMs, text]);
+
+  return <span className={className}>{display}</span>;
 }
 
 /**
@@ -357,7 +665,7 @@ export function SwipeToActionRow({
   const [swiping, setSwiping] = useState(false);
   const startRef = useRef<{ x: number; y: number; base: number } | null>(null);
   const lockedAxisRef = useRef<'x' | 'y' | null>(null);
-  const REVEAL_PX = 80;
+  const REVEAL_PX = 84;
 
   const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
     const touch = e.touches[0];
@@ -384,12 +692,11 @@ export function SwipeToActionRow({
     if (lockedAxisRef.current !== 'x') return;
 
     const raw = startRef.current.base + dx;
-    // Plynulý odpor při přetažení doleva za REVEAL_PX i doprava přes 0
     const clamped =
       raw > 0
-        ? Math.min(10, raw * 0.2)
+        ? Math.min(14, raw * 0.25)
         : raw < -REVEAL_PX
-          ? -REVEAL_PX - Math.min(18, (-raw - REVEAL_PX) * 0.25)
+          ? -REVEAL_PX - Math.min(22, (-raw - REVEAL_PX) * 0.3)
           : raw;
     setOffsetX(clamped);
   };
@@ -398,7 +705,7 @@ export function SwipeToActionRow({
     setSwiping(false);
     startRef.current = null;
     lockedAxisRef.current = null;
-    if (offsetX <= -48) {
+    if (offsetX <= -46) {
       setOffsetX(-REVEAL_PX);
       triggerHaptic(6);
     } else {
@@ -410,7 +717,7 @@ export function SwipeToActionRow({
     <div className={`relative overflow-hidden rounded-xl ${className}`}>
       <div
         aria-hidden={offsetX === 0}
-        className="absolute inset-y-0 right-0 flex w-20 items-center justify-center bg-rose-600 text-white"
+        className="absolute inset-y-0 right-0 flex w-[84px] items-center justify-center bg-rose-600 text-white"
       >
         <button
           type="button"
@@ -436,7 +743,7 @@ export function SwipeToActionRow({
           transform: `translateX(${offsetX.toFixed(1)}px)`,
           transition: swiping
             ? 'none'
-            : `transform ${MOTION_MS.accordion}ms cubic-bezier(0.34, 1.4, 0.64, 1)`,
+            : `transform ${MOTION_MS.accordion}ms cubic-bezier(0.34, 1.56, 0.64, 1)`,
         }}
         className="relative z-10"
       >
@@ -447,8 +754,7 @@ export function SwipeToActionRow({
 }
 
 /**
- * #24 Rubber Band – horizontálně posuvný pás s overscroll-x-contain,
- * maskou pravého okraje a tlumeným pružinovým odporem na koncích.
+ * #24 Rubber Band – horizontálně posuvný pás s overscroll-x-contain a výrazným ±26px pružinovým odporem.
  */
 export function RubberBandStrip({
   children,
@@ -499,7 +805,7 @@ export function RubberBandStrip({
     const atLeft = el.scrollLeft <= 1 && dx > 0;
     const atRight = el.scrollLeft + el.clientWidth >= el.scrollWidth - 1 && dx < 0;
     if (atLeft || atRight) {
-      setStretchX((prev) => Math.max(-14, Math.min(14, prev + dx * 0.22)));
+      setStretchX((prev) => Math.max(-26, Math.min(26, prev + dx * 0.36)));
     }
   };
 
@@ -511,8 +817,8 @@ export function RubberBandStrip({
 
   const maskStyle: CSSProperties | undefined = canScrollRight
     ? {
-        maskImage: 'linear-gradient(to right, black 92%, transparent 100%)',
-        WebkitMaskImage: 'linear-gradient(to right, black 92%, transparent 100%)',
+        maskImage: 'linear-gradient(to right, black 90%, transparent 100%)',
+        WebkitMaskImage: 'linear-gradient(to right, black 90%, transparent 100%)',
       }
     : undefined;
 
@@ -533,12 +839,200 @@ export function RubberBandStrip({
             transform: stretchX !== 0 ? `translateX(${stretchX.toFixed(1)}px)` : undefined,
             transition: dragging
               ? 'none'
-              : 'transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1)',
+              : 'transform 320ms cubic-bezier(0.34, 1.56, 0.64, 1)',
           }}
         >
           {children}
         </div>
       </div>
     </div>
+  );
+}
+
+/**
+ * #19 Gooey Menu – plovoucí rychlé menu s efektem spojujících se kapek při rozbalení (SVG goo filter).
+ */
+export function GooeyQuickMenu({
+  visible,
+  loyaltyMode,
+  ariaLabel,
+  topLabel,
+  loyaltyLabel,
+  storesLabel,
+  onScrollTopAndSearch,
+  onToggleLoyalty,
+  onOpenStores,
+}: {
+  visible: boolean;
+  loyaltyMode: boolean;
+  ariaLabel: string;
+  topLabel: string;
+  loyaltyLabel: string;
+  storesLabel: string;
+  onScrollTopAndSearch: () => void;
+  onToggleLoyalty: () => void;
+  onOpenStores: () => void;
+}) {
+  const [open, setOpen] = useState(false);
+  const [gooActive, setGooActive] = useState(false);
+  const { mounted, isExiting } = usePresence(visible, 220);
+
+  useEffect(() => {
+    if (!visible && open) setOpen(false);
+  }, [open, visible]);
+
+  const toggleMenu = () => {
+    triggerHaptic(8);
+    if (!prefersReducedMotion()) {
+      setGooActive(true);
+      window.setTimeout(() => setGooActive(false), 380);
+    }
+    setOpen((prev) => !prev);
+  };
+
+  if (!mounted) return null;
+
+  const actions = [
+    {
+      key: 'top',
+      label: topLabel,
+      offsetY: -58,
+      active: false,
+      icon: <ArrowUp className="h-4 w-4" />,
+      onClick: () => {
+        setOpen(false);
+        onScrollTopAndSearch();
+      },
+    },
+    {
+      key: 'loyalty',
+      label: loyaltyLabel,
+      offsetY: -112,
+      active: loyaltyMode,
+      icon: <CreditCard className="h-4 w-4" />,
+      onClick: () => {
+        setOpen(false);
+        onToggleLoyalty();
+      },
+    },
+    {
+      key: 'stores',
+      label: storesLabel,
+      offsetY: -166,
+      active: false,
+      icon: <MapPin className="h-4 w-4" />,
+      onClick: () => {
+        setOpen(false);
+        onOpenStores();
+      },
+    },
+  ];
+
+  return (
+    <>
+      <svg width="0" height="0" className="pointer-events-none fixed" aria-hidden="true">
+        <defs>
+          <filter id="v2-gooey-filter">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="6" result="blur" />
+            <feColorMatrix
+              in="blur"
+              mode="matrix"
+              values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -8"
+              result="goo"
+            />
+            <feComposite in="SourceGraphic" in2="goo" operator="atop" />
+          </filter>
+        </defs>
+      </svg>
+
+      <div
+        className={`fixed bottom-4 right-4 z-40 sm:bottom-6 sm:right-6 ${
+          isExiting ? 'v2-badge-pop-exit pointer-events-none' : 'v2-badge-pop'
+        }`}
+        style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
+      >
+        <div className="relative h-12 w-12">
+          {/* Gooey vrstva pouze pro samotné kapky – textové popisky zůstávají ostré */}
+          <div
+            className="relative h-12 w-12"
+            style={gooActive ? { filter: 'url(#v2-gooey-filter)' } : undefined}
+          >
+            {actions.map((action, idx) => (
+              <button
+                key={action.key}
+                type="button"
+                tabIndex={open ? 0 : -1}
+                aria-hidden={!open}
+                aria-label={action.label}
+                onClick={(e) => {
+                  triggerHaptic(6);
+                  triggerJelly(e.currentTarget);
+                  action.onClick();
+                }}
+                style={{
+                  transform: open
+                    ? `translate3d(0px, ${action.offsetY}px, 0) scale(1)`
+                    : 'translate3d(0px, 0px, 0) scale(0.4)',
+                  opacity: open ? 1 : 0,
+                  transition: `transform 360ms cubic-bezier(0.34, 1.56, 0.64, 1) ${
+                    open ? idx * 35 : 0
+                  }ms, opacity 220ms ease`,
+                }}
+                className={`absolute bottom-0 right-0 flex h-11 w-11 items-center justify-center rounded-full shadow-lg ${
+                  open ? 'pointer-events-auto' : 'pointer-events-none'
+                } ${
+                  action.active
+                    ? 'bg-emerald-600 text-white'
+                    : 'border border-neutral-200 bg-white text-neutral-900 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-100'
+                }`}
+              >
+                {action.icon}
+              </button>
+            ))}
+
+            <button
+              id="btn-gooey-quick-menu"
+              type="button"
+              aria-expanded={open}
+              aria-label={ariaLabel}
+              onClick={toggleMenu}
+              className="tactile-press relative z-10 flex h-12 w-12 items-center justify-center rounded-full bg-emerald-600 text-white shadow-xl hover:bg-emerald-500"
+            >
+              <MorphingIcon
+                active={open}
+                className="h-5 w-5"
+                inactiveIcon={<Plus className="h-5 w-5" />}
+                activeIcon={<X className="h-5 w-5" />}
+              />
+            </button>
+          </div>
+
+          {/* Ostré štítky vlevo od rozbalených kapek */}
+          {actions.map((action, idx) => (
+            <button
+              key={`lbl-${action.key}`}
+              type="button"
+              tabIndex={open ? 0 : -1}
+              aria-hidden={!open}
+              onClick={() => action.onClick()}
+              style={{
+                transform: open
+                  ? `translate3d(-56px, ${action.offsetY}px, 0) scale(1)`
+                  : 'translate3d(-32px, 0px, 0) scale(0.85)',
+                opacity: open ? 1 : 0,
+                transition: `transform 300ms cubic-bezier(0.34, 1.56, 0.64, 1) ${
+                  open ? idx * 35 + 40 : 0
+                }ms, opacity 180ms ease`,
+              }}
+              className={`absolute bottom-1.5 right-0 whitespace-nowrap rounded-lg border border-neutral-200 bg-white/95 px-2.5 py-1.5 text-xs font-semibold text-neutral-900 shadow-md backdrop-blur dark:border-neutral-700 dark:bg-[#141414]/95 dark:text-neutral-100 ${
+                open ? 'pointer-events-auto' : 'pointer-events-none'
+              }`}
+            >
+              {action.label}
+            </button>
+          ))}
+        </div>
+      </div>
+    </>
   );
 }

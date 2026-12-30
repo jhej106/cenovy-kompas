@@ -17,10 +17,8 @@ import { EmptyState } from './components/EmptyState';
 import { FilterSortBar } from './components/FilterSortBar';
 import { GroupedOfferCard } from './components/GroupedOfferCard';
 import { Header } from './components/Header';
-import {
-  LegalMethodologyModal,
-  type LegalModalTab,
-} from './components/LegalMethodologyModal';
+import { LegalMethodologyModal, type LegalModalTab } from './components/LegalMethodologyModal';
+import { GooeyQuickMenu } from './components/MotionPrimitives';
 import { RoadmapPage } from './components/RoadmapPage';
 import { SingleOfferCard } from './components/SingleOfferCard';
 import {
@@ -144,6 +142,9 @@ export function App() {
     Boolean(readDeepLinkTarget())
   );
   const [watchlistBannerDismissed, setWatchlistBannerDismissed] = useState(false);
+  const [scrolledDown, setScrolledDown] = useState(false);
+  const [feedWave, setFeedWave] = useState(0);
+  const isFirstWaveRef = useRef(true);
 
   // Uchování scroll pozice seznamu nabídek při přepínání záložek
   const offersScrollYRef = useRef(0);
@@ -319,9 +320,24 @@ export function App() {
     }
   }, [activeTab]);
 
+  // Sledování scroll pozice pro zobrazení plovoucího #19 GooeyQuickMenu
+  useEffect(() => {
+    const onScroll = () => {
+      setScrolledDown(window.scrollY > 220);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
   // Reset stránkování při změně jakéhokoliv filtru, řazení nebo zobrazení
   useEffect(() => {
     setVisibleCount(PAGE_BATCH);
+    if (isFirstWaveRef.current) {
+      isFirstWaveRef.current = false;
+      return;
+    }
+    setFeedWave((w) => w + 1);
   }, [
     activeZoneIds,
     deferredSearchQuery,
@@ -337,6 +353,7 @@ export function App() {
     selectedChainFilter,
     selectedSubcategory,
     sortMode,
+    viewMode,
   ]);
 
   // Rychlé vyhledávací mapy
@@ -818,48 +835,49 @@ export function App() {
           />
         ) : (
           <>
-            {!watchlistBannerDismissed && watchlistHits.length > 0 && (
+            <div>
               <WatchlistAlertBanner
+                isOpen={!watchlistBannerDismissed && watchlistHits.length > 0}
                 hits={watchlistHits}
                 onSelectProduct={handleSelectProduct}
                 onOpenWatchlist={() => handleTabChange('watchlist')}
                 onDismiss={() => setWatchlistBannerDismissed(true)}
               />
-            )}
 
-            <FilterSortBar
-              searchQuery={searchQuery}
-              onSearchChange={setSearchQuery}
-              sortMode={sortMode}
-              onSortChange={setSortMode}
-              viewMode={viewMode}
-              onChangeViewMode={handleViewModeChange}
-              loyaltyMode={loyaltyMode}
-              onToggleLoyalty={toggleLoyaltyMode}
-              groupingEnabled={groupingEnabled}
-              onToggleGrouping={handleToggleGrouping}
-              availableChains={availableChains}
-              selectedChainFilter={selectedChainFilter}
-              onSelectChainFilter={setSelectedChainFilter}
-              selectedCategory={selectedCategory}
-              onSelectCategory={handleSelectCategory}
-              hiddenCategories={hiddenCategories}
-              selectedSubcategory={selectedSubcategory}
-              onSelectSubcategory={handleSelectSubcategory}
-              subcategoryCounts={subcategoryCounts}
-              onlyGradesAB={onlyGradesAB}
-              onToggleOnlyGradesAB={() => setOnlyGradesAB((v) => !v)}
-              onlyYearlyLows={onlyYearlyLows}
-              onToggleOnlyYearlyLows={() => setOnlyYearlyLows((v) => !v)}
-              onlyShrinkflation={onlyShrinkflation}
-              onToggleOnlyShrinkflation={() => setOnlyShrinkflation((v) => !v)}
-              onlySinglePieceNoMin={onlySinglePieceNoMin}
-              onToggleOnlySinglePieceNoMin={() => setOnlySinglePieceNoMin((v) => !v)}
-              minScore={minScore}
-              onMinScoreChange={setMinScore}
-              onResetAdvancedFilters={resetAdvancedFilters}
-              totalResultsCount={totalDisplayed}
-            />
+              <FilterSortBar
+                searchQuery={searchQuery}
+                onSearchChange={setSearchQuery}
+                sortMode={sortMode}
+                onSortChange={setSortMode}
+                viewMode={viewMode}
+                onChangeViewMode={handleViewModeChange}
+                loyaltyMode={loyaltyMode}
+                onToggleLoyalty={toggleLoyaltyMode}
+                groupingEnabled={groupingEnabled}
+                onToggleGrouping={handleToggleGrouping}
+                availableChains={availableChains}
+                selectedChainFilter={selectedChainFilter}
+                onSelectChainFilter={setSelectedChainFilter}
+                selectedCategory={selectedCategory}
+                onSelectCategory={handleSelectCategory}
+                hiddenCategories={hiddenCategories}
+                selectedSubcategory={selectedSubcategory}
+                onSelectSubcategory={handleSelectSubcategory}
+                subcategoryCounts={subcategoryCounts}
+                onlyGradesAB={onlyGradesAB}
+                onToggleOnlyGradesAB={() => setOnlyGradesAB((v) => !v)}
+                onlyYearlyLows={onlyYearlyLows}
+                onToggleOnlyYearlyLows={() => setOnlyYearlyLows((v) => !v)}
+                onlyShrinkflation={onlyShrinkflation}
+                onToggleOnlyShrinkflation={() => setOnlyShrinkflation((v) => !v)}
+                onlySinglePieceNoMin={onlySinglePieceNoMin}
+                onToggleOnlySinglePieceNoMin={() => setOnlySinglePieceNoMin((v) => !v)}
+                minScore={minScore}
+                onMinScoreChange={setMinScore}
+                onResetAdvancedFilters={resetAdvancedFilters}
+                totalResultsCount={totalDisplayed}
+              />
+            </div>
 
             {zonesLoading && (
               <div className="space-y-2" aria-label={t.updatingZones}>
@@ -895,6 +913,7 @@ export function App() {
                           loyaltyMode={loyaltyMode}
                           isWatched={isWatched(group.product_id)}
                           staggerIndex={idx < 12 ? idx : undefined}
+                          staggerWave={feedWave % 2}
                           onToggleWatch={handleToggleWatchWithToast}
                           onSelectProduct={handleSelectProduct}
                         />
@@ -908,6 +927,7 @@ export function App() {
                         loyaltyMode={loyaltyMode}
                         isWatched={isWatched(offer.product_id)}
                         staggerIndex={idx < 12 ? idx : undefined}
+                        staggerWave={feedWave % 2}
                         onToggleWatch={handleToggleWatchWithToast}
                         onSelectProduct={handleSelectProduct}
                       />
@@ -927,6 +947,7 @@ export function App() {
                     openFoodFactsEnabled={openFoodFactsEnabled}
                     isWatched={isWatched(group.product_id)}
                     staggerIndex={idx < 12 ? idx : undefined}
+                    staggerWave={feedWave % 2}
                     onToggleWatch={handleToggleWatchWithToast}
                     onSelectProduct={handleSelectProduct}
                   />
@@ -947,6 +968,7 @@ export function App() {
                     openFoodFactsEnabled={openFoodFactsEnabled}
                     isWatched={isWatched(offer.product_id)}
                     staggerIndex={idx < 12 ? idx : undefined}
+                    staggerWave={feedWave % 2}
                     onToggleWatch={handleToggleWatchWithToast}
                     onSelectProduct={handleSelectProduct}
                   />
@@ -977,39 +999,41 @@ export function App() {
 
       {/* Patička s právními informacemi a otevřenou metodikou */}
       <footer className="safe-x safe-bottom mt-10 border-t border-neutral-200 bg-white pt-6 text-xs text-neutral-600 dark:border-neutral-800 dark:bg-[#141414] dark:text-neutral-400">
-        <div className="mx-auto flex max-w-6xl flex-col justify-between gap-3 sm:flex-row sm:items-center">
-          <p>
-            <strong className="text-neutral-900 dark:text-neutral-200">{t.appTitle}</strong> ·{' '}
-            {t.footerDesc}
-          </p>
-          <div className="flex flex-wrap items-center gap-4 font-medium text-neutral-700 dark:text-neutral-300">
-            <button
-              type="button"
-              onClick={() => openLegalModal('methodology')}
-              className="v2-hover-underline min-h-[36px] hover:text-neutral-950 dark:hover:text-white"
-            >
-              {t.footerMethodology}
-            </button>
-            <button
-              type="button"
-              onClick={() => openLegalModal('legal')}
-              className="v2-hover-underline min-h-[36px] hover:text-neutral-950 dark:hover:text-white"
-            >
-              {t.footerLegal}
-            </button>
-            <button
-              type="button"
-              onClick={() => openLegalModal('privacy')}
-              className="v2-hover-underline min-h-[36px] hover:text-neutral-950 dark:hover:text-white"
-            >
-              {t.footerPrivacy}
-            </button>
+        <div className="pb-16 sm:pb-2">
+          <div className="mx-auto flex max-w-6xl flex-col justify-between gap-3 sm:flex-row sm:items-center">
+            <p>
+              <strong className="text-neutral-900 dark:text-neutral-200">{t.appTitle}</strong> ·{' '}
+              {t.footerDesc}
+            </p>
+            <div className="flex flex-wrap items-center gap-4 font-medium text-neutral-700 dark:text-neutral-300">
+              <button
+                type="button"
+                onClick={() => openLegalModal('methodology')}
+                className="v2-hover-underline min-h-[36px] hover:text-neutral-950 dark:hover:text-white"
+              >
+                {t.footerMethodology}
+              </button>
+              <button
+                type="button"
+                onClick={() => openLegalModal('legal')}
+                className="v2-hover-underline min-h-[36px] hover:text-neutral-950 dark:hover:text-white"
+              >
+                {t.footerLegal}
+              </button>
+              <button
+                type="button"
+                onClick={() => openLegalModal('privacy')}
+                className="v2-hover-underline min-h-[36px] hover:text-neutral-950 dark:hover:text-white"
+              >
+                {t.footerPrivacy}
+              </button>
+            </div>
           </div>
-        </div>
-        <div className="mx-auto mt-3 flex max-w-6xl justify-end">
-          <span className="font-mono text-[10px] tracking-wide text-neutral-500 dark:text-neutral-400">
-            by jhej106
-          </span>
+          <div className="mx-auto mt-3 flex max-w-6xl justify-end">
+            <span className="font-mono text-[10px] tracking-wide text-neutral-500 dark:text-neutral-400">
+              by jhej106
+            </span>
+          </div>
         </div>
       </footer>
 
@@ -1084,6 +1108,29 @@ export function App() {
         onImportBackup={importUserBackupJson}
         onWipeAllData={wipeAllLocalData}
         onNotify={pushToast}
+      />
+
+      <GooeyQuickMenu
+        visible={
+          scrolledDown &&
+          activeTab === 'offers' &&
+          !detailTarget &&
+          !branchModalOpen &&
+          !legalModalOpen
+        }
+        loyaltyMode={loyaltyMode}
+        ariaLabel={t.quickMenuAria}
+        topLabel={t.quickMenuTop}
+        loyaltyLabel={t.quickMenuLoyalty}
+        storesLabel={t.quickMenuStores}
+        onScrollTopAndSearch={() => {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          window.setTimeout(() => {
+            document.getElementById('input-offer-search')?.focus({ preventScroll: true });
+          }, 260);
+        }}
+        onToggleLoyalty={toggleLoyaltyMode}
+        onOpenStores={() => setBranchModalOpen(true)}
       />
 
       <ToastStack toasts={toasts} />

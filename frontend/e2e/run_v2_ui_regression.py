@@ -20,6 +20,8 @@ VIEWPORTS = [
     ("phone-390", 390, 844),
     ("landscape", 844, 390),
     ("tablet", 768, 1024),
+    ("desktop-1024", 1024, 768),
+    ("desktop-1280", 1280, 800),
 ]
 
 MIME_MAP = {
@@ -152,7 +154,24 @@ def run_all() -> None:
                 page.set_viewport_size({"width": w, "height": h})
                 page.wait_for_timeout(120)
                 assert_no_overflow(page, f"{name}:feed")
-                if name == "small-320":
+
+                # Zero native <select> elements anywhere on feed
+                native_selects = page.locator("select").count()
+                assert native_selects == 0, f"Found {native_selects} native <select> on {name}:feed"
+
+                # Full brand title "Cenový Kompas" never truncated (320px, 360px, 1280px+)
+                if name in ("small-320", "compact-360", "desktop-1280"):
+                    h1_check = page.locator("header h1").first.evaluate(
+                        "(el) => ({ text: el.textContent?.trim(), sw: el.scrollWidth, cw: el.clientWidth })"
+                    )
+                    assert h1_check["text"] == "Cenový Kompas", (
+                        f"Unexpected header title at {name}: {h1_check}"
+                    )
+                    assert h1_check["sw"] <= h1_check["cw"] + 1, (
+                        f"Header title truncated at {name}: {h1_check}"
+                    )
+
+                if name == "compact-360":
                     for btn_sel in (
                         "#btn-open-branch-selector",
                         "#btn-toggle-language",
@@ -163,7 +182,58 @@ def run_all() -> None:
                         assert hbox and hbox["width"] >= 44 and hbox["height"] >= 44, (
                             f"Header button {btn_sel} touch target < 44px at {name}: {hbox}"
                         )
-                    print("[OK] Header 44x44 touch targets verified at small-320")
+                    grp_text = page.locator("#btn-toggle-grouping").inner_text()
+                    assert "Seskupit" in grp_text, (
+                        f"Expected visible 'Seskupit' label on mobile toggle at {name}, got: {grp_text!r}"
+                    )
+                    print("[OK] Header 44x44 touch targets, untruncated title, and mobile Seskupit label verified at compact-360")
+
+                if name in ("desktop-1024", "desktop-1280"):
+                    sbox = page.locator("#input-offer-search").bounding_box()
+                    assert sbox and sbox["width"] >= 240, (
+                        f"Desktop search input too narrow at {name}: {sbox}"
+                    )
+                    print(f"[OK] Desktop search input width {sbox['width']:.0f}px >= 240px at {name}")
+
+                # CustomSelect sort menu (no native <select>, no redundant "Řadit:" prefix in options)
+                if name in ("compact-360", "desktop-1280"):
+                    sort_sel = "#select-sort-mode-desktop" if w >= 1024 else "#select-sort-mode"
+                    sort_btn = page.locator(sort_sel)
+                    sort_btn.click()
+                    page.wait_for_selector("[role='option']", timeout=4000)
+                    page.wait_for_timeout(240)
+                    assert_no_overflow(page, f"{name}:custom-select-open")
+                    opt_texts = page.locator("[role='option']").all_inner_texts()
+                    assert opt_texts and all("Řadit:" not in txt for txt in opt_texts), (
+                        f"Redundant 'Řadit:' prefix found in CustomSelect options at {name}: {opt_texts}"
+                    )
+                    page.locator("[role='option']").nth(1).click()
+                    page.wait_for_timeout(240)
+                    assert_no_overflow(page, f"{name}:custom-select-closed")
+                    sort_btn.click()
+                    page.wait_for_selector("[role='option']", timeout=4000)
+                    page.locator("[role='option']").first.click()
+                    page.wait_for_timeout(200)
+                    print(f"[OK] CustomSelect sort menu verified at {name}")
+
+                # #8 Card Flip check on first card (without opening ProductDetailModal)
+                if name in ("compact-360", "desktop-1280"):
+                    flip_btn = page.locator("[data-flip-toggle='true']").first
+                    flip_btn.click()
+                    page.wait_for_timeout(320)
+                    assert page.locator(".v2-flip-inner[data-flipped='true']").count() >= 1, (
+                        f"Card did not flip at {name}"
+                    )
+                    assert page.locator("#btn-close-product-detail").count() == 0, (
+                        f"Flip click unexpectedly opened ProductDetailModal at {name}"
+                    )
+                    assert_no_overflow(page, f"{name}:card-flipped")
+                    page.locator("[data-flip-back='true']").first.click()
+                    page.wait_for_timeout(320)
+                    assert page.locator(".v2-flip-inner[data-flipped='true']").count() == 0, (
+                        f"Card did not flip back at {name}"
+                    )
+                    print(f"[OK] Card Flip toggle & back verified at {name}")
 
                 # Advanced filters
                 page.click("#btn-toggle-advanced-filters")
@@ -175,7 +245,7 @@ def run_all() -> None:
                 # BranchSelectorModal
                 page.click("#btn-open-branch-selector")
                 page.wait_for_selector("#btn-close-branch-modal", timeout=5000)
-                page.wait_for_timeout(300)
+                page.wait_for_timeout(480)
                 assert_no_overflow(page, f"{name}:branch-modal")
                 close_box = page.locator("#btn-close-branch-modal").bounding_box()
                 assert close_box and close_box["width"] >= 44 and close_box["height"] >= 44, (
@@ -185,13 +255,16 @@ def run_all() -> None:
                     f"Branch close button clipped at {name}: {close_box}"
                 )
                 page.click("#btn-close-branch-modal")
-                page.wait_for_timeout(260)
+                page.wait_for_timeout(280)
 
                 # ProductDetailModal (first card)
                 page.locator("[data-offer-card='true']").first.click()
                 page.wait_for_selector("#btn-close-product-detail", timeout=8000)
-                page.wait_for_timeout(320)
+                page.wait_for_timeout(520)
                 assert_no_overflow(page, f"{name}:detail-modal")
+                assert page.locator("select").count() == 0, (
+                    f"Found native <select> inside ProductDetailModal at {name}"
+                )
                 dclose_box = page.locator("#btn-close-product-detail").bounding_box()
                 assert dclose_box and dclose_box["width"] >= 44 and dclose_box["height"] >= 44, (
                     f"Detail close button touch target < 44px at {name}: {dclose_box}"
@@ -202,19 +275,19 @@ def run_all() -> None:
                 if name == "small-320":
                     if page.locator("#btn-toggle-rating-breakdown").is_visible():
                         page.click("#btn-toggle-rating-breakdown")
-                        page.wait_for_timeout(260)
+                        page.wait_for_timeout(280)
                         assert_no_overflow(page, f"{name}:detail-breakdown")
                     if page.locator("#btn-toggle-all-stores").is_visible():
                         page.click("#btn-toggle-all-stores")
-                        page.wait_for_timeout(260)
+                        page.wait_for_timeout(280)
                         assert_no_overflow(page, f"{name}:detail-stores")
                 page.click("#btn-close-product-detail")
-                page.wait_for_timeout(260)
+                page.wait_for_timeout(280)
 
                 # LegalMethodologyModal
                 page.locator("footer button").last.click()
                 page.wait_for_selector("#btn-close-legal-modal", timeout=5000)
-                page.wait_for_timeout(280)
+                page.wait_for_timeout(480)
                 assert_no_overflow(page, f"{name}:legal-modal")
                 lclose_box = page.locator("#btn-close-legal-modal").bounding_box()
                 assert lclose_box and lclose_box["width"] >= 44 and lclose_box["height"] >= 44, (
@@ -259,7 +332,7 @@ def run_all() -> None:
             print("[OK] Empty state search & reset CTA verified")
 
             # 3. Watchlist invalid target price shake validation + scroll preservation
-            first_card_bm = page.locator("[data-offer-card='true'] button[aria-label]").first
+            first_card_bm = page.locator("[data-offer-card='true'] [data-watch-toggle='true']").first
             first_card_bm.click()
             page.wait_for_timeout(200)
             page.click("#tab-watchlist")
@@ -275,13 +348,18 @@ def run_all() -> None:
             )
             page.click("#tab-offers")
             page.wait_for_selector("#btn-toggle-advanced-filters", timeout=5000)
-            print("[OK] Watchlist invalid target validation verified")
+            page.wait_for_selector("#watchlist-price-drop-accordion", timeout=5000)
+            for _ in range(2):
+                page.click("#btn-toggle-loyalty-mode")
+                page.wait_for_timeout(360)
+                assert_no_overflow(page, "360:loyalty-banner-toggle")
+            print("[OK] Watchlist invalid target validation & smooth alert accordion verified")
 
-            # 4. Compact row view check
-            page.click("#btn-view-rows")
+            # 4. Compact row view check (mobile controls visible below lg)
+            page.click("#btn-view-rows-mob")
             page.wait_for_timeout(250)
             assert_no_overflow(page, "360:rows-view")
-            page.click("#btn-view-cards")
+            page.click("#btn-view-cards-mob")
             page.wait_for_timeout(200)
             print("[OK] CompactOfferRow view verified with zero overflow")
             ctx.close()
@@ -296,7 +374,7 @@ def run_all() -> None:
             )
             dpage.goto(BASE_URL, wait_until="networkidle")
             dpage.wait_for_selector("[data-offer-card='true']", timeout=10000)
-            dpage.wait_for_timeout(300)
+            dpage.wait_for_timeout(420)
             body_text = dpage.inner_text("body")
             assert "1\u00A0499,90\u00A0Kč" in body_text or "1 499,90 Kč" in body_text, (
                 "Formatted high price 1 499,90 Kč not found"

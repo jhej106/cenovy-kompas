@@ -19,7 +19,7 @@ interface SquishToggleProps {
 }
 
 /**
- * #1 Toggle Squish – plně přerušitelný CSS transition + :active roztažení palce.
+ * #1 Toggle Squish – viditelné roztažení (scaleX 1.36 / scaleY 0.76) a pružný doskok (320 ms).
  */
 export function SquishToggle({
   id,
@@ -31,7 +31,22 @@ export function SquishToggle({
 }: SquishToggleProps) {
   const trackCls = size === 'sm' ? 'h-5 w-9' : 'h-6 w-11';
   const thumbCls = size === 'sm' ? 'h-3.5 w-3.5' : 'h-4 w-4';
-  const shiftPx = checked ? (size === 'sm' ? 16 : 20) : 0;
+  const distPx = size === 'sm' ? 16 : 20;
+  const shiftPx = checked ? distPx : 0;
+
+  const mountedRef = useRef(false);
+  const [animClass, setAnimClass] = useState('');
+
+  useEffect(() => {
+    if (!mountedRef.current) {
+      mountedRef.current = true;
+      return;
+    }
+    if (prefersReducedMotion()) return;
+    setAnimClass(checked ? 'v2-squish-anim-on' : 'v2-squish-anim-off');
+    const timer = window.setTimeout(() => setAnimClass(''), 340);
+    return () => window.clearTimeout(timer);
+  }, [checked]);
 
   return (
     <button
@@ -47,20 +62,23 @@ export function SquishToggle({
         triggerHaptic(8);
         onChange(!checked);
       }}
-      className="tactile-press relative inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-end rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 disabled:cursor-not-allowed disabled:opacity-50"
-      style={{ '--squish-x': `${shiftPx}px` } as CSSProperties}
+      className="tactile-press relative inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-end rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/50 disabled:cursor-not-allowed disabled:opacity-50"
+      style={
+        {
+          '--squish-x': `${shiftPx}px`,
+          '--squish-dist': `${distPx}px`,
+        } as CSSProperties
+      }
     >
       <span
-        className={`relative inline-flex shrink-0 items-center rounded-full border p-0.5 transition-colors duration-150 ${trackCls} ${
+        className={`relative inline-flex shrink-0 items-center rounded-full border p-0.5 transition-colors duration-200 ${trackCls} ${
           checked
-            ? 'border-neutral-950 bg-neutral-950 dark:border-neutral-100 dark:bg-neutral-100'
-            : 'border-neutral-300 bg-neutral-200/80 dark:border-neutral-700 dark:bg-neutral-800'
+            ? 'border-emerald-600 bg-emerald-600 dark:border-emerald-500 dark:bg-emerald-500'
+            : 'border-neutral-300 bg-neutral-200/90 dark:border-neutral-700 dark:bg-neutral-800'
         }`}
       >
         <span
-          className={`v2-squish-thumb pointer-events-none block rounded-full shadow-sm ${thumbCls} ${
-            checked ? 'bg-white dark:bg-neutral-950' : 'bg-white dark:bg-neutral-300'
-          }`}
+          className={`v2-squish-thumb pointer-events-none block rounded-full bg-white shadow-sm ${thumbCls} ${animClass}`}
           style={{ transform: `translateX(${shiftPx}px)` }}
         />
       </span>
@@ -102,17 +120,17 @@ export function SlidingSegmentedControl<T extends string>({
 
   const pillColor =
     tone === 'contrast'
-      ? 'bg-neutral-950 shadow-sm dark:bg-neutral-100'
+      ? 'bg-emerald-600 shadow-sm dark:bg-emerald-500'
       : 'bg-white shadow-sm dark:bg-neutral-800';
 
   const padCls =
-    size === 'sm' ? 'min-h-[40px] px-2 py-1.5 text-xs' : 'min-h-[36px] px-1.5 py-1 text-xs';
+    size === 'sm' ? 'min-h-[40px] px-2.5 py-1.5 text-xs' : 'min-h-[36px] px-2 py-1 text-xs';
 
   return (
     <div
       role="group"
       aria-label={ariaLabel}
-      className={`relative inline-grid max-w-full shrink-0 overflow-hidden rounded-lg border border-neutral-200 bg-neutral-100/85 p-0.5 dark:border-neutral-800 dark:bg-neutral-900 ${className}`}
+      className={`relative inline-grid max-w-full shrink-0 overflow-hidden rounded-lg border border-neutral-200 bg-neutral-100/85 p-0.5 dark:border-neutral-800 dark:bg-[#0E0E0E] ${className}`}
       style={{ gridTemplateColumns: `repeat(${count}, minmax(0, 1fr))` }}
     >
       <span
@@ -121,14 +139,14 @@ export function SlidingSegmentedControl<T extends string>({
         style={{
           width: `calc((100% - 4px) / ${count})`,
           transform: `translateX(${activeIndex * 100}%)`,
-          transition: 'transform 240ms cubic-bezier(0.34, 1.35, 0.64, 1)',
+          transition: 'transform 320ms cubic-bezier(0.34, 1.56, 0.64, 1)',
         }}
       />
       {options.map((opt) => {
         const active = opt.value === value;
         const activeText =
           tone === 'contrast'
-            ? 'text-white dark:text-neutral-950'
+            ? 'text-white'
             : 'text-neutral-950 dark:text-white';
         const inactiveText =
           'text-neutral-600 hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-neutral-100';
@@ -175,7 +193,7 @@ interface SlingshotSliderProps {
 }
 
 /**
- * #5 Elastic Slider – reálné pružinové propružení měřené vůči hranici stopy (getBoundingClientRect).
+ * #5 Elastic Slider – výrazné pružinové propružení (±14 px), deformace palce a plovoucí bubble tooltip.
  */
 export function SlingshotSlider({
   id,
@@ -192,6 +210,7 @@ export function SlingshotSlider({
 }: SlingshotSliderProps) {
   const [overshootPx, setOvershootPx] = useState(0);
   const [dragging, setDragging] = useState(false);
+  const [focused, setFocused] = useState(false);
   const trackRef = useRef<HTMLDivElement | null>(null);
   const lastValueRef = useRef<number>(value);
 
@@ -209,10 +228,10 @@ export function SlingshotSlider({
     const rect = track.getBoundingClientRect();
     if (clientX < rect.left) {
       const over = rect.left - clientX;
-      setOvershootPx(-Math.tanh(over / 32) * 10);
+      setOvershootPx(-Math.tanh(over / 28) * 14);
     } else if (clientX > rect.right) {
       const over = clientX - rect.right;
-      setOvershootPx(Math.tanh(over / 32) * 10);
+      setOvershootPx(Math.tanh(over / 28) * 14);
     } else {
       setOvershootPx(0);
     }
@@ -244,11 +263,14 @@ export function SlingshotSlider({
     onChange(next);
   };
 
+  const showBubble = dragging || focused;
   const springStyle: CSSProperties = {
-    transform: `translateX(${overshootPx.toFixed(1)}px) scale(${dragging ? 1.14 : 1})`,
+    transform: `translateX(${overshootPx.toFixed(1)}px) scale(${
+      dragging ? '1.26, 1.14' : '1, 1'
+    })`,
     transition: dragging
       ? 'transform 70ms ease-out'
-      : 'transform 300ms cubic-bezier(0.34, 1.56, 0.64, 1)',
+      : 'transform 360ms cubic-bezier(0.34, 1.56, 0.64, 1)',
   };
 
   return (
@@ -260,28 +282,45 @@ export function SlingshotSlider({
         >
           {label}
         </label>
-        <span className="font-mono text-[11px] font-semibold tabular-nums text-neutral-950 dark:text-neutral-100">
+        <span className="font-mono text-[11px] font-semibold tabular-nums text-emerald-700 dark:text-emerald-400">
           {valueDisplay}
         </span>
       </div>
 
-      {/* Vnitřní padding px-2.5 chrání proti dočasnému přetečení při elastic overshootu */}
-      <div className="overflow-hidden px-2.5">
+      {/* Vnitřní padding px-3.5 chrání proti dočasnému přetečení při ±14px elastic overshootu */}
+      <div className="overflow-hidden px-3.5 pt-6">
         <div
           ref={trackRef}
           className="relative flex h-11 select-none items-center"
           style={{ touchAction: 'pan-y' }}
         >
+          {/* Plovoucí bubble tooltip s pružinovým vyskočením */}
+          <span
+            aria-hidden="true"
+            style={{
+              left: `clamp(26px, ${pct}%, calc(100% - 26px))`,
+              transform: `translate(-50%, ${showBubble ? '-30px' : '-18px'}) scale(${
+                showBubble ? 1 : 0.72
+              })`,
+              opacity: showBubble ? 1 : 0,
+              transition:
+                'transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1), opacity 160ms ease',
+            }}
+            className="pointer-events-none absolute top-1 z-20 whitespace-nowrap rounded-md bg-emerald-600 px-2 py-0.5 font-mono text-[10px] font-bold text-white shadow-md dark:bg-emerald-500 dark:text-neutral-950"
+          >
+            {valueDisplay}
+          </span>
+
           <div className="h-1.5 w-full overflow-hidden rounded-full bg-neutral-200/90 dark:bg-neutral-800">
             <div
-              className="h-full rounded-full bg-neutral-950 dark:bg-neutral-100"
+              className="h-full rounded-full bg-emerald-600 dark:bg-emerald-500"
               style={{ width: `${pct}%` }}
             />
           </div>
 
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute top-1/2 -ml-2.5 -mt-2.5 h-5 w-5 rounded-full border-2 border-neutral-950 bg-white shadow-sm dark:border-neutral-100 dark:bg-neutral-950"
+            className="pointer-events-none absolute top-1/2 -ml-2.5 -mt-2.5 h-5 w-5 rounded-full border-2 border-emerald-600 bg-white shadow-md dark:border-emerald-400 dark:bg-[#141414]"
             style={{ left: `${pct}%`, ...springStyle }}
           />
 
@@ -293,6 +332,8 @@ export function SlingshotSlider({
             step={step}
             value={clampedValue}
             disabled={disabled}
+            onFocus={() => setFocused(true)}
+            onBlur={() => setFocused(false)}
             onChange={handleInputChange}
             onPointerDown={handlePointerDown}
             onPointerMove={handlePointerMove}
@@ -384,7 +425,7 @@ export function PriceRangeBar({
         <div
           className={`h-full rounded-full ${
             isFavorable
-              ? 'bg-emerald-500/35 dark:bg-emerald-400/30'
+              ? 'bg-emerald-500/40 dark:bg-emerald-400/35'
               : 'bg-neutral-300/80 dark:bg-neutral-600/60'
           }`}
           style={{ width: `${currentPct}%` }}
@@ -461,7 +502,7 @@ export function OfferCardSkeleton({ viewMode, count }: OfferCardSkeletonProps) {
       {Array.from({ length: itemCount }).map((_, idx) => (
         <div
           key={idx}
-          className="flex min-h-[204px] flex-col justify-between rounded-xl border border-neutral-200 bg-white p-4 dark:border-neutral-800 dark:bg-[#141414]"
+          className="flex min-h-[214px] flex-col justify-between rounded-xl border border-neutral-200 bg-white p-4 dark:border-neutral-800 dark:bg-[#141414]"
         >
           <div className="space-y-3">
             <div className="flex items-center justify-between">

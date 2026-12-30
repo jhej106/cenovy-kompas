@@ -46,8 +46,12 @@ export function RatingBadge({
         ariaLabel={fullAria}
         title={fullAria}
         className={`h-7 w-7 shrink-0 items-center justify-center rounded-md border font-mono text-xs ${
-          rating.grade === 'A' ? 'font-extrabold ring-1 ring-inset ring-current/25' : 'font-bold'
-        } ${GRADE_STYLES[rating.grade]}`}
+          rating.grade === 'A'
+            ? 'font-extrabold ring-1 ring-inset ring-current/25'
+            : 'font-bold'
+        } ${GRADE_STYLES[rating.grade]} ${
+          rating.is_yearly_low ? 'v2-pulse-glow-emerald' : ''
+        }`}
       >
         {rating.grade === 'INSUFFICIENT_DATA' ? '—' : rating.grade}
       </PopBadge>
@@ -86,7 +90,7 @@ export function RatingBadge({
       </PopBadge>
 
       {rating.is_yearly_low && !compact && (
-        <span className="inline-flex items-center gap-1 rounded-md border border-emerald-200/80 bg-emerald-50/70 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-800 dark:border-emerald-900 dark:bg-emerald-950/50 dark:text-emerald-300">
+        <span className="v2-pulse-glow-emerald inline-flex items-center gap-1 rounded-md border border-emerald-300/80 bg-emerald-50/80 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-800 dark:border-emerald-700/80 dark:bg-emerald-950/60 dark:text-emerald-300">
           <Award className="h-3 w-3" aria-hidden="true" />
           <span>{t.yearlyLowBadge}</span>
         </span>

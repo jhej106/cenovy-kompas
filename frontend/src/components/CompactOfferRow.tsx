@@ -24,6 +24,7 @@ interface CompactOfferRowProps {
   loyaltyMode: boolean;
   isWatched: boolean;
   staggerIndex?: number;
+  staggerWave?: number;
   onToggleWatch: (productId: string, suggestedTarget: number) => void;
   onSelectProduct: (productId: string, preferredZoneId: string) => void;
 }
@@ -39,6 +40,7 @@ export const CompactOfferRow = memo(function CompactOfferRow({
   loyaltyMode,
   isWatched,
   staggerIndex,
+  staggerWave = 0,
   onToggleWatch,
   onSelectProduct,
 }: CompactOfferRowProps) {
@@ -76,6 +78,11 @@ export const CompactOfferRow = memo(function CompactOfferRow({
   }
 
   const shouldStagger = staggerIndex !== undefined && staggerIndex < 12;
+  const staggerCls = shouldStagger
+    ? staggerWave % 2 === 1
+      ? 'v2-stagger-in-b'
+      : 'v2-stagger-in-a'
+    : '';
 
   return (
     <div
@@ -85,7 +92,7 @@ export const CompactOfferRow = memo(function CompactOfferRow({
           ? ({ '--stagger-idx': staggerIndex } as React.CSSProperties)
           : undefined
       }
-      className={`v2-cv-row ${shouldStagger ? 'v2-stagger-in' : ''}`}
+      className={`v2-cv-row ${staggerCls}`}
     >
       <RippleSurface
         onClick={() => onSelectProduct(offer.product_id, offer.price_zone_id)}

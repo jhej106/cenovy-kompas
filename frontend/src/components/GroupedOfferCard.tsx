@@ -9,6 +9,7 @@ import {
   CupSoda,
   Milk,
   Package,
+  Rotate3d,
   Snowflake,
   Sparkles,
 } from 'lucide-react';
@@ -33,8 +34,18 @@ import {
   getEffectiveUnitPrice,
   sanitizeDisplayText,
 } from '../utils/formatters';
-import { handleSpotlightPointerMove, triggerHaptic } from '../utils/tactile';
-import { MorphingIcon, SmoothAccordion } from './MotionPrimitives';
+import {
+  handleCardPointerLeave,
+  handleCardPointerMove,
+  triggerHaptic,
+  triggerJelly,
+} from '../utils/tactile';
+import {
+  LiquidProgressBar,
+  MorphingIcon,
+  ScrambleText,
+  SmoothAccordion,
+} from './MotionPrimitives';
 import { RatingBadge } from './RatingBadge';
 import { PriceRangeBar } from './TactileControls';
 
@@ -81,7 +92,7 @@ export function useOpenFoodFactsImage(ean: string | null, enabled: boolean): str
 }
 
 /**
- * Fixní 40×40 kontejner bez CLS poskakování s automatickým fallbackem při 404 chybě obrázku (UI-14).
+ * Fixní 40×40 kontejner bez CLS poskakování s automatickým fallbackem při 404 chybě obrázku.
  */
 export function CategoryVisual({
   category,
@@ -154,6 +165,7 @@ interface GroupedOfferCardProps {
   openFoodFactsEnabled: boolean;
   isWatched: boolean;
   staggerIndex?: number;
+  staggerWave?: number;
   onToggleWatch: (productId: string, suggestedTarget: number) => void;
   onSelectProduct: (productId: string, preferredZoneId: string) => void;
 }
@@ -165,11 +177,13 @@ export const GroupedOfferCard = memo(function GroupedOfferCard({
   openFoodFactsEnabled,
   isWatched,
   staggerIndex,
+  staggerWave = 0,
   onToggleWatch,
   onSelectProduct,
 }: GroupedOfferCardProps) {
   const { lang, t } = useI18n();
   const [storesExpanded, setStoresExpanded] = useState(false);
+  const [flipped, setFlipped] = useState(false);
 
   const best = group.best_offer;
   const bestPrice = getEffectivePrice(best, loyaltyMode);
@@ -177,7 +191,6 @@ export const GroupedOfferCard = memo(function GroupedOfferCard({
   const bestRating = getEffectiveRating(best, loyaltyMode);
   const bestChain = chainsMap.get(best.chain_id);
 
-  // Nejlepší nabídka za každý unikátní řetězec v této skupině
   const bestPerChain: OfferItem[] = [];
   const seenChains = new Set<ChainId>();
   for (const offer of group.offers) {
@@ -222,229 +235,341 @@ export const GroupedOfferCard = memo(function GroupedOfferCard({
   );
   const displayName = sanitizeDisplayText(group.canonical_name);
   const shouldStagger = staggerIndex !== undefined && staggerIndex < 12;
+  const staggerCls = shouldStagger
+    ? staggerWave % 2 === 1
+      ? 'v2-stagger-in-b'
+      : 'v2-stagger-in-a'
+    : '';
+
+  const comp = bestRating.components;
+  const miniMetrics = comp
+    ? [
+        { label: lang === 'en' ? '6M median' : '6M medián', score: comp.median_score },
+        { label: lang === 'en' ? 'Rarity' : 'Vzácnost', score: comp.rarity_score },
+        { label: lang === 'en' ? '12M percentile' : '12M percentil', score: comp.percentile_score },
+        ...(comp.market_score !== null
+          ? [{ label: lang === 'en' ? 'Market' : 'Trh', score: comp.market_score }]
+          : []),
+      ]
+    : [];
 
   return (
-    <article
-      data-offer-card="true"
-      onClick={() => onSelectProduct(group.product_id, best.price_zone_id)}
-      onPointerMove={handleSpotlightPointerMove}
+    <div
       style={
         shouldStagger
           ? ({ '--stagger-idx': staggerIndex } as React.CSSProperties)
           : undefined
       }
-      className={`tactile-card v2-spotlight-card v2-cv-card group flex min-w-0 cursor-pointer flex-col justify-between rounded-xl border border-neutral-200 bg-white p-4 hover:border-neutral-400 dark:border-neutral-800 dark:bg-[#141414] dark:hover:border-neutral-600 ${
-        shouldStagger ? 'v2-stagger-in' : ''
-      }`}
+      className={`v2-flip-scene v2-cv-card min-w-0 ${staggerCls}`}
     >
-      <div className="relative z-10 min-w-0">
-        {/* 1. Úroveň: Kategorie + gramáž vlevo, 44x44 dotyková záložka vpravo */}
-        <div className="flex items-center justify-between gap-2 text-[11px] text-neutral-600 dark:text-neutral-400">
-          <span className="min-w-0 truncate">
-            {getCategoryLabel(group.category_slug, lang)}
-          </span>
-          <div className="flex shrink-0 items-center gap-1">
-            <span className="font-mono text-neutral-600 dark:text-neutral-400">
-              {packLabel}
-            </span>
+      <div className="v2-flip-inner" data-flipped={flipped ? 'true' : 'false'}>
+        {/* PŘEDNÍ STRANA (#9 Parallax Tilt + #25 Spotlight Hover) */}
+        <article
+          data-offer-card="true"
+          aria-hidden={flipped}
+          onClick={() => {
+            if (!flipped) onSelectProduct(group.product_id, best.price_zone_id);
+          }}
+          onPointerMove={(e) => handleCardPointerMove(e, flipped)}
+          onPointerLeave={handleCardPointerLeave}
+          className={`v2-flip-face v2-tilt-card v2-spotlight-card group flex min-w-0 cursor-pointer flex-col justify-between rounded-xl border border-neutral-200 bg-white p-4 hover:border-emerald-400/70 dark:border-neutral-800 dark:bg-[#141414] dark:hover:border-emerald-500/50 ${
+            flipped ? 'pointer-events-none' : ''
+          }`}
+        >
+          <div className="relative z-10 min-w-0">
+            <div className="flex items-center justify-between gap-2 text-[11px] text-neutral-600 dark:text-neutral-400">
+              <span className="min-w-0 truncate">
+                {getCategoryLabel(group.category_slug, lang)}
+              </span>
+              <div className="flex shrink-0 items-center gap-0">
+                <span className="mr-1 font-mono text-neutral-600 dark:text-neutral-400">
+                  {packLabel}
+                </span>
+                <button
+                  type="button"
+                  data-flip-toggle="true"
+                  tabIndex={flipped ? -1 : 0}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    triggerHaptic(8);
+                    triggerJelly(e.currentTarget);
+                    setFlipped(true);
+                  }}
+                  title={t.quickFlipAria}
+                  aria-label={t.quickFlipAria}
+                  className="tactile-press -my-2.5 flex h-11 w-10 items-center justify-center rounded-lg text-neutral-500 hover:text-emerald-700 min-[360px]:w-11 dark:text-neutral-400 dark:hover:text-emerald-400"
+                >
+                  <Rotate3d className="h-3.5 w-3.5" />
+                </button>
+                <button
+                  type="button"
+                  data-watch-toggle="true"
+                  tabIndex={flipped ? -1 : 0}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    triggerHaptic(8);
+                    triggerJelly(e.currentTarget);
+                    onToggleWatch(group.product_id, bestPrice);
+                  }}
+                  aria-label={isWatched ? t.watchRemoveAria : t.watchAddAria}
+                  className={`tactile-press -my-2.5 -mr-2 flex h-11 w-10 items-center justify-center rounded-lg min-[360px]:w-11 ${
+                    isWatched
+                      ? 'text-emerald-700 dark:text-emerald-400'
+                      : 'text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-200'
+                  }`}
+                >
+                  <MorphingIcon
+                    active={isWatched}
+                    className="h-3.5 w-3.5"
+                    inactiveIcon={<Bookmark className="h-3.5 w-3.5" />}
+                    activeIcon={<Bookmark className="h-3.5 w-3.5 fill-current" />}
+                  />
+                </button>
+              </div>
+            </div>
+
+            <div className="mt-2 flex min-w-0 items-start gap-2.5">
+              {openFoodFactsEnabled && (
+                <CategoryVisual
+                  category={group.category_slug}
+                  ean={group.ean_primary}
+                  openFoodFactsEnabled={openFoodFactsEnabled}
+                />
+              )}
+              <h3 className="min-w-0 flex-1 text-sm font-semibold leading-snug tracking-tight text-neutral-950 dark:text-neutral-50">
+                <button
+                  type="button"
+                  tabIndex={flipped ? -1 : 0}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onSelectProduct(group.product_id, best.price_zone_id);
+                  }}
+                  className="line-clamp-2 w-full break-words text-left [overflow-wrap:anywhere] focus:outline-none focus-visible:underline"
+                >
+                  {displayName}
+                </button>
+              </h3>
+            </div>
+
+            <div className="mt-3.5 flex items-end justify-between gap-2">
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-baseline gap-1">
+                  {bestPerChain.length > 1 && (
+                    <span className="text-xs font-normal text-neutral-600 dark:text-neutral-400">
+                      {t.fromPricePrefix}
+                    </span>
+                  )}
+                  <span className="text-xl font-bold tracking-tight tabular-nums text-neutral-950 dark:text-white">
+                    <ScrambleText text={formatCzk(bestPrice, lang)} durationMs={260} />
+                  </span>
+                </div>
+                <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1">
+                  <p className="font-mono text-xs tabular-nums text-neutral-600 dark:text-neutral-400">
+                    {formatUnitCzk(bestUnitPrice, group.base_unit, lang)}
+                  </p>
+                  {loyaltyProgramLabel && (
+                    <span
+                      title={`${t.withLoyaltyPrefix} ${loyaltyProgramLabel}`}
+                      className="inline-flex max-w-full items-center gap-1 rounded border border-emerald-200/80 bg-emerald-50/80 px-1.5 py-0.5 text-[10px] font-medium leading-none text-emerald-900 dark:border-emerald-800/80 dark:bg-emerald-950/50 dark:text-emerald-200"
+                    >
+                      <CreditCard className="h-2.5 w-2.5 shrink-0" />
+                      <span className="truncate">{loyaltyProgramLabel}</span>
+                    </span>
+                  )}
+                </div>
+              </div>
+
+              <div className="flex shrink-0 flex-col items-end">
+                <RatingBadge rating={bestRating} square />
+                {bestRating.score !== null && (
+                  <span className="mt-0.5 font-mono text-[10px] tabular-nums text-neutral-600 dark:text-neutral-400">
+                    {Math.round(bestRating.score)}&nbsp;{t.pointsShort}
+                  </span>
+                )}
+              </div>
+            </div>
+          </div>
+
+          <div className="relative z-10 mt-3.5 min-w-0 space-y-2 border-t border-neutral-100 pt-2.5 dark:border-neutral-800/80">
+            {microNotes.length > 0 && (
+              <p
+                className={`text-[11px] leading-snug ${
+                  bestRating.is_yearly_low
+                    ? 'font-medium text-emerald-800 dark:text-emerald-400'
+                    : 'text-neutral-600 dark:text-neutral-400'
+                }`}
+              >
+                {microNotes.join(' · ')}
+              </p>
+            )}
+
+            <PriceRangeBar
+              currentUnitPrice={bestUnitPrice}
+              minUnitPrice={bestRating.components?.min_180d_unit_price_czk}
+              maxUnitPrice={bestRating.components?.max_180d_unit_price_czk}
+              medianUnitPrice={bestRating.components?.median_180d_unit_price_czk}
+              baseUnit={group.base_unit}
+              isYearlyLow={bestRating.is_yearly_low}
+              lang={lang}
+              compact
+              tooltipTemplate={t.range6mTooltip}
+            />
+
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-1.5">
+                <div className="flex items-center gap-1">
+                  {bestPerChain.map((o) => {
+                    const c = chainsMap.get(o.chain_id);
+                    const badgeStyle = getChainBadgeStyle(o.chain_id, c?.accent_color);
+                    return (
+                      <span
+                        key={o.chain_id}
+                        className="flex h-5 w-5 items-center justify-center rounded-full text-[9px] font-bold tracking-tight ring-1 ring-black/10"
+                        style={badgeStyle}
+                        title={`${c?.name ?? o.chain_id}: ${formatCzk(
+                          getEffectivePrice(o, loyaltyMode),
+                          lang
+                        )}`}
+                      >
+                        {c?.short_code ?? 'OB'}
+                      </span>
+                    );
+                  })}
+                </div>
+
+                {bestPerChain.length > 1 && (
+                  <button
+                    type="button"
+                    tabIndex={flipped ? -1 : 0}
+                    aria-expanded={storesExpanded}
+                    aria-label={t.allStoresBtn}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      triggerHaptic(5);
+                      triggerJelly(e.currentTarget);
+                      setStoresExpanded((prev) => !prev);
+                    }}
+                    className="tactile-press -m-2.5 inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-0.5 rounded-md px-2 text-[11px] font-medium text-neutral-600 hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-neutral-100"
+                  >
+                    <span>{bestPerChain.length}</span>
+                    <ChevronDown
+                      className={`h-3 w-3 transition-transform duration-200 ${
+                        storesExpanded ? 'rotate-180' : ''
+                      }`}
+                    />
+                  </button>
+                )}
+              </div>
+
+              <span className="shrink-0 text-[11px] text-neutral-600 dark:text-neutral-400">
+                {formatValidityUntil(best.valid_to, lang)}
+              </span>
+            </div>
+
+            {bestPerChain.length > 1 && (
+              <SmoothAccordion open={storesExpanded}>
+                <div
+                  onClick={(e) => e.stopPropagation()}
+                  className="mt-1 space-y-1 border-t border-neutral-100 pt-2 dark:border-neutral-800/80"
+                >
+                  {bestPerChain.map((o) => {
+                    const c = chainsMap.get(o.chain_id);
+                    const badgeStyle = getChainBadgeStyle(o.chain_id, c?.accent_color);
+                    return (
+                      <button
+                        key={o.offer_id}
+                        type="button"
+                        tabIndex={flipped || !storesExpanded ? -1 : 0}
+                        onClick={() => onSelectProduct(group.product_id, o.price_zone_id)}
+                        className="tactile-press flex min-h-[36px] w-full items-center justify-between gap-2 rounded-md px-2 py-1 text-left text-xs hover:bg-neutral-50 dark:hover:bg-neutral-900"
+                      >
+                        <span className="flex min-w-0 items-center gap-1.5 font-medium text-neutral-800 dark:text-neutral-200">
+                          <span
+                            className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-[8px] font-bold ring-1 ring-black/10"
+                            style={badgeStyle}
+                          >
+                            {c?.short_code ?? 'OB'}
+                          </span>
+                          <span className="truncate">{c?.name ?? o.chain_id}</span>
+                        </span>
+                        <span className="shrink-0 font-mono font-semibold tabular-nums text-neutral-900 dark:text-neutral-100">
+                          {formatCzk(getEffectivePrice(o, loyaltyMode), lang)}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </SmoothAccordion>
+            )}
+          </div>
+        </article>
+
+        {/* ZADNÍ STRANA (#8 Card Flip – rychlý rozbor 4 složek hodnocení) */}
+        <div
+          aria-hidden={!flipped}
+          className={`v2-flip-face v2-flip-back flex flex-col justify-between gap-3 rounded-xl border border-emerald-500/40 bg-white p-4 dark:border-emerald-500/40 dark:bg-[#121714] ${
+            flipped ? '' : 'pointer-events-none invisible'
+          }`}
+        >
+          <div className="space-y-2.5">
+            <div className="flex items-start justify-between gap-2">
+              <p className="line-clamp-2 min-w-0 text-xs font-bold text-neutral-950 dark:text-white">
+                {displayName}
+              </p>
+              <RatingBadge rating={bestRating} compact />
+            </div>
+
+            {miniMetrics.length > 0 ? (
+              <div className="space-y-2">
+                {miniMetrics.map((m) => (
+                  <div key={m.label} className="space-y-0.5 text-[11px]">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-neutral-600 dark:text-neutral-400">{m.label}</span>
+                      <span className="font-mono font-bold tabular-nums text-neutral-900 dark:text-neutral-100">
+                        {Math.round(m.score)}/100
+                      </span>
+                    </div>
+                    <LiquidProgressBar
+                      ratio={flipped ? Math.max(0, Math.min(1, m.score / 100)) : 0}
+                    />
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <p className="text-xs text-neutral-600 dark:text-neutral-400">
+                {t.collectingHistory}
+              </p>
+            )}
+          </div>
+
+          <div className="flex items-center gap-2 border-t border-neutral-100 pt-2.5 dark:border-neutral-800">
             <button
               type="button"
+              data-flip-back="true"
+              tabIndex={flipped ? 0 : -1}
               onClick={(e) => {
                 e.stopPropagation();
-                triggerHaptic(8);
-                onToggleWatch(group.product_id, bestPrice);
+                triggerHaptic(6);
+                setFlipped(false);
               }}
-              aria-label={isWatched ? t.watchRemoveAria : t.watchAddAria}
-              className={`tactile-press -m-2.5 flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg ${
-                isWatched
-                  ? 'text-neutral-950 dark:text-white'
-                  : 'text-neutral-500 hover:text-neutral-900 dark:text-neutral-500 dark:hover:text-neutral-200'
-              }`}
+              className="tactile-press inline-flex min-h-[40px] flex-1 items-center justify-center rounded-lg border border-neutral-300 bg-neutral-50 px-3 text-xs font-semibold text-neutral-800 hover:border-neutral-500 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-200"
             >
-              <MorphingIcon
-                active={isWatched}
-                className="h-3.5 w-3.5"
-                inactiveIcon={<Bookmark className="h-3.5 w-3.5" />}
-                activeIcon={<Bookmark className="h-3.5 w-3.5 fill-current" />}
-              />
+              {t.quickFlipBackBtn}
             </button>
-          </div>
-        </div>
-
-        {/* 2. Úroveň: Volitelná fotka Open Food Facts (fixní 40x40) + bezpečný název */}
-        <div className="mt-2 flex min-w-0 items-start gap-2.5">
-          {openFoodFactsEnabled && (
-            <CategoryVisual
-              category={group.category_slug}
-              ean={group.ean_primary}
-              openFoodFactsEnabled={openFoodFactsEnabled}
-            />
-          )}
-          <h3 className="min-w-0 flex-1 text-sm font-semibold leading-snug tracking-tight text-neutral-950 dark:text-neutral-50">
             <button
               type="button"
+              tabIndex={flipped ? 0 : -1}
               onClick={(e) => {
                 e.stopPropagation();
                 onSelectProduct(group.product_id, best.price_zone_id);
               }}
-              className="line-clamp-2 w-full break-words text-left [overflow-wrap:anywhere] focus:outline-none focus-visible:underline"
+              className="btn-ink-fill btn-ink-fill-emerald tactile-press inline-flex min-h-[40px] flex-1 items-center justify-center rounded-lg bg-emerald-600 px-3 text-xs font-semibold text-white hover:bg-emerald-500"
             >
-              {displayName}
+              <span>{t.quickFlipDetailBtn}</span>
             </button>
-          </h3>
-        </div>
-
-        {/* 3. Úroveň: Velká cena + mono jednotková cena (+ věrnostní štítek) vlevo, Rating vpravo */}
-        <div className="mt-3.5 flex items-end justify-between gap-2">
-          <div className="min-w-0">
-            <div className="flex flex-wrap items-baseline gap-1">
-              {bestPerChain.length > 1 && (
-                <span className="text-xs font-normal text-neutral-600 dark:text-neutral-400">
-                  {t.fromPricePrefix}
-                </span>
-              )}
-              <span className="text-xl font-bold tracking-tight tabular-nums text-neutral-950 dark:text-white">
-                {formatCzk(bestPrice, lang)}
-              </span>
-            </div>
-            <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1">
-              <p className="font-mono text-xs tabular-nums text-neutral-600 dark:text-neutral-400">
-                {formatUnitCzk(bestUnitPrice, group.base_unit, lang)}
-              </p>
-              {loyaltyProgramLabel && (
-                <span
-                  title={`${t.withLoyaltyPrefix} ${loyaltyProgramLabel}`}
-                  className="inline-flex max-w-full items-center gap-1 rounded border border-neutral-200 bg-neutral-100/80 px-1.5 py-0.5 text-[10px] font-medium leading-none text-neutral-700 dark:border-neutral-700/80 dark:bg-neutral-800/80 dark:text-neutral-300"
-                >
-                  <CreditCard className="h-2.5 w-2.5 shrink-0" />
-                  <span className="truncate">{loyaltyProgramLabel}</span>
-                </span>
-              )}
-            </div>
-          </div>
-
-          <div className="flex shrink-0 flex-col items-end">
-            <RatingBadge rating={bestRating} square />
-            {bestRating.score !== null && (
-              <span className="mt-0.5 font-mono text-[10px] tabular-nums text-neutral-600 dark:text-neutral-400">
-                {Math.round(bestRating.score)}&nbsp;{t.pointsShort}
-              </span>
-            )}
           </div>
         </div>
       </div>
-
-      {/* Spodní oddělený mikro-řádek podmínek + 6M Price Range Bar + štítky obchodů */}
-      <div className="relative z-10 mt-3.5 min-w-0 space-y-2 border-t border-neutral-100 pt-2.5 dark:border-neutral-800/80">
-        {microNotes.length > 0 && (
-          <p
-            className={`text-[11px] leading-snug ${
-              bestRating.is_yearly_low
-                ? 'font-medium text-emerald-800 dark:text-emerald-400'
-                : 'text-neutral-600 dark:text-neutral-400'
-            }`}
-          >
-            {microNotes.join(' · ')}
-          </p>
-        )}
-
-        <PriceRangeBar
-          currentUnitPrice={bestUnitPrice}
-          minUnitPrice={bestRating.components?.min_180d_unit_price_czk}
-          maxUnitPrice={bestRating.components?.max_180d_unit_price_czk}
-          medianUnitPrice={bestRating.components?.median_180d_unit_price_czk}
-          baseUnit={group.base_unit}
-          isYearlyLow={bestRating.is_yearly_low}
-          lang={lang}
-          compact
-          tooltipTemplate={t.range6mTooltip}
-        />
-
-        <div className="flex items-center justify-between gap-2">
-          <div className="flex items-center gap-1.5">
-            <div className="flex items-center gap-1">
-              {bestPerChain.map((o) => {
-                const c = chainsMap.get(o.chain_id);
-                const badgeStyle = getChainBadgeStyle(o.chain_id, c?.accent_color);
-                return (
-                  <span
-                    key={o.chain_id}
-                    className="flex h-5 w-5 items-center justify-center rounded-full text-[9px] font-bold tracking-tight ring-1 ring-black/10"
-                    style={badgeStyle}
-                    title={`${c?.name ?? o.chain_id}: ${formatCzk(
-                      getEffectivePrice(o, loyaltyMode),
-                      lang
-                    )}`}
-                  >
-                    {c?.short_code ?? 'OB'}
-                  </span>
-                );
-              })}
-            </div>
-
-            {bestPerChain.length > 1 && (
-              <button
-                type="button"
-                aria-expanded={storesExpanded}
-                aria-label={t.allStoresBtn}
-                onClick={(e) => {
-                  e.stopPropagation();
-                  triggerHaptic(5);
-                  setStoresExpanded((prev) => !prev);
-                }}
-                className="tactile-press -m-2.5 inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-0.5 rounded-md px-2 text-[11px] font-medium text-neutral-600 hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-neutral-100"
-              >
-                <span>{bestPerChain.length}</span>
-                <ChevronDown
-                  className={`h-3 w-3 transition-transform duration-200 ${
-                    storesExpanded ? 'rotate-180' : ''
-                  }`}
-                />
-              </button>
-            )}
-          </div>
-
-          <span className="shrink-0 text-[11px] text-neutral-600 dark:text-neutral-400">
-            {formatValidityUntil(best.valid_to, lang)}
-          </span>
-        </div>
-
-        {/* #14 Accordion Smooth pro rozklik všech obchodů přímo na kartě */}
-        {bestPerChain.length > 1 && (
-          <SmoothAccordion open={storesExpanded}>
-            <div
-              onClick={(e) => e.stopPropagation()}
-              className="mt-1 space-y-1 border-t border-neutral-100 pt-2 dark:border-neutral-800/80"
-            >
-              {bestPerChain.map((o) => {
-                const c = chainsMap.get(o.chain_id);
-                const badgeStyle = getChainBadgeStyle(o.chain_id, c?.accent_color);
-                return (
-                  <button
-                    key={o.offer_id}
-                    type="button"
-                    onClick={() => onSelectProduct(group.product_id, o.price_zone_id)}
-                    className="tactile-press flex min-h-[36px] w-full items-center justify-between gap-2 rounded-md px-2 py-1 text-left text-xs hover:bg-neutral-50 dark:hover:bg-neutral-900"
-                  >
-                    <span className="flex min-w-0 items-center gap-1.5 font-medium text-neutral-800 dark:text-neutral-200">
-                      <span
-                        className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-[8px] font-bold ring-1 ring-black/10"
-                        style={badgeStyle}
-                      >
-                        {c?.short_code ?? 'OB'}
-                      </span>
-                      <span className="truncate">{c?.name ?? o.chain_id}</span>
-                    </span>
-                    <span className="shrink-0 font-mono font-semibold tabular-nums text-neutral-900 dark:text-neutral-100">
-                      {formatCzk(getEffectivePrice(o, loyaltyMode), lang)}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-          </SmoothAccordion>
-        )}
-      </div>
-    </article>
+    </div>
   );
 });

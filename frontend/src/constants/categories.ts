@@ -54,22 +54,68 @@ export const ALL_CATEGORIES: CategorySlug[] = [
   'other',
 ];
 
-export const SORT_OPTIONS: { value: SortMode; label: string }[] = [
-  { value: 'rating_desc', label: 'Nejvyšší skóre opravdovosti slevy' },
-  { value: 'median_drop_desc', label: 'Největší pokles pod půlroční medián (%)' },
-  { value: 'unit_price_asc', label: 'Nejnižší jednotková cena (Kč/kg, l, ks)' },
-  { value: 'package_price_asc', label: 'Nejnižší cena za balení (Kč)' },
-  { value: 'newest_desc', label: 'Nově spuštěné akce (od nejnovějšího letáku)' },
+export interface SortOptionItem {
+  value: SortMode;
+  label: string;
+  shortLabel: string;
+}
+
+export const SORT_OPTIONS: SortOptionItem[] = [
+  {
+    value: 'rating_desc',
+    label: 'Nejvyšší skóre opravdovosti slevy',
+    shortLabel: 'Nejvyšší skóre',
+  },
+  {
+    value: 'median_drop_desc',
+    label: 'Největší pokles pod půlroční medián (%)',
+    shortLabel: 'Pokles pod medián',
+  },
+  {
+    value: 'unit_price_asc',
+    label: 'Nejnižší jednotková cena (Kč/kg, l, ks)',
+    shortLabel: 'Cena za kg / l / ks',
+  },
+  {
+    value: 'package_price_asc',
+    label: 'Nejnižší cena za balení (Kč)',
+    shortLabel: 'Cena za balení',
+  },
+  {
+    value: 'newest_desc',
+    label: 'Nově spuštěné akce (od nejnovějšího letáku)',
+    shortLabel: 'Nejnovější akce',
+  },
 ];
 
-export const SORT_OPTIONS_EN: { value: SortMode; label: string }[] = [
-  { value: 'rating_desc', label: 'Highest price value score' },
-  { value: 'median_drop_desc', label: 'Biggest drop below 6M median (%)' },
-  { value: 'unit_price_asc', label: 'Lowest unit price (CZK/kg, l, pcs)' },
-  { value: 'package_price_asc', label: 'Lowest package price (CZK)' },
-  { value: 'newest_desc', label: 'Newest promotions (latest flyer first)' },
+export const SORT_OPTIONS_EN: SortOptionItem[] = [
+  {
+    value: 'rating_desc',
+    label: 'Highest price value score',
+    shortLabel: 'Highest score',
+  },
+  {
+    value: 'median_drop_desc',
+    label: 'Biggest drop below 6M median (%)',
+    shortLabel: 'Drop vs median',
+  },
+  {
+    value: 'unit_price_asc',
+    label: 'Lowest unit price (CZK/kg, l, pcs)',
+    shortLabel: 'Unit price',
+  },
+  {
+    value: 'package_price_asc',
+    label: 'Lowest package price (CZK)',
+    shortLabel: 'Package price',
+  },
+  {
+    value: 'newest_desc',
+    label: 'Newest promotions (latest flyer first)',
+    shortLabel: 'Newest flyers',
+  },
 ];
 
-export function getSortOptions(lang: 'cs' | 'en' = 'cs'): { value: SortMode; label: string }[] {
+export function getSortOptions(lang: 'cs' | 'en' = 'cs'): SortOptionItem[] {
   return lang === 'en' ? SORT_OPTIONS_EN : SORT_OPTIONS;
 }

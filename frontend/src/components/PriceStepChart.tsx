@@ -11,7 +11,7 @@ import {
 } from 'echarts/components';
 import * as echarts from 'echarts/core';
 import { CanvasRenderer } from 'echarts/renderers';
-import { Star } from 'lucide-react';
+import { Star, Store } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useI18n } from '../i18n/I18nContext';
 import type {
@@ -28,6 +28,7 @@ import {
   formatUnitCzk,
 } from '../utils/formatters';
 import { triggerHaptic } from '../utils/tactile';
+import { CustomSelect } from './CustomSelect';
 import { RubberBandStrip } from './MotionPrimitives';
 import { SlidingSegmentedControl } from './TactileControls';
 
@@ -517,21 +518,20 @@ export function PriceStepChart({
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex min-w-0 flex-wrap items-center gap-2">
           {availableZones.length > 1 && (
-            <select
+            <CustomSelect<string>
+              id="select-chart-zone"
               value={activeZone}
-              onChange={(e) => {
-                triggerHaptic(6);
-                onSelectZoneId(e.target.value);
-              }}
-              aria-label={t.chartZoneAria}
-              className="min-h-[38px] max-w-full rounded-lg border border-neutral-200 bg-neutral-50 px-2.5 py-1 text-xs font-medium text-neutral-700 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-200"
-            >
-              {availableZones.map((zId) => (
-                <option key={zId} value={zId}>
-                  {zonesMap.get(zId)?.zone_name ?? zId}
-                </option>
-              ))}
-            </select>
+              options={availableZones.map((zId) => ({
+                value: zId,
+                label: zonesMap.get(zId)?.zone_name ?? zId,
+              }))}
+              onChange={(zId) => onSelectZoneId(zId)}
+              ariaLabel={t.chartZoneAria}
+              sheetTitle={t.chartZoneAria}
+              closeLabel={t.detailCloseAria}
+              icon={<Store className="h-3.5 w-3.5" />}
+              className="min-w-[170px] max-w-full flex-1 sm:max-w-[260px] sm:flex-none"
+            />
           )}
 
           <SlidingSegmentedControl<YAxisMode>
