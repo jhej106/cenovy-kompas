@@ -29,6 +29,8 @@ import {
 } from '../utils/formatters';
 import { CategoryVisual } from './GroupedOfferCard';
 import { RatingBadge } from './RatingBadge';
+import { SlingshotSlider } from './TactileControls';
+import { triggerHaptic } from '../utils/tactile';
 
 interface WatchlistViewProps {
   watchlist: WatchlistEntry[];
@@ -107,6 +109,17 @@ function WatchlistRow({
   const eanPrimary = product?.ean_primary ?? bestOffer?.ean_primary ?? null;
   const baseUnit = product?.base_unit ?? bestOffer?.base_unit ?? 'kg';
 
+  const sliderMin = bestPrice !== null ? Math.max(1, Math.floor(bestPrice * 0.5)) : 10;
+  const sliderMax =
+    bestPrice !== null ? Math.max(sliderMin + 5, Math.ceil(bestPrice * 1.15)) : 100;
+  const parsedLimit = parseFloat(limitText.replace(',', '.'));
+  const sliderValue =
+    Number.isFinite(parsedLimit) && parsedLimit > 0
+      ? Math.round(Math.min(sliderMax, Math.max(sliderMin, parsedLimit)))
+      : bestPrice !== null
+        ? Math.round(bestPrice)
+        : sliderMin;
+
   const handleSaveTarget = (e: React.FormEvent) => {
     e.preventDefault();
     const trimmed = limitText.trim();
@@ -118,6 +131,7 @@ function WatchlistRow({
         onUpdateTargetPrice(entry.product_id, parsed);
       }
     }
+    triggerHaptic(8);
     setSavedNotice(true);
     window.setTimeout(() => setSavedNotice(false), 1600);
   };
@@ -186,8 +200,11 @@ function WatchlistRow({
                     <button
                       type="button"
                       aria-expanded={storesOpen}
-                      onClick={() => setStoresOpen((prev) => !prev)}
-                      className="inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[11px] font-semibold text-neutral-700 hover:bg-neutral-100 dark:text-neutral-300 dark:hover:bg-neutral-800"
+                      onClick={() => {
+                        triggerHaptic(5);
+                        setStoresOpen((prev) => !prev);
+                      }}
+                      className="tactile-press inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[11px] font-semibold text-neutral-700 hover:bg-neutral-100 dark:text-neutral-300 dark:hover:bg-neutral-800"
                     >
                       <span>
                         {t.allStoresBtn} ({bestPerChain.length})
@@ -212,7 +229,7 @@ function WatchlistRow({
                           onClick={() =>
                             onSelectProduct(entry.product_id, offer.price_zone_id)
                           }
-                          className="inline-flex items-center gap-1 rounded-md border border-neutral-200 bg-neutral-50 px-2 py-0.5 text-[11px] font-semibold tabular-nums text-neutral-700 hover:border-neutral-500 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-200"
+                          className="tactile-press inline-flex items-center gap-1 rounded-md border border-neutral-200 bg-neutral-50 px-2 py-0.5 text-[11px] font-semibold tabular-nums text-neutral-700 hover:border-neutral-500 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-200"
                         >
                           <span
                             className="flex h-4 w-4 items-center justify-center rounded-full text-[8px] font-bold tracking-tight ring-1 ring-black/10"
@@ -238,41 +255,61 @@ function WatchlistRow({
           </div>
         </div>
 
-        {/* Pravá část: Nastavení cílové ceny a odebrání */}
-        <div className="flex flex-wrap items-center gap-2 border-t border-neutral-100 pt-3 md:border-t-0 md:pt-0 dark:border-neutral-800">
-          <form onSubmit={handleSaveTarget} className="flex items-center gap-1.5">
-            <label
-              htmlFor={`watch-limit-${entry.product_id}`}
-              className="text-xs font-medium text-neutral-600 dark:text-neutral-300"
-            >
-              {t.watchlistTargetShort}
-            </label>
-            <input
-              id={`watch-limit-${entry.product_id}`}
-              type="text"
-              inputMode="decimal"
-              value={limitText}
-              onChange={(e) => setLimitText(e.target.value)}
-              placeholder={t.targetPricePlaceholder}
-              className="w-24 rounded-lg border border-neutral-300 bg-white px-2.5 py-1.5 text-xs font-semibold tabular-nums text-neutral-900 focus:border-neutral-500 focus:outline-none dark:border-neutral-700 dark:bg-neutral-800 dark:text-white"
-            />
-            <button
-              type="submit"
-              className="rounded-lg bg-neutral-800 px-2.5 py-1.5 text-xs font-semibold text-white hover:bg-neutral-900 dark:bg-neutral-200 dark:text-neutral-900"
-            >
-              {savedNotice ? t.watchlistSaved : t.watchlistSave}
-            </button>
-          </form>
+        {/* Pravá část: Nastavení cílové ceny (input + slingshot slider) a odebrání */}
+        <div className="flex flex-col gap-2 border-t border-neutral-100 pt-3 md:min-w-[260px] md:border-t-0 md:pt-0 dark:border-neutral-800">
+          <div className="flex flex-wrap items-center gap-2 md:justify-end">
+            <form onSubmit={handleSaveTarget} className="flex items-center gap-1.5">
+              <label
+                htmlFor={`watch-limit-${entry.product_id}`}
+                className="text-xs font-medium text-neutral-600 dark:text-neutral-300"
+              >
+                {t.watchlistTargetShort}
+              </label>
+              <input
+                id={`watch-limit-${entry.product_id}`}
+                type="text"
+                inputMode="decimal"
+                value={limitText}
+                onChange={(e) => setLimitText(e.target.value)}
+                placeholder={t.targetPricePlaceholder}
+                className="w-24 rounded-lg border border-neutral-300 bg-white px-2.5 py-1.5 text-xs font-semibold tabular-nums text-neutral-900 focus:border-neutral-500 focus:outline-none dark:border-neutral-700 dark:bg-neutral-800 dark:text-white"
+              />
+              <button
+                type="submit"
+                className="btn-ink-fill tactile-press rounded-lg bg-neutral-900 px-2.5 py-1.5 text-xs font-semibold text-white dark:bg-neutral-100 dark:text-neutral-950"
+              >
+                <span>{savedNotice ? t.watchlistSaved : t.watchlistSave}</span>
+              </button>
+            </form>
 
-          <button
-            type="button"
-            onClick={() => onRemoveWatch(entry.product_id)}
-            title={t.watchRemoveAria}
-            aria-label={t.watchRemoveAria}
-            className="rounded-lg border border-neutral-200 p-1.5 text-neutral-500 hover:border-rose-300 hover:bg-rose-50 hover:text-rose-700 dark:border-neutral-700 dark:text-neutral-400 dark:hover:border-rose-800 dark:hover:bg-rose-950/40 dark:hover:text-rose-300"
-          >
-            <Trash2 className="h-4 w-4" />
-          </button>
+            <button
+              type="button"
+              onClick={() => {
+                triggerHaptic(8);
+                onRemoveWatch(entry.product_id);
+              }}
+              title={t.watchRemoveAria}
+              aria-label={t.watchRemoveAria}
+              className="tactile-press rounded-lg border border-neutral-200 p-1.5 text-neutral-500 hover:border-rose-300 hover:bg-rose-50 hover:text-rose-700 dark:border-neutral-700 dark:text-neutral-400 dark:hover:border-rose-800 dark:hover:bg-rose-950/40 dark:hover:text-rose-300"
+            >
+              <Trash2 className="h-4 w-4" />
+            </button>
+          </div>
+
+          {bestPrice !== null && (
+            <SlingshotSlider
+              id={`slider-watch-${entry.product_id}`}
+              min={sliderMin}
+              max={sliderMax}
+              step={1}
+              value={sliderValue}
+              onChange={(nextVal) => setLimitText(String(nextVal))}
+              label={t.targetPriceSliderLabel}
+              valueDisplay={formatCzk(sliderValue, lang)}
+              minLabel={formatCzk(sliderMin, lang)}
+              maxLabel={formatCzk(sliderMax, lang)}
+            />
+          )}
         </div>
       </div>
     </article>
@@ -311,9 +348,9 @@ export function WatchlistView({
         <button
           type="button"
           onClick={onSwitchToOffers}
-          className="mt-4 rounded-xl bg-neutral-950 px-4 py-2 text-xs font-semibold text-white hover:bg-neutral-800 dark:bg-neutral-100 dark:text-neutral-950 dark:hover:bg-white"
+          className="btn-ink-fill tactile-press mt-4 rounded-xl bg-neutral-950 px-4 py-2 text-xs font-semibold text-white hover:bg-neutral-800 dark:bg-neutral-100 dark:text-neutral-950 dark:hover:bg-white"
         >
-          {t.watchlistBrowseOffersBtn}
+          <span>{t.watchlistBrowseOffersBtn}</span>
         </button>
       </div>
     );

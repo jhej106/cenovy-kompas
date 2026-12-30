@@ -18,12 +18,12 @@ interface RoadmapMilestone {
 const ROADMAP_CONTENT = {
   cs: {
     backBtn: 'Zpět na nabídky',
-    eyebrow: 'Roadmapa · v1.9.0',
+    eyebrow: 'Roadmapa · V2',
     heading: 'Kam směřuje Cenový Kompas',
     subtitle:
       'Minimalistický, nekomerční nástroj pro čistá matematická fakta o cenách potravin. Bez účtů, bez vizuálního smogu a s provozem serverů za 0 Kč.',
     githubLink: 'docs/ROADMAP.md',
-    sectionNext: 'Další kroky',
+    sectionNext: 'Aktuální stav',
     nextTag: 'Příští verze',
     plannedTag: 'V plánu',
     sectionShipped: 'Vydané verze',
@@ -32,23 +32,16 @@ const ROADMAP_CONTENT = {
     hideOlderBtn: 'Skrýt starší verze',
     sectionSomeday: 'Možná časem',
     sectionNever: 'Co sem záměrně nedáme',
-    planned: [
+    planned: [] as RoadmapMilestone[],
+    done: [
       {
-        version: 'v2.0',
-        title: 'Kompletní rework UI 2.0 – Tactile Nordic Graphite',
+        version: 'V2',
+        title: 'Kompletní rework UI – Tactile Nordic Graphite',
         cost: '0 Kč',
-        highlight: true,
-        summary:
-          'Celkové překopání rozhraní s fyzikálními mikrointerakcemi (60 FPS na GPU), palcovou ergonomií na mobilu a úklidem informačních sekcí.',
         items: [
-          'Fyzikální mikrointerakce bez zpomalení: toggle squish přepínače, micro-jelly tlačítka, liquid/ink fill efekty, slingshot slider (cílová cena / filtr skóre) a gesture bottom sheet s podporou prefers-reduced-motion.',
-          'Kompletní přeuspořádání pro ovládání jednou rukou: auto-hide hlavička na mobilu, posuvné pilulky (sliding pills), skeleton načítání, plynulé přechody View Transitions, Pure Black AMOLED režim a pružinové toasty.',
-          'Rychlý vizuální kontext ceny: jednoduchý 6M Price Range Bar (min ↔ medián ↔ max) a ještě čistší typografická hierarchie karet.',
-          'Úklid odkazů: přesun „GitHub projektu“ do O aplikaci a nahrazení v O mně za „Můj GitHub“.',
+          'Fyzikální mikrointerakce (60 FPS na GPU: squish přepínače, micro-jelly tlačítka, ink fill, slingshot slider, gesture bottom sheet, haptika a prefers-reduced-motion), auto-hide mobilní hlavička, posuvné pilulky, skeleton načítání, View Transitions, Pure Black AMOLED režim, toasty, 6M Price Range Bar, přesun GitHub projektu do O aplikaci, oddělené křivky více velikostí balení s označením nejvýhodnější varianty a oprava detekce souběžných balení.',
         ],
       },
-    ] as RoadmapMilestone[],
-    done: [
       {
         version: 'v1.9',
         title: 'Matcher v3 – přesnější párování produktů',
@@ -176,12 +169,12 @@ const ROADMAP_CONTENT = {
 
   en: {
     backBtn: 'Back to deals',
-    eyebrow: 'Roadmap · v1.9.0',
+    eyebrow: 'Roadmap · V2',
     heading: 'Where Cenový Kompas is headed',
     subtitle:
       'A minimalist, non-commercial tool for pure mathematical grocery price facts. Zero accounts, zero visual clutter, and 0 CZK server costs.',
     githubLink: 'docs/ROADMAP.md',
-    sectionNext: 'Up next',
+    sectionNext: 'Current status',
     nextTag: 'Next release',
     plannedTag: 'Planned',
     sectionShipped: 'Shipped',
@@ -190,23 +183,16 @@ const ROADMAP_CONTENT = {
     hideOlderBtn: 'Hide earlier releases',
     sectionSomeday: 'Someday, maybe',
     sectionNever: 'Firmly out of scope',
-    planned: [
+    planned: [] as RoadmapMilestone[],
+    done: [
       {
-        version: 'v2.0',
-        title: 'Complete UI rework 2.0 – Tactile Nordic Graphite',
+        version: 'V2',
+        title: 'Complete UI rework – Tactile Nordic Graphite',
         cost: '0 CZK',
-        highlight: true,
-        summary:
-          'A ground-up interface overhaul with physical GPU-accelerated microinteractions (60 FPS), one-handed mobile ergonomics, and cleaner info drawers.',
         items: [
-          'Zero-lag physical microinteractions: toggle squish switches, micro-jelly buttons, liquid/ink fill effects, slingshot slider (target price / score filter), and gesture bottom sheet respecting prefers-reduced-motion.',
-          'One-handed layout overhaul: auto-hide mobile header, sliding pills, monochrome skeleton loading, View Transitions API morphing, optional Pure Black AMOLED dark mode, and spring toasts.',
-          'Instant price context: minimal 6M Price Range Bar (min ↔ median ↔ max) and even cleaner typographic card hierarchy.',
-          'Link cleanup: move "Project GitHub" into About app and replace it in About me with "My GitHub".',
+          'GPU microinteractions (60 FPS: squish toggles, micro-jelly buttons, ink fill, slingshot slider, gesture bottom sheet, haptics, prefers-reduced-motion), auto-hide mobile header, sliding pills, skeleton loading, View Transitions, Pure Black AMOLED mode, toasts, 6M Price Range Bar, Project GitHub moved to About app, separate multi-size chart lines with best-value variant callout, and coexisting multi-size shrinkflation fix.',
         ],
       },
-    ] as RoadmapMilestone[],
-    done: [
       {
         version: 'v1.9',
         title: 'Matcher v3 – higher-precision product matching',
@@ -355,7 +341,7 @@ export function RoadmapPage({ onBack }: RoadmapPageProps) {
             onClick={onBack}
             className="group inline-flex items-center gap-1.5 text-xs font-medium text-neutral-500 transition hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white"
           >
-            <ArrowLeft className="h-3.5 w-3.5 transition-transform group-hover:-tranneutral-x-0.5" />
+            <ArrowLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-0.5" />
             <span>{c.backBtn}</span>
           </button>
 
@@ -383,7 +369,7 @@ export function RoadmapPage({ onBack }: RoadmapPageProps) {
         </div>
       </header>
 
-      {/* Plánované milníky na čisté svislé časové ose */}
+      {/* Aktuální stav / plánované milníky */}
       <div className="space-y-5">
         <div className="flex items-center justify-between">
           <h3 className="text-xs font-semibold uppercase tracking-widest text-neutral-400 dark:text-neutral-500">
@@ -391,6 +377,18 @@ export function RoadmapPage({ onBack }: RoadmapPageProps) {
           </h3>
         </div>
 
+        {c.planned.length === 0 ? (
+          <div className="flex items-center gap-3 rounded-xl border border-emerald-200/80 bg-emerald-50/60 px-4 py-3.5 text-xs text-emerald-900 dark:border-emerald-900/60 dark:bg-emerald-950/25 dark:text-emerald-200">
+            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-white">
+              <Check className="h-3.5 w-3.5" />
+            </span>
+            <p className="font-medium">
+              {lang === 'en'
+                ? 'All core milestones through V2 are shipped. Future ideas stay optional below to keep the app calm and fast.'
+                : 'Všechny hlavní milníky do V2 jsou vydané. Další nápady držíme nepovinně níže, aby aplikace zůstala klidná a rychlá.'}
+            </p>
+          </div>
+        ) : (
         <div className="relative space-y-6 before:absolute before:bottom-3 before:left-[7px] before:top-2 before:w-px before:bg-neutral-200 dark:before:bg-neutral-800">
           {c.planned.map((m) => (
             <article key={m.version} className="relative pl-7">
@@ -457,6 +455,7 @@ export function RoadmapPage({ onBack }: RoadmapPageProps) {
             </article>
           ))}
         </div>
+        )}
       </div>
 
       {/* Kompaktní changelog hotových verzí oddělený jemnými linkami */}

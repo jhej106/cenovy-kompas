@@ -11,6 +11,7 @@ import {
   getEffectiveUnitPrice,
 } from '../utils/formatters';
 import { RatingBadge } from './RatingBadge';
+import { triggerHaptic } from '../utils/tactile';
 
 interface CompactOfferRowProps {
   offer: OfferItem;
@@ -23,7 +24,7 @@ interface CompactOfferRowProps {
 }
 
 /**
- * Ultra-čistý kompaktní řádkový režim (v1.7) pro rychlé projetí 8–10 nabídek najednou na mobilu.
+ * Ultra-čistý kompaktní řádkový režim (v1.7 / V2) pro rychlé projetí 8–10 nabídek najednou na mobilu.
  */
 export function CompactOfferRow({
   offer,
@@ -68,7 +69,7 @@ export function CompactOfferRow({
   return (
     <div
       onClick={() => onSelectProduct(offer.product_id, offer.price_zone_id)}
-      className="group flex min-w-0 cursor-pointer items-center justify-between gap-3 px-3.5 py-2.5 transition hover:bg-neutral-50 dark:hover:bg-neutral-900/70"
+      className="group flex min-w-0 cursor-pointer items-center justify-between gap-3 px-3.5 py-2.5 transition-colors hover:bg-neutral-50 active:bg-neutral-100/80 dark:hover:bg-neutral-900/70 dark:active:bg-neutral-800/60"
     >
       <div className="flex min-w-0 items-center gap-2.5">
         <span
@@ -117,10 +118,11 @@ export function CompactOfferRow({
           type="button"
           onClick={(e) => {
             e.stopPropagation();
+            triggerHaptic(8);
             onToggleWatch(offer.product_id, effPrice);
           }}
           aria-label={isWatched ? t.watchRemoveAria : t.watchAddAria}
-          className={`hidden rounded-md p-1 transition sm:inline-flex ${
+          className={`tactile-press hidden rounded-md p-1 sm:inline-flex ${
             isWatched
               ? 'text-neutral-950 dark:text-white'
               : 'text-neutral-300 hover:text-neutral-700 dark:text-neutral-600 dark:hover:text-neutral-300'

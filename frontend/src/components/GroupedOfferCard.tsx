@@ -33,6 +33,8 @@ import {
   getEffectiveUnitPrice,
 } from '../utils/formatters';
 import { RatingBadge } from './RatingBadge';
+import { PriceRangeBar } from './TactileControls';
+import { triggerHaptic } from '../utils/tactile';
 
 const offPhotoCache = new Map<string, string | null>();
 
@@ -201,7 +203,7 @@ export function GroupedOfferCard({
   return (
     <article
       onClick={() => onSelectProduct(group.product_id, best.price_zone_id)}
-      className="group relative flex min-w-0 cursor-pointer flex-col justify-between overflow-hidden rounded-xl border border-neutral-200 bg-white p-4 transition duration-150 hover:-translate-y-0.5 hover:border-neutral-400 dark:border-neutral-800 dark:bg-[#141414] dark:hover:border-neutral-600"
+      className="tactile-card group relative flex min-w-0 cursor-pointer flex-col justify-between overflow-hidden rounded-xl border border-neutral-200 bg-white p-4 hover:border-neutral-400 dark:border-neutral-800 dark:bg-[#141414] dark:hover:border-neutral-600"
     >
       <div className="min-w-0">
         {/* 1. Úroveň: Kategorie + gramáž vlevo, nenápadná záložka vpravo */}
@@ -217,10 +219,11 @@ export function GroupedOfferCard({
               type="button"
               onClick={(e) => {
                 e.stopPropagation();
+                triggerHaptic(8);
                 onToggleWatch(group.product_id, bestPrice);
               }}
               aria-label={isWatched ? t.watchRemoveAria : t.watchAddAria}
-              className={`rounded-md p-1 transition ${
+              className={`tactile-press rounded-md p-1 ${
                 isWatched
                   ? 'text-neutral-950 dark:text-white'
                   : 'text-neutral-300 hover:text-neutral-700 dark:text-neutral-600 dark:hover:text-neutral-300'
@@ -285,7 +288,7 @@ export function GroupedOfferCard({
         </div>
       </div>
 
-      {/* Spodní oddělený mikro-řádek podmínek + autentické barevné štítky obchodů */}
+      {/* Spodní oddělený mikro-řádek podmínek + 6M Price Range Bar + štítky obchodů */}
       <div className="mt-3.5 min-w-0 space-y-2 border-t border-neutral-100 pt-2.5 dark:border-neutral-800/80">
         {microNotes.length > 0 && (
           <p
@@ -298,6 +301,18 @@ export function GroupedOfferCard({
             {microNotes.join(' · ')}
           </p>
         )}
+
+        <PriceRangeBar
+          currentUnitPrice={bestUnitPrice}
+          minUnitPrice={bestRating.components?.min_180d_unit_price_czk}
+          maxUnitPrice={bestRating.components?.max_180d_unit_price_czk}
+          medianUnitPrice={bestRating.components?.median_180d_unit_price_czk}
+          baseUnit={group.base_unit}
+          isYearlyLow={bestRating.is_yearly_low}
+          lang={lang}
+          compact
+          tooltipTemplate={t.range6mTooltip}
+        />
 
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-1.5">
@@ -327,9 +342,10 @@ export function GroupedOfferCard({
                 aria-expanded={storesExpanded}
                 onClick={(e) => {
                   e.stopPropagation();
+                  triggerHaptic(5);
                   setStoresExpanded((prev) => !prev);
                 }}
-                className="inline-flex items-center gap-0.5 text-[11px] font-medium text-neutral-500 transition hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100"
+                className="tactile-press inline-flex items-center gap-0.5 text-[11px] font-medium text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100"
               >
                 <span>{bestPerChain.length}</span>
                 <ChevronDown

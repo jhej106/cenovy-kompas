@@ -2824,21 +2824,7 @@
           "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
-      "shrinkflation": {
-        "product_id": "prod_f40405f7ae80",
-        "price_zone_id": "globus_hypermarket",
-        "old_valid_from": "2026-12-27",
-        "new_valid_from": "2026-12-27",
-        "old_package_size": 360.0,
-        "new_package_size": 330.0,
-        "package_unit": "g",
-        "base_unit": "kg",
-        "size_drop_pct": 8.3,
-        "old_unit_price_czk": 55.28,
-        "new_unit_price_czk": 57.27,
-        "unit_price_change_pct": 3.6,
-        "factual_summary_cz": "Zaznamenaná změna velikosti balení z 360 g na 330 g (-8,3 %); jednotková cena se změnila z 55,28 na 57,27 Kč/kg (+3,6 %)."
-      }
+      "shrinkflation": null
     },
     {
       "offer_id": "globus_hypermarket:prod_04758a4241e7:9132",

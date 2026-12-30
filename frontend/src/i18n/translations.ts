@@ -414,6 +414,25 @@ export interface TranslationDict {
   hiddenCatsResetBtn: string;
   hiddenCatsBannerNote: string;
   storesShortWord: string;
+
+  // V2 – Tactile Nordic Graphite, AMOLED, multi-variant chart & toasts
+  amoledModeTitle: string;
+  amoledModeDesc: string;
+  minScoreFilterLabel: string;
+  minScoreAnyLabel: string;
+  bestValuePackPrefix: string;
+  bestValueVariantPrefix: string;
+  bestValueLessPerUnit: string;
+  chartAllVariantsLabel: string;
+  range6mTooltip: string;
+  aboutAppGithubBtn: string;
+  toastWatchAdded: string;
+  toastWatchRemoved: string;
+  toastTargetSaved: string;
+  toastTargetCleared: string;
+  toastLinkCopied: string;
+  toastBackupDownloaded: string;
+  targetPriceSliderLabel: string;
 }
 
 export const TRANSLATIONS: Record<Language, TranslationDict> = {
@@ -760,6 +779,26 @@ export const TRANSLATIONS: Record<Language, TranslationDict> = {
     hiddenCatsResetBtn: 'Zobrazit vše',
     hiddenCatsBannerNote: 'Skryté kategorie ({count})',
     storesShortWord: 'obchodů',
+
+    amoledModeTitle: 'Čistě černý AMOLED režim',
+    amoledModeDesc:
+      'Vypne tmavě šedé podbarvení na čistou černou (#000000) – šetří OLED displej v noci.',
+    minScoreFilterLabel: 'Minimální skóre',
+    minScoreAnyLabel: 'Vše (0+)',
+    bestValuePackPrefix: 'Nejvýhodnější balení:',
+    bestValueVariantPrefix: 'Nejvýhodnější varianta:',
+    bestValueLessPerUnit: 'o {pct} % méně za 1 {unit} než {other}',
+    chartAllVariantsLabel: 'Vše',
+    range6mTooltip:
+      '6M rozpětí jednotkové ceny: min {min} · medián {median} · max {max}',
+    aboutAppGithubBtn: 'GitHub projektu',
+    toastWatchAdded: 'Uloženo do hlídacího seznamu',
+    toastWatchRemoved: 'Odebráno z hlídacího seznamu',
+    toastTargetSaved: 'Cílová cena uložena',
+    toastTargetCleared: 'Cílová cena zrušena',
+    toastLinkCopied: 'Odkaz zkopírován',
+    toastBackupDownloaded: 'Záloha stažena',
+    targetPriceSliderLabel: 'Rychlé nastavení cíle',
   },
 
   en: {
@@ -1105,5 +1144,25 @@ export const TRANSLATIONS: Record<Language, TranslationDict> = {
     hiddenCatsResetBtn: 'Show all',
     hiddenCatsBannerNote: 'Hidden categories ({count})',
     storesShortWord: 'stores',
+
+    amoledModeTitle: 'Pure Black AMOLED mode',
+    amoledModeDesc:
+      'Turns dark gray surfaces into pure black (#000000) to save OLED battery at night.',
+    minScoreFilterLabel: 'Minimum score',
+    minScoreAnyLabel: 'Any (0+)',
+    bestValuePackPrefix: 'Best-value pack:',
+    bestValueVariantPrefix: 'Best-value variant:',
+    bestValueLessPerUnit: '{pct}% less per 1 {unit} than {other}',
+    chartAllVariantsLabel: 'All',
+    range6mTooltip:
+      '6M unit price range: min {min} · median {median} · max {max}',
+    aboutAppGithubBtn: 'Project GitHub',
+    toastWatchAdded: 'Saved to watchlist',
+    toastWatchRemoved: 'Removed from watchlist',
+    toastTargetSaved: 'Target price saved',
+    toastTargetCleared: 'Target price cleared',
+    toastLinkCopied: 'Link copied',
+    toastBackupDownloaded: 'Backup downloaded',
+    targetPriceSliderLabel: 'Quick target slider',
   },
 };

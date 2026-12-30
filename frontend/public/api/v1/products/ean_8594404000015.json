@@ -1866,6 +1866,8 @@
           "percentile_score": 91.5,
           "market_score": 78.8,
           "median_180d_unit_price_czk": 53.8,
+          "min_180d_unit_price_czk": 43.8,
+          "max_180d_unit_price_czk": 67.8,
           "regular_receipt_median_unit_price_czk": 65.8,
           "promo_weeks_ratio_26w": 0.0385,
           "min_365d_unit_price_czk": 43.8,
@@ -1890,6 +1892,8 @@
           "percentile_score": 91.5,
           "market_score": 80.1,
           "median_180d_unit_price_czk": 49.8,
+          "min_180d_unit_price_czk": 41.8,
+          "max_180d_unit_price_czk": 67.8,
           "regular_receipt_median_unit_price_czk": 65.8,
           "promo_weeks_ratio_26w": 0.0385,
           "min_365d_unit_price_czk": 41.8,
@@ -1939,6 +1943,8 @@
           "percentile_score": 91.1,
           "market_score": 74.5,
           "median_180d_unit_price_czk": 54.8,
+          "min_180d_unit_price_czk": 44.8,
+          "max_180d_unit_price_czk": 66.8,
           "regular_receipt_median_unit_price_czk": 66.8,
           "promo_weeks_ratio_26w": 0.0385,
           "min_365d_unit_price_czk": 44.8,
@@ -1963,6 +1969,8 @@
           "percentile_score": 91.1,
           "market_score": 75.7,
           "median_180d_unit_price_czk": 51.8,
+          "min_180d_unit_price_czk": 42.8,
+          "max_180d_unit_price_czk": 66.8,
           "regular_receipt_median_unit_price_czk": 66.8,
           "promo_weeks_ratio_26w": 0.0385,
           "min_365d_unit_price_czk": 42.8,
@@ -1975,21 +1983,7 @@
           "Oproti evidované běžné regálové ceně z účtenek (66,80 Kč/l) je cena nižší o 35,9 %."
         ]
       },
-      "shrinkflation": {
-        "product_id": "ean_8594404000015",
-        "price_zone_id": "penny_national",
-        "old_valid_from": "2026-12-23",
-        "new_valid_from": "2026-12-27",
-        "old_package_size": 500.0,
-        "new_package_size": 330.0,
-        "package_unit": "ml",
-        "base_unit": "l",
-        "size_drop_pct": 34.0,
-        "old_unit_price_czk": 44.8,
-        "new_unit_price_czk": 51.21,
-        "unit_price_change_pct": 14.3,
-        "factual_summary_cz": "Zaznamenaná změna velikosti balení z 500 ml na 330 ml (-34 %); jednotková cena se změnila z 44,80 na 51,21 Kč/l (+14,3 %)."
-      }
+      "shrinkflation": null
     },
     {
       "offer_id": "kaufland_praha:ean_8594404000015:217",
@@ -2026,6 +2020,8 @@
           "percentile_score": 92.0,
           "market_score": 70.2,
           "median_180d_unit_price_czk": 57.8,
+          "min_180d_unit_price_czk": 45.8,
+          "max_180d_unit_price_czk": 67.8,
           "regular_receipt_median_unit_price_czk": 67.8,
           "promo_weeks_ratio_26w": 0.0385,
           "min_365d_unit_price_czk": 45.8,
@@ -2050,6 +2046,8 @@
           "percentile_score": 92.0,
           "market_score": 71.2,
           "median_180d_unit_price_czk": 53.8,
+          "min_180d_unit_price_czk": 43.8,
+          "max_180d_unit_price_czk": 67.8,
           "regular_receipt_median_unit_price_czk": 67.8,
           "promo_weeks_ratio_26w": 0.0385,
           "min_365d_unit_price_czk": 43.8,
@@ -2146,6 +2144,8 @@
           "percentile_score": 83.1,
           "market_score": 70.2,
           "median_180d_unit_price_czk": 55.8,
+          "min_180d_unit_price_czk": 45.8,
+          "max_180d_unit_price_czk": 67.8,
           "regular_receipt_median_unit_price_czk": 67.8,
           "promo_weeks_ratio_26w": 0.0385,
           "min_365d_unit_price_czk": 45.8,
@@ -2170,6 +2170,8 @@
           "percentile_score": 91.6,
           "market_score": 80.1,
           "median_180d_unit_price_czk": 51.8,
+          "min_180d_unit_price_czk": 41.8,
+          "max_180d_unit_price_czk": 67.8,
           "regular_receipt_median_unit_price_czk": 67.8,
           "promo_weeks_ratio_26w": 0.0385,
           "min_365d_unit_price_czk": 41.8,
@@ -2323,21 +2325,7 @@
           "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
-      "shrinkflation": {
-        "product_id": "ean_8594404000015",
-        "price_zone_id": "billa_standard",
-        "old_valid_from": "2026-12-23",
-        "new_valid_from": "2026-12-23",
-        "old_package_size": 500.0,
-        "new_package_size": 330.0,
-        "package_unit": "ml",
-        "base_unit": "l",
-        "size_drop_pct": 34.0,
-        "old_unit_price_czk": 57.66,
-        "new_unit_price_czk": 75.45,
-        "unit_price_change_pct": 30.9,
-        "factual_summary_cz": "Zaznamenaná změna velikosti balení z 500 ml na 330 ml (-34 %); jednotková cena se změnila z 57,66 na 75,45 Kč/l (+30,9 %)."
-      }
+      "shrinkflation": null
     },
     {
       "offer_id": "albert_hypermarket:ean_8594404000015:3077",
@@ -2374,6 +2362,8 @@
           "percentile_score": 6.4,
           "market_score": 0.0,
           "median_180d_unit_price_czk": 55.8,
+          "min_180d_unit_price_czk": 45.8,
+          "max_180d_unit_price_czk": 229.0,
           "regular_receipt_median_unit_price_czk": 67.8,
           "promo_weeks_ratio_26w": 0.4231,
           "min_365d_unit_price_czk": 45.8,
@@ -2398,6 +2388,8 @@
           "percentile_score": 6.4,
           "market_score": 0.0,
           "median_180d_unit_price_czk": 51.8,
+          "min_180d_unit_price_czk": 43.8,
+          "max_180d_unit_price_czk": 229.0,
           "regular_receipt_median_unit_price_czk": 67.8,
           "promo_weeks_ratio_26w": 0.4231,
           "min_365d_unit_price_czk": 43.8,
@@ -2460,36 +2452,5 @@
       "shrinkflation": null
     }
   ],
-  "shrinkflation_events": [
-    {
-      "product_id": "ean_8594404000015",
-      "price_zone_id": "penny_national",
-      "old_valid_from": "2026-12-23",
-      "new_valid_from": "2026-12-27",
-      "old_package_size": 500.0,
-      "new_package_size": 330.0,
-      "package_unit": "ml",
-      "base_unit": "l",
-      "size_drop_pct": 34.0,
-      "old_unit_price_czk": 44.8,
-      "new_unit_price_czk": 51.21,
-      "unit_price_change_pct": 14.3,
-      "factual_summary_cz": "Zaznamenaná změna velikosti balení z 500 ml na 330 ml (-34 %); jednotková cena se změnila z 44,80 na 51,21 Kč/l (+14,3 %)."
-    },
-    {
-      "product_id": "ean_8594404000015",
-      "price_zone_id": "billa_standard",
-      "old_valid_from": "2026-12-23",
-      "new_valid_from": "2026-12-23",
-      "old_package_size": 500.0,
-      "new_package_size": 330.0,
-      "package_unit": "ml",
-      "base_unit": "l",
-      "size_drop_pct": 34.0,
-      "old_unit_price_czk": 57.66,
-      "new_unit_price_czk": 75.45,
-      "unit_price_change_pct": 30.9,
-      "factual_summary_cz": "Zaznamenaná změna velikosti balení z 500 ml na 330 ml (-34 %); jednotková cena se změnila z 57,66 na 75,45 Kč/l (+30,9 %)."
-    }
-  ]
+  "shrinkflation_events": []
 }

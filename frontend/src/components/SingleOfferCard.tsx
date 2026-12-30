@@ -14,6 +14,8 @@ import {
 } from '../utils/formatters';
 import { CategoryVisual } from './GroupedOfferCard';
 import { RatingBadge } from './RatingBadge';
+import { PriceRangeBar } from './TactileControls';
+import { triggerHaptic } from '../utils/tactile';
 
 interface SingleOfferCardProps {
   offer: OfferItem;
@@ -77,7 +79,7 @@ export function SingleOfferCard({
   return (
     <article
       onClick={() => onSelectProduct(offer.product_id, offer.price_zone_id)}
-      className="group flex min-w-0 cursor-pointer flex-col justify-between overflow-hidden rounded-xl border border-neutral-200 bg-white p-4 transition duration-150 hover:-translate-y-0.5 hover:border-neutral-400 dark:border-neutral-800 dark:bg-[#141414] dark:hover:border-neutral-600"
+      className="tactile-card group flex min-w-0 cursor-pointer flex-col justify-between overflow-hidden rounded-xl border border-neutral-200 bg-white p-4 hover:border-neutral-400 dark:border-neutral-800 dark:bg-[#141414] dark:hover:border-neutral-600"
     >
       <div className="min-w-0">
         <div className="flex items-center justify-between gap-2 text-[11px] text-neutral-500 dark:text-neutral-400">
@@ -90,10 +92,11 @@ export function SingleOfferCard({
               type="button"
               onClick={(e) => {
                 e.stopPropagation();
+                triggerHaptic(8);
                 onToggleWatch(offer.product_id, effPrice);
               }}
               aria-label={isWatched ? t.watchRemoveAria : t.watchAddAria}
-              className={`rounded-md p-1 transition ${
+              className={`tactile-press rounded-md p-1 ${
                 isWatched
                   ? 'text-neutral-950 dark:text-white'
                   : 'text-neutral-300 hover:text-neutral-700 dark:text-neutral-600 dark:hover:text-neutral-300'
@@ -161,6 +164,18 @@ export function SingleOfferCard({
             {microNotes.join(' · ')}
           </p>
         )}
+
+        <PriceRangeBar
+          currentUnitPrice={effUnit}
+          minUnitPrice={effRating.components?.min_180d_unit_price_czk}
+          maxUnitPrice={effRating.components?.max_180d_unit_price_czk}
+          medianUnitPrice={effRating.components?.median_180d_unit_price_czk}
+          baseUnit={offer.base_unit}
+          isYearlyLow={effRating.is_yearly_low}
+          lang={lang}
+          compact
+          tooltipTemplate={t.range6mTooltip}
+        />
 
         <div className="flex items-center justify-between gap-2">
           <div className="flex min-w-0 items-center gap-1.5">

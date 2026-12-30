@@ -33,6 +33,14 @@ export function usePreferences() {
     }
   });
 
+  const [amoledMode, setAmoledModeState] = useState<boolean>(() => {
+    try {
+      return window.localStorage.getItem(STORAGE_KEYS.AMOLED_MODE) === 'true';
+    } catch {
+      return false;
+    }
+  });
+
   // Právní pravidlo 2.1.1: Načítání fotek z Open Food Facts je ve výchozím stavu VYPNUTO
   const [openFoodFactsEnabled, setOpenFoodFactsState] = useState<boolean>(() => {
     try {
@@ -58,12 +66,9 @@ export function usePreferences() {
 
   useEffect(() => {
     const root = document.documentElement;
-    if (darkMode) {
-      root.classList.add('dark');
-    } else {
-      root.classList.remove('dark');
-    }
-  }, [darkMode]);
+    root.classList.toggle('dark', darkMode);
+    root.classList.toggle('amoled', darkMode && amoledMode);
+  }, [amoledMode, darkMode]);
 
   const setDarkMode = useCallback((next: boolean) => {
     setDarkModeState(next);
@@ -71,6 +76,23 @@ export function usePreferences() {
       window.localStorage.setItem(STORAGE_KEYS.DARK_MODE, String(next));
     } catch {
       // Ignorováno
+    }
+  }, []);
+
+  const setAmoledMode = useCallback((next: boolean) => {
+    setAmoledModeState(next);
+    try {
+      window.localStorage.setItem(STORAGE_KEYS.AMOLED_MODE, String(next));
+    } catch {
+      // Ignorováno
+    }
+    if (next) {
+      setDarkModeState(true);
+      try {
+        window.localStorage.setItem(STORAGE_KEYS.DARK_MODE, 'true');
+      } catch {
+        // Ignorováno
+      }
     }
   }, []);
 
@@ -158,6 +180,9 @@ export function usePreferences() {
     darkMode,
     setDarkMode,
     toggleDarkMode: () => setDarkMode(!darkMode),
+    amoledMode,
+    setAmoledMode,
+    toggleAmoledMode: () => setAmoledMode(!amoledMode),
     openFoodFactsEnabled,
     setOpenFoodFactsEnabled,
     viewMode,

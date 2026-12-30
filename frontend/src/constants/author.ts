@@ -45,9 +45,9 @@ export const AUTHOR_PROFILE: AuthorProfile = {
       url: 'https://jhej106.github.io/',
     },
     {
-      label: 'GitHub projektu',
-      labelEn: 'Project GitHub',
-      url: 'https://github.com/jhej106/cenovy-kompas',
+      label: 'Můj GitHub',
+      labelEn: 'My GitHub',
+      url: 'https://github.com/jhej106',
     },
   ],
 };

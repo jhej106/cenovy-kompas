@@ -26,6 +26,8 @@ import {
   formatDateShort,
   getChainBadgeStyle,
 } from '../utils/formatters';
+import { triggerHaptic } from '../utils/tactile';
+import { SlidingSegmentedControl, SquishToggle } from './TactileControls';
 
 export type LegalModalTab = 'methodology' | 'legal' | 'privacy';
 
@@ -36,6 +38,8 @@ interface LegalMethodologyModalProps {
   meta: ApiMeta | null;
   darkMode: boolean;
   onToggleDarkMode: () => void;
+  amoledMode: boolean;
+  onToggleAmoledMode: () => void;
   openFoodFactsEnabled: boolean;
   onSetOpenFoodFactsEnabled: (enabled: boolean) => void;
   hiddenCategories: CategorySlug[];
@@ -50,6 +54,7 @@ interface LegalMethodologyModalProps {
   onExportBackup: () => string;
   onImportBackup: (jsonText: string) => void;
   onWipeAllData: () => void;
+  onNotify?: (message: string) => void;
 }
 
 export function LegalMethodologyModal({
@@ -59,6 +64,8 @@ export function LegalMethodologyModal({
   meta,
   darkMode,
   onToggleDarkMode,
+  amoledMode,
+  onToggleAmoledMode,
   openFoodFactsEnabled,
   onSetOpenFoodFactsEnabled,
   hiddenCategories,
@@ -73,6 +80,7 @@ export function LegalMethodologyModal({
   onExportBackup,
   onImportBackup,
   onWipeAllData,
+  onNotify,
 }: LegalMethodologyModalProps) {
   const { lang, setLang, t } = useI18n();
   const [tab, setTab] = useState<LegalModalTab>(initialTab);
@@ -106,6 +114,8 @@ export function LegalMethodologyModal({
     link.click();
     link.remove();
     URL.revokeObjectURL(url);
+    triggerHaptic(8);
+    onNotify?.(t.toastBackupDownloaded);
   };
 
   const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -336,32 +346,16 @@ export function LegalMethodologyModal({
                       {t.languageSettingDesc}
                     </p>
                   </div>
-                  <div className="inline-flex shrink-0 rounded-lg border border-neutral-200 bg-neutral-100 p-0.5 dark:border-neutral-700 dark:bg-neutral-800">
-                    <button
-                      id="btn-lang-cs"
-                      type="button"
-                      onClick={() => setLang('cs')}
-                      className={`rounded-md px-2.5 py-1 text-xs font-bold transition ${
-                        lang === 'cs'
-                          ? 'bg-neutral-950 text-white dark:bg-neutral-100 dark:text-neutral-950 shadow-sm'
-                          : 'text-neutral-600 hover:text-neutral-900 dark:text-neutral-300'
-                      }`}
-                    >
-                      Čeština (CZ)
-                    </button>
-                    <button
-                      id="btn-lang-en"
-                      type="button"
-                      onClick={() => setLang('en')}
-                      className={`rounded-md px-2.5 py-1 text-xs font-bold transition ${
-                        lang === 'en'
-                          ? 'bg-neutral-950 text-white dark:bg-neutral-100 dark:text-neutral-950 shadow-sm'
-                          : 'text-neutral-600 hover:text-neutral-900 dark:text-neutral-300'
-                      }`}
-                    >
-                      English (EN)
-                    </button>
-                  </div>
+                  <SlidingSegmentedControl<'cs' | 'en'>
+                    ariaLabel={t.languageSettingTitle}
+                    value={lang}
+                    onChange={setLang}
+                    tone="contrast"
+                    options={[
+                      { id: 'btn-lang-cs', value: 'cs', label: 'CZ' },
+                      { id: 'btn-lang-en', value: 'en', label: 'EN' },
+                    ]}
+                  />
                 </div>
 
                 <hr className="border-neutral-100 dark:border-neutral-800" />
@@ -375,19 +369,30 @@ export function LegalMethodologyModal({
                       {t.darkModeDesc}
                     </p>
                   </div>
-                  <button
-                    type="button"
-                    role="switch"
-                    aria-checked={darkMode}
-                    onClick={onToggleDarkMode}
-                    className={`rounded-lg px-3 py-1.5 text-xs font-bold transition ${
-                      darkMode
-                        ? 'bg-neutral-950 text-white dark:bg-neutral-100 dark:text-neutral-950'
-                        : 'border border-neutral-300 bg-neutral-100 text-neutral-700 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-200'
-                    }`}
-                  >
-                    {darkMode ? t.stateOn : t.stateOff}
-                  </button>
+                  <SquishToggle
+                    checked={darkMode}
+                    onChange={() => onToggleDarkMode()}
+                    ariaLabel={t.darkModeTitle}
+                  />
+                </div>
+
+                <hr className="border-neutral-100 dark:border-neutral-800" />
+
+                <div className="flex items-center justify-between gap-4">
+                  <div>
+                    <p className="font-bold text-neutral-900 dark:text-white">
+                      {t.amoledModeTitle}
+                    </p>
+                    <p className="text-[11px] text-neutral-500 dark:text-neutral-400">
+                      {t.amoledModeDesc}
+                    </p>
+                  </div>
+                  <SquishToggle
+                    id="btn-toggle-amoled-mode"
+                    checked={amoledMode}
+                    onChange={() => onToggleAmoledMode()}
+                    ariaLabel={t.amoledModeTitle}
+                  />
                 </div>
 
                 <hr className="border-neutral-100 dark:border-neutral-800" />
@@ -402,20 +407,12 @@ export function LegalMethodologyModal({
                       <strong>ODbL / CC-BY-SA 3.0</strong>.
                     </p>
                   </div>
-                  <button
+                  <SquishToggle
                     id="btn-toggle-openfoodfacts"
-                    type="button"
-                    role="switch"
-                    aria-checked={openFoodFactsEnabled}
-                    onClick={() => onSetOpenFoodFactsEnabled(!openFoodFactsEnabled)}
-                    className={`shrink-0 rounded-lg px-3 py-1.5 text-xs font-bold transition ${
-                      openFoodFactsEnabled
-                        ? 'bg-neutral-950 text-white dark:bg-neutral-100 dark:text-neutral-950'
-                        : 'border border-neutral-300 bg-neutral-100 text-neutral-700 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-200'
-                    }`}
-                  >
-                    {openFoodFactsEnabled ? t.stateOn : t.stateOff}
-                  </button>
+                    checked={openFoodFactsEnabled}
+                    onChange={(next) => onSetOpenFoodFactsEnabled(next)}
+                    ariaLabel={t.offTitle}
+                  />
                 </div>
 
                 <hr className="border-neutral-100 dark:border-neutral-800" />
@@ -439,30 +436,22 @@ export function LegalMethodologyModal({
                       </p>
                     )}
                   </div>
-                  <button
+                  <SquishToggle
                     id="btn-toggle-watchlist-notifications"
-                    type="button"
-                    role="switch"
-                    aria-checked={notificationsEnabled}
+                    checked={notificationsEnabled}
                     disabled={
                       !notificationsSupported ||
                       (notificationsPermission === 'denied' && !notificationsEnabled)
                     }
-                    onClick={() => {
+                    ariaLabel={t.notifSettingTitle}
+                    onChange={() => {
                       if (notificationsEnabled) {
                         onDisableNotifications();
                       } else {
                         void onEnableNotifications();
                       }
                     }}
-                    className={`shrink-0 rounded-lg px-3 py-1.5 text-xs font-bold transition disabled:opacity-50 ${
-                      notificationsEnabled
-                        ? 'bg-neutral-950 text-white dark:bg-neutral-100 dark:text-neutral-950'
-                        : 'border border-neutral-300 bg-neutral-100 text-neutral-700 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-200'
-                    }`}
-                  >
-                    {notificationsEnabled ? t.stateOn : t.stateOff}
-                  </button>
+                  />
                 </div>
 
                 {/* Skryté kategorie (v1.7 – klidnější hlavní stránka bez věcí, které uživatel nenakupuje) */}
@@ -922,25 +911,37 @@ export function LegalMethodologyModal({
                             href={AUTHOR_PROFILE.liberapayUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 rounded-lg bg-amber-500 px-3 py-1.5 text-xs font-bold text-neutral-950 shadow-sm transition hover:bg-amber-400"
+                            className="btn-ink-fill tactile-press inline-flex items-center gap-1.5 rounded-lg bg-amber-500 px-3 py-1.5 text-xs font-bold text-neutral-950 shadow-sm hover:bg-amber-400"
                           >
                             <Heart className="h-3.5 w-3.5 fill-current" />
                             <span>{t.aboutAppSupportBtn}</span>
                             <ExternalLink className="h-3 w-3 opacity-80" />
                           </a>
                         )}
-                        <button
-                          id="btn-open-roadmap"
-                          type="button"
-                          onClick={onOpenRoadmap}
-                          className="inline-flex items-center gap-1.5 rounded-lg border border-neutral-300 bg-white px-3 py-1.5 text-xs font-semibold text-neutral-700 transition hover:border-neutral-500 hover:text-neutral-950 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200 dark:hover:border-neutral-400"
-                        >
-                          <MapIcon className="h-3.5 w-3.5 text-neutral-900 dark:text-neutral-100" />
-                          <span>{t.aboutAppRoadmapBtn}</span>
-                        </button>
+                        <div className="flex flex-wrap items-center gap-2">
+                          <button
+                            id="btn-open-roadmap"
+                            type="button"
+                            onClick={onOpenRoadmap}
+                            className="btn-ink-fill btn-ink-fill-neutral tactile-press inline-flex items-center gap-1.5 rounded-lg border border-neutral-300 bg-white px-3 py-1.5 text-xs font-semibold text-neutral-700 hover:border-neutral-500 hover:text-neutral-950 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200 dark:hover:border-neutral-400"
+                          >
+                            <MapIcon className="h-3.5 w-3.5 text-neutral-900 dark:text-neutral-100" />
+                            <span>{t.aboutAppRoadmapBtn}</span>
+                          </button>
+                          <a
+                            id="link-about-app-github"
+                            href="https://github.com/jhej106/cenovy-kompas"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="btn-ink-fill btn-ink-fill-neutral tactile-press inline-flex items-center gap-1.5 rounded-lg border border-neutral-300 bg-white px-3 py-1.5 text-xs font-semibold text-neutral-700 hover:border-neutral-500 hover:text-neutral-950 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200 dark:hover:border-neutral-400"
+                          >
+                            <span>{t.aboutAppGithubBtn}</span>
+                            <ExternalLink className="h-3 w-3 text-neutral-400" />
+                          </a>
+                        </div>
                       </div>
                       <span className="font-mono text-[10px] tracking-wide text-neutral-400 dark:text-neutral-500">
-                        Cenový Kompas v1.9.0 · by jhej106
+                        Cenový Kompas V2 · by jhej106
                       </span>
                     </div>
                   </div>

@@ -167,6 +167,9 @@ def compute_offer_rating(
         ]
 
     median_180d = round(_weighted_median(weighted_180), 2)
+    prices_180d = [price for price, _ in weighted_180] + [current_unit]
+    min_180d = round(min(prices_180d), 2)
+    max_180d = round(max(prices_180d), 2)
     diff_vs_median = (median_180d - current_unit) / median_180d if median_180d > 0 else 0.0
 
     if diff_vs_median <= 0.0:
@@ -340,6 +343,8 @@ def compute_offer_rating(
         percentile_score=round(_clamp(percentile_score), 1),
         market_score=round(market_score, 1) if market_score is not None else None,
         median_180d_unit_price_czk=median_180d,
+        min_180d_unit_price_czk=min_180d,
+        max_180d_unit_price_czk=max_180d,
         regular_receipt_median_unit_price_czk=regular_receipt_median,
         promo_weeks_ratio_26w=freq_ratio,
         min_365d_unit_price_czk=min_365d,

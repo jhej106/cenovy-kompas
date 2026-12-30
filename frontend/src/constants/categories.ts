@@ -6,6 +6,7 @@ export const STORAGE_KEYS = {
   GROUPING_MODE: 'kompas_grouping_mode_v1',
   WATCHLIST: 'kompas_watchlist_v1',
   DARK_MODE: 'kompas_dark_mode_v1',
+  AMOLED_MODE: 'kompas_amoled_mode_v1',
   OPEN_FOOD_FACTS: 'kompas_openfoodfacts_optin_v1',
   LANGUAGE: 'kompas_language_v1',
   WATCHLIST_NOTIFICATIONS: 'kompas_watchlist_notifications_v1',

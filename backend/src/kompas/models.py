@@ -199,6 +199,8 @@ class RatingComponents(BaseModel):
     percentile_score: float = Field(ge=0.0, le=100.0)
     market_score: float | None = Field(default=None, ge=0.0, le=100.0)
     median_180d_unit_price_czk: float = Field(gt=0)
+    min_180d_unit_price_czk: float | None = Field(default=None, gt=0)
+    max_180d_unit_price_czk: float | None = Field(default=None, gt=0)
     regular_receipt_median_unit_price_czk: float | None = Field(default=None, gt=0)
     promo_weeks_ratio_26w: float = Field(ge=0.0, le=1.0)
     min_365d_unit_price_czk: float = Field(gt=0)

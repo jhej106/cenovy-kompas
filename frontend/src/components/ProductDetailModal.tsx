@@ -7,10 +7,11 @@ import {
   Loader2,
   ReceiptText,
   Share2,
+  Star,
   Store,
   X,
 } from 'lucide-react';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { getCategoryLabel } from '../constants/categories';
 import { useI18n } from '../i18n/I18nContext';
 import { getLocalizedGradeLabel } from '../i18n/translations';
@@ -23,17 +24,21 @@ import type {
 } from '../types';
 import {
   fetchApiJson,
+  formatBaseUnit,
   formatCzk,
+  formatPackageSize,
   formatUnitCzk,
   getEffectivePrice,
   getEffectiveRating,
   getEffectiveUnitPrice,
 } from '../utils/formatters';
+import { triggerHaptic } from '../utils/tactile';
 import { CrossStoreCompare } from './CrossStoreCompare';
 import { PriceStepChart } from './PriceStepChart';
 import { RatingBadge } from './RatingBadge';
 import { RatingBreakdownPanel } from './RatingBreakdownPanel';
 import { ShrinkflationNotice } from './ShrinkflationNotice';
+import { PriceRangeBar, SlingshotSlider } from './TactileControls';
 
 interface ProductDetailModalProps {
   productId: string | null;
@@ -44,11 +49,13 @@ interface ProductDetailModalProps {
   activeZoneIds: string[];
   loyaltyMode: boolean;
   darkMode: boolean;
+  amoledMode?: boolean;
   asOfDate: string;
   watchEntry: WatchlistEntry | undefined;
   onToggleWatch: (productId: string, suggestedTarget: number | null) => void;
   onUpdateTargetPrice: (productId: string, targetPriceCzk: number | null) => void;
   onOpenMethodology: () => void;
+  onNotify?: (message: string) => void;
 }
 
 export function ProductDetailModal({
@@ -60,11 +67,13 @@ export function ProductDetailModal({
   activeZoneIds,
   loyaltyMode,
   darkMode,
+  amoledMode = false,
   asOfDate,
   watchEntry,
   onToggleWatch,
   onUpdateTargetPrice,
   onOpenMethodology,
+  onNotify,
 }: ProductDetailModalProps) {
   const { lang, t } = useI18n();
   const [detail, setDetail] = useState<ProductDetailPayload | null>(null);
@@ -78,7 +87,16 @@ export function ProductDetailModal({
   const [isBreakdownOpen, setIsBreakdownOpen] = useState(false);
   const [isStoresOpen, setIsStoresOpen] = useState(false);
 
+  // V2: Gesture Spring Bottom Sheet na mobilních zařízeních
+  const [dragY, setDragY] = useState(0);
+  const [isDragging, setIsDragging] = useState(false);
+  const dragStartRef = useRef<{ y: number; time: number } | null>(null);
+
   useEffect(() => {
+    setDragY(0);
+    setIsDragging(false);
+    dragStartRef.current = null;
+
     if (!productId) {
       setDetail(null);
       return;
@@ -121,13 +139,36 @@ export function ProductDetailModal({
     );
   }, [watchEntry]);
 
-  const cheapestOffer = useMemo(() => {
-    if (!detail || detail.active_offers.length === 0) return null;
-    const sorted = [...detail.active_offers].sort(
-      (a, b) => getEffectiveUnitPrice(a, loyaltyMode) - getEffectiveUnitPrice(b, loyaltyMode)
+  const sortedActiveOffers = useMemo(() => {
+    if (!detail || detail.active_offers.length === 0) return [];
+    return [...detail.active_offers].sort(
+      (a, b) =>
+        getEffectiveUnitPrice(a, loyaltyMode) - getEffectiveUnitPrice(b, loyaltyMode)
     );
-    return sorted[0];
   }, [detail, loyaltyMode]);
+
+  const cheapestOffer = sortedActiveOffers[0] ?? null;
+
+  const crossStoreBestVariant = useMemo(() => {
+    if (sortedActiveOffers.length < 2 || !cheapestOffer) return null;
+    const distinctSizes = new Set(
+      sortedActiveOffers.map(
+        (o) => `${o.package_size}_${o.package_unit}_${o.is_per_100g ? 1 : 0}`
+      )
+    );
+    if (distinctSizes.size < 2) return null;
+    const mostExpensive = sortedActiveOffers[sortedActiveOffers.length - 1];
+    const bestUnit = getEffectiveUnitPrice(cheapestOffer, loyaltyMode);
+    const worstUnit = getEffectiveUnitPrice(mostExpensive, loyaltyMode);
+    const pct =
+      worstUnit > 0 ? Math.round(((worstUnit - bestUnit) / worstUnit) * 100) : 0;
+    return {
+      offer: cheapestOffer,
+      worstOffer: mostExpensive,
+      bestUnit,
+      savingsPct: pct,
+    };
+  }, [cheapestOffer, loyaltyMode, sortedActiveOffers]);
 
   const highlightedOffer = useMemo(() => {
     if (!detail || detail.active_offers.length === 0) return null;
@@ -142,10 +183,64 @@ export function ProductDetailModal({
   const activeRating = highlightedOffer
     ? getEffectiveRating(highlightedOffer, loyaltyMode)
     : null;
+  const effHighlightPrice = highlightedOffer
+    ? getEffectivePrice(highlightedOffer, loyaltyMode)
+    : null;
+  const effHighlightUnit = highlightedOffer
+    ? getEffectiveUnitPrice(highlightedOffer, loyaltyMode)
+    : null;
 
   const uniqueChainsCount = detail
     ? new Set(detail.active_offers.map((o) => o.chain_id)).size
     : 0;
+
+  const sliderMin = effHighlightPrice
+    ? Math.max(1, Math.floor(effHighlightPrice * 0.5))
+    : 10;
+  const sliderMax = effHighlightPrice
+    ? Math.max(sliderMin + 5, Math.ceil(effHighlightPrice * 1.15))
+    : 100;
+  const parsedTarget = parseFloat(targetInput.replace(',', '.'));
+  const sliderValue =
+    Number.isFinite(parsedTarget) && parsedTarget > 0
+      ? Math.round(Math.min(sliderMax, Math.max(sliderMin, parsedTarget)))
+      : effHighlightPrice
+        ? Math.round(effHighlightPrice)
+        : sliderMin;
+
+  const handleSheetTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
+    if (typeof window !== 'undefined' && window.innerWidth >= 640) return;
+    const touch = e.touches[0];
+    if (!touch) return;
+    dragStartRef.current = { y: touch.clientY, time: Date.now() };
+    setIsDragging(true);
+  };
+
+  const handleSheetTouchMove = (e: React.TouchEvent<HTMLDivElement>) => {
+    if (!dragStartRef.current) return;
+    const touch = e.touches[0];
+    if (!touch) return;
+    const dy = touch.clientY - dragStartRef.current.y;
+    // Směrem nahoru pružinový odpor (rubber-band), dolů plynulý posun
+    setDragY(dy >= 0 ? dy : dy * 0.16);
+  };
+
+  const handleSheetTouchEnd = () => {
+    if (!dragStartRef.current) return;
+    const elapsed = Math.max(1, Date.now() - dragStartRef.current.time);
+    const velocity = dragY / elapsed;
+    const shouldClose = dragY > 96 || (dragY > 36 && velocity > 0.55);
+    dragStartRef.current = null;
+    setIsDragging(false);
+
+    if (shouldClose) {
+      triggerHaptic(10);
+      setDragY(0);
+      onClose();
+    } else {
+      setDragY(0);
+    }
+  };
 
   const handleShareProduct = async () => {
     if (!detail) return;
@@ -157,9 +252,7 @@ export function ProductDetailModal({
       shareUrl.searchParams.delete('zone');
     }
     const urlStr = shareUrl.toString();
-    const priceLabel = highlightedOffer
-      ? formatCzk(getEffectivePrice(highlightedOffer, loyaltyMode), lang)
-      : '';
+    const priceLabel = effHighlightPrice ? formatCzk(effHighlightPrice, lang) : '';
     const shareText = priceLabel
       ? t.shareTextTemplate
           .replace('{name}', detail.product.canonical_name)
@@ -181,10 +274,11 @@ export function ProductDetailModal({
 
     try {
       await navigator.clipboard.writeText(urlStr);
+      triggerHaptic(8);
       setShareCopied(true);
+      onNotify?.(t.toastLinkCopied);
       window.setTimeout(() => setShareCopied(false), 2200);
     } catch {
-      // Fallback bez Clipboard API
       window.prompt(t.shareProductBtn, urlStr);
     }
   };
@@ -225,71 +319,91 @@ export function ProductDetailModal({
       })()
     : '';
 
+  const backdropAlpha = Math.max(0.2, 0.6 - Math.max(0, dragY) / 500);
+
   return (
     <div
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
-      className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 p-0 backdrop-blur-sm sm:items-center sm:p-4"
+      style={{ backgroundColor: `rgba(0, 0, 0, ${backdropAlpha.toFixed(2)})` }}
+      className="fixed inset-0 z-50 flex items-end justify-center p-0 backdrop-blur-sm transition-colors sm:items-center sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="product-detail-title"
     >
-      <div className="flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-t-2xl border border-neutral-200 bg-white shadow-2xl sm:rounded-2xl dark:border-neutral-800 dark:bg-[#141414]">
-        {/* Mobilní úchopový indikátor (Bottom Sheet) */}
-        <div className="mx-auto mt-2.5 h-1 w-10 rounded-full bg-neutral-300 sm:hidden dark:bg-neutral-700" />
-        {/* Záhlaví detailu */}
-        <div className="flex items-start justify-between gap-4 border-b border-neutral-200 px-5 py-4 dark:border-neutral-800">
-          <div>
-            {detail && (
-              <p className="font-mono text-[11px] text-neutral-500 dark:text-neutral-400">
-                {getCategoryLabel(detail.product.category_slug, lang)}
-                {detail.product.brand ? ` · ${detail.product.brand}` : ''}
-                {detail.product.ean_primary ? ` · EAN ${detail.product.ean_primary}` : ''}
-              </p>
-            )}
-            <h2
-              id="product-detail-title"
-              className="mt-0.5 text-lg font-bold tracking-tight text-neutral-950 dark:text-neutral-50"
-            >
-              {detail?.product.canonical_name ?? t.detailLoadingTitle}
-            </h2>
-          </div>
-
-          <div className="flex shrink-0 items-center gap-1.5">
-            {detail && (
-              <button
-                id="btn-share-product"
-                type="button"
-                onClick={handleShareProduct}
-                className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition ${
-                  shareCopied
-                    ? 'border-emerald-600 bg-emerald-50 text-emerald-800 dark:border-emerald-500 dark:bg-emerald-950/60 dark:text-emerald-300'
-                    : 'border-neutral-200 bg-neutral-50 text-neutral-700 hover:border-neutral-400 hover:text-neutral-950 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-200'
-                }`}
+      <div
+        style={{
+          transform: dragY !== 0 ? `translateY(${dragY.toFixed(1)}px)` : undefined,
+          transition: isDragging
+            ? 'none'
+            : 'transform 300ms cubic-bezier(0.34, 1.4, 0.64, 1)',
+        }}
+        className="flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-t-2xl border border-neutral-200 bg-white shadow-2xl sm:rounded-2xl dark:border-neutral-800 dark:bg-[#141414]"
+      >
+        {/* Mobilní gesto úchopu (Bottom Sheet drag-to-dismiss) */}
+        <div
+          onTouchStart={handleSheetTouchStart}
+          onTouchMove={handleSheetTouchMove}
+          onTouchEnd={handleSheetTouchEnd}
+          onTouchCancel={handleSheetTouchEnd}
+          style={{ touchAction: 'none' }}
+          className="cursor-grab select-none active:cursor-grabbing sm:cursor-auto"
+        >
+          <div className="mx-auto mb-1 mt-2.5 h-1.5 w-11 rounded-full bg-neutral-300 sm:hidden dark:bg-neutral-700" />
+          {/* Záhlaví detailu */}
+          <div className="flex items-start justify-between gap-4 border-b border-neutral-200 px-5 py-3.5 sm:py-4 dark:border-neutral-800">
+            <div>
+              {detail && (
+                <p className="font-mono text-[11px] text-neutral-500 dark:text-neutral-400">
+                  {getCategoryLabel(detail.product.category_slug, lang)}
+                  {detail.product.brand ? ` · ${detail.product.brand}` : ''}
+                  {detail.product.ean_primary ? ` · EAN ${detail.product.ean_primary}` : ''}
+                </p>
+              )}
+              <h2
+                id="product-detail-title"
+                className="mt-0.5 text-lg font-bold tracking-tight text-neutral-950 dark:text-neutral-50"
               >
-                {shareCopied ? (
-                  <Check className="h-3.5 w-3.5" />
-                ) : (
-                  <Share2 className="h-3.5 w-3.5" />
-                )}
-                <span>{shareCopied ? t.shareCopiedLabel : t.shareProductBtn}</span>
+                {detail?.product.canonical_name ?? t.detailLoadingTitle}
+              </h2>
+            </div>
+
+            <div className="flex shrink-0 items-center gap-1.5">
+              {detail && (
+                <button
+                  id="btn-share-product"
+                  type="button"
+                  onClick={handleShareProduct}
+                  className={`tactile-press inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium ${
+                    shareCopied
+                      ? 'border-emerald-600 bg-emerald-50 text-emerald-800 dark:border-emerald-500 dark:bg-emerald-950/60 dark:text-emerald-300'
+                      : 'border-neutral-200 bg-neutral-50 text-neutral-700 hover:border-neutral-400 hover:text-neutral-950 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-200'
+                  }`}
+                >
+                  {shareCopied ? (
+                    <Check className="h-3.5 w-3.5" />
+                  ) : (
+                    <Share2 className="h-3.5 w-3.5" />
+                  )}
+                  <span>{shareCopied ? t.shareCopiedLabel : t.shareProductBtn}</span>
+                </button>
+              )}
+              <button
+                id="btn-close-product-detail"
+                type="button"
+                onClick={onClose}
+                aria-label={t.detailCloseAria}
+                className="tactile-press rounded-lg p-1.5 text-neutral-500 hover:bg-neutral-100 hover:text-neutral-950 dark:text-neutral-400 dark:hover:bg-neutral-800 dark:hover:text-white"
+              >
+                <X className="h-5 w-5" />
               </button>
-            )}
-            <button
-              id="btn-close-product-detail"
-              type="button"
-              onClick={onClose}
-              aria-label={t.detailCloseAria}
-              className="rounded-lg p-1.5 text-neutral-500 hover:bg-neutral-100 hover:text-neutral-950 dark:text-neutral-400 dark:hover:bg-neutral-800 dark:hover:text-white"
-            >
-              <X className="h-5 w-5" />
-            </button>
+            </div>
           </div>
         </div>
 
         {/* Tělo modálu */}
-        <div className="flex-1 space-y-4 overflow-y-auto p-5">
+        <div className="flex-1 space-y-4 overflow-y-auto p-4 sm:p-5">
           {loading && (
             <div className="flex items-center justify-center py-14 text-sm text-neutral-500">
               <Loader2 className="mr-2 h-5 w-5 animate-spin text-neutral-900 dark:text-neutral-100" />
@@ -305,87 +419,162 @@ export function ProductDetailModal({
 
           {detail && !loading && (
             <>
-              {/* Stručný přehled nejlepší ceny + Hlídání cílové ceny (Watchlist) */}
-              <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-neutral-200 bg-neutral-50 p-3.5 dark:border-neutral-800 dark:bg-neutral-800/50">
-                <div className="flex flex-wrap items-center gap-3">
-                  {highlightedOffer && (
-                    <div className="flex items-baseline gap-2 pr-2">
-                      <span className="text-lg font-extrabold tabular-nums text-neutral-900 dark:text-white">
-                        {formatCzk(getEffectivePrice(highlightedOffer, loyaltyMode), lang)}
-                      </span>
-                      <span className="text-xs font-semibold tabular-nums text-neutral-500 dark:text-neutral-400">
-                        (
-                        {formatUnitCzk(
-                          getEffectiveUnitPrice(highlightedOffer, loyaltyMode),
-                          detail.product.base_unit,
-                          lang
-                        )}
-                        )
-                      </span>
-                    </div>
-                  )}
+              {/* Stručný přehled nejlepší ceny + 6M range + Hlídání cílové ceny (Watchlist + slingshot slider) */}
+              <div className="space-y-3 rounded-xl border border-neutral-200 bg-neutral-50 p-3.5 dark:border-neutral-800 dark:bg-neutral-800/40">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex flex-wrap items-center gap-3">
+                    {highlightedOffer && effHighlightPrice !== null && effHighlightUnit !== null && (
+                      <div className="flex items-baseline gap-2 pr-1">
+                        <span className="text-lg font-extrabold tabular-nums text-neutral-950 dark:text-white">
+                          {formatCzk(effHighlightPrice, lang)}
+                        </span>
+                        <span className="font-mono text-xs font-medium tabular-nums text-neutral-500 dark:text-neutral-400">
+                          ({formatUnitCzk(effHighlightUnit, detail.product.base_unit, lang)})
+                        </span>
+                      </div>
+                    )}
 
-                  <button
-                    type="button"
-                    onClick={() =>
-                      onToggleWatch(
+                    <button
+                      type="button"
+                      onClick={() =>
+                        onToggleWatch(detail.product.id, effHighlightPrice)
+                      }
+                      className={`tactile-press inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold ${
+                        watchEntry
+                          ? 'bg-neutral-950 text-white dark:bg-neutral-100 dark:text-neutral-950'
+                          : 'border border-neutral-300 bg-white text-neutral-700 hover:border-neutral-500 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200'
+                      }`}
+                    >
+                      <Bookmark
+                        className={`h-3.5 w-3.5 ${watchEntry ? 'fill-current' : ''}`}
+                      />
+                      <span>{watchEntry ? t.watchingBtn : t.watchBtn}</span>
+                    </button>
+                  </div>
+
+                  <form
+                    onSubmit={(e) => {
+                      e.preventDefault();
+                      const parsed = parseFloat(targetInput.replace(',', '.'));
+                      onUpdateTargetPrice(
                         detail.product.id,
-                        highlightedOffer
-                          ? getEffectivePrice(highlightedOffer, loyaltyMode)
-                          : null
-                      )
-                    }
-                    className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition ${
-                      watchEntry
-                        ? 'bg-neutral-950 text-white dark:bg-neutral-100 dark:text-neutral-950'
-                        : 'border border-neutral-300 bg-white text-neutral-700 hover:border-neutral-500 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200'
-                    }`}
+                        Number.isFinite(parsed) && parsed > 0 ? parsed : null
+                      );
+                    }}
+                    className="flex items-center gap-2 text-xs"
                   >
-                    <Bookmark
-                      className={`h-3.5 w-3.5 ${watchEntry ? 'fill-current' : ''}`}
+                    <label
+                      htmlFor="input-target-price"
+                      className="font-medium text-neutral-600 dark:text-neutral-300"
+                    >
+                      {t.targetPriceLabel}
+                    </label>
+                    <input
+                      id="input-target-price"
+                      type="text"
+                      inputMode="decimal"
+                      value={targetInput}
+                      onChange={(e) => setTargetInput(e.target.value)}
+                      placeholder={
+                        effHighlightPrice !== null
+                          ? formatCzk(effHighlightPrice, lang)
+                          : t.targetPricePlaceholder
+                      }
+                      className="w-24 rounded-lg border border-neutral-300 bg-white px-2.5 py-1 text-xs font-semibold tabular-nums text-neutral-900 dark:border-neutral-700 dark:bg-neutral-900 dark:text-white"
                     />
-                    <span>{watchEntry ? t.watchingBtn : t.watchBtn}</span>
-                  </button>
+                    <button
+                      type="submit"
+                      className="btn-ink-fill tactile-press rounded-lg bg-neutral-900 px-3 py-1 text-xs font-semibold text-white dark:bg-neutral-100 dark:text-neutral-950"
+                    >
+                      <span>{t.saveLimitBtn}</span>
+                    </button>
+                  </form>
                 </div>
 
-                <form
-                  onSubmit={(e) => {
-                    e.preventDefault();
-                    const parsed = parseFloat(targetInput.replace(',', '.'));
-                    onUpdateTargetPrice(
-                      detail.product.id,
-                      Number.isFinite(parsed) && parsed > 0 ? parsed : null
-                    );
-                  }}
-                  className="flex items-center gap-2 text-xs"
-                >
-                  <label
-                    htmlFor="input-target-price"
-                    className="font-medium text-neutral-600 dark:text-neutral-300"
-                  >
-                    {t.targetPriceLabel}
-                  </label>
-                  <input
-                    id="input-target-price"
-                    type="text"
-                    inputMode="decimal"
-                    value={targetInput}
-                    onChange={(e) => setTargetInput(e.target.value)}
-                    placeholder={
-                      highlightedOffer
-                        ? formatCzk(getEffectivePrice(highlightedOffer, loyaltyMode), lang)
-                        : t.targetPricePlaceholder
-                    }
-                    className="w-24 rounded-lg border border-neutral-300 bg-white px-2.5 py-1 text-xs font-semibold tabular-nums text-neutral-900 dark:border-neutral-700 dark:bg-neutral-900 dark:text-white"
+                {effHighlightUnit !== null &&
+                  activeRating?.components?.min_180d_unit_price_czk &&
+                  activeRating?.components?.max_180d_unit_price_czk && (
+                    <PriceRangeBar
+                      currentUnitPrice={effHighlightUnit}
+                      minUnitPrice={activeRating.components.min_180d_unit_price_czk}
+                      maxUnitPrice={activeRating.components.max_180d_unit_price_czk}
+                      medianUnitPrice={activeRating.components.median_180d_unit_price_czk}
+                      baseUnit={detail.product.base_unit}
+                      isYearlyLow={activeRating.is_yearly_low}
+                      lang={lang}
+                      tooltipTemplate={t.range6mTooltip}
+                    />
+                  )}
+
+                {effHighlightPrice !== null && (
+                  <SlingshotSlider
+                    id="slider-target-price-detail"
+                    min={sliderMin}
+                    max={sliderMax}
+                    step={1}
+                    value={sliderValue}
+                    onChange={(nextVal) => setTargetInput(String(nextVal))}
+                    label={t.targetPriceSliderLabel}
+                    valueDisplay={formatCzk(sliderValue, lang)}
+                    minLabel={formatCzk(sliderMin, lang)}
+                    maxLabel={formatCzk(sliderMax, lang)}
                   />
-                  <button
-                    type="submit"
-                    className="rounded-lg bg-neutral-800 px-3 py-1 text-xs font-semibold text-white hover:bg-neutral-900 dark:bg-neutral-200 dark:text-neutral-900"
-                  >
-                    {t.saveLimitBtn}
-                  </button>
-                </form>
+                )}
               </div>
+
+              {/* V2: Nejvýhodnější varianta napříč aktivními obchody při více velikostech balení */}
+              {crossStoreBestVariant && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    triggerHaptic(6);
+                    setChartZoneId(crossStoreBestVariant.offer.price_zone_id);
+                  }}
+                  className="tactile-press flex w-full flex-wrap items-center gap-1.5 rounded-xl border border-emerald-200/80 bg-emerald-50/75 px-3.5 py-2.5 text-left text-xs text-emerald-900 hover:border-emerald-400 dark:border-emerald-900/60 dark:bg-emerald-950/30 dark:text-emerald-200"
+                >
+                  <Star className="h-3.5 w-3.5 shrink-0 fill-emerald-600 text-emerald-600 dark:fill-emerald-400 dark:text-emerald-400" />
+                  <span className="font-semibold">{t.bestValueVariantPrefix}</span>
+                  <span className="font-bold">
+                    {formatPackageSize(
+                      crossStoreBestVariant.offer.package_size,
+                      crossStoreBestVariant.offer.package_unit,
+                      crossStoreBestVariant.offer.is_per_100g,
+                      lang
+                    )}
+                  </span>
+                  <span>
+                    ·{' '}
+                    {chainsMap.get(crossStoreBestVariant.offer.chain_id)?.name ??
+                      crossStoreBestVariant.offer.chain_id}
+                  </span>
+                  <span className="font-mono font-semibold tabular-nums">
+                    (
+                    {formatUnitCzk(
+                      crossStoreBestVariant.bestUnit,
+                      detail.product.base_unit,
+                      lang
+                    )}
+                    )
+                  </span>
+                  {crossStoreBestVariant.savingsPct >= 3 && (
+                    <span className="text-emerald-800/90 dark:text-emerald-300/90">
+                      ·{' '}
+                      {t.bestValueLessPerUnit
+                        .replace('{pct}', String(crossStoreBestVariant.savingsPct))
+                        .replace('{unit}', formatBaseUnit(detail.product.base_unit, lang))
+                        .replace(
+                          '{other}',
+                          formatPackageSize(
+                            crossStoreBestVariant.worstOffer.package_size,
+                            crossStoreBestVariant.worstOffer.package_unit,
+                            crossStoreBestVariant.worstOffer.is_per_100g,
+                            lang
+                          )
+                        )}
+                    </span>
+                  )}
+                </button>
+              )}
 
               {/* Případné upozornění na změnu velikosti balení */}
               <ShrinkflationNotice events={detail.shrinkflation_events} />
@@ -407,6 +596,7 @@ export function ProductDetailModal({
                   }
                   shrinkflationEvents={detail.shrinkflation_events}
                   darkMode={darkMode}
+                  amoledMode={amoledMode}
                   asOfDate={asOfDate}
                 />
               </div>
@@ -418,7 +608,10 @@ export function ProductDetailModal({
                     id="btn-toggle-rating-breakdown"
                     type="button"
                     aria-expanded={isBreakdownOpen}
-                    onClick={() => setIsBreakdownOpen((prev) => !prev)}
+                    onClick={() => {
+                      triggerHaptic(5);
+                      setIsBreakdownOpen((prev) => !prev);
+                    }}
                     className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition hover:bg-neutral-50 dark:hover:bg-neutral-800/60"
                   >
                     <div className="flex min-w-0 items-center gap-2.5">
@@ -463,7 +656,10 @@ export function ProductDetailModal({
                   id="btn-toggle-all-stores"
                   type="button"
                   aria-expanded={isStoresOpen}
-                  onClick={() => setIsStoresOpen((prev) => !prev)}
+                  onClick={() => {
+                    triggerHaptic(5);
+                    setIsStoresOpen((prev) => !prev);
+                  }}
                   className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition hover:bg-neutral-50 dark:hover:bg-neutral-800/60"
                 >
                   <div className="flex min-w-0 items-center gap-2.5">

@@ -156,3 +156,79 @@ def test_ignores_proportional_price_drop_and_multipack_switch(tmp_path: Path) ->
             )
         )
         assert detect_shrinkflation_for_product(db, "prod_jogurt_1") == []
+
+
+def test_ignores_simultaneous_multi_size_variants_and_coexisting_lineup(
+    tmp_path: Path,
+) -> None:
+    """Souběžné varianty (např. Coca-Cola 2 l / 1,32 l / 0,5 l) nevyvolají planý poplach."""
+    with KompasDB(tmp_path / "multi_size.sqlite3") as db:
+        db.initialize()
+        # Case A: Souběžná akce více velikostí ve stejném období
+        db.upsert_product(
+            ProductRecord(
+                id="prod_cola_multi",
+                canonical_name="Coca-Cola",
+                brand="Coca-Cola",
+                category_slug="beverages",
+                current_package_size=2000.0,
+                current_package_unit="ml",
+                base_unit="l",
+                created_at="2026-12-01T00:00:00+00:00",
+                updated_at="2026-12-01T00:00:00+00:00",
+            )
+        )
+        for pkg_size, price, unit_price in (
+            (2000.0, 36.90, 18.45),
+            (1320.0, 59.90, 45.38),
+            (500.0, 24.90, 49.80),
+        ):
+            db.upsert_price_event(
+                PriceEvent(
+                    product_id="prod_cola_multi",
+                    price_zone_id="albert_hypermarket",
+                    price_czk=price,
+                    unit_price_czk=unit_price,
+                    package_size=pkg_size,
+                    package_unit="ml",
+                    valid_from="2026-12-27",
+                    valid_to="2027-01-03",
+                    last_verified_at="2026-12-27T06:00:00+00:00",
+                )
+            )
+        assert detect_shrinkflation_for_product(db, "prod_cola_multi") == []
+
+        # Case B: Střídající se sortiment dvou velikostí (původní 2 l se znovu vrátí)
+        db.upsert_product(
+            ProductRecord(
+                id="prod_cola_alt",
+                canonical_name="Coca-Cola varianta",
+                brand="Coca-Cola",
+                category_slug="beverages",
+                current_package_size=2000.0,
+                current_package_unit="ml",
+                base_unit="l",
+                created_at="2026-12-01T00:00:00+00:00",
+                updated_at="2026-12-01T00:00:00+00:00",
+            )
+        )
+        for v_from, v_to, pkg_size, price, unit_price in (
+            ("2026-12-10", "2026-12-16", 2000.0, 36.90, 18.45),
+            ("2026-12-17", "2026-12-23", 1500.0, 34.90, 23.27),
+            ("2026-12-24", "2026-12-30", 2000.0, 36.90, 18.45),
+        ):
+            db.upsert_price_event(
+                PriceEvent(
+                    product_id="prod_cola_alt",
+                    price_zone_id="albert_hypermarket",
+                    price_czk=price,
+                    unit_price_czk=unit_price,
+                    package_size=pkg_size,
+                    package_unit="ml",
+                    valid_from=v_from,
+                    valid_to=v_to,
+                    last_verified_at=f"{v_from}T06:00:00+00:00",
+                )
+            )
+        assert detect_shrinkflation_for_product(db, "prod_cola_alt") == []
+

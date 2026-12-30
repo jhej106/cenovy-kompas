@@ -5,9 +5,10 @@ PROČ KONTROLUJEME ZÁROVEŇ GRAMÁŽ I JEDNOTKOVOU CENU A FILTRUJEME MULTIPACKY
    za balení, takže cena za 1 kg klesne, nejde o skryté zdražení jednotkové ceny.
    Proto vyžadujeme pokles velikosti balení alespoň o 3 % PŘI ZACHOVÁNÍ NEBO RŮSTU
    jednotkové ceny (>= 99 % původní jednotkové ceny).
-2. Vylučujeme pultový prodej za 100 g (`is_per_100g`) i skoky větší než 48 %
-   (např. přechod z multipacku 6×1,5 l na 1 lahev 1,5 l), aby nedocházelo k planým
-   upozorněním u odlišných typů balení.
+2. Vylučujeme pultový prodej za 100 g (`is_per_100g`), skoky větší než 48 %
+   (např. přechod z multipacku 6×1,5 l na 1 lahev 1,5 l) i souběžně prodávané
+   varianty balení (např. 2 l, 1,32 l a 0,5 l téhož nápoje v témže období nebo
+   když se původní větší balení dále objevuje na trhu).
 3. Výstupní popis v češtině uvádí výhradně ověřitelná čísla bez hodnotících nálepek.
 """
 
@@ -78,7 +79,27 @@ def detect_shrinkflation_in_events(
         curr_date = date.fromisoformat(curr.valid_from[:10])
         days_apart = (curr_date - prev_date).days
 
-        if 0 <= days_apart <= lookback_days and curr.package_size < prev.package_size:
+        # Přeskočíme překrývající se akční okna (souběžný prodej více velikostí téhož produktu).
+        prev_valid_to = (
+            date.fromisoformat(prev.valid_to[:10]) if prev.valid_to else None
+        )
+        overlaps_prev = prev_valid_to is not None and prev_valid_to >= curr_date
+
+        # Pokud se původní větší balení dále prodává v den curr_date nebo později,
+        # jde o souběžně nabízený sortiment více velikostí, nikoliv o zmenšení balení.
+        larger_still_coexists = any(
+            other.package_unit == prev.package_unit
+            and date.fromisoformat(other.valid_from[:10]) >= curr_date
+            and abs(other.package_size - prev.package_size) / prev.package_size < 0.01
+            for other in sorted_events
+        )
+
+        if (
+            1 <= days_apart <= lookback_days
+            and not overlaps_prev
+            and not larger_still_coexists
+            and curr.package_size < prev.package_size
+        ):
             drop_ratio = (prev.package_size - curr.package_size) / prev.package_size
             if min_size_drop_ratio <= drop_ratio <= max_size_drop_ratio:
                 if curr.unit_price_czk >= prev.unit_price_czk * min_unit_price_retention:

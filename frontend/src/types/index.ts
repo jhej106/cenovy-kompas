@@ -102,6 +102,8 @@ export interface RatingComponents {
   percentile_score: number;
   market_score: number | null;
   median_180d_unit_price_czk: number;
+  min_180d_unit_price_czk?: number | null;
+  max_180d_unit_price_czk?: number | null;
   regular_receipt_median_unit_price_czk: number | null;
   promo_weeks_ratio_26w: number;
   min_365d_unit_price_czk: number;

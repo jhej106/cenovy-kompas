@@ -733,16 +733,16 @@ export function BranchSelectorModal({
               ({t.branchFooterZones.replace('{zones}', String(activeZoneIds.length))})
             </span>
             <span className="font-mono text-[10px] tracking-wide text-neutral-400/80 dark:text-neutral-500/80">
-              Cenový Kompas v1.9.0 · by jhej106
+              Cenový Kompas V2 · by jhej106
             </span>
           </div>
           <button
             id="btn-confirm-branches"
             type="button"
             onClick={onClose}
-            className="rounded-lg bg-neutral-950 px-4 py-2 text-xs font-semibold text-white hover:bg-neutral-800 dark:bg-neutral-100 dark:text-neutral-950 dark:hover:bg-white"
+            className="btn-ink-fill tactile-press rounded-lg bg-neutral-950 px-4 py-2 text-xs font-semibold text-white hover:bg-neutral-800 dark:bg-neutral-100 dark:text-neutral-950 dark:hover:bg-white"
           >
-            {t.branchConfirmBtn}
+            <span>{t.branchConfirmBtn}</span>
           </button>
         </div>
       </div>

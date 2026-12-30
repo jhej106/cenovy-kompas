@@ -1,6 +1,6 @@
 import Fuse from 'fuse.js';
-import { AlertCircle, Loader2, WifiOff } from 'lucide-react';
-import { useEffect, useMemo, useState } from 'react';
+import { AlertCircle, WifiOff } from 'lucide-react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { BranchSelectorModal } from './components/BranchSelectorModal';
 import { CompactOfferRow } from './components/CompactOfferRow';
 import { EmptyState } from './components/EmptyState';
@@ -14,12 +14,17 @@ import {
 import { ProductDetailModal } from './components/ProductDetailModal';
 import { RoadmapPage } from './components/RoadmapPage';
 import { SingleOfferCard } from './components/SingleOfferCard';
+import {
+  OfferCardSkeleton,
+  ToastStack,
+  type ToastItem,
+} from './components/TactileControls';
 import { WatchlistAlertBanner } from './components/WatchlistAlertBanner';
 import { WatchlistView } from './components/WatchlistView';
 import { useGrouping } from './hooks/useGrouping';
 import { useLoyaltyMode } from './hooks/useLoyaltyMode';
 import { useOnlineStatus } from './hooks/useOnlineStatus';
-import { usePreferences } from './hooks/usePreferences';
+import { usePreferences, type OfferViewMode } from './hooks/usePreferences';
 import { useSelectedBranches } from './hooks/useSelectedBranches';
 import { useWatchlist } from './hooks/useWatchlist';
 import {
@@ -48,6 +53,7 @@ import {
   groupOffersByProduct,
   normalizeCzechSearch,
 } from './utils/formatters';
+import { runViewTransition, triggerHaptic } from './utils/tactile';
 
 interface CatalogPayload {
   products: CatalogProduct[];
@@ -109,6 +115,17 @@ export function App() {
   } | null>(readDeepLinkTarget);
   const [watchlistBannerDismissed, setWatchlistBannerDismissed] = useState(false);
 
+  // V2: Pružinové plovoucí toasty
+  const [toasts, setToasts] = useState<ToastItem[]>([]);
+  const toastIdRef = useRef(1);
+  const pushToast = useCallback((message: string) => {
+    const id = toastIdRef.current++;
+    setToasts((prev) => [...prev.slice(-2), { id, message }]);
+    window.setTimeout(() => {
+      setToasts((prev) => prev.filter((item) => item.id !== id));
+    }, 2400);
+  }, []);
+
   // Filtry a řazení
   const [searchQuery, setSearchQuery] = useState('');
   const [sortMode, setSortMode] = useState<SortMode>('rating_desc');
@@ -119,6 +136,7 @@ export function App() {
   const [onlyYearlyLows, setOnlyYearlyLows] = useState(false);
   const [onlyShrinkflation, setOnlyShrinkflation] = useState(false);
   const [onlySinglePieceNoMin, setOnlySinglePieceNoMin] = useState(false);
+  const [minScore, setMinScore] = useState(0);
 
   // Stav uložený lokálně v prohlížeči uživatele (žádné cookies ani účty)
   const isOnline = useOnlineStatus();
@@ -149,6 +167,8 @@ export function App() {
   const {
     darkMode,
     toggleDarkMode,
+    amoledMode,
+    toggleAmoledMode,
     openFoodFactsEnabled,
     setOpenFoodFactsEnabled,
     viewMode,
@@ -491,12 +511,16 @@ export function App() {
       if (onlySinglePieceNoMin && offer.min_quantity > 1) {
         return false;
       }
+      if (minScore > 0 && (rating.score ?? -1) < minScore) {
+        return false;
+      }
       return true;
     });
   }, [
     activeOffers,
     hiddenCategorySet,
     loyaltyMode,
+    minScore,
     onlyGradesAB,
     onlyShrinkflation,
     onlySinglePieceNoMin,
@@ -520,6 +544,46 @@ export function App() {
     );
   }, [filteredOffers, groupingEnabled, loyaltyMode, sortMode]);
 
+  const handleToggleWatchWithToast = useCallback(
+    (productId: string, suggestedTarget: number | null) => {
+      const wasWatched = watchlistMap.has(productId);
+      triggerHaptic(8);
+      toggleWatch(productId, suggestedTarget);
+      pushToast(wasWatched ? t.toastWatchRemoved : t.toastWatchAdded);
+    },
+    [pushToast, t.toastWatchAdded, t.toastWatchRemoved, toggleWatch, watchlistMap]
+  );
+
+  const handleUpdateTargetWithToast = useCallback(
+    (productId: string, targetPriceCzk: number | null) => {
+      triggerHaptic(8);
+      updateTargetPrice(productId, targetPriceCzk);
+      pushToast(targetPriceCzk !== null ? t.toastTargetSaved : t.toastTargetCleared);
+    },
+    [pushToast, t.toastTargetCleared, t.toastTargetSaved, updateTargetPrice]
+  );
+
+  const handleTabChange = useCallback((nextTab: 'offers' | 'watchlist' | 'roadmap') => {
+    runViewTransition(() => {
+      setActiveTab(nextTab);
+    });
+  }, []);
+
+  const handleViewModeChange = useCallback(
+    (nextMode: OfferViewMode) => {
+      runViewTransition(() => {
+        setViewMode(nextMode);
+      });
+    },
+    [setViewMode]
+  );
+
+  const handleToggleGrouping = useCallback(() => {
+    runViewTransition(() => {
+      toggleGrouping();
+    });
+  }, [toggleGrouping]);
+
   const handleSelectCategory = (cat: CategorySlug | 'all') => {
     setSelectedCategory(cat);
     setSelectedSubcategory('all');
@@ -541,6 +605,7 @@ export function App() {
     setOnlyYearlyLows(false);
     setOnlyShrinkflation(false);
     setOnlySinglePieceNoMin(false);
+    setMinScore(0);
   };
 
   const resetAllFilters = () => {
@@ -564,7 +629,7 @@ export function App() {
       <Header
         meta={meta}
         activeTab={activeTab}
-        onTabChange={setActiveTab}
+        onTabChange={handleTabChange}
         selectedBranchesCount={selectedBranchIds.length}
         activeChainsCount={activeChainIds.length}
         watchlistCount={watchlist.length}
@@ -608,11 +673,11 @@ export function App() {
         )}
 
         {activeTab === 'roadmap' ? (
-          <RoadmapPage onBack={() => setActiveTab('offers')} />
+          <RoadmapPage onBack={() => handleTabChange('offers')} />
         ) : initialLoading ? (
-          <div className="flex items-center justify-center py-20 text-sm text-neutral-500">
-            <Loader2 className="mr-2 h-5 w-5 animate-spin text-neutral-900 dark:text-neutral-100" />
-            <span>{t.initialLoading}</span>
+          <div className="space-y-3" aria-label={t.initialLoading}>
+            <div className="skeleton-pulse h-36 rounded-xl border border-neutral-200 bg-white dark:border-neutral-800 dark:bg-[#141414]" />
+            <OfferCardSkeleton viewMode={viewMode} />
           </div>
         ) : activeTab === 'watchlist' ? (
           <WatchlistView
@@ -630,9 +695,9 @@ export function App() {
             onSelectProduct={(productId, preferredZoneId) =>
               setDetailTarget({ productId, preferredZoneId })
             }
-            onRemoveWatch={(productId) => toggleWatch(productId, null)}
-            onUpdateTargetPrice={updateTargetPrice}
-            onSwitchToOffers={() => setActiveTab('offers')}
+            onRemoveWatch={(productId) => handleToggleWatchWithToast(productId, null)}
+            onUpdateTargetPrice={handleUpdateTargetWithToast}
+            onSwitchToOffers={() => handleTabChange('offers')}
           />
         ) : (
           <>
@@ -642,7 +707,7 @@ export function App() {
                 onSelectProduct={(productId, preferredZoneId) =>
                   setDetailTarget({ productId, preferredZoneId })
                 }
-                onOpenWatchlist={() => setActiveTab('watchlist')}
+                onOpenWatchlist={() => handleTabChange('watchlist')}
                 onDismiss={() => setWatchlistBannerDismissed(true)}
               />
             )}
@@ -653,11 +718,11 @@ export function App() {
               sortMode={sortMode}
               onSortChange={setSortMode}
               viewMode={viewMode}
-              onChangeViewMode={setViewMode}
+              onChangeViewMode={handleViewModeChange}
               loyaltyMode={loyaltyMode}
               onToggleLoyalty={toggleLoyaltyMode}
               groupingEnabled={groupingEnabled}
-              onToggleGrouping={toggleGrouping}
+              onToggleGrouping={handleToggleGrouping}
               availableChains={availableChains}
               selectedChainFilter={selectedChainFilter}
               onSelectChainFilter={setSelectedChainFilter}
@@ -675,14 +740,18 @@ export function App() {
               onToggleOnlyShrinkflation={() => setOnlyShrinkflation((v) => !v)}
               onlySinglePieceNoMin={onlySinglePieceNoMin}
               onToggleOnlySinglePieceNoMin={() => setOnlySinglePieceNoMin((v) => !v)}
+              minScore={minScore}
+              onMinScoreChange={setMinScore}
               onResetAdvancedFilters={resetAdvancedFilters}
               totalResultsCount={totalDisplayed}
             />
 
             {zonesLoading && (
-              <div className="flex items-center gap-2 text-xs text-neutral-500 dark:text-neutral-400">
-                <Loader2 className="h-3.5 w-3.5 animate-spin text-neutral-900 dark:text-neutral-100" />
-                <span>{t.updatingZones}</span>
+              <div className="space-y-2" aria-label={t.updatingZones}>
+                <p className="text-xs text-neutral-500 dark:text-neutral-400">
+                  {t.updatingZones}
+                </p>
+                {totalDisplayed === 0 && <OfferCardSkeleton viewMode={viewMode} />}
               </div>
             )}
 
@@ -711,7 +780,7 @@ export function App() {
                           loyaltyMode={loyaltyMode}
                           isWatched={isWatched(group.product_id)}
                           onToggleWatch={(prodId, suggested) =>
-                            toggleWatch(prodId, suggested)
+                            handleToggleWatchWithToast(prodId, suggested)
                           }
                           onSelectProduct={(productId, preferredZoneId) =>
                             setDetailTarget({ productId, preferredZoneId })
@@ -727,7 +796,7 @@ export function App() {
                         loyaltyMode={loyaltyMode}
                         isWatched={isWatched(offer.product_id)}
                         onToggleWatch={(prodId, suggested) =>
-                          toggleWatch(prodId, suggested)
+                          handleToggleWatchWithToast(prodId, suggested)
                         }
                         onSelectProduct={(productId, preferredZoneId) =>
                           setDetailTarget({ productId, preferredZoneId })
@@ -749,7 +818,7 @@ export function App() {
                     openFoodFactsEnabled={openFoodFactsEnabled}
                     isWatched={isWatched(group.product_id)}
                     onToggleWatch={(prodId, suggested) =>
-                      toggleWatch(prodId, suggested)
+                      handleToggleWatchWithToast(prodId, suggested)
                     }
                     onSelectProduct={(productId, preferredZoneId) =>
                       setDetailTarget({ productId, preferredZoneId })
@@ -772,7 +841,7 @@ export function App() {
                     openFoodFactsEnabled={openFoodFactsEnabled}
                     isWatched={isWatched(offer.product_id)}
                     onToggleWatch={(prodId, suggested) =>
-                      toggleWatch(prodId, suggested)
+                      handleToggleWatchWithToast(prodId, suggested)
                     }
                     onSelectProduct={(productId, preferredZoneId) =>
                       setDetailTarget({ productId, preferredZoneId })
@@ -849,16 +918,18 @@ export function App() {
         activeZoneIds={activeZoneIds}
         loyaltyMode={loyaltyMode}
         darkMode={darkMode}
+        amoledMode={amoledMode}
         asOfDate={meta?.as_of_date ?? new Date().toISOString().slice(0, 10)}
         watchEntry={
           detailTarget ? watchlistMap.get(detailTarget.productId) : undefined
         }
-        onToggleWatch={toggleWatch}
-        onUpdateTargetPrice={updateTargetPrice}
+        onToggleWatch={handleToggleWatchWithToast}
+        onUpdateTargetPrice={handleUpdateTargetWithToast}
         onOpenMethodology={() => {
           setDetailTarget(null);
           openLegalModal('methodology');
         }}
+        onNotify={pushToast}
       />
 
       <LegalMethodologyModal
@@ -868,6 +939,8 @@ export function App() {
         meta={meta}
         darkMode={darkMode}
         onToggleDarkMode={toggleDarkMode}
+        amoledMode={amoledMode}
+        onToggleAmoledMode={toggleAmoledMode}
         openFoodFactsEnabled={openFoodFactsEnabled}
         onSetOpenFoodFactsEnabled={setOpenFoodFactsEnabled}
         hiddenCategories={hiddenCategories}
@@ -880,13 +953,16 @@ export function App() {
         onDisableNotifications={disableNotifications}
         onOpenRoadmap={() => {
           setLegalModalOpen(false);
-          setActiveTab('roadmap');
+          handleTabChange('roadmap');
           window.scrollTo({ top: 0, behavior: 'smooth' });
         }}
         onExportBackup={exportUserBackupJson}
         onImportBackup={importUserBackupJson}
         onWipeAllData={wipeAllLocalData}
+        onNotify={pushToast}
       />
+
+      <ToastStack toasts={toasts} />
     </div>
   );
 }
