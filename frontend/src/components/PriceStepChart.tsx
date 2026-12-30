@@ -28,6 +28,7 @@ import {
   formatUnitCzk,
 } from '../utils/formatters';
 import { triggerHaptic } from '../utils/tactile';
+import { RubberBandStrip } from './MotionPrimitives';
 import { SlidingSegmentedControl } from './TactileControls';
 
 // Registrujeme pouze skutečně používané moduly ECharts (ušetří přes 800 kB v mobilní PWA)
@@ -85,15 +86,23 @@ interface PriceStepChartProps {
 }
 
 function getEffectiveEventUnit(ev: PriceHistoryEvent, loyaltyMode: boolean): number {
-  return loyaltyMode && ev.loyalty_unit_price_czk !== null
+  return loyaltyMode &&
+    ev.loyalty_unit_price_czk !== null &&
+    Number.isFinite(ev.loyalty_unit_price_czk)
     ? ev.loyalty_unit_price_czk
-    : ev.unit_price_czk;
+    : Number.isFinite(ev.unit_price_czk)
+      ? ev.unit_price_czk
+      : 0;
 }
 
 function getEffectiveEventPkg(ev: PriceHistoryEvent, loyaltyMode: boolean): number {
-  return loyaltyMode && ev.loyalty_price_czk !== null
+  return loyaltyMode &&
+    ev.loyalty_price_czk !== null &&
+    Number.isFinite(ev.loyalty_price_czk)
     ? ev.loyalty_price_czk
-    : ev.price_czk;
+    : Number.isFinite(ev.price_czk)
+      ? ev.price_czk
+      : 0;
 }
 
 function makeSizeKey(ev: PriceHistoryEvent): string {
@@ -101,6 +110,15 @@ function makeSizeKey(ev: PriceHistoryEvent): string {
     ? String(ev.package_size)
     : ev.package_size.toFixed(1);
   return `${normSize}_${ev.package_unit}_${ev.is_per_100g ? 1 : 0}`;
+}
+
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
 }
 
 export function PriceStepChart({
@@ -177,7 +195,9 @@ export function PriceStepChart({
           yAxisMode === 'unit'
             ? getEffectiveEventUnit(ev, loyaltyMode)
             : getEffectiveEventPkg(ev, loyaltyMode);
-        receipts.push([ev.valid_from.slice(0, 10), val]);
+        if (val > 0) {
+          receipts.push([ev.valid_from.slice(0, 10), val]);
+        }
         continue;
       }
 
@@ -198,7 +218,6 @@ export function PriceStepChart({
 
     const builtVariants: VariantSeriesData[] = [];
     for (const [sizeKey, group] of groupedBySize.entries()) {
-      // Deduplikace duplicitních letáků se stejným datem začátku – necháme nejnižší cenu a nejdelší platnost
       const dedupByStart = new Map<
         string,
         {
@@ -214,6 +233,7 @@ export function PriceStepChart({
         const endIso = (ev.valid_to ?? asOfDate).slice(0, 10);
         const unitPrice = getEffectiveEventUnit(ev, loyaltyMode);
         const pkgPrice = getEffectiveEventPkg(ev, loyaltyMode);
+        if (unitPrice <= 0 || pkgPrice <= 0) continue;
         const prev = dedupByStart.get(startIso);
         if (!prev) {
           dedupByStart.set(startIso, { startIso, endIso, unitPrice, pkgPrice });
@@ -254,7 +274,6 @@ export function PriceStepChart({
       });
     }
 
-    // Seřadíme od nejnižší jednotkové ceny – první varianta je vždy nejvýhodnější balení
     builtVariants.sort((a, b) => a.latestUnitPrice - b.latestUnitPrice);
     builtVariants.forEach((v, idx) => {
       v.color = palette[idx % palette.length];
@@ -275,6 +294,8 @@ export function PriceStepChart({
         : variants.filter((v) => v.sizeKey === effectiveSizeKey),
     [effectiveSizeKey, variants]
   );
+
+  const hasChartData = visibleVariants.length > 0 || receiptPoints.length > 0;
 
   const bestVariantSummary = useMemo(() => {
     if (variants.length < 2) return null;
@@ -297,7 +318,7 @@ export function PriceStepChart({
 
   useEffect(() => {
     const el = chartContainerRef.current;
-    if (!el) return;
+    if (!el || !hasChartData) return;
 
     const chart = echarts.init(el);
     chartInstanceRef.current = chart;
@@ -312,11 +333,11 @@ export function PriceStepChart({
       chart.dispose();
       chartInstanceRef.current = null;
     };
-  }, []);
+  }, [hasChartData]);
 
   useEffect(() => {
     const chart = chartInstanceRef.current;
-    if (!chart) return;
+    if (!chart || !hasChartData) return;
 
     const textColor = darkMode ? '#a3a3a3' : '#525252';
     const gridColor = darkMode ? (amoledMode ? '#1c1c1c' : '#222222') : '#efefef';
@@ -348,8 +369,6 @@ export function PriceStepChart({
       });
     }
 
-    // U skutečné změny velikosti balení vykreslíme jen svislou linku BEZ svislého textu,
-    // aby se popisek nikdy nemohl srazit s osou Y. Detail je jako přehledný pill nad grafem.
     for (const sh of zoneShrinkEvents) {
       markLineData.push({
         xAxis: sh.new_valid_from,
@@ -397,7 +416,8 @@ export function PriceStepChart({
 
     const option: StepChartOption = {
       animationDuration: 220,
-      grid: { left: 66, right: 14, top: 18, bottom: 26 },
+      // containLabel: true zabraňuje ořezu 4ciferných jednotkových cen (např. 2 700 Kč/kg)
+      grid: { left: 8, right: 14, top: 18, bottom: 22, containLabel: true },
       tooltip: {
         trigger: 'axis',
         confine: true,
@@ -409,7 +429,7 @@ export function PriceStepChart({
           if (items.length === 0) return '';
           const first = items[0] as { axisValue?: string };
           const dateLabel = first.axisValue
-            ? formatDateShort(String(first.axisValue), lang)
+            ? escapeHtml(formatDateShort(String(first.axisValue), lang))
             : '';
           const lines = items.map((entry) => {
             const e = entry as {
@@ -418,19 +438,23 @@ export function PriceStepChart({
               color?: string;
             };
             const val = Array.isArray(e.data) ? e.data[1] : 0;
-            const formatted =
+            const formatted = escapeHtml(
               yAxisMode === 'unit'
                 ? formatUnitCzk(val, baseUnit, lang)
-                : formatCzk(val, lang);
-            return `<div><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${e.color};margin-right:6px;"></span>${e.seriesName}: <strong>${formatted}</strong></div>`;
+                : formatCzk(val, lang)
+            );
+            const safeSeries = escapeHtml(String(e.seriesName ?? ''));
+            const safeColor = escapeHtml(String(e.color ?? '#525252'));
+            return `<div><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${safeColor};margin-right:6px;"></span>${safeSeries}: <strong>${formatted}</strong></div>`;
           });
           return `<div style="font-weight:700;margin-bottom:4px;">${dateLabel}</div>${lines.join('')}`;
         },
       },
-      // Legenda je vykreslena jako responzivní HTML nad grafem – nikdy nepřekrývá body ani osu Y
       legend: { show: false },
       xAxis: {
         type: 'time',
+        // minInterval = 1 den zabraňuje duplicitním datumům u krátké historie (1–2 záznamy)
+        minInterval: 24 * 3600 * 1000,
         axisLabel: {
           color: textColor,
           fontSize: 11,
@@ -447,7 +471,7 @@ export function PriceStepChart({
         axisLabel: {
           color: textColor,
           fontSize: 11,
-          formatter: (val: number) => `${Math.round(val)} ${unitSuffix}`,
+          formatter: (val: number) => `${Math.round(val)}\u00A0${unitSuffix}`,
         },
         splitLine: { lineStyle: { color: gridColor } },
       },
@@ -473,6 +497,7 @@ export function PriceStepChart({
     amoledMode,
     baseUnit,
     darkMode,
+    hasChartData,
     lang,
     loyaltyMode,
     median180dUnitPrice,
@@ -487,10 +512,10 @@ export function PriceStepChart({
   const currencyShort = lang === 'en' ? 'CZK' : 'Kč';
 
   return (
-    <div className="space-y-3 rounded-xl border border-neutral-200 bg-white p-3.5 sm:p-4 dark:border-neutral-800 dark:bg-[#141414]">
-      {/* Ovládací lišta grafu: Zóna + Osa Y + Období (V2 sliding pills) */}
+    <div className="space-y-3 rounded-xl border border-neutral-200 bg-white p-4 dark:border-neutral-800 dark:bg-[#141414]">
+      {/* Ovládací lišta grafu: Zóna + Osa Y + Období */}
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex min-w-0 flex-wrap items-center gap-2">
           {availableZones.length > 1 && (
             <select
               value={activeZone}
@@ -499,7 +524,7 @@ export function PriceStepChart({
                 onSelectZoneId(e.target.value);
               }}
               aria-label={t.chartZoneAria}
-              className="max-w-full rounded-lg border border-neutral-200 bg-neutral-50 px-2.5 py-1 text-xs font-medium text-neutral-700 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-200"
+              className="min-h-[38px] max-w-full rounded-lg border border-neutral-200 bg-neutral-50 px-2.5 py-1 text-xs font-medium text-neutral-700 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-200"
             >
               {availableZones.map((zId) => (
                 <option key={zId} value={zId}>
@@ -532,6 +557,7 @@ export function PriceStepChart({
           value={period}
           onChange={setPeriod}
           tone="contrast"
+          className="w-full sm:w-auto"
           options={(['1M', '3M', '6M', '1R', 'ALL'] as PeriodKey[]).map((key) => ({
             value: key,
             label: (
@@ -543,9 +569,9 @@ export function PriceStepChart({
         />
       </div>
 
-      {/* V2: Faktické zvýraznění nejvýhodnějšího balení + výběr velikostí při více variantách */}
+      {/* Faktické zvýraznění nejvýhodnějšího balení + RubberBand výběr velikostí */}
       {bestVariantSummary && (
-        <div className="space-y-2 rounded-lg border border-emerald-200/80 bg-emerald-50/70 p-2.5 dark:border-emerald-900/60 dark:bg-emerald-950/30">
+        <div className="space-y-2 rounded-lg border border-emerald-200/80 bg-emerald-50/70 p-3 dark:border-emerald-900/60 dark:bg-emerald-950/30">
           <div className="flex flex-wrap items-center gap-1.5 text-xs text-emerald-900 dark:text-emerald-200">
             <Star className="h-3.5 w-3.5 shrink-0 fill-emerald-600 text-emerald-600 dark:fill-emerald-400 dark:text-emerald-400" />
             <span className="font-semibold">{t.bestValuePackPrefix}</span>
@@ -564,14 +590,14 @@ export function PriceStepChart({
             )}
           </div>
 
-          <div className="no-scrollbar flex items-center gap-1.5 overflow-x-auto pb-0.5">
+          <RubberBandStrip innerClassName="gap-1.5 pb-0.5">
             <button
               type="button"
               onClick={() => {
                 triggerHaptic(6);
                 setSelectedSizeKey('ALL');
               }}
-              className={`tactile-press shrink-0 rounded-full border px-2.5 py-1 text-[11px] font-medium ${
+              className={`tactile-press min-h-[36px] shrink-0 rounded-full border px-3 py-1 text-[11px] font-medium ${
                 effectiveSizeKey === 'ALL'
                   ? 'border-neutral-950 bg-neutral-950 text-white dark:border-neutral-100 dark:bg-neutral-100 dark:text-neutral-950'
                   : 'border-neutral-200 bg-white text-neutral-700 hover:border-neutral-400 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-300'
@@ -589,7 +615,7 @@ export function PriceStepChart({
                     triggerHaptic(6);
                     setSelectedSizeKey(isSelected ? 'ALL' : variant.sizeKey);
                   }}
-                  className={`tactile-press inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-medium ${
+                  className={`tactile-press inline-flex min-h-[36px] shrink-0 items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-medium ${
                     isSelected
                       ? 'border-neutral-950 bg-neutral-950 text-white dark:border-neutral-100 dark:bg-neutral-100 dark:text-neutral-950'
                       : 'border-neutral-200 bg-white text-neutral-700 hover:border-neutral-400 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-300'
@@ -609,7 +635,7 @@ export function PriceStepChart({
                 </button>
               );
             })}
-          </div>
+          </RubberBandStrip>
         </div>
       )}
 
@@ -634,7 +660,7 @@ export function PriceStepChart({
 
         {yAxisMode === 'unit' && median180dUnitPrice && median180dUnitPrice > 0 && (
           <span className="inline-flex items-center gap-1.5">
-            <span className="inline-block w-4 border-t-[1.5px] border-dashed border-neutral-400 dark:border-neutral-500" />
+            <span className="inline-block w-4 border-t-[1.5px] border-dashed border-neutral-500 dark:border-neutral-400" />
             <span>
               {t.chartMedianLabel}:{' '}
               <span className="font-mono">
@@ -660,11 +686,29 @@ export function PriceStepChart({
         ))}
       </div>
 
-      <div
-        ref={chartContainerRef}
-        className="h-60 w-full sm:h-64"
-        aria-label={t.chartContainerAria}
-      />
+      {hasChartData ? (
+        <div
+          ref={chartContainerRef}
+          className="h-60 w-full sm:h-64"
+          aria-label={t.chartContainerAria}
+        />
+      ) : (
+        <div className="flex h-48 flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-neutral-200 bg-neutral-50/70 px-4 text-center text-xs text-neutral-600 dark:border-neutral-800 dark:bg-neutral-900/40 dark:text-neutral-400">
+          <p>{t.chartNoDataInPeriod}</p>
+          {period !== 'ALL' && (
+            <button
+              type="button"
+              onClick={() => {
+                triggerHaptic(6);
+                setPeriod('ALL');
+              }}
+              className="tactile-press min-h-[36px] rounded-lg border border-neutral-300 bg-white px-3 text-xs font-semibold text-neutral-800 hover:border-neutral-500 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-100"
+            >
+              {t.chartShowAllBtn}
+            </button>
+          )}
+        </div>
+      )}
     </div>
   );
 }

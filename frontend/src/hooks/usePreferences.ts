@@ -68,6 +68,11 @@ export function usePreferences() {
     const root = document.documentElement;
     root.classList.toggle('dark', darkMode);
     root.classList.toggle('amoled', darkMode && amoledMode);
+    const themeColor = darkMode ? (amoledMode ? '#000000' : '#0a0a0a') : '#fafafa';
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) {
+      metaTheme.setAttribute('content', themeColor);
+    }
   }, [amoledMode, darkMode]);
 
   const setDarkMode = useCallback((next: boolean) => {
@@ -158,7 +163,7 @@ export function usePreferences() {
   const importUserBackupJson = useCallback((jsonText: string): void => {
     const parsed = JSON.parse(jsonText);
     if (!parsed || typeof parsed !== 'object' || !parsed.storage) {
-      throw new Error('Soubor nemá platnou strukturu zálohy Cenového Kompasu.');
+      throw new Error('INVALID_BACKUP_FORMAT');
     }
     const allowedKeys = new Set<string>(Object.values(STORAGE_KEYS));
     for (const [k, v] of Object.entries(parsed.storage as Record<string, unknown>)) {

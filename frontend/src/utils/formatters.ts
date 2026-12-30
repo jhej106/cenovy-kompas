@@ -52,7 +52,76 @@ const EN_MONTHS_SHORT = [
   'Dec',
 ];
 
+const NBSP = '\u00A0';
+
+const CS_PRICE_FMT = new Intl.NumberFormat('cs-CZ', {
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2,
+});
+
+const EN_PRICE_FMT = new Intl.NumberFormat('en-US', {
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2,
+});
+
 export type FormatLang = 'cs' | 'en';
+
+export class ApiFetchError extends Error {
+  readonly status: number;
+  readonly path: string;
+
+  constructor(path: string, status: number) {
+    super(`HTTP ${status} (${path})`);
+    this.name = 'ApiFetchError';
+    this.status = status;
+    this.path = path;
+  }
+}
+
+/**
+ * Bezpečně očistí text z OCR/PDF letáků (vícenásobné mezery, zalomení řádků, běžné HTML entity).
+ */
+export function sanitizeDisplayText(
+  raw: string | null | undefined,
+  fallback = '—'
+): string {
+  if (typeof raw !== 'string') return fallback;
+  const decoded = raw
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/&amp;/gi, '&')
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;|&apos;/gi, "'")
+    .replace(/[\r\n\t]+/g, ' ')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
+  return decoded || fallback;
+}
+
+/**
+ * České skloňování pro 1 / 2–4 / 5+ (např. 1 produkt, 2 produkty, 5 produktů).
+ */
+export function pluralizeCz(
+  count: number,
+  one: string,
+  few: string,
+  many: string
+): string {
+  const abs = Math.abs(Math.trunc(count));
+  if (abs === 1) return one;
+  if (abs >= 2 && abs <= 4) return few;
+  return many;
+}
+
+export function formatCounted(
+  count: number,
+  lang: FormatLang,
+  cz: [string, string, string],
+  en: [string, string]
+): string {
+  const word =
+    lang === 'en' ? (Math.abs(count) === 1 ? en[0] : en[1]) : pluralizeCz(count, cz[0], cz[1], cz[2]);
+  return `${count}${NBSP}${word}`;
+}
 
 /**
  * Načte statický JSON soubor z `public/api/v1/` se zohledněním Vite `BASE_URL`
@@ -64,7 +133,7 @@ export async function fetchApiJson<T>(relativeApiPath: string): Promise<T> {
   const cleanRel = relativeApiPath.replace(/^\/+/, '');
   const response = await fetch(`${normalizedBase}api/v1/${cleanRel}`);
   if (!response.ok) {
-    throw new Error(`Nepodařilo se načíst ${cleanRel} (HTTP ${response.status}).`);
+    throw new ApiFetchError(cleanRel, response.status);
   }
   return (await response.json()) as T;
 }
@@ -74,49 +143,63 @@ export function formatBaseUnit(baseUnit: string, lang: FormatLang = 'cs'): strin
   return baseUnit;
 }
 
-export function formatCzk(value: number, lang: FormatLang = 'cs'): string {
-  if (lang === 'en') {
-    return `${value.toFixed(2)} CZK`;
+export function formatCzk(
+  value: number | null | undefined,
+  lang: FormatLang = 'cs'
+): string {
+  if (typeof value !== 'number' || !Number.isFinite(value) || value < 0) {
+    return '—';
   }
-  return `${value.toFixed(2).replace('.', ',')} Kč`;
+  if (lang === 'en') {
+    return `${EN_PRICE_FMT.format(value)}${NBSP}CZK`;
+  }
+  return `${CS_PRICE_FMT.format(value)}${NBSP}Kč`;
 }
 
 export function formatUnitCzk(
-  value: number,
+  value: number | null | undefined,
   baseUnit: string,
   lang: FormatLang = 'cs'
 ): string {
+  if (typeof value !== 'number' || !Number.isFinite(value) || value < 0) {
+    return '—';
+  }
   const unit = formatBaseUnit(baseUnit, lang);
   if (lang === 'en') {
-    return `${value.toFixed(2)} CZK/${unit}`;
+    return `${EN_PRICE_FMT.format(value)}${NBSP}CZK/${unit}`;
   }
-  return `${value.toFixed(2).replace('.', ',')} Kč/${unit}`;
+  return `${CS_PRICE_FMT.format(value)}${NBSP}Kč/${unit}`;
 }
 
 export function formatPackageSize(
-  size: number,
+  size: number | null | undefined,
   unit: PackageUnit,
   isPer100g = false,
   lang: FormatLang = 'cs'
 ): string {
   if (isPer100g) {
-    return lang === 'en' ? '100 g (deli)' : '100 g (pult)';
+    return lang === 'en'
+      ? `100${NBSP}g (deli)`
+      : `100${NBSP}g (pult)`;
+  }
+  if (typeof size !== 'number' || !Number.isFinite(size) || size <= 0) {
+    return '—';
   }
   const sep = lang === 'en' ? '.' : ',';
   const displayUnit = lang === 'en' && unit === 'ks' ? 'pcs' : unit;
   if (unit === 'g' && size >= 1000 && size % 250 === 0) {
     const kg = size / 1000;
-    return `${String(kg).replace('.', sep)} kg`;
+    return `${String(kg).replace('.', sep)}${NBSP}kg`;
   }
   if (unit === 'ml' && size >= 1000) {
     const liters = size / 1000;
     const formatted = Number.isInteger(liters)
       ? String(liters)
       : liters.toFixed(2).replace(/0+$/, '').replace(/\.$/, '').replace('.', sep);
-    return `${formatted} l`;
+    return `${formatted}${NBSP}l`;
   }
   const rounded = Number.isInteger(size) ? String(size) : size.toFixed(1).replace('.', sep);
-  return `${rounded} ${displayUnit}`;
+  return `${rounded}${NBSP}${displayUnit}`;
 }
 
 export function formatValidityUntil(
@@ -137,7 +220,7 @@ export function formatValidityUntil(
     return `Until ${wd}, ${mon} ${parts[2]}`;
   }
   const wd = CZECH_WEEKDAYS_SHORT[dt.getDay()];
-  return `Do ${wd} ${parts[2]}. ${parts[1]}.`;
+  return `Do ${wd} ${parts[2]}.${NBSP}${parts[1]}.`;
 }
 
 export function formatDateShort(isoDate: string, lang: FormatLang = 'cs'): string {
@@ -149,7 +232,7 @@ export function formatDateShort(isoDate: string, lang: FormatLang = 'cs'): strin
     const mon = EN_MONTHS_SHORT[parts[1] - 1] ?? String(parts[1]);
     return `${mon} ${parts[2]}, ${parts[0]}`;
   }
-  return `${parts[2]}. ${parts[1]}. ${parts[0]}`;
+  return `${parts[2]}.${NBSP}${parts[1]}.${NBSP}${parts[0]}`;
 }
 
 export function formatDateShortCz(isoDate: string): string {
@@ -181,12 +264,13 @@ export function haversineDistanceKm(
 }
 
 export function formatDistanceKm(km: number, lang: FormatLang = 'cs'): string {
+  if (!Number.isFinite(km) || km < 0) return '—';
   if (km < 1) {
     const meters = Math.max(50, Math.round((km * 1000) / 50) * 50);
-    return `${meters} m`;
+    return `${meters}${NBSP}m`;
   }
   const rounded = km < 10 ? km.toFixed(1) : String(Math.round(km));
-  return `${lang === 'en' ? rounded : rounded.replace('.', ',')} km`;
+  return `${lang === 'en' ? rounded : rounded.replace('.', ',')}${NBSP}km`;
 }
 
 export function normalizeCzechSearch(text: string): string {
@@ -198,17 +282,31 @@ export function normalizeCzechSearch(text: string): string {
 }
 
 export function getEffectivePrice(offer: OfferItem, loyaltyMode: boolean): number {
-  if (loyaltyMode && offer.loyalty_price_czk !== null) {
+  if (
+    loyaltyMode &&
+    typeof offer.loyalty_price_czk === 'number' &&
+    Number.isFinite(offer.loyalty_price_czk) &&
+    offer.loyalty_price_czk > 0
+  ) {
     return offer.loyalty_price_czk;
   }
-  return offer.price_czk;
+  return typeof offer.price_czk === 'number' && Number.isFinite(offer.price_czk)
+    ? offer.price_czk
+    : 0;
 }
 
 export function getEffectiveUnitPrice(offer: OfferItem, loyaltyMode: boolean): number {
-  if (loyaltyMode && offer.loyalty_unit_price_czk !== null) {
+  if (
+    loyaltyMode &&
+    typeof offer.loyalty_unit_price_czk === 'number' &&
+    Number.isFinite(offer.loyalty_unit_price_czk) &&
+    offer.loyalty_unit_price_czk > 0
+  ) {
     return offer.loyalty_unit_price_czk;
   }
-  return offer.unit_price_czk;
+  return typeof offer.unit_price_czk === 'number' && Number.isFinite(offer.unit_price_czk)
+    ? offer.unit_price_czk
+    : 0;
 }
 
 export function getEffectiveRating(offer: OfferItem, loyaltyMode: boolean): RatingResult {
@@ -218,10 +316,11 @@ export function getEffectiveRating(offer: OfferItem, loyaltyMode: boolean): Rati
 export function getMedianDropRatio(offer: OfferItem, loyaltyMode: boolean): number {
   const rating = getEffectiveRating(offer, loyaltyMode);
   const med = rating.components?.median_180d_unit_price_czk;
-  if (!med || med <= 0) {
+  if (!med || !Number.isFinite(med) || med <= 0) {
     return -999;
   }
   const unit = getEffectiveUnitPrice(offer, loyaltyMode);
+  if (unit <= 0) return -999;
   return (med - unit) / med;
 }
 
@@ -275,7 +374,6 @@ export function groupOffersByProduct(
 
   const groups: GroupedProductOffer[] = [];
   for (const [productId, prodOffers] of map.entries()) {
-    // V rámci jednoho produktu seřadíme nabídky od nejnižší jednotkové ceny
     const sortedInner = [...prodOffers].sort(
       (x, y) =>
         getEffectiveUnitPrice(x, loyaltyMode) - getEffectiveUnitPrice(y, loyaltyMode)
@@ -283,7 +381,7 @@ export function groupOffersByProduct(
     const best = sortedInner[0];
     groups.push({
       product_id: productId,
-      canonical_name: best.canonical_name,
+      canonical_name: sanitizeDisplayText(best.canonical_name),
       brand: best.brand,
       category_slug: best.category_slug,
       ean_primary: best.ean_primary,

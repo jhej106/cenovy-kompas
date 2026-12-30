@@ -1,6 +1,8 @@
 import { ArrowLeft, ArrowUpRight, Check, ChevronDown } from 'lucide-react';
-import { useState } from 'react';
+import { useState, type CSSProperties } from 'react';
 import { useI18n } from '../i18n/I18nContext';
+import { triggerHaptic } from '../utils/tactile';
+import { SmoothAccordion } from './MotionPrimitives';
 
 interface RoadmapPageProps {
   onBack: () => void;
@@ -24,6 +26,8 @@ const ROADMAP_CONTENT = {
       'Minimalistický, nekomerční nástroj pro čistá matematická fakta o cenách potravin. Bez účtů, bez vizuálního smogu a s provozem serverů za 0 Kč.',
     githubLink: 'docs/ROADMAP.md',
     sectionNext: 'Aktuální stav',
+    allShippedNote:
+      'Všechny hlavní milníky do V2 jsou vydané. Další nápady držíme nepovinně níže, aby aplikace zůstala klidná a rychlá.',
     nextTag: 'Příští verze',
     plannedTag: 'V plánu',
     sectionShipped: 'Vydané verze',
@@ -175,6 +179,8 @@ const ROADMAP_CONTENT = {
       'A minimalist, non-commercial tool for pure mathematical grocery price facts. Zero accounts, zero visual clutter, and 0 CZK server costs.',
     githubLink: 'docs/ROADMAP.md',
     sectionNext: 'Current status',
+    allShippedNote:
+      'All core milestones through V2 are shipped. Future ideas stay optional below to keep the app calm and fast.',
     nextTag: 'Next release',
     plannedTag: 'Planned',
     sectionShipped: 'Shipped',
@@ -324,22 +330,50 @@ export function RoadmapPage({ onBack }: RoadmapPageProps) {
   const c = ROADMAP_CONTENT[lang];
   const [showAllShipped, setShowAllShipped] = useState(false);
 
-  const visibleDone = showAllShipped ? c.done : c.done.slice(0, 4);
-  const hiddenDoneCount = c.done.length - 4;
+  const recentDone = c.done.slice(0, 4);
+  const olderDone = c.done.slice(4);
+
+  const renderMilestoneRow = (m: RoadmapMilestone, idx: number) => (
+    <div
+      key={m.version}
+      style={idx < 8 ? ({ '--stagger-idx': idx } as CSSProperties) : undefined}
+      className={`grid gap-1.5 py-3.5 sm:grid-cols-[88px_1fr] sm:gap-4 ${
+        idx < 8 ? 'v2-stagger-in' : ''
+      }`}
+    >
+      <div className="flex items-center gap-1.5 sm:items-start sm:pt-0.5">
+        <Check className="h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" />
+        <span className="font-mono text-xs font-semibold text-neutral-800 dark:text-neutral-200">
+          {m.version}
+        </span>
+      </div>
+      <div className="min-w-0 space-y-1">
+        <h4 className="text-sm font-semibold text-neutral-950 dark:text-neutral-100">
+          {m.title}
+        </h4>
+        <p className="text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">
+          {m.items[0]}
+        </p>
+      </div>
+    </div>
+  );
 
   return (
     <section
       aria-label={c.heading}
       className="mx-auto max-w-3xl space-y-10 pb-8 pt-1"
     >
-      {/* Otevřená redakční hlavička bez těžké vnější krabice */}
+      {/* Otevřená redakční hlavička */}
       <header className="space-y-5 border-b border-neutral-200/90 pb-7 dark:border-neutral-800/90">
-        <div className="flex items-center justify-between gap-4">
+        <div className="flex flex-wrap items-center justify-between gap-4">
           <button
             id="btn-roadmap-back"
             type="button"
-            onClick={onBack}
-            className="group inline-flex items-center gap-1.5 text-xs font-medium text-neutral-500 transition hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white"
+            onClick={() => {
+              triggerHaptic(5);
+              onBack();
+            }}
+            className="tactile-press group inline-flex min-h-[40px] items-center gap-1.5 text-xs font-medium text-neutral-600 hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white"
           >
             <ArrowLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-0.5" />
             <span>{c.backBtn}</span>
@@ -349,7 +383,7 @@ export function RoadmapPage({ onBack }: RoadmapPageProps) {
             href="https://github.com/jhej106/cenovy-kompas/blob/main/docs/ROADMAP.md"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 font-mono text-[11px] text-neutral-500 transition hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white"
+            className="v2-hover-underline inline-flex min-h-[36px] items-center gap-1 font-mono text-[11px] text-neutral-600 hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white"
           >
             <span>{c.githubLink}</span>
             <ArrowUpRight className="h-3.5 w-3.5" />
@@ -369,141 +403,131 @@ export function RoadmapPage({ onBack }: RoadmapPageProps) {
         </div>
       </header>
 
-      {/* Aktuální stav / plánované milníky */}
-      <div className="space-y-5">
-        <div className="flex items-center justify-between">
-          <h3 className="text-xs font-semibold uppercase tracking-widest text-neutral-400 dark:text-neutral-500">
-            {c.sectionNext}
-          </h3>
-        </div>
+      {/* Aktuální stav */}
+      <div className="space-y-4">
+        <h3 className="text-xs font-semibold uppercase tracking-widest text-neutral-600 dark:text-neutral-400">
+          {c.sectionNext}
+        </h3>
 
         {c.planned.length === 0 ? (
           <div className="flex items-center gap-3 rounded-xl border border-emerald-200/80 bg-emerald-50/60 px-4 py-3.5 text-xs text-emerald-900 dark:border-emerald-900/60 dark:bg-emerald-950/25 dark:text-emerald-200">
             <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-white">
               <Check className="h-3.5 w-3.5" />
             </span>
-            <p className="font-medium">
-              {lang === 'en'
-                ? 'All core milestones through V2 are shipped. Future ideas stay optional below to keep the app calm and fast.'
-                : 'Všechny hlavní milníky do V2 jsou vydané. Další nápady držíme nepovinně níže, aby aplikace zůstala klidná a rychlá.'}
-            </p>
+            <p className="font-medium">{c.allShippedNote}</p>
           </div>
         ) : (
-        <div className="relative space-y-6 before:absolute before:bottom-3 before:left-[7px] before:top-2 before:w-px before:bg-neutral-200 dark:before:bg-neutral-800">
-          {c.planned.map((m) => (
-            <article key={m.version} className="relative pl-7">
-              {/* Uzel na časové ose */}
-              <span
-                className={`absolute left-0 top-1.5 flex h-[15px] w-[15px] items-center justify-center rounded-full border-2 ${
-                  m.highlight
-                    ? 'border-neutral-900 bg-white dark:border-neutral-100 dark:bg-[#0A0A0A]'
-                    : 'border-neutral-300 bg-neutral-50 dark:border-neutral-700 dark:bg-neutral-950'
-                }`}
+          <div className="relative space-y-6 before:absolute before:bottom-3 before:left-[7px] before:top-2 before:w-px before:bg-neutral-200 dark:before:bg-neutral-800">
+            {c.planned.map((m, idx) => (
+              <article
+                key={m.version}
+                style={idx < 8 ? ({ '--stagger-idx': idx } as CSSProperties) : undefined}
+                className="v2-stagger-in relative pl-7"
               >
-                {m.highlight && (
-                  <span className="h-1.5 w-1.5 rounded-full bg-neutral-900 dark:bg-neutral-100" />
-                )}
-              </span>
+                <span
+                  className={`absolute left-0 top-1.5 flex h-[15px] w-[15px] items-center justify-center rounded-full border-2 ${
+                    m.highlight
+                      ? 'border-neutral-900 bg-white dark:border-neutral-100 dark:bg-[#0A0A0A]'
+                      : 'border-neutral-300 bg-neutral-50 dark:border-neutral-700 dark:bg-neutral-950'
+                  }`}
+                >
+                  {m.highlight && (
+                    <span className="h-1.5 w-1.5 rounded-full bg-neutral-900 dark:bg-neutral-100" />
+                  )}
+                </span>
 
-              <div
-                className={`rounded-xl border p-4 sm:p-5 transition ${
-                  m.highlight
-                    ? 'border-neutral-300/90 bg-white dark:border-neutral-700/90 dark:bg-neutral-900/90'
-                    : 'border-neutral-200/80 bg-white/60 dark:border-neutral-800/80 dark:bg-neutral-900/40'
-                }`}
-              >
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center gap-2.5">
-                    <span className="font-mono text-xs font-bold text-neutral-900 dark:text-white">
-                      {m.version}
-                    </span>
-                    <span className="text-neutral-300 dark:text-neutral-700">/</span>
-                    <span className="font-mono text-[11px] text-neutral-500 dark:text-neutral-400">
-                      {m.cost}
+                <div
+                  className={`rounded-xl border p-4 transition sm:p-5 ${
+                    m.highlight
+                      ? 'border-neutral-300/90 bg-white dark:border-neutral-700/90 dark:bg-[#141414]'
+                      : 'border-neutral-200/80 bg-white/60 dark:border-neutral-800/80 dark:bg-neutral-900/40'
+                  }`}
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex items-center gap-2.5">
+                      <span className="font-mono text-xs font-bold text-neutral-950 dark:text-white">
+                        {m.version}
+                      </span>
+                      <span className="text-neutral-300 dark:text-neutral-700">/</span>
+                      <span className="font-mono text-[11px] text-neutral-600 dark:text-neutral-400">
+                        {m.cost}
+                      </span>
+                    </div>
+                    <span
+                      className={`font-mono text-[10px] font-semibold uppercase tracking-wider ${
+                        m.highlight
+                          ? 'text-neutral-900 dark:text-neutral-100'
+                          : 'text-neutral-600 dark:text-neutral-400'
+                      }`}
+                    >
+                      {m.highlight ? c.nextTag : c.plannedTag}
                     </span>
                   </div>
-                  <span
-                    className={`font-mono text-[10px] font-semibold uppercase tracking-wider ${
-                      m.highlight
-                        ? 'text-neutral-900 dark:text-neutral-100'
-                        : 'text-neutral-400 dark:text-neutral-500'
-                    }`}
-                  >
-                    {m.highlight ? c.nextTag : c.plannedTag}
-                  </span>
+
+                  <h4 className="mt-2 text-base font-semibold tracking-tight text-neutral-950 dark:text-white">
+                    {m.title}
+                  </h4>
+
+                  {m.summary && (
+                    <p className="mt-1 text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">
+                      {m.summary}
+                    </p>
+                  )}
+
+                  <ul className="mt-3.5 space-y-2 border-t border-neutral-100 pt-3.5 text-xs leading-relaxed text-neutral-700 dark:border-neutral-800/80 dark:text-neutral-300">
+                    {m.items.map((item, itemIdx) => (
+                      <li key={itemIdx} className="flex items-start gap-2.5">
+                        <span className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-neutral-400 dark:bg-neutral-500" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-
-                <h4 className="mt-2 text-base font-semibold tracking-tight text-neutral-950 dark:text-white">
-                  {m.title}
-                </h4>
-
-                {m.summary && (
-                  <p className="mt-1 text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">
-                    {m.summary}
-                  </p>
-                )}
-
-                <ul className="mt-3.5 space-y-2 border-t border-neutral-100 pt-3.5 text-xs leading-relaxed text-neutral-700 dark:border-neutral-800/80 dark:text-neutral-300">
-                  {m.items.map((item, idx) => (
-                    <li key={idx} className="flex items-start gap-2.5">
-                      <span className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-neutral-400 dark:bg-neutral-500" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </article>
-          ))}
-        </div>
+              </article>
+            ))}
+          </div>
         )}
       </div>
 
-      {/* Kompaktní changelog hotových verzí oddělený jemnými linkami */}
+      {/* Kompaktní changelog hotových verzí (#14 Accordion Smooth pro starší verze) */}
       <div className="space-y-4">
         <div className="flex items-baseline justify-between border-b border-neutral-200/90 pb-2.5 dark:border-neutral-800/90">
-          <h3 className="text-xs font-semibold uppercase tracking-widest text-neutral-400 dark:text-neutral-500">
+          <h3 className="text-xs font-semibold uppercase tracking-widest text-neutral-600 dark:text-neutral-400">
             {c.sectionShipped}
           </h3>
-          <span className="font-mono text-[11px] text-neutral-400 dark:text-neutral-500">
+          <span className="font-mono text-[11px] text-neutral-600 dark:text-neutral-400">
             {c.done.length} {c.shippedCountSuffix}
           </span>
         </div>
 
         <div className="divide-y divide-neutral-200/70 dark:divide-neutral-800/70">
-          {visibleDone.map((m) => (
-            <div
-              key={m.version}
-              className="grid gap-1.5 py-3.5 sm:grid-cols-[88px_1fr] sm:gap-4"
-            >
-              <div className="flex items-center gap-1.5 sm:items-start sm:pt-0.5">
-                <Check className="h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" />
-                <span className="font-mono text-xs font-semibold text-neutral-700 dark:text-neutral-300">
-                  {m.version}
-                </span>
+          {recentDone.map((m, idx) => renderMilestoneRow(m, idx))}
+
+          {olderDone.length > 0 && (
+            <SmoothAccordion open={showAllShipped} id="panel-older-releases">
+              <div className="divide-y divide-neutral-200/70 border-t border-neutral-200/70 dark:divide-neutral-800/70 dark:border-neutral-800/70">
+                {olderDone.map((m, idx) => renderMilestoneRow(m, idx + 4))}
               </div>
-              <div className="space-y-1">
-                <h4 className="text-sm font-semibold text-neutral-900 dark:text-neutral-100">
-                  {m.title}
-                </h4>
-                <p className="text-xs leading-relaxed text-neutral-500 dark:text-neutral-400">
-                  {m.items[0]}
-                </p>
-              </div>
-            </div>
-          ))}
+            </SmoothAccordion>
+          )}
         </div>
 
-        {hiddenDoneCount > 0 && (
+        {olderDone.length > 0 && (
           <button
             id="btn-toggle-older-releases"
             type="button"
-            onClick={() => setShowAllShipped((v) => !v)}
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-neutral-500 transition hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white"
+            aria-expanded={showAllShipped}
+            aria-controls="panel-older-releases"
+            onClick={() => {
+              triggerHaptic(5);
+              setShowAllShipped((v) => !v);
+            }}
+            className="tactile-press inline-flex min-h-[40px] items-center gap-1.5 text-xs font-medium text-neutral-600 hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white"
           >
             <span>
               {showAllShipped
                 ? c.hideOlderBtn
-                : c.showOlderBtn.replace('{count}', String(hiddenDoneCount))}
+                : c.showOlderBtn.replace('{count}', String(olderDone.length))}
             </span>
             <ChevronDown
               className={`h-3.5 w-3.5 transition-transform duration-200 ${
@@ -514,16 +538,16 @@ export function RoadmapPage({ onBack }: RoadmapPageProps) {
         )}
       </div>
 
-      {/* Klidná dvousloupcová patička zásad a budoucích úvah bez barevných boxů */}
+      {/* Patička zásad a budoucích úvah */}
       <div className="grid gap-8 border-t border-neutral-200/90 pt-7 sm:grid-cols-2 dark:border-neutral-800/90">
         <div className="space-y-2.5">
-          <h3 className="text-xs font-semibold uppercase tracking-widest text-neutral-400 dark:text-neutral-500">
+          <h3 className="text-xs font-semibold uppercase tracking-widest text-neutral-600 dark:text-neutral-400">
             {c.sectionSomeday}
           </h3>
-          <ul className="space-y-2 text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">
+          <ul className="space-y-2 text-xs leading-relaxed text-neutral-700 dark:text-neutral-400">
             {c.someday.map((item, idx) => (
               <li key={idx} className="flex items-start gap-2.5">
-                <span className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-neutral-300 dark:bg-neutral-600" />
+                <span className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-neutral-400 dark:bg-neutral-500" />
                 <span>{item}</span>
               </li>
             ))}
@@ -531,13 +555,13 @@ export function RoadmapPage({ onBack }: RoadmapPageProps) {
         </div>
 
         <div className="space-y-2.5">
-          <h3 className="text-xs font-semibold uppercase tracking-widest text-neutral-400 dark:text-neutral-500">
+          <h3 className="text-xs font-semibold uppercase tracking-widest text-neutral-600 dark:text-neutral-400">
             {c.sectionNever}
           </h3>
-          <ul className="space-y-2 text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">
+          <ul className="space-y-2 text-xs leading-relaxed text-neutral-700 dark:text-neutral-400">
             {c.never.map((item, idx) => (
               <li key={idx} className="flex items-start gap-2.5">
-                <span className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-neutral-400 dark:bg-neutral-500" />
+                <span className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-neutral-500 dark:bg-neutral-500" />
                 <span>{item}</span>
               </li>
             ))}

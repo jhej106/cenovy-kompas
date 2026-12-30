@@ -89,20 +89,14 @@ export function getLocalizedShrinkflationSummary(
 export interface TranslationDict {
   // Header & navigation
   appTitle: string;
-  badgeDemo: string;
-  badgeLive: string;
-  headerSubtitleLoading: string;
-  headerSubtitleCheck: string;
-  headerSubtitleMath: string;
   storesBtn: string;
-  chainsWord: string;
   switchToLight: string;
   switchToDark: string;
   openSettingsTitle: string;
   switchLangTitle: string;
   tabOffers: string;
   tabWatchlist: string;
-  belowTargetBadge: string;
+  watchlistTabShort: string;
 
   // App states & footer
   loadErrorTitle: string;
@@ -144,7 +138,6 @@ export interface TranslationDict {
   stateOff: string;
   groupingToggleLabel: string;
   advancedFiltersBtn: string;
-  displayedLabel: string;
   productsWord: string;
   offersWord: string;
   allMyStores: string;
@@ -174,7 +167,6 @@ export interface TranslationDict {
   pricePer100g: string;
   minQuantityBadge: string;
   withLoyaltyPrefix: string;
-  shrinkflationBadge: string;
   shrinkflationShortSuffix: string;
   fromPricePrefix: string;
   below6mMedianSuffix: string;
@@ -412,7 +404,6 @@ export interface TranslationDict {
   hiddenCatsTitle: string;
   hiddenCatsDesc: string;
   hiddenCatsResetBtn: string;
-  hiddenCatsBannerNote: string;
   storesShortWord: string;
 
   // V2 – Tactile Nordic Graphite, AMOLED, multi-variant chart & toasts
@@ -433,25 +424,37 @@ export interface TranslationDict {
   toastLinkCopied: string;
   toastBackupDownloaded: string;
   targetPriceSliderLabel: string;
+
+  // V2 Audit Remediation keys
+  errorBoundaryTitle: string;
+  errorBoundaryDesc: string;
+  reloadAppBtn: string;
+  retryBtn: string;
+  loadMoreBtn: string;
+  chartNoDataInPeriod: string;
+  chartShowAllBtn: string;
+  tabMethodologyShort: string;
+  tabLegalShort: string;
+  tabPrivacyShort: string;
+  invalidTargetError: string;
+  removeShortLabel: string;
+  clearBtn: string;
+  branchSearchLabel: string;
+  searchFieldLabel: string;
+  targetPriceShortLabel: string;
 }
 
 export const TRANSLATIONS: Record<Language, TranslationDict> = {
   cs: {
     appTitle: 'Cenový Kompas',
-    badgeDemo: 'Demo data (6 řetězců)',
-    badgeLive: 'Aktuální letáky',
-    headerSubtitleLoading: 'Načítám přehled cen z vybraných obchodů…',
-    headerSubtitleCheck: 'Kontrola letáků:',
-    headerSubtitleMath: '100% matematické srovnání',
     storesBtn: 'Prodejny',
-    chainsWord: 'řetězců',
     switchToLight: 'Přepnout na světlý režim',
     switchToDark: 'Přepnout na tmavý režim',
     openSettingsTitle: 'Nastavení soukromí, záloha a metodika',
     switchLangTitle: 'Switch language to English',
     tabOffers: 'Akční nabídky',
     tabWatchlist: 'Hlídací seznam',
-    belowTargetBadge: 'pod cílem',
+    watchlistTabShort: 'Hlídané',
 
     loadErrorTitle: 'Chyba při načítání dat',
     loadErrorDefault: 'Nepodařilo se načíst základní datové soubory aplikace.',
@@ -494,7 +497,6 @@ export const TRANSLATIONS: Record<Language, TranslationDict> = {
     stateOff: 'VYPNUTO',
     groupingToggleLabel: 'Seskupit stejné produkty',
     advancedFiltersBtn: 'Pokročilé filtry',
-    displayedLabel: 'Zobrazeno:',
     productsWord: 'produktů',
     offersWord: 'nabídek',
     allMyStores: 'Všechny mé obchody',
@@ -525,7 +527,6 @@ export const TRANSLATIONS: Record<Language, TranslationDict> = {
     pricePer100g: 'Cena za 100 g',
     minQuantityBadge: 'Při koupi {qty} ks',
     withLoyaltyPrefix: 'S',
-    shrinkflationBadge: 'Změna velikosti balení',
     shrinkflationShortSuffix: '% balení',
     fromPricePrefix: 'od ',
     below6mMedianSuffix: '% pod 6M medián',
@@ -728,7 +729,7 @@ export const TRANSLATIONS: Record<Language, TranslationDict> = {
     shareCopiedLabel: 'Odkaz zkopírován',
     shareTextTemplate: '{name} – od {price} na Cenovém Kompasu',
     watchlistBannerTitleSingle: '1 hlídaný produkt klesl pod vaši cílovou cenu!',
-    watchlistBannerTitleMulti: '{count} hlídané produkty klesly pod vaši cílovou cenu!',
+    watchlistBannerTitleMulti: '{count} {productsWord} pod cílovou cenou!',
     watchlistBannerOpenBtn: 'Otevřít hlídací seznam',
     watchlistBannerDismissAria: 'Skrýt upozornění',
     notifSettingTitle: 'Lokální notifikace hlídacího seznamu',
@@ -777,7 +778,6 @@ export const TRANSLATIONS: Record<Language, TranslationDict> = {
     hiddenCatsDesc:
       'Kategorie, které nenakupujete, můžete tiše skrýt z nabídek i z horní lišty filtrů.',
     hiddenCatsResetBtn: 'Zobrazit vše',
-    hiddenCatsBannerNote: 'Skryté kategorie ({count})',
     storesShortWord: 'obchodů',
 
     amoledModeTitle: 'Čistě černý AMOLED režim',
@@ -799,24 +799,36 @@ export const TRANSLATIONS: Record<Language, TranslationDict> = {
     toastLinkCopied: 'Odkaz zkopírován',
     toastBackupDownloaded: 'Záloha stažena',
     targetPriceSliderLabel: 'Rychlé nastavení cíle',
+
+    errorBoundaryTitle: 'Něco se pokazilo při vykreslování aplikace',
+    errorBoundaryDesc:
+      'Aplikace zachytila neočekávanou chybu zobrazení. Vaše uložené pobočky a hlídací seznam v zařízení zůstávají v bezpečí.',
+    reloadAppBtn: 'Znovu načíst aplikaci',
+    retryBtn: 'Zkusit znovu',
+    loadMoreBtn: 'Zobrazit další ({remaining})',
+    chartNoDataInPeriod: 'V tomto období nejsou žádné záznamy cen.',
+    chartShowAllBtn: 'Zobrazit vše',
+    tabMethodologyShort: 'Metodika',
+    tabLegalShort: 'Právo',
+    tabPrivacyShort: 'Nastavení',
+    invalidTargetError: 'Zadejte kladnou částku (např. 39,90).',
+    removeShortLabel: 'Odebrat',
+    clearBtn: 'Vymazat',
+    branchSearchLabel: 'Hledat město nebo ulici',
+    searchFieldLabel: 'Hledat produkt nebo značku',
+    targetPriceShortLabel: 'Cíl (Kč)',
   },
 
   en: {
     appTitle: 'Cenový Kompas',
-    badgeDemo: 'Demo data (6 chains)',
-    badgeLive: 'Live flyers',
-    headerSubtitleLoading: 'Loading prices from selected stores…',
-    headerSubtitleCheck: 'Flyer check:',
-    headerSubtitleMath: '100% math-based comparison',
     storesBtn: 'Stores',
-    chainsWord: 'chains',
     switchToLight: 'Switch to light mode',
     switchToDark: 'Switch to dark mode',
     openSettingsTitle: 'Privacy settings, backup & methodology',
     switchLangTitle: 'Přepnout jazyk do češtiny',
     tabOffers: 'Deals',
     tabWatchlist: 'Watchlist',
-    belowTargetBadge: 'below target',
+    watchlistTabShort: 'Watched',
 
     loadErrorTitle: 'Data loading error',
     loadErrorDefault: 'Could not load core application data files.',
@@ -859,7 +871,6 @@ export const TRANSLATIONS: Record<Language, TranslationDict> = {
     stateOff: 'OFF',
     groupingToggleLabel: 'Group identical products',
     advancedFiltersBtn: 'Advanced filters',
-    displayedLabel: 'Showing:',
     productsWord: 'products',
     offersWord: 'offers',
     allMyStores: 'All my stores',
@@ -890,7 +901,6 @@ export const TRANSLATIONS: Record<Language, TranslationDict> = {
     pricePer100g: 'Price per 100 g',
     minQuantityBadge: 'When buying {qty} pcs',
     withLoyaltyPrefix: 'With',
-    shrinkflationBadge: 'Package size change',
     shrinkflationShortSuffix: '% pack size',
     fromPricePrefix: 'from ',
     below6mMedianSuffix: '% below 6M median',
@@ -1142,7 +1152,6 @@ export const TRANSLATIONS: Record<Language, TranslationDict> = {
     hiddenCatsDesc:
       'Quietly hide categories you never shop for from both offers and the top filter strip.',
     hiddenCatsResetBtn: 'Show all',
-    hiddenCatsBannerNote: 'Hidden categories ({count})',
     storesShortWord: 'stores',
 
     amoledModeTitle: 'Pure Black AMOLED mode',
@@ -1164,5 +1173,23 @@ export const TRANSLATIONS: Record<Language, TranslationDict> = {
     toastLinkCopied: 'Link copied',
     toastBackupDownloaded: 'Backup downloaded',
     targetPriceSliderLabel: 'Quick target slider',
+
+    errorBoundaryTitle: 'Something went wrong while rendering',
+    errorBoundaryDesc:
+      'The app caught an unexpected display error. Your locally saved stores and watchlist remain safe on your device.',
+    reloadAppBtn: 'Reload app',
+    retryBtn: 'Try again',
+    loadMoreBtn: 'Show more ({remaining})',
+    chartNoDataInPeriod: 'No price records in this period.',
+    chartShowAllBtn: 'Show all',
+    tabMethodologyShort: 'Method',
+    tabLegalShort: 'Legal',
+    tabPrivacyShort: 'Settings',
+    invalidTargetError: 'Enter a positive amount (e.g. 39.90).',
+    removeShortLabel: 'Remove',
+    clearBtn: 'Clear',
+    branchSearchLabel: 'Search city or street',
+    searchFieldLabel: 'Search product or brand',
+    targetPriceShortLabel: 'Target (CZK)',
   },
 };

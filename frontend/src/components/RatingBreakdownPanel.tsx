@@ -6,6 +6,7 @@ import {
 } from '../i18n/translations';
 import type { BaseUnit, RatingResult } from '../types';
 import { formatUnitCzk } from '../utils/formatters';
+import { LiquidProgressBar } from './MotionPrimitives';
 import { RatingBadge } from './RatingBadge';
 
 interface RatingBreakdownPanelProps {
@@ -26,9 +27,9 @@ export function RatingBreakdownPanel({
   return (
     <div className="rounded-xl border border-neutral-200 bg-neutral-50/70 p-4 dark:border-neutral-800 dark:bg-neutral-800/40">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2.5">
+        <div className="flex flex-wrap items-center gap-2.5">
           <RatingBadge rating={rating} />
-          <span className="text-xs font-semibold text-neutral-700 dark:text-neutral-200">
+          <span className="text-xs font-semibold text-neutral-800 dark:text-neutral-200">
             {getLocalizedGradeLabel(rating, lang)}
           </span>
         </div>
@@ -36,7 +37,7 @@ export function RatingBreakdownPanel({
         <button
           type="button"
           onClick={onOpenMethodology}
-          className="inline-flex items-center gap-1 text-xs font-semibold text-neutral-900 hover:underline dark:text-neutral-100"
+          className="v2-hover-underline inline-flex min-h-[36px] items-center gap-1 text-xs font-semibold text-neutral-900 dark:text-neutral-100"
         >
           <BookOpen className="h-3.5 w-3.5" />
           <span>{t.methodologyBtn}</span>
@@ -46,14 +47,17 @@ export function RatingBreakdownPanel({
       {/* Faktické věty s přesnými čísly */}
       <ul className="mt-3 space-y-1 text-xs text-neutral-700 dark:text-neutral-300">
         {explanations.map((sentence, idx) => (
-          <li key={idx} className="flex items-start gap-1.5">
-            <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-neutral-900" />
+          <li key={idx} className="flex items-start gap-2">
+            <span
+              aria-hidden="true"
+              className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-neutral-900 dark:bg-neutral-300"
+            />
             <span>{sentence}</span>
           </li>
         ))}
       </ul>
 
-      {/* Vizuální lišty 4 složek */}
+      {/* Vizuální lišty 4 složek (#12 Liquid Fill na GPU scaleX) */}
       {comp && (
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
           <MetricBar
@@ -82,11 +86,11 @@ export function RatingBreakdownPanel({
               }
             />
           ) : (
-            <div className="rounded-lg border border-neutral-200 bg-white p-2.5 text-xs dark:border-neutral-700 dark:bg-neutral-900">
-              <p className="font-semibold text-neutral-700 dark:text-neutral-300">
+            <div className="rounded-lg border border-neutral-200 bg-white p-3 text-xs dark:border-neutral-700 dark:bg-neutral-900">
+              <p className="font-semibold text-neutral-800 dark:text-neutral-200">
                 {t.metric4TitleNoWeight}
               </p>
-              <p className="mt-1 text-[11px] text-neutral-500 dark:text-neutral-400">
+              <p className="mt-1 text-[11px] text-neutral-600 dark:text-neutral-400">
                 {t.metric4NoCompetitorNote}
               </p>
             </div>
@@ -95,7 +99,7 @@ export function RatingBreakdownPanel({
       )}
 
       {comp?.sanity_cap_applied && (
-        <p className="mt-3 flex items-center gap-1.5 rounded-lg bg-amber-50 px-3 py-1.5 text-[11px] font-medium text-amber-950 dark:bg-amber-950/50 dark:text-amber-200">
+        <p className="mt-3 flex items-center gap-1.5 rounded-lg bg-amber-50 px-3 py-2 text-[11px] font-medium text-amber-950 dark:bg-amber-950/50 dark:text-amber-200">
           <Info className="h-3.5 w-3.5 shrink-0" />
           <span>{t.sanityCapNotice}</span>
         </p>
@@ -113,22 +117,20 @@ function MetricBar({
   score: number;
   sublabel: string;
 }) {
-  const clamped = Math.max(0, Math.min(100, Math.round(score)));
+  const safeScore = Number.isFinite(score) ? score : 0;
+  const clamped = Math.max(0, Math.min(100, Math.round(safeScore)));
   return (
-    <div className="rounded-lg border border-neutral-200 bg-white p-2.5 dark:border-neutral-700 dark:bg-neutral-900">
+    <div className="rounded-lg border border-neutral-200 bg-white p-3 dark:border-neutral-700 dark:bg-neutral-900">
       <div className="flex items-center justify-between gap-2 text-xs">
         <span className="font-semibold text-neutral-800 dark:text-neutral-200">{label}</span>
-        <span className="font-bold tabular-nums text-neutral-900 dark:text-neutral-100">
+        <span className="font-bold tabular-nums text-neutral-950 dark:text-neutral-100">
           {clamped}/100
         </span>
       </div>
-      <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-neutral-100 dark:bg-neutral-800">
-        <div
-          className="h-full rounded-full bg-neutral-900 transition-all"
-          style={{ width: `${clamped}%` }}
-        />
+      <div className="mt-1.5">
+        <LiquidProgressBar ratio={clamped / 100} />
       </div>
-      <p className="mt-1 text-[11px] tabular-nums text-neutral-500 dark:text-neutral-400">
+      <p className="mt-1.5 text-[11px] tabular-nums text-neutral-600 dark:text-neutral-400">
         {sublabel}
       </p>
     </div>

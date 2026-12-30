@@ -5,10 +5,28 @@
 @layer base {
   :root {
     color-scheme: light;
+    --surface-page: #fafafa;
+    --surface-card: #ffffff;
+    --surface-elevated: #f5f5f5;
+    --surface-subtle: #fafafa;
+    --border-hairline: #e5e5e5;
   }
 
   .dark {
     color-scheme: dark;
+    --surface-page: #0a0a0a;
+    --surface-card: #141414;
+    --surface-elevated: #1c1c1c;
+    --surface-subtle: #0f0f0f;
+    --border-hairline: #262626;
+  }
+
+  html.dark.amoled {
+    --surface-page: #000000;
+    --surface-card: #090909;
+    --surface-elevated: #111111;
+    --surface-subtle: #050505;
+    --border-hairline: #1f1f1f;
   }
 
   body {
@@ -16,20 +34,25 @@
       -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto,
       "Helvetica Neue", Arial, sans-serif;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
-    background-color: #fafafa;
+    background-color: var(--surface-page);
     color: #111111;
     -webkit-font-smoothing: antialiased;
     -webkit-tap-highlight-color: transparent;
   }
 
   .dark body {
-    background-color: #0a0a0a;
+    background-color: var(--surface-page);
     color: #f5f5f5;
   }
 
-  html.dark.amoled body {
-    background-color: #000000;
-    color: #f5f5f5;
+  /* Skrytí nativního WebKit křížku u search polí (zabraňuje dvojité ikoně pod vlastním X) */
+  input[type="search"]::-webkit-search-cancel-button,
+  input[type="search"]::-webkit-search-decoration,
+  input[type="search"]::-webkit-search-results-button,
+  input[type="search"]::-webkit-search-results-decoration {
+    -webkit-appearance: none;
+    appearance: none;
+    display: none;
   }
 }
 
@@ -44,12 +67,28 @@ html.dark.amoled .dark\:bg-\[\#0F0F0F\],
 html.dark.amoled .dark\:bg-neutral-900,
 html.dark.amoled .dark\:bg-neutral-900\/90,
 html.dark.amoled .dark\:bg-neutral-900\/70,
-html.dark.amoled .dark\:bg-neutral-900\/60 {
+html.dark.amoled .dark\:bg-neutral-900\/60,
+html.dark.amoled .dark\:bg-neutral-900\/50,
+html.dark.amoled .dark\:bg-neutral-900\/40 {
   background-color: #090909;
 }
 
 html.dark.amoled .dark\:bg-\[\#141414\]\/95 {
   background-color: rgba(0, 0, 0, 0.94);
+}
+
+html.dark.amoled .dark\:bg-neutral-800,
+html.dark.amoled .dark\:bg-neutral-800\/80,
+html.dark.amoled .dark\:bg-neutral-800\/70,
+html.dark.amoled .dark\:bg-neutral-800\/60,
+html.dark.amoled .dark\:bg-neutral-800\/50,
+html.dark.amoled .dark\:bg-neutral-800\/40,
+html.dark.amoled .dark\:bg-neutral-800\/30 {
+  background-color: #0d0d0d;
+}
+
+html.dark.amoled .dark\:ring-\[\#141414\] {
+  --tw-ring-color: #090909;
 }
 
 html.dark.amoled .dark\:border-neutral-800,
@@ -60,6 +99,24 @@ html.dark.amoled .dark\:border-neutral-800\/80 {
 
 html.dark.amoled .dark\:divide-neutral-800 > :not([hidden]) ~ :not([hidden]) {
   border-color: #1a1a1a;
+}
+
+/* Safe Areas pro notch / Dynamic Island / spodní gestovou lištu */
+.safe-top {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.safe-bottom {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom, 0px));
+}
+
+.safe-bottom-sheet {
+  padding-bottom: max(1.25rem, env(safe-area-inset-bottom, 0px));
+}
+
+.safe-x {
+  padding-left: max(1rem, env(safe-area-inset-left, 0px));
+  padding-right: max(1rem, env(safe-area-inset-right, 0px));
 }
 
 .tabular-nums {
@@ -75,22 +132,38 @@ html.dark.amoled .dark\:divide-neutral-800 > :not([hidden]) ~ :not([hidden]) {
   scrollbar-width: none;
 }
 
-/* V2 Tactile Nordic Graphite – GPU mikrointerakce (transform & opacity only, 60 FPS) */
+/* =========================================================================
+   V2 Tactile Nordic Graphite – GPU Motion Catalog (transform / opacity only)
+   ========================================================================= */
+
+/* #1 Toggle Squish – přerušitelný CSS přechod místo zasekávacích keyframes */
+.v2-squish-thumb {
+  transition: transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  will-change: transform;
+}
+button:active:not(:disabled) .v2-squish-thumb {
+  transform: translateX(var(--squish-x, 0px)) scaleX(1.22) scaleY(0.86);
+}
+
+/* #2 Jelly Bounce – pružné zmáčknutí a doskok tlačítek */
 .tactile-press {
   transition:
-    transform 240ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    transform 210ms cubic-bezier(0.34, 1.56, 0.64, 1),
     background-color 150ms ease,
     border-color 150ms ease,
-    color 150ms ease;
+    color 150ms ease,
+    opacity 150ms ease;
   will-change: transform;
 }
 .tactile-press:active:not(:disabled) {
-  transform: scale(0.955);
+  transform: scale(0.95);
 }
 
 .tactile-card {
+  position: relative;
+  overflow: hidden;
   transition:
-    transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    transform 210ms cubic-bezier(0.34, 1.56, 0.64, 1),
     border-color 150ms ease,
     background-color 150ms ease;
   will-change: transform;
@@ -104,7 +177,121 @@ html.dark.amoled .dark\:divide-neutral-800 > :not([hidden]) ~ :not([hidden]) {
   transform: scale(0.985);
 }
 
-/* Liquid / ink fill efekt pro hlavní tlačítka */
+/* #4 Morphing Icon – plynulá výměna tvaru dvou SVG ikon */
+.v2-morph-icon {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.v2-morph-layer {
+  transition:
+    transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 180ms ease;
+  will-change: transform, opacity;
+}
+
+/* #6 Staggered Fade-in – pouze pro prvních ~12 viditelných položek */
+@keyframes v2-stagger-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.v2-stagger-in {
+  animation: v2-stagger-in 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--stagger-idx, 0) * 22ms);
+}
+
+/* #7 Ripple Effect – kruhová vlna z místa dotyku / kliknutí */
+@keyframes v2-ripple {
+  from {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0.16;
+  }
+  to {
+    transform: translate(-50%, -50%) scale(2.5);
+    opacity: 0;
+  }
+}
+.v2-ripple-wave {
+  position: absolute;
+  width: 110px;
+  height: 110px;
+  border-radius: 9999px;
+  pointer-events: none;
+  background-color: currentColor;
+  animation: v2-ripple 320ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  z-index: 0;
+}
+
+/* #10 Skeleton Shimmer – směrový světelný odlesk na GPU */
+@keyframes v2-shimmer {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+.skeleton-shimmer,
+.skeleton-pulse {
+  position: relative;
+  overflow: hidden;
+}
+.skeleton-shimmer::after,
+.skeleton-pulse::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.55) 50%,
+    transparent 100%
+  );
+  animation: v2-shimmer 1.25s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  pointer-events: none;
+}
+.dark .skeleton-shimmer::after,
+.dark .skeleton-pulse::after {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.08) 50%,
+    transparent 100%
+  );
+}
+
+/* #11 Shake Error – krátké zavrtění při neplatném vstupu */
+@keyframes v2-shake-error {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-5px);
+  }
+  40% {
+    transform: translateX(5px);
+  }
+  60% {
+    transform: translateX(-3px);
+  }
+  80% {
+    transform: translateX(3px);
+  }
+}
+.v2-shake-error {
+  animation: v2-shake-error 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* #12 Liquid Fill – výplň tlačítek i ukazatelů skóre/rozpočtu */
 .btn-ink-fill {
   position: relative;
   overflow: hidden;
@@ -117,7 +304,7 @@ html.dark.amoled .dark\:divide-neutral-800 > :not([hidden]) ~ :not([hidden]) {
   background-color: rgba(255, 255, 255, 0.14);
   transform: scaleY(0);
   transform-origin: bottom;
-  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
   z-index: 0;
   pointer-events: none;
 }
@@ -129,6 +316,11 @@ html.dark.amoled .dark\:divide-neutral-800 > :not([hidden]) ~ :not([hidden]) {
 }
 .dark .btn-ink-fill-neutral::before {
   background-color: rgba(255, 255, 255, 0.1);
+}
+/* Nezávislé na .dark – pro jantarové tlačítko Liberapay (UI-25) */
+.btn-ink-fill-amber::before,
+.dark .btn-ink-fill-amber::before {
+  background-color: rgba(255, 255, 255, 0.22);
 }
 @media (hover: hover) and (pointer: fine) {
   .btn-ink-fill:hover::before {
@@ -143,39 +335,210 @@ html.dark.amoled .dark\:divide-neutral-800 > :not([hidden]) ~ :not([hidden]) {
   z-index: 1;
 }
 
-/* Toggle squish animace palce */
-@keyframes squish-on {
+.v2-liquid-bar {
+  transform-origin: left center;
+  transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+/* #13 Pop-in Badge – rychlý doskok odznaku */
+@keyframes v2-badge-pop {
   0% {
-    transform: translateX(0) scaleX(1) scaleY(1);
+    transform: scale(0.68);
   }
-  42% {
-    transform: translateX(calc(var(--squish-dist, 16px) * 0.58)) scaleX(1.3) scaleY(0.84);
+  58% {
+    transform: scale(1.07);
   }
   100% {
-    transform: translateX(var(--squish-dist, 16px)) scaleX(1) scaleY(1);
+    transform: scale(1);
   }
 }
+.v2-badge-pop {
+  animation: v2-badge-pop 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
 
-@keyframes squish-off {
-  0% {
-    transform: translateX(var(--squish-dist, 16px)) scaleX(1) scaleY(1);
-  }
-  42% {
-    transform: translateX(calc(var(--squish-dist, 16px) * 0.42)) scaleX(1.3) scaleY(0.84);
-  }
+/* #14 Accordion Smooth – plynulé rozbalení přes CSS Grid bez skoku */
+.v2-accordion {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 180ms ease;
+}
+.v2-accordion[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.v2-accordion-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+/* #15 Floating Label – čistý přesun popisku bez změny výšky pole */
+.v2-floating-label {
+  transform-origin: left top;
+  transition:
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 150ms ease;
+  will-change: transform;
+}
+
+/* #18 Pulse Glow – 2 nenápadné cykly pro důležitá upozornění */
+@keyframes v2-pulse-glow-emerald {
+  0%,
   100% {
-    transform: translateX(0) scaleX(1) scaleY(1);
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+  }
+  50% {
+    box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.22);
+  }
+}
+@keyframes v2-pulse-glow-amber {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(245, 158, 11, 0);
+  }
+  50% {
+    box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.24);
+  }
+}
+.v2-pulse-glow-emerald {
+  animation: v2-pulse-glow-emerald 900ms ease-in-out 2;
+}
+.v2-pulse-glow-amber {
+  animation: v2-pulse-glow-amber 900ms ease-in-out 2;
+}
+
+/* #21 Spring Modal – vstupní i výstupní animace modálů a bottom sheetů */
+@keyframes v2-backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes v2-backdrop-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes v2-sheet-in-mobile {
+  from {
+    opacity: 0.9;
+    transform: translateY(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes v2-sheet-out-mobile {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+}
+@keyframes v2-modal-in-desktop {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+@keyframes v2-modal-out-desktop {
+  from {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.97) translateY(6px);
   }
 }
 
-.squish-thumb-on {
-  animation: squish-on 260ms cubic-bezier(0.34, 1.45, 0.64, 1) forwards;
+.v2-backdrop-enter {
+  animation: v2-backdrop-in 220ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
-.squish-thumb-off {
-  animation: squish-off 260ms cubic-bezier(0.34, 1.45, 0.64, 1) forwards;
+.v2-backdrop-exit {
+  animation: v2-backdrop-out 190ms ease-in forwards;
+}
+.v2-sheet-enter {
+  animation: v2-sheet-in-mobile 280ms cubic-bezier(0.34, 1.25, 0.64, 1) forwards;
+}
+.v2-sheet-exit {
+  animation: v2-sheet-out-mobile 195ms cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+@media (min-width: 640px) {
+  .v2-sheet-enter {
+    animation: v2-modal-in-desktop 250ms cubic-bezier(0.34, 1.35, 0.64, 1) forwards;
+  }
+  .v2-sheet-exit {
+    animation: v2-modal-out-desktop 180ms cubic-bezier(0.4, 0, 1, 1) forwards;
+  }
 }
 
-/* Pružinové plovoucí toasty */
+/* #23 Hover Underline – plynulé podtržení zleva doprava (dotykově přes opacity) */
+.v2-hover-underline {
+  position: relative;
+}
+.v2-hover-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .v2-hover-underline:hover::after,
+  .v2-hover-underline:focus-visible::after {
+    transform: scaleX(1);
+  }
+}
+.v2-hover-underline:active {
+  opacity: 0.72;
+}
+
+/* #25 Spotlight Hover – světelný kužel pouze pro zařízení s myší v Dark/AMOLED */
+@media (hover: hover) and (pointer: fine) {
+  .dark .v2-spotlight-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(
+      240px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+      rgba(255, 255, 255, 0.055),
+      transparent 70%
+    );
+    opacity: 0;
+    transition: opacity 160ms ease;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .dark .v2-spotlight-card:hover::after {
+    opacity: 1;
+  }
+}
+
+/* Pružinové plovoucí toasty (vstup i výstup) */
 @keyframes toast-spring-in {
   0% {
     opacity: 0;
@@ -186,24 +549,21 @@ html.dark.amoled .dark\:divide-neutral-800 > :not([hidden]) ~ :not([hidden]) {
     transform: translateY(0) scale(1);
   }
 }
-
-.toast-spring {
-  animation: toast-spring-in 260ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-}
-
-/* Monochromatický skeleton shimmer */
-@keyframes skeleton-pulse {
-  0%,
-  100% {
-    opacity: 0.55;
-  }
-  50% {
+@keyframes toast-spring-out {
+  0% {
     opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.95);
   }
 }
-
-.skeleton-pulse {
-  animation: skeleton-pulse 1.35s ease-in-out infinite;
+.toast-spring {
+  animation: toast-spring-in 240ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+.toast-spring-exit {
+  animation: toast-spring-out 180ms cubic-bezier(0.4, 0, 1, 1) forwards;
 }
 
 /* View Transitions API */
@@ -213,22 +573,50 @@ html.dark.amoled .dark\:divide-neutral-800 > :not([hidden]) ~ :not([hidden]) {
   animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Plné respektováníprefers-reduced-motion */
+/* Postupné vykreslení dlouhých seznamů bez přetížení hlavního vlákna */
+.v2-cv-card {
+  content-visibility: auto;
+  contain-intrinsic-size: 204px;
+}
+.v2-cv-row {
+  content-visibility: auto;
+  contain-intrinsic-size: 62px;
+}
+
+/* Plné respektování prefers-reduced-motion */
 @media (prefers-reduced-motion: reduce) {
+  .v2-squish-thumb,
   .tactile-press,
   .tactile-card,
+  .v2-morph-layer,
+  .v2-stagger-in,
+  .v2-ripple-wave,
+  .skeleton-shimmer::after,
+  .skeleton-pulse::after,
+  .v2-shake-error,
   .btn-ink-fill::before,
-  .squish-thumb-on,
-  .squish-thumb-off,
+  .v2-liquid-bar,
+  .v2-badge-pop,
+  .v2-accordion,
+  .v2-floating-label,
+  .v2-pulse-glow-emerald,
+  .v2-pulse-glow-amber,
+  .v2-backdrop-enter,
+  .v2-backdrop-exit,
+  .v2-sheet-enter,
+  .v2-sheet-exit,
+  .v2-hover-underline::after,
+  .dark .v2-spotlight-card::after,
   .toast-spring,
-  .skeleton-pulse {
+  .toast-spring-exit {
     animation: none !important;
     transition: none !important;
-    transform: none !important;
+    transition-duration: 0s !important;
   }
   .tactile-press:active:not(:disabled),
   .tactile-card:hover,
-  .tactile-card:active {
+  .tactile-card:active,
+  button:active:not(:disabled) .v2-squish-thumb {
     transform: none !important;
   }
   ::view-transition-old(root),

@@ -22,11 +22,19 @@ import { useI18n } from '../i18n/I18nContext';
 import { GRADE_LABELS } from '../i18n/translations';
 import type { ApiMeta, CategorySlug } from '../types';
 import {
+  formatCounted,
   formatCzk,
   formatDateShort,
   getChainBadgeStyle,
 } from '../utils/formatters';
-import { triggerHaptic } from '../utils/tactile';
+import {
+  MOTION_MS,
+  triggerHaptic,
+  useDoubleTapGuard,
+  useModalBehavior,
+  usePresence,
+} from '../utils/tactile';
+import { LiquidProgressBar, SmoothAccordion } from './MotionPrimitives';
 import { SlidingSegmentedControl, SquishToggle } from './TactileControls';
 
 export type LegalModalTab = 'methodology' | 'legal' | 'privacy';
@@ -83,14 +91,21 @@ export function LegalMethodologyModal({
   onNotify,
 }: LegalMethodologyModalProps) {
   const { lang, setLang, t } = useI18n();
+  const { mounted, isExiting } = usePresence(isOpen, MOTION_MS.modalExit);
+  const modalCardRef = useRef<HTMLDivElement | null>(null);
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const guardTap = useDoubleTapGuard(350);
+
   const [tab, setTab] = useState<LegalModalTab>(initialTab);
   const [importMessage, setImportMessage] = useState<string | null>(null);
+  const [importShakeKey, setImportShakeKey] = useState(0);
   const [confirmWipe, setConfirmWipe] = useState(false);
   const [activeInfoDrawer, setActiveInfoDrawer] = useState<
     'none' | 'about_me' | 'about_app'
   >('none');
   const [detailedStatsOpen, setDetailedStatsOpen] = useState(false);
-  const fileInputRef = useRef<HTMLInputElement | null>(null);
+
+  useModalBehavior(isOpen, onClose, modalCardRef);
 
   useEffect(() => {
     setTab(initialTab);
@@ -100,22 +115,24 @@ export function LegalMethodologyModal({
     setDetailedStatsOpen(false);
   }, [initialTab, isOpen]);
 
-  if (!isOpen) return null;
+  if (!mounted) return null;
 
   const handleDownloadBackup = () => {
-    const json = onExportBackup();
-    const blob = new Blob([json], { type: 'application/json;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    const today = new Date().toISOString().slice(0, 10);
-    link.href = url;
-    link.download = `cenovy-kompas-backup-${today}.json`;
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-    URL.revokeObjectURL(url);
-    triggerHaptic(8);
-    onNotify?.(t.toastBackupDownloaded);
+    guardTap(() => {
+      const json = onExportBackup();
+      const blob = new Blob([json], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      const today = new Date().toISOString().slice(0, 10);
+      link.href = url;
+      link.download = `cenovy-kompas-backup-${today}.json`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+      triggerHaptic(8);
+      onNotify?.(t.toastBackupDownloaded);
+    });
   };
 
   const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -124,8 +141,14 @@ export function LegalMethodologyModal({
     try {
       const text = await file.text();
       onImportBackup(text);
+      setImportMessage(null);
+      triggerHaptic(8);
     } catch (err: unknown) {
-      setImportMessage(err instanceof Error ? err.message : t.backupReadError);
+      const isFormatErr =
+        err instanceof Error && err.message === 'INVALID_BACKUP_FORMAT';
+      setImportMessage(isFormatErr ? t.backupInvalidError : t.backupReadError);
+      setImportShakeKey((k) => k + 1);
+      triggerHaptic(14);
     } finally {
       e.target.value = '';
     }
@@ -141,17 +164,29 @@ export function LegalMethodologyModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-neutral-950/65 p-3 backdrop-blur-sm"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+      className={`fixed inset-0 z-50 flex items-end justify-center bg-black/65 p-0 backdrop-blur-sm sm:items-center sm:p-4 ${
+        isExiting ? 'v2-backdrop-exit pointer-events-none' : 'v2-backdrop-enter'
+      }`}
       role="dialog"
       aria-modal="true"
       aria-labelledby="legal-modal-title"
     >
-      <div className="flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-2xl dark:border-neutral-800 dark:bg-neutral-900">
+      <div
+        ref={modalCardRef}
+        className={`flex max-h-[92dvh] w-full max-w-3xl flex-col overflow-hidden rounded-t-2xl border border-neutral-200 bg-white shadow-2xl sm:max-h-[88dvh] sm:rounded-2xl dark:border-neutral-800 dark:bg-[#141414] ${
+          isExiting ? 'v2-sheet-exit' : 'v2-sheet-enter'
+        }`}
+      >
+        <div className="mx-auto mb-0.5 mt-2.5 h-1.5 w-11 shrink-0 rounded-full bg-neutral-300 sm:hidden dark:bg-neutral-700" />
+
         {/* Záhlaví */}
-        <div className="flex items-center justify-between border-b border-neutral-200 px-5 py-4 dark:border-neutral-800">
+        <div className="flex items-center justify-between gap-3 border-b border-neutral-200 px-4 py-3 sm:px-5 sm:py-4 [@media(max-height:500px)]:py-2 dark:border-neutral-800">
           <h2
             id="legal-modal-title"
-            className="text-base font-bold text-neutral-900 dark:text-white"
+            className="truncate text-base font-bold text-neutral-950 dark:text-white"
           >
             {t.legalModalTitle}
           </h2>
@@ -160,54 +195,60 @@ export function LegalMethodologyModal({
             type="button"
             onClick={onClose}
             aria-label={t.legalCloseAria}
-            className="rounded-lg p-1.5 text-neutral-500 hover:bg-neutral-100 dark:text-neutral-400 dark:hover:bg-neutral-800"
+            className="tactile-press inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-neutral-600 hover:bg-neutral-100 hover:text-neutral-950 dark:text-neutral-300 dark:hover:bg-neutral-800 dark:hover:text-white"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
 
-        {/* Záložky */}
-        <div className="flex border-b border-neutral-200 bg-neutral-50/70 px-5 dark:border-neutral-800 dark:bg-neutral-900/60">
-          <button
-            type="button"
-            onClick={() => setTab('methodology')}
-            className={`inline-flex items-center gap-1.5 border-b-2 px-3 py-2.5 text-xs font-bold transition ${
-              tab === 'methodology'
-                ? 'border-neutral-950 text-neutral-950 dark:border-neutral-100 dark:text-neutral-50'
-                : 'border-transparent text-neutral-600 hover:text-neutral-900 dark:text-neutral-400'
-            }`}
-          >
-            <BookOpen className="h-3.5 w-3.5" />
-            <span>{t.tabMethodology}</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => setTab('legal')}
-            className={`inline-flex items-center gap-1.5 border-b-2 px-3 py-2.5 text-xs font-bold transition ${
-              tab === 'legal'
-                ? 'border-neutral-950 text-neutral-950 dark:border-neutral-100 dark:text-neutral-50'
-                : 'border-transparent text-neutral-600 hover:text-neutral-900 dark:text-neutral-400'
-            }`}
-          >
-            <Scale className="h-3.5 w-3.5" />
-            <span>{t.tabLegal}</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => setTab('privacy')}
-            className={`inline-flex items-center gap-1.5 border-b-2 px-3 py-2.5 text-xs font-bold transition ${
-              tab === 'privacy'
-                ? 'border-neutral-950 text-neutral-950 dark:border-neutral-100 dark:text-neutral-50'
-                : 'border-transparent text-neutral-600 hover:text-neutral-900 dark:text-neutral-400'
-            }`}
-          >
-            <ShieldCheck className="h-3.5 w-3.5" />
-            <span>{t.tabPrivacy}</span>
-          </button>
+        {/* Záložky (SlidingSegmentedControl bez ořezávání na 320 px) */}
+        <div className="border-b border-neutral-200 bg-neutral-50/70 px-4 py-2.5 sm:px-5 dark:border-neutral-800 dark:bg-neutral-900/60">
+          <SlidingSegmentedControl<LegalModalTab>
+            ariaLabel={t.legalModalTitle}
+            value={tab}
+            onChange={setTab}
+            size="sm"
+            className="w-full"
+            options={[
+              {
+                id: 'tab-legal-methodology',
+                value: 'methodology',
+                label: (
+                  <>
+                    <BookOpen className="hidden h-3.5 w-3.5 sm:block" />
+                    <span className="sm:hidden">{t.tabMethodologyShort}</span>
+                    <span className="hidden sm:inline">{t.tabMethodology}</span>
+                  </>
+                ),
+              },
+              {
+                id: 'tab-legal-compliance',
+                value: 'legal',
+                label: (
+                  <>
+                    <Scale className="hidden h-3.5 w-3.5 sm:block" />
+                    <span className="sm:hidden">{t.tabLegalShort}</span>
+                    <span className="hidden sm:inline">{t.tabLegal}</span>
+                  </>
+                ),
+              },
+              {
+                id: 'tab-legal-privacy',
+                value: 'privacy',
+                label: (
+                  <>
+                    <ShieldCheck className="hidden h-3.5 w-3.5 sm:block" />
+                    <span className="sm:hidden">{t.tabPrivacyShort}</span>
+                    <span className="hidden sm:inline">{t.tabPrivacy}</span>
+                  </>
+                ),
+              },
+            ]}
+          />
         </div>
 
         {/* Obsah */}
-        <div className="flex-1 space-y-4 overflow-y-auto p-5 text-xs leading-relaxed text-neutral-700 dark:text-neutral-300">
+        <div className="safe-bottom-sheet flex-1 space-y-4 overflow-y-auto overscroll-contain px-4 pt-4 text-xs leading-relaxed text-neutral-700 sm:px-5 sm:pt-5 dark:text-neutral-300">
           {tab === 'methodology' && (
             <div className="space-y-4">
               <p>
@@ -218,8 +259,8 @@ export function LegalMethodologyModal({
                 {t.methIntroPost}
               </p>
 
-              <div className="rounded-xl border border-neutral-200 bg-neutral-50 p-3.5 dark:border-neutral-800 dark:bg-neutral-800/50">
-                <h3 className="mb-2 font-bold text-neutral-900 dark:text-white">
+              <div className="rounded-xl border border-neutral-200 bg-neutral-50 p-4 dark:border-neutral-800 dark:bg-neutral-800/40">
+                <h3 className="mb-2 font-bold text-neutral-950 dark:text-white">
                   {t.meth4ComponentsTitle}
                 </h3>
                 <ul className="list-disc space-y-1.5 pl-4">
@@ -239,8 +280,8 @@ export function LegalMethodologyModal({
               </div>
 
               <div className="grid gap-3 sm:grid-cols-2">
-                <div className="rounded-xl border border-neutral-200 p-3 dark:border-neutral-800">
-                  <h4 className="font-bold text-neutral-900 dark:text-white">
+                <div className="rounded-xl border border-neutral-200 p-4 dark:border-neutral-800">
+                  <h4 className="font-bold text-neutral-950 dark:text-white">
                     {t.methCapTitle}
                   </h4>
                   <p className="mt-1">
@@ -248,8 +289,8 @@ export function LegalMethodologyModal({
                     {t.methCapBodyPost}
                   </p>
                 </div>
-                <div className="rounded-xl border border-neutral-200 p-3 dark:border-neutral-800">
-                  <h4 className="font-bold text-neutral-900 dark:text-white">
+                <div className="rounded-xl border border-neutral-200 p-4 dark:border-neutral-800">
+                  <h4 className="font-bold text-neutral-950 dark:text-white">
                     {t.methShrinkTitle}
                   </h4>
                   <p className="mt-1">
@@ -258,8 +299,8 @@ export function LegalMethodologyModal({
                 </div>
               </div>
 
-              <div className="rounded-xl border border-neutral-200 p-3 dark:border-neutral-800">
-                <h4 className="mb-1.5 font-bold text-neutral-900 dark:text-white">
+              <div className="rounded-xl border border-neutral-200 p-4 dark:border-neutral-800">
+                <h4 className="mb-1.5 font-bold text-neutral-950 dark:text-white">
                   {t.methGradesTitle}
                 </h4>
                 <ul className="space-y-1">
@@ -282,7 +323,7 @@ export function LegalMethodologyModal({
 
           {tab === 'legal' && (
             <div className="space-y-3.5">
-              <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-3.5 text-amber-950 dark:border-amber-900/60 dark:bg-amber-950/30 dark:text-amber-200">
+              <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-4 text-amber-950 dark:border-amber-900/60 dark:bg-amber-950/30 dark:text-amber-200">
                 <p className="font-bold">{t.legalInfoBoxTitle}</p>
                 <p className="mt-1">
                   {t.legalInfoBoxPre} <strong>{t.legalInfoBoxBold}</strong>.
@@ -303,7 +344,7 @@ export function LegalMethodologyModal({
                 {t.legalNoticePost}
               </p>
 
-              <p className="text-[11px] text-neutral-500 dark:text-neutral-400">
+              <p className="text-[11px] text-neutral-600 dark:text-neutral-400">
                 {t.legalDisclaimerNote}
               </p>
             </div>
@@ -311,10 +352,9 @@ export function LegalMethodologyModal({
 
           {tab === 'privacy' && (
             <div className="space-y-4">
-              {/* Stav kontroly letáků a rozpočtové brzdy */}
               {meta && (
-                <div className="rounded-xl border border-neutral-200 bg-neutral-50 p-3.5 dark:border-neutral-800 dark:bg-neutral-800/50">
-                  <h3 className="font-bold text-neutral-900 dark:text-white">
+                <div className="rounded-xl border border-neutral-200 bg-neutral-50 p-4 dark:border-neutral-800 dark:bg-neutral-800/40">
+                  <h3 className="font-bold text-neutral-950 dark:text-white">
                     {t.statusTitle}
                   </h3>
                   <p className="mt-1">
@@ -327,7 +367,7 @@ export function LegalMethodologyModal({
                     · {t.statusActiveOffersLabel}{' '}
                     <strong>{meta.active_offers_count}</strong>
                   </p>
-                  <p className="mt-0.5 text-[11px] text-neutral-500 dark:text-neutral-400">
+                  <p className="mt-0.5 text-[11px] text-neutral-600 dark:text-neutral-400">
                     {t.statusBudgetLine} ({meta.budget_month_key}):{' '}
                     {formatCzk(meta.budget_spent_czk, lang)} {t.statusBudgetOf}{' '}
                     {formatCzk(meta.budget_limit_czk, lang)}.
@@ -336,13 +376,13 @@ export function LegalMethodologyModal({
               )}
 
               {/* Přepínače jazyka, vzhledu a Open Food Facts */}
-              <div className="space-y-2.5 rounded-xl border border-neutral-200 p-3.5 dark:border-neutral-800">
+              <div className="space-y-2 rounded-xl border border-neutral-200 p-4 dark:border-neutral-800">
                 <div className="flex items-center justify-between gap-4">
-                  <div>
-                    <p className="font-bold text-neutral-900 dark:text-white">
+                  <div className="min-w-0">
+                    <p className="font-bold text-neutral-950 dark:text-white">
                       {t.languageSettingTitle}
                     </p>
-                    <p className="text-[11px] text-neutral-500 dark:text-neutral-400">
+                    <p className="text-[11px] text-neutral-600 dark:text-neutral-400">
                       {t.languageSettingDesc}
                     </p>
                   </div>
@@ -361,11 +401,11 @@ export function LegalMethodologyModal({
                 <hr className="border-neutral-100 dark:border-neutral-800" />
 
                 <div className="flex items-center justify-between gap-4">
-                  <div>
-                    <p className="font-bold text-neutral-900 dark:text-white">
+                  <div className="min-w-0">
+                    <p className="font-bold text-neutral-950 dark:text-white">
                       {t.darkModeTitle}
                     </p>
-                    <p className="text-[11px] text-neutral-500 dark:text-neutral-400">
+                    <p className="text-[11px] text-neutral-600 dark:text-neutral-400">
                       {t.darkModeDesc}
                     </p>
                   </div>
@@ -379,11 +419,11 @@ export function LegalMethodologyModal({
                 <hr className="border-neutral-100 dark:border-neutral-800" />
 
                 <div className="flex items-center justify-between gap-4">
-                  <div>
-                    <p className="font-bold text-neutral-900 dark:text-white">
+                  <div className="min-w-0">
+                    <p className="font-bold text-neutral-950 dark:text-white">
                       {t.amoledModeTitle}
                     </p>
-                    <p className="text-[11px] text-neutral-500 dark:text-neutral-400">
+                    <p className="text-[11px] text-neutral-600 dark:text-neutral-400">
                       {t.amoledModeDesc}
                     </p>
                   </div>
@@ -398,11 +438,11 @@ export function LegalMethodologyModal({
                 <hr className="border-neutral-100 dark:border-neutral-800" />
 
                 <div className="flex items-center justify-between gap-4">
-                  <div>
-                    <p className="font-bold text-neutral-900 dark:text-white">
+                  <div className="min-w-0">
+                    <p className="font-bold text-neutral-950 dark:text-white">
                       {t.offTitle}
                     </p>
-                    <p className="text-[11px] text-neutral-500 dark:text-neutral-400">
+                    <p className="text-[11px] text-neutral-600 dark:text-neutral-400">
                       {t.offDescPre} <code>world.openfoodfacts.org</code> {t.offDescMid}{' '}
                       <strong>ODbL / CC-BY-SA 3.0</strong>.
                     </p>
@@ -418,11 +458,11 @@ export function LegalMethodologyModal({
                 <hr className="border-neutral-100 dark:border-neutral-800" />
 
                 <div className="flex items-center justify-between gap-4">
-                  <div>
-                    <p className="font-bold text-neutral-900 dark:text-white">
+                  <div className="min-w-0">
+                    <p className="font-bold text-neutral-950 dark:text-white">
                       {t.notifSettingTitle}
                     </p>
-                    <p className="text-[11px] text-neutral-500 dark:text-neutral-400">
+                    <p className="text-[11px] text-neutral-600 dark:text-neutral-400">
                       {t.notifSettingDesc}
                     </p>
                     {!notificationsSupported && (
@@ -454,22 +494,25 @@ export function LegalMethodologyModal({
                   />
                 </div>
 
-                {/* Skryté kategorie (v1.7 – klidnější hlavní stránka bez věcí, které uživatel nenakupuje) */}
+                {/* Skryté kategorie */}
                 <div className="space-y-2 border-t border-neutral-100 pt-3 dark:border-neutral-800">
                   <div className="flex items-center justify-between gap-2">
-                    <div>
-                      <p className="font-semibold text-neutral-900 dark:text-white">
+                    <div className="min-w-0">
+                      <p className="font-semibold text-neutral-950 dark:text-white">
                         {t.hiddenCatsTitle}
                       </p>
-                      <p className="text-[11px] text-neutral-500 dark:text-neutral-400">
+                      <p className="text-[11px] text-neutral-600 dark:text-neutral-400">
                         {t.hiddenCatsDesc}
                       </p>
                     </div>
                     {hiddenCategories.length > 0 && (
                       <button
                         type="button"
-                        onClick={onClearHiddenCategories}
-                        className="shrink-0 text-[11px] font-medium text-neutral-600 underline hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white"
+                        onClick={() => {
+                          triggerHaptic(5);
+                          onClearHiddenCategories();
+                        }}
+                        className="v2-hover-underline min-h-[36px] shrink-0 text-[11px] font-medium text-neutral-700 hover:text-neutral-950 dark:text-neutral-300 dark:hover:text-white"
                       >
                         {t.hiddenCatsResetBtn}
                       </button>
@@ -483,8 +526,11 @@ export function LegalMethodologyModal({
                           key={cat}
                           type="button"
                           aria-pressed={isHidden}
-                          onClick={() => onToggleHiddenCategory(cat)}
-                          className={`rounded-md border px-2.5 py-1 text-[11px] font-medium transition ${
+                          onClick={() => {
+                            triggerHaptic(5);
+                            onToggleHiddenCategory(cat);
+                          }}
+                          className={`tactile-press min-h-[36px] rounded-md border px-2.5 text-[11px] font-medium ${
                             isHidden
                               ? 'border-neutral-900 bg-neutral-900 text-white line-through dark:border-neutral-100 dark:bg-neutral-100 dark:text-neutral-950'
                               : 'border-neutral-200 bg-neutral-50 text-neutral-700 hover:border-neutral-400 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300'
@@ -499,8 +545,8 @@ export function LegalMethodologyModal({
               </div>
 
               {/* GDPR & Soukromí */}
-              <div className="rounded-xl border border-neutral-200 p-3.5 dark:border-neutral-800">
-                <h3 className="font-bold text-neutral-900 dark:text-white">
+              <div className="rounded-xl border border-neutral-200 p-4 dark:border-neutral-800">
+                <h3 className="font-bold text-neutral-950 dark:text-white">
                   {t.gdprTitle}
                 </h3>
                 <p className="mt-1">
@@ -508,12 +554,11 @@ export function LegalMethodologyModal({
                   <code>localStorage</code>). {t.gdprBodyPost}
                 </p>
 
-                {/* Záloha, obnovení a smazání */}
                 <div className="mt-3 flex flex-wrap items-center gap-2">
                   <button
                     type="button"
                     onClick={handleDownloadBackup}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-neutral-300 bg-white px-3 py-1.5 text-xs font-semibold text-neutral-700 hover:border-neutral-500 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-200"
+                    className="tactile-press inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-neutral-300 bg-white px-3 text-xs font-semibold text-neutral-700 hover:border-neutral-500 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-200"
                   >
                     <Download className="h-3.5 w-3.5" />
                     <span>{t.exportBackupBtn}</span>
@@ -529,7 +574,7 @@ export function LegalMethodologyModal({
                   <button
                     type="button"
                     onClick={() => fileInputRef.current?.click()}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-neutral-300 bg-white px-3 py-1.5 text-xs font-semibold text-neutral-700 hover:border-neutral-500 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-200"
+                    className="tactile-press inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-neutral-300 bg-white px-3 text-xs font-semibold text-neutral-700 hover:border-neutral-500 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-200"
                   >
                     <Upload className="h-3.5 w-3.5" />
                     <span>{t.importBackupBtn}</span>
@@ -538,8 +583,11 @@ export function LegalMethodologyModal({
                   {!confirmWipe ? (
                     <button
                       type="button"
-                      onClick={() => setConfirmWipe(true)}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-semibold text-rose-800 hover:bg-rose-100 dark:border-rose-900/60 dark:bg-rose-950/40 dark:text-rose-300"
+                      onClick={() => {
+                        triggerHaptic(8);
+                        setConfirmWipe(true);
+                      }}
+                      className="tactile-press inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-rose-200 bg-rose-50 px-3 text-xs font-semibold text-rose-800 hover:bg-rose-100 dark:border-rose-900/60 dark:bg-rose-950/40 dark:text-rose-300"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                       <span>{t.wipeDataBtn}</span>
@@ -547,8 +595,11 @@ export function LegalMethodologyModal({
                   ) : (
                     <button
                       type="button"
-                      onClick={onWipeAllData}
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-rose-700 px-3 py-1.5 text-xs font-bold text-white hover:bg-rose-800"
+                      onClick={() => {
+                        triggerHaptic(12);
+                        onWipeAllData();
+                      }}
+                      className="tactile-press inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-rose-700 px-3 text-xs font-bold text-white hover:bg-rose-800"
                     >
                       <AlertTriangle className="h-3.5 w-3.5" />
                       <span>{t.confirmWipeBtn}</span>
@@ -557,28 +608,33 @@ export function LegalMethodologyModal({
                 </div>
 
                 {importMessage && (
-                  <p className="mt-2 text-xs font-semibold text-rose-700 dark:text-rose-400">
+                  <p
+                    key={importShakeKey}
+                    role="alert"
+                    className="v2-shake-error mt-2 text-xs font-semibold text-rose-700 dark:text-rose-400"
+                  >
                     {importMessage}
                   </p>
                 )}
               </div>
 
-              {/* Malá tlačítka "O mně" a "O aplikaci" (včetně transparentních nákladů na provoz) */}
+              {/* Malá tlačítka "O mně" a "O aplikaci" (#14 Accordion Smooth) */}
               <div className="pt-1">
                 <div className="flex flex-wrap items-center gap-2">
                   <button
                     id="btn-toggle-about-me"
                     type="button"
                     aria-expanded={activeInfoDrawer === 'about_me'}
-                    onClick={() =>
+                    onClick={() => {
+                      triggerHaptic(5);
                       setActiveInfoDrawer((prev) =>
                         prev === 'about_me' ? 'none' : 'about_me'
-                      )
-                    }
-                    className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[11px] font-semibold transition ${
+                      );
+                    }}
+                    className={`tactile-press inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border px-3 text-[11px] font-semibold ${
                       activeInfoDrawer === 'about_me'
                         ? 'border-neutral-900 bg-neutral-100 text-neutral-950 dark:border-neutral-300 dark:bg-neutral-800 dark:text-white'
-                        : 'border-neutral-200 bg-neutral-50 text-neutral-600 hover:border-neutral-500 hover:text-neutral-950 dark:border-neutral-800 dark:bg-neutral-800/70 dark:text-neutral-300 dark:hover:border-neutral-400 dark:hover:text-white'
+                        : 'border-neutral-200 bg-neutral-50 text-neutral-700 hover:border-neutral-500 hover:text-neutral-950 dark:border-neutral-800 dark:bg-neutral-800/70 dark:text-neutral-300 dark:hover:border-neutral-400 dark:hover:text-white'
                     }`}
                   >
                     <User className="h-3.5 w-3.5" />
@@ -594,15 +650,16 @@ export function LegalMethodologyModal({
                     id="btn-toggle-about-app"
                     type="button"
                     aria-expanded={activeInfoDrawer === 'about_app'}
-                    onClick={() =>
+                    onClick={() => {
+                      triggerHaptic(5);
                       setActiveInfoDrawer((prev) =>
                         prev === 'about_app' ? 'none' : 'about_app'
-                      )
-                    }
-                    className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[11px] font-semibold transition ${
+                      );
+                    }}
+                    className={`tactile-press inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border px-3 text-[11px] font-semibold ${
                       activeInfoDrawer === 'about_app'
                         ? 'border-neutral-900 bg-neutral-100 text-neutral-950 dark:border-neutral-300 dark:bg-neutral-800 dark:text-white'
-                        : 'border-neutral-200 bg-neutral-50 text-neutral-600 hover:border-neutral-500 hover:text-neutral-950 dark:border-neutral-800 dark:bg-neutral-800/70 dark:text-neutral-300 dark:hover:border-neutral-400 dark:hover:text-white'
+                        : 'border-neutral-200 bg-neutral-50 text-neutral-700 hover:border-neutral-500 hover:text-neutral-950 dark:border-neutral-800 dark:bg-neutral-800/70 dark:text-neutral-300 dark:hover:border-neutral-400 dark:hover:text-white'
                     }`}
                   >
                     <Info className="h-3.5 w-3.5" />
@@ -615,337 +672,351 @@ export function LegalMethodologyModal({
                   </button>
                 </div>
 
-                {activeInfoDrawer === 'about_me' && (
-                  <div className="mt-2.5 space-y-3 rounded-xl border border-neutral-200 bg-neutral-50/70 p-3.5 dark:border-neutral-800 dark:bg-neutral-800/40">
-                    <div>
-                      <p className="font-bold text-neutral-900 dark:text-white">
-                        {AUTHOR_PROFILE.name}
-                      </p>
-                      <p className="mt-1 text-xs text-neutral-600 dark:text-neutral-300">
-                        {authorBio}
-                      </p>
-                      {AUTHOR_PROFILE.funFact.trim() !== '' && (
-                        <p className="mt-1.5 text-xs text-neutral-700 dark:text-neutral-200">
-                          <span className="font-semibold text-neutral-900 dark:text-neutral-100">
-                            Fun fact:
-                          </span>{' '}
-                          {AUTHOR_PROFILE.funFact}
+                <SmoothAccordion open={activeInfoDrawer === 'about_me'} id="drawer-about-me">
+                  <div className="pt-2.5">
+                    <div className="space-y-3 rounded-xl border border-neutral-200 bg-neutral-50/70 p-4 dark:border-neutral-800 dark:bg-neutral-800/40">
+                      <div>
+                        <p className="font-bold text-neutral-950 dark:text-white">
+                          {AUTHOR_PROFILE.name}
                         </p>
-                      )}
-                    </div>
-
-                    <div className="flex flex-wrap items-center gap-2">
-                      {AUTHOR_PROFILE.liberapayUrl.trim() !== '' && (
-                        <a
-                          href={AUTHOR_PROFILE.liberapayUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 rounded-lg bg-amber-500 px-3 py-1.5 text-xs font-bold text-neutral-950 shadow-sm transition hover:bg-amber-400"
-                        >
-                          <Heart className="h-3.5 w-3.5 fill-current" />
-                          <span>{authorLiberapayLabel}</span>
-                          <ExternalLink className="h-3 w-3 opacity-80" />
-                        </a>
-                      )}
-
-                      {AUTHOR_PROFILE.links.map((item) => (
-                        <a
-                          key={item.url + item.label}
-                          href={item.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 rounded-lg border border-neutral-300 bg-white px-3 py-1.5 text-xs font-semibold text-neutral-700 transition hover:border-neutral-500 hover:text-neutral-950 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200 dark:hover:border-neutral-400"
-                        >
-                          <span>
-                            {lang === 'en' && item.labelEn ? item.labelEn : item.label}
-                          </span>
-                          <ExternalLink className="h-3 w-3 text-neutral-400" />
-                        </a>
-                      ))}
-                    </div>
-
-                    <div className="space-y-1">
-                      {AUTHOR_PROFILE.liberapayUrl.trim() !== '' && (
-                        <p className="text-[11px] text-neutral-500 dark:text-neutral-400">
-                          {t.voluntarySupportNote}
+                        <p className="mt-1 text-xs text-neutral-700 dark:text-neutral-300">
+                          {authorBio}
                         </p>
-                      )}
-                      {AUTHOR_PROFILE.smallNote.trim() !== '' && (
-                        <p className="text-[10px] tracking-wide text-neutral-400 dark:text-neutral-500">
-                          {AUTHOR_PROFILE.smallNote}
-                        </p>
-                      )}
-                    </div>
-                  </div>
-                )}
-
-                {activeInfoDrawer === 'about_app' && (
-                  <div className="mt-2.5 space-y-3 rounded-xl border border-neutral-200 bg-neutral-50/70 p-3.5 dark:border-neutral-800 dark:bg-neutral-800/40">
-                    <div>
-                      <p className="font-bold text-neutral-900 dark:text-white">
-                        {t.aboutAppTitle}
-                      </p>
-                      <p className="mt-1 text-xs text-neutral-600 dark:text-neutral-300">
-                        {t.aboutAppDesc}
-                      </p>
-                    </div>
-
-                    <div className="grid gap-2 sm:grid-cols-2">
-                      <div className="rounded-lg border border-neutral-200 bg-white p-2.5 dark:border-neutral-700 dark:bg-neutral-900">
-                        <p className="text-[10px] font-semibold uppercase tracking-wide text-neutral-400">
-                          {t.aboutAppServersLabel}
-                        </p>
-                        <p className="mt-0.5 text-sm font-bold text-emerald-700 dark:text-emerald-400">
-                          {t.aboutAppServersValue}
-                        </p>
-                        <p className="text-[11px] text-neutral-500 dark:text-neutral-400">
-                          GitHub Pages + GitHub Actions
-                        </p>
+                        {AUTHOR_PROFILE.funFact.trim() !== '' && (
+                          <p className="mt-1.5 text-xs text-neutral-700 dark:text-neutral-200">
+                            <span className="font-semibold text-neutral-950 dark:text-neutral-100">
+                              Fun fact:
+                            </span>{' '}
+                            {AUTHOR_PROFILE.funFact}
+                          </p>
+                        )}
                       </div>
 
-                      <div className="rounded-lg border border-neutral-200 bg-white p-2.5 dark:border-neutral-700 dark:bg-neutral-900">
-                        <p className="text-[10px] font-semibold uppercase tracking-wide text-neutral-400">
-                          {t.aboutAppAiLabel} ({meta?.budget_month_key ?? t.aboutAppThisMonth})
-                        </p>
-                        <p className="mt-0.5 text-sm font-bold text-neutral-900 dark:text-white">
-                          {meta ? formatCzk(meta.budget_spent_czk, lang) : '—'}
-                          <span className="ml-1 text-xs font-normal text-neutral-500">
-                            {t.aboutAppCapPrefix}{' '}
-                            {meta
-                              ? formatCzk(meta.budget_limit_czk, lang)
-                              : lang === 'en'
-                                ? '80 CZK'
-                                : '80 Kč'}
-                          </span>
-                        </p>
-                        <p className="text-[11px] text-neutral-500 dark:text-neutral-400">
-                          {t.aboutAppAiSub}
-                        </p>
-                      </div>
-                    </div>
-
-                    {meta && (
-                      <p className="text-[11px] text-neutral-500 dark:text-neutral-400">
-                        {t.aboutAppStatsPrefix}{' '}
-                        <strong className="text-neutral-700 dark:text-neutral-200">
-                          {meta.active_offers_count}
-                        </strong>{' '}
-                        {t.aboutAppStatsOffers} ·{' '}
-                        <strong className="text-neutral-700 dark:text-neutral-200">
-                          {meta.products_count}
-                        </strong>{' '}
-                        {t.aboutAppStatsProducts} ·{' '}
-                        <strong className="text-neutral-700 dark:text-neutral-200">
-                          {meta.chains_count}
-                        </strong>{' '}
-                        {t.aboutAppStatsChains} ({meta.branches_count}{' '}
-                        {t.aboutAppStatsBranches}).
-                      </p>
-                    )}
-
-                    {/* Rozbalovací detailní statistiky transparentnosti (0 Kč, čistě z meta.json) */}
-                    {meta &&
-                      (meta.chain_freshness?.length ||
-                        meta.monthly_budget_history?.length ||
-                        meta.flyers_processed_count !== undefined) && (
-                        <div className="overflow-hidden rounded-lg border border-neutral-200 bg-white dark:border-neutral-700 dark:bg-neutral-900/70">
-                          <button
-                            id="btn-toggle-detailed-stats"
-                            type="button"
-                            aria-expanded={detailedStatsOpen}
-                            onClick={() => setDetailedStatsOpen((prev) => !prev)}
-                            className="flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-[11px] font-semibold text-neutral-700 transition hover:bg-neutral-50 dark:text-neutral-200 dark:hover:bg-neutral-800/60"
-                          >
-                            <span className="inline-flex items-center gap-1.5">
-                              <BarChart3 className="h-3.5 w-3.5 text-neutral-900 dark:text-neutral-100" />
-                              <span>{t.aboutAppDetailedStatsBtn}</span>
-                            </span>
-                            <ChevronDown
-                              className={`h-3.5 w-3.5 text-neutral-400 transition-transform duration-200 ${
-                                detailedStatsOpen ? 'rotate-180' : ''
-                              }`}
-                            />
-                          </button>
-
-                          {detailedStatsOpen && (
-                            <div className="space-y-3 border-t border-neutral-200 p-3 text-xs dark:border-neutral-800">
-                              {/* 3 klíčové provozní ukazatele */}
-                              <div className="grid grid-cols-3 gap-2">
-                                <div className="rounded-lg bg-neutral-50 p-2 text-center dark:bg-neutral-800/60">
-                                  <p className="text-sm font-extrabold tabular-nums text-neutral-900 dark:text-white">
-                                    {meta.flyers_processed_count ?? 0}
-                                  </p>
-                                  <p className="text-[10px] text-neutral-500 dark:text-neutral-400">
-                                    {t.statsFlyersProcessed}
-                                  </p>
-                                </div>
-                                <div className="rounded-lg bg-neutral-50 p-2 text-center dark:bg-neutral-800/60">
-                                  <p className="text-sm font-extrabold tabular-nums text-neutral-900 dark:text-neutral-100">
-                                    {meta.quarantine_caught_count ?? 0}
-                                  </p>
-                                  <p className="text-[10px] text-neutral-500 dark:text-neutral-400">
-                                    {t.statsQualityGateCaught}
-                                  </p>
-                                </div>
-                                <div className="rounded-lg bg-neutral-50 p-2 text-center dark:bg-neutral-800/60">
-                                  <p className="text-sm font-extrabold tabular-nums text-neutral-900 dark:text-white">
-                                    {meta.receipt_prices_count ?? 0}
-                                  </p>
-                                  <p className="text-[10px] text-neutral-500 dark:text-neutral-400">
-                                    {t.statsReceiptPrices}
-                                  </p>
-                                </div>
-                              </div>
-
-                              {/* Čerstvost letáků pro všech 6 řetězců */}
-                              {meta.chain_freshness && meta.chain_freshness.length > 0 && (
-                                <div className="space-y-1.5">
-                                  <p className="text-[10px] font-semibold uppercase tracking-wide text-neutral-400">
-                                    {t.statsChainFreshnessTitle}
-                                  </p>
-                                  <div className="divide-y divide-neutral-100 rounded-lg border border-neutral-100 dark:divide-neutral-800 dark:border-neutral-800">
-                                    {meta.chain_freshness.map((ch) => (
-                                      <div
-                                        key={ch.chain_id}
-                                        className="flex flex-wrap items-center justify-between gap-2 px-2.5 py-1.5 text-[11px]"
-                                      >
-                                        <div className="flex items-center gap-2">
-                                          <span
-                                            className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[9px] font-bold tracking-tight ring-1 ring-black/10"
-                                            style={getChainBadgeStyle(
-                                              ch.chain_id,
-                                              ch.accent_color
-                                            )}
-                                          >
-                                            {ch.short_code}
-                                          </span>
-                                          <span className="font-semibold text-neutral-800 dark:text-neutral-100">
-                                            {ch.name}
-                                          </span>
-                                          <span className="text-neutral-400">
-                                            ({ch.flyers_count} {t.statsChainFlyersUnit})
-                                          </span>
-                                        </div>
-                                        <div className="flex items-center gap-2 text-neutral-500 dark:text-neutral-400">
-                                          <span className="tabular-nums font-medium text-neutral-700 dark:text-neutral-300">
-                                            {ch.active_offers_count} {t.statsChainOffersUnit}
-                                          </span>
-                                          {ch.last_flyer_valid_to && (
-                                            <span className="rounded bg-neutral-100 px-1.5 py-0.5 text-[10px] dark:bg-neutral-800">
-                                              {t.statsChainValidToPrefix}{' '}
-                                              {formatDateShort(ch.last_flyer_valid_to, lang)}
-                                            </span>
-                                          )}
-                                        </div>
-                                      </div>
-                                    ))}
-                                  </div>
-                                </div>
-                              )}
-
-                              {/* Měsíční historie AI útrat */}
-                              {meta.monthly_budget_history &&
-                                meta.monthly_budget_history.length > 0 && (
-                                  <div className="space-y-1.5">
-                                    <p className="text-[10px] font-semibold uppercase tracking-wide text-neutral-400">
-                                      {t.statsMonthlyHistoryTitle}
-                                    </p>
-                                    <div className="space-y-1.5">
-                                      {meta.monthly_budget_history.map((entry) => {
-                                        const pct = Math.min(
-                                          100,
-                                          meta.budget_limit_czk > 0
-                                            ? (entry.spent_czk / meta.budget_limit_czk) * 100
-                                            : 0
-                                        );
-                                        return (
-                                          <div
-                                            key={entry.month_key}
-                                            className="space-y-1 text-[11px]"
-                                          >
-                                            <div className="flex items-center justify-between gap-2">
-                                              <span className="font-mono font-semibold text-neutral-700 dark:text-neutral-200">
-                                                {entry.month_key}
-                                              </span>
-                                              <span className="tabular-nums text-neutral-600 dark:text-neutral-300">
-                                                <strong>
-                                                  {formatCzk(entry.spent_czk, lang)}
-                                                </strong>{' '}
-                                                / {formatCzk(meta.budget_limit_czk, lang)} ·{' '}
-                                                {entry.api_calls} {t.statsMonthlyCallsSuffix}
-                                              </span>
-                                            </div>
-                                            <div className="h-1.5 w-full overflow-hidden rounded-full bg-neutral-100 dark:bg-neutral-800">
-                                              <div
-                                                className="h-full rounded-full bg-neutral-900 dark:bg-neutral-200"
-                                                style={{ width: `${Math.max(2, pct)}%` }}
-                                              />
-                                            </div>
-                                          </div>
-                                        );
-                                      })}
-                                    </div>
-                                  </div>
-                                )}
-
-                              <div className="pt-0.5">
-                                <a
-                                  href="https://github.com/jhej106/cenovy-kompas/issues/new?template=regular_price_submission.yml"
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  className="inline-flex items-center gap-1 text-[11px] font-semibold text-neutral-900 hover:underline dark:text-neutral-100"
-                                >
-                                  <span>{t.statsAddReceiptLink}</span>
-                                  <ExternalLink className="h-3 w-3" />
-                                </a>
-                              </div>
-                            </div>
-                          )}
-                        </div>
-                      )}
-
-                    <div className="flex flex-wrap items-end justify-between gap-3 border-t border-neutral-200 pt-3 dark:border-neutral-700/70">
-                      <div className="flex flex-col items-start gap-2">
+                      <div className="flex flex-wrap items-center gap-2">
                         {AUTHOR_PROFILE.liberapayUrl.trim() !== '' && (
                           <a
                             href={AUTHOR_PROFILE.liberapayUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="btn-ink-fill tactile-press inline-flex items-center gap-1.5 rounded-lg bg-amber-500 px-3 py-1.5 text-xs font-bold text-neutral-950 shadow-sm hover:bg-amber-400"
+                            className="btn-ink-fill btn-ink-fill-amber tactile-press inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-amber-500 px-3 text-xs font-bold text-neutral-950 shadow-sm hover:bg-amber-400"
                           >
                             <Heart className="h-3.5 w-3.5 fill-current" />
-                            <span>{t.aboutAppSupportBtn}</span>
+                            <span>{authorLiberapayLabel}</span>
                             <ExternalLink className="h-3 w-3 opacity-80" />
                           </a>
                         )}
-                        <div className="flex flex-wrap items-center gap-2">
-                          <button
-                            id="btn-open-roadmap"
-                            type="button"
-                            onClick={onOpenRoadmap}
-                            className="btn-ink-fill btn-ink-fill-neutral tactile-press inline-flex items-center gap-1.5 rounded-lg border border-neutral-300 bg-white px-3 py-1.5 text-xs font-semibold text-neutral-700 hover:border-neutral-500 hover:text-neutral-950 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200 dark:hover:border-neutral-400"
-                          >
-                            <MapIcon className="h-3.5 w-3.5 text-neutral-900 dark:text-neutral-100" />
-                            <span>{t.aboutAppRoadmapBtn}</span>
-                          </button>
+
+                        {AUTHOR_PROFILE.links.map((item) => (
                           <a
-                            id="link-about-app-github"
-                            href="https://github.com/jhej106/cenovy-kompas"
+                            key={item.url + item.label}
+                            href={item.url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="btn-ink-fill btn-ink-fill-neutral tactile-press inline-flex items-center gap-1.5 rounded-lg border border-neutral-300 bg-white px-3 py-1.5 text-xs font-semibold text-neutral-700 hover:border-neutral-500 hover:text-neutral-950 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200 dark:hover:border-neutral-400"
+                            className="tactile-press inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-neutral-300 bg-white px-3 text-xs font-semibold text-neutral-700 hover:border-neutral-500 hover:text-neutral-950 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200 dark:hover:border-neutral-400"
                           >
-                            <span>{t.aboutAppGithubBtn}</span>
-                            <ExternalLink className="h-3 w-3 text-neutral-400" />
+                            <span>
+                              {lang === 'en' && item.labelEn ? item.labelEn : item.label}
+                            </span>
+                            <ExternalLink className="h-3 w-3 text-neutral-500 dark:text-neutral-400" />
                           </a>
-                        </div>
+                        ))}
                       </div>
-                      <span className="font-mono text-[10px] tracking-wide text-neutral-400 dark:text-neutral-500">
-                        Cenový Kompas V2 · by jhej106
-                      </span>
+
+                      <div className="space-y-1">
+                        {AUTHOR_PROFILE.liberapayUrl.trim() !== '' && (
+                          <p className="text-[11px] text-neutral-600 dark:text-neutral-400">
+                            {t.voluntarySupportNote}
+                          </p>
+                        )}
+                        {AUTHOR_PROFILE.smallNote.trim() !== '' && (
+                          <p className="text-[10px] tracking-wide text-neutral-500 dark:text-neutral-400">
+                            {AUTHOR_PROFILE.smallNote}
+                          </p>
+                        )}
+                      </div>
                     </div>
                   </div>
-                )}
+                </SmoothAccordion>
+
+                <SmoothAccordion open={activeInfoDrawer === 'about_app'} id="drawer-about-app">
+                  <div className="pt-2.5">
+                    <div className="space-y-3 rounded-xl border border-neutral-200 bg-neutral-50/70 p-4 dark:border-neutral-800 dark:bg-neutral-800/40">
+                      <div>
+                        <p className="font-bold text-neutral-950 dark:text-white">
+                          {t.aboutAppTitle}
+                        </p>
+                        <p className="mt-1 text-xs text-neutral-700 dark:text-neutral-300">
+                          {t.aboutAppDesc}
+                        </p>
+                      </div>
+
+                      <div className="grid gap-2 sm:grid-cols-2">
+                        <div className="rounded-lg border border-neutral-200 bg-white p-3 dark:border-neutral-700 dark:bg-neutral-900">
+                          <p className="text-[10px] font-semibold uppercase tracking-wide text-neutral-600 dark:text-neutral-400">
+                            {t.aboutAppServersLabel}
+                          </p>
+                          <p className="mt-0.5 text-sm font-bold text-emerald-700 dark:text-emerald-400">
+                            {t.aboutAppServersValue}
+                          </p>
+                          <p className="text-[11px] text-neutral-600 dark:text-neutral-400">
+                            GitHub Pages + GitHub Actions
+                          </p>
+                        </div>
+
+                        <div className="rounded-lg border border-neutral-200 bg-white p-3 dark:border-neutral-700 dark:bg-neutral-900">
+                          <p className="text-[10px] font-semibold uppercase tracking-wide text-neutral-600 dark:text-neutral-400">
+                            {t.aboutAppAiLabel} ({meta?.budget_month_key ?? t.aboutAppThisMonth})
+                          </p>
+                          <p className="mt-0.5 text-sm font-bold tabular-nums text-neutral-950 dark:text-white">
+                            {meta ? formatCzk(meta.budget_spent_czk, lang) : '—'}
+                            <span className="ml-1 text-xs font-normal text-neutral-600 dark:text-neutral-400">
+                              {t.aboutAppCapPrefix}{' '}
+                              {meta
+                                ? formatCzk(meta.budget_limit_czk, lang)
+                                : lang === 'en'
+                                  ? '80 CZK'
+                                  : '80 Kč'}
+                            </span>
+                          </p>
+                          <p className="text-[11px] text-neutral-600 dark:text-neutral-400">
+                            {t.aboutAppAiSub}
+                          </p>
+                        </div>
+                      </div>
+
+                      {meta && (
+                        <p className="text-[11px] text-neutral-600 dark:text-neutral-400">
+                          {t.aboutAppStatsPrefix}{' '}
+                          <strong className="text-neutral-800 dark:text-neutral-200">
+                            {meta.active_offers_count}
+                          </strong>{' '}
+                          {t.aboutAppStatsOffers} ·{' '}
+                          <strong className="text-neutral-800 dark:text-neutral-200">
+                            {meta.products_count}
+                          </strong>{' '}
+                          {t.aboutAppStatsProducts} ·{' '}
+                          <strong className="text-neutral-800 dark:text-neutral-200">
+                            {meta.chains_count}
+                          </strong>{' '}
+                          {t.aboutAppStatsChains} ({meta.branches_count}{' '}
+                          {t.aboutAppStatsBranches}).
+                        </p>
+                      )}
+
+                      {meta &&
+                        (meta.chain_freshness?.length ||
+                          meta.monthly_budget_history?.length ||
+                          meta.flyers_processed_count !== undefined) && (
+                          <div className="overflow-hidden rounded-lg border border-neutral-200 bg-white dark:border-neutral-700 dark:bg-neutral-900/70">
+                            <button
+                              id="btn-toggle-detailed-stats"
+                              type="button"
+                              aria-expanded={detailedStatsOpen}
+                              onClick={() => {
+                                triggerHaptic(5);
+                                setDetailedStatsOpen((prev) => !prev);
+                              }}
+                              className="tactile-press flex min-h-[44px] w-full items-center justify-between gap-2 px-3 py-2 text-left text-[11px] font-semibold text-neutral-700 transition hover:bg-neutral-50 dark:text-neutral-200 dark:hover:bg-neutral-800/60"
+                            >
+                              <span className="inline-flex items-center gap-1.5">
+                                <BarChart3 className="h-3.5 w-3.5 text-neutral-900 dark:text-neutral-100" />
+                                <span>{t.aboutAppDetailedStatsBtn}</span>
+                              </span>
+                              <ChevronDown
+                                className={`h-3.5 w-3.5 text-neutral-500 transition-transform duration-200 dark:text-neutral-400 ${
+                                  detailedStatsOpen ? 'rotate-180' : ''
+                                }`}
+                              />
+                            </button>
+
+                            <SmoothAccordion open={detailedStatsOpen}>
+                              <div className="space-y-3 border-t border-neutral-200 p-3 text-xs dark:border-neutral-800">
+                                <div className="grid grid-cols-3 gap-2">
+                                  <div className="rounded-lg bg-neutral-50 p-2 text-center dark:bg-neutral-800/60">
+                                    <p className="text-sm font-extrabold tabular-nums text-neutral-950 dark:text-white">
+                                      {meta.flyers_processed_count ?? 0}
+                                    </p>
+                                    <p className="text-[10px] text-neutral-600 dark:text-neutral-400">
+                                      {t.statsFlyersProcessed}
+                                    </p>
+                                  </div>
+                                  <div className="rounded-lg bg-neutral-50 p-2 text-center dark:bg-neutral-800/60">
+                                    <p className="text-sm font-extrabold tabular-nums text-neutral-950 dark:text-neutral-100">
+                                      {meta.quarantine_caught_count ?? 0}
+                                    </p>
+                                    <p className="text-[10px] text-neutral-600 dark:text-neutral-400">
+                                      {t.statsQualityGateCaught}
+                                    </p>
+                                  </div>
+                                  <div className="rounded-lg bg-neutral-50 p-2 text-center dark:bg-neutral-800/60">
+                                    <p className="text-sm font-extrabold tabular-nums text-neutral-950 dark:text-white">
+                                      {meta.receipt_prices_count ?? 0}
+                                    </p>
+                                    <p className="text-[10px] text-neutral-600 dark:text-neutral-400">
+                                      {t.statsReceiptPrices}
+                                    </p>
+                                  </div>
+                                </div>
+
+                                {meta.chain_freshness && meta.chain_freshness.length > 0 && (
+                                  <div className="space-y-1.5">
+                                    <p className="text-[10px] font-semibold uppercase tracking-wide text-neutral-600 dark:text-neutral-400">
+                                      {t.statsChainFreshnessTitle}
+                                    </p>
+                                    <div className="divide-y divide-neutral-100 rounded-lg border border-neutral-100 dark:divide-neutral-800 dark:border-neutral-800">
+                                      {meta.chain_freshness.map((ch) => (
+                                        <div
+                                          key={ch.chain_id}
+                                          className="flex flex-wrap items-center justify-between gap-2 px-2.5 py-2 text-[11px]"
+                                        >
+                                          <div className="flex items-center gap-2">
+                                            <span
+                                              className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[9px] font-bold tracking-tight ring-1 ring-black/10"
+                                              style={getChainBadgeStyle(
+                                                ch.chain_id,
+                                                ch.accent_color
+                                              )}
+                                            >
+                                              {ch.short_code}
+                                            </span>
+                                            <span className="font-semibold text-neutral-800 dark:text-neutral-100">
+                                              {ch.name}
+                                            </span>
+                                            <span className="text-neutral-600 dark:text-neutral-400">
+                                              (
+                                              {formatCounted(
+                                                ch.flyers_count,
+                                                lang,
+                                                ['leták', 'letáky', 'letáků'],
+                                                ['flyer', 'flyers']
+                                              )}
+                                              )
+                                            </span>
+                                          </div>
+                                          <div className="flex items-center gap-2 text-neutral-600 dark:text-neutral-400">
+                                            <span className="font-medium tabular-nums text-neutral-800 dark:text-neutral-200">
+                                              {formatCounted(
+                                                ch.active_offers_count,
+                                                lang,
+                                                ['nabídka', 'nabídky', 'nabídek'],
+                                                ['offer', 'offers']
+                                              )}
+                                            </span>
+                                            {ch.last_flyer_valid_to && (
+                                              <span className="rounded bg-neutral-100 px-1.5 py-0.5 text-[10px] dark:bg-neutral-800">
+                                                {t.statsChainValidToPrefix}{' '}
+                                                {formatDateShort(ch.last_flyer_valid_to, lang)}
+                                              </span>
+                                            )}
+                                          </div>
+                                        </div>
+                                      ))}
+                                    </div>
+                                  </div>
+                                )}
+
+                                {meta.monthly_budget_history &&
+                                  meta.monthly_budget_history.length > 0 && (
+                                    <div className="space-y-1.5">
+                                      <p className="text-[10px] font-semibold uppercase tracking-wide text-neutral-600 dark:text-neutral-400">
+                                        {t.statsMonthlyHistoryTitle}
+                                      </p>
+                                      <div className="space-y-2">
+                                        {meta.monthly_budget_history.map((entry) => {
+                                          const ratio =
+                                            meta.budget_limit_czk > 0
+                                              ? Math.min(
+                                                  1,
+                                                  Math.max(
+                                                    0.02,
+                                                    entry.spent_czk / meta.budget_limit_czk
+                                                  )
+                                                )
+                                              : 0;
+                                          return (
+                                            <div
+                                              key={entry.month_key}
+                                              className="space-y-1 text-[11px]"
+                                            >
+                                              <div className="flex items-center justify-between gap-2">
+                                                <span className="font-mono font-semibold text-neutral-700 dark:text-neutral-200">
+                                                  {entry.month_key}
+                                                </span>
+                                                <span className="tabular-nums text-neutral-600 dark:text-neutral-300">
+                                                  <strong>
+                                                    {formatCzk(entry.spent_czk, lang)}
+                                                  </strong>{' '}
+                                                  / {formatCzk(meta.budget_limit_czk, lang)} ·{' '}
+                                                  {entry.api_calls} {t.statsMonthlyCallsSuffix}
+                                                </span>
+                                              </div>
+                                              <LiquidProgressBar ratio={ratio} />
+                                            </div>
+                                          );
+                                        })}
+                                      </div>
+                                    </div>
+                                  )}
+
+                                <div className="pt-0.5">
+                                  <a
+                                    href="https://github.com/jhej106/cenovy-kompas/issues/new?template=regular_price_submission.yml"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="v2-hover-underline inline-flex min-h-[32px] items-center gap-1 text-[11px] font-semibold text-neutral-900 dark:text-neutral-100"
+                                  >
+                                    <span>{t.statsAddReceiptLink}</span>
+                                    <ExternalLink className="h-3 w-3" />
+                                  </a>
+                                </div>
+                              </div>
+                            </SmoothAccordion>
+                          </div>
+                        )}
+
+                      <div className="flex flex-wrap items-end justify-between gap-3 border-t border-neutral-200 pt-3 dark:border-neutral-700/70">
+                        <div className="flex flex-col items-start gap-2">
+                          {AUTHOR_PROFILE.liberapayUrl.trim() !== '' && (
+                            <a
+                              href={AUTHOR_PROFILE.liberapayUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="btn-ink-fill btn-ink-fill-amber tactile-press inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-amber-500 px-3 text-xs font-bold text-neutral-950 shadow-sm hover:bg-amber-400"
+                            >
+                              <Heart className="h-3.5 w-3.5 fill-current" />
+                              <span>{t.aboutAppSupportBtn}</span>
+                              <ExternalLink className="h-3 w-3 opacity-80" />
+                            </a>
+                          )}
+                          <div className="flex flex-wrap items-center gap-2">
+                            <button
+                              id="btn-open-roadmap"
+                              type="button"
+                              onClick={onOpenRoadmap}
+                              className="btn-ink-fill btn-ink-fill-neutral tactile-press inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-neutral-300 bg-white px-3 text-xs font-semibold text-neutral-700 hover:border-neutral-500 hover:text-neutral-950 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200 dark:hover:border-neutral-400"
+                            >
+                              <MapIcon className="h-3.5 w-3.5 text-neutral-900 dark:text-neutral-100" />
+                              <span>{t.aboutAppRoadmapBtn}</span>
+                            </button>
+                            <a
+                              id="link-about-app-github"
+                              href="https://github.com/jhej106/cenovy-kompas"
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="btn-ink-fill btn-ink-fill-neutral tactile-press inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-neutral-300 bg-white px-3 text-xs font-semibold text-neutral-700 hover:border-neutral-500 hover:text-neutral-950 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200 dark:hover:border-neutral-400"
+                            >
+                              <span>{t.aboutAppGithubBtn}</span>
+                              <ExternalLink className="h-3 w-3 text-neutral-500 dark:text-neutral-400" />
+                            </a>
+                          </div>
+                        </div>
+                        <span className="font-mono text-[10px] tracking-wide text-neutral-500 dark:text-neutral-400">
+                          Cenový Kompas V2 · by jhej106
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </SmoothAccordion>
               </div>
             </div>
           )}

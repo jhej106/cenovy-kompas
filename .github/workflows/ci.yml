@@ -64,5 +64,8 @@ jobs:
       - name: Přísná typová kontrola TypeScriptu
         run: npx tsc --noEmit
 
+      - name: Jednotkové testy formátovačů a sanitizace dat
+        run: npm test
+
       - name: Zkušební sestavení produkční PWA
         run: npm run build

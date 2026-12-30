@@ -1,23 +1,39 @@
 import {
   Check,
   ChevronDown,
-  ChevronUp,
-  Loader2,
   MapPin,
   Navigation,
   Search,
   Store,
   X,
 } from 'lucide-react';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useI18n } from '../i18n/I18nContext';
 import type { BranchInfo, ChainId, ChainInfo, PriceZoneInfo } from '../types';
 import {
+  formatCounted,
   formatDistanceKm,
   getChainBadgeStyle,
   haversineDistanceKm,
   normalizeCzechSearch,
+  sanitizeDisplayText,
 } from '../utils/formatters';
+import {
+  MOTION_MS,
+  triggerHaptic,
+  useDoubleTapGuard,
+  useModalBehavior,
+  usePresence,
+} from '../utils/tactile';
+import {
+  FloatingInput,
+  PopBadge,
+  ProgressMorphButton,
+  RubberBandStrip,
+  SmoothAccordion,
+  SwipeToActionRow,
+} from './MotionPrimitives';
+import { SlidingSegmentedControl } from './TactileControls';
 
 type SelectorTab = 'city' | 'chain' | 'selected';
 
@@ -53,6 +69,10 @@ export function BranchSelectorModal({
   onClearAll,
 }: BranchSelectorModalProps) {
   const { lang, t } = useI18n();
+  const { mounted, isExiting } = usePresence(isOpen, MOTION_MS.modalExit);
+  const modalCardRef = useRef<HTMLDivElement | null>(null);
+  const guardTap = useDoubleTapGuard(350);
+
   const [activeTab, setActiveTab] = useState<SelectorTab>('city');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCity, setSelectedCity] = useState<string>('');
@@ -60,6 +80,9 @@ export function BranchSelectorModal({
   const [userCoords, setUserCoords] = useState<{ lat: number; lon: number } | null>(null);
   const [locating, setLocating] = useState(false);
   const [geoError, setGeoError] = useState<string | null>(null);
+  const [geoErrorShakeKey, setGeoErrorShakeKey] = useState(0);
+
+  useModalBehavior(isOpen, onClose, modalCardRef);
 
   const zonesById = useMemo(() => {
     const map = new Map<string, PriceZoneInfo>();
@@ -87,7 +110,6 @@ export function BranchSelectorModal({
     return map;
   }, [branches, userCoords]);
 
-  // Seznam měst s počtem vybraných poboček a nejbližší vzdáleností (při aktivní GPS)
   const citiesList = useMemo(() => {
     const grouped = new Map<
       string,
@@ -119,7 +141,6 @@ export function BranchSelectorModal({
     return arr;
   }, [branches, distanceByBranchId, selectedSet, userCoords]);
 
-  // Výchozí aktivní město při otevření: město první vybrané pobočky (nebo Praha / první město)
   useEffect(() => {
     if (!isOpen || citiesList.length === 0) return;
     if (selectedCity && citiesList.some((c) => c.city === selectedCity)) return;
@@ -203,49 +224,54 @@ export function BranchSelectorModal({
   }, [branches, selectedSet]);
 
   const handleFindNearest = () => {
-    setGeoError(null);
-    if (typeof navigator === 'undefined' || !navigator.geolocation) {
-      setGeoError(t.nearestUnsupportedError);
-      return;
-    }
-    setLocating(true);
-    navigator.geolocation.getCurrentPosition(
-      (pos) => {
-        const coords = {
-          lat: pos.coords.latitude,
-          lon: pos.coords.longitude,
-        };
-        setUserCoords(coords);
-        setLocating(false);
-        setActiveTab('city');
-        // Automaticky přepneme čip na nejbližší město
-        let bestCity = '';
-        let bestDist = Number.POSITIVE_INFINITY;
-        for (const b of branches) {
-          if (b.lat !== null && b.lon !== null) {
-            const d = haversineDistanceKm(coords.lat, coords.lon, b.lat, b.lon);
-            if (d < bestDist) {
-              bestDist = d;
-              bestCity = b.city;
+    guardTap(() => {
+      setGeoError(null);
+      if (typeof navigator === 'undefined' || !navigator.geolocation) {
+        setGeoError(t.nearestUnsupportedError);
+        setGeoErrorShakeKey((k) => k + 1);
+        return;
+      }
+      setLocating(true);
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const coords = {
+            lat: pos.coords.latitude,
+            lon: pos.coords.longitude,
+          };
+          setUserCoords(coords);
+          setLocating(false);
+          setActiveTab('city');
+          let bestCity = '';
+          let bestDist = Number.POSITIVE_INFINITY;
+          for (const b of branches) {
+            if (b.lat !== null && b.lon !== null) {
+              const d = haversineDistanceKm(coords.lat, coords.lon, b.lat, b.lon);
+              if (d < bestDist) {
+                bestDist = d;
+                bestCity = b.city;
+              }
             }
           }
-        }
-        if (bestCity) {
-          setSelectedCity(bestCity);
-        }
-      },
-      () => {
-        setGeoError(t.nearestDeniedError);
-        setLocating(false);
-      },
-      { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 }
-    );
+          if (bestCity) {
+            setSelectedCity(bestCity);
+          }
+        },
+        () => {
+          setGeoError(t.nearestDeniedError);
+          setGeoErrorShakeKey((k) => k + 1);
+          setLocating(false);
+        },
+        { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 }
+      );
+    });
   };
 
   const handleSelectNearbyAll = () => {
+    triggerHaptic(6);
     onSelectBranchesBatch(nearbyBranches.map((item) => item.branch.id));
   };
 
+  // Celý řádek jako jediný interaktivní button s role="checkbox" (odstraňuje vnořený <label>+<button>)
   const renderBranchRow = (branch: BranchInfo, showCity = false) => {
     const checked = selectedSet.has(branch.id);
     const chain = chainsById.get(branch.chain_id);
@@ -253,11 +279,18 @@ export function BranchSelectorModal({
     const dist = distanceByBranchId.get(branch.id);
 
     return (
-      <label
+      <button
         key={branch.id}
-        className="flex cursor-pointer items-center justify-between gap-3 py-2.5 text-xs transition hover:bg-neutral-50/80 dark:hover:bg-neutral-800/40"
+        type="button"
+        role="checkbox"
+        aria-checked={checked}
+        onClick={() => {
+          triggerHaptic(6);
+          onToggleBranch(branch.id);
+        }}
+        className="flex min-h-[48px] w-full cursor-pointer items-center justify-between gap-3 py-2.5 text-left text-xs transition hover:bg-neutral-50/80 active:bg-neutral-100/70 dark:hover:bg-neutral-800/40 dark:active:bg-neutral-800/70"
       >
-        <div className="flex min-w-0 items-center gap-2.5">
+        <div className="flex min-w-0 flex-1 items-center gap-2.5">
           {/* Neutrální kruhový štítek s iniciálami řetězce (žádná cizí loga!) */}
           <span
             className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[10px] font-bold tracking-tight ring-1 ring-black/10"
@@ -265,10 +298,12 @@ export function BranchSelectorModal({
           >
             {chain?.short_code ?? 'OB'}
           </span>
-          <div className="min-w-0">
+          <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-1.5">
-              <p className="font-semibold text-neutral-800 dark:text-neutral-100">
-                {showCity ? `${branch.city} – ${branch.name}` : branch.name}
+              <p className="break-words font-semibold text-neutral-900 dark:text-neutral-100">
+                {showCity
+                  ? `${sanitizeDisplayText(branch.city)} – ${sanitizeDisplayText(branch.name)}`
+                  : sanitizeDisplayText(branch.name)}
               </p>
               {dist !== undefined && (
                 <span className="rounded bg-neutral-100 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-neutral-700 dark:bg-neutral-800 dark:text-neutral-200">
@@ -276,32 +311,30 @@ export function BranchSelectorModal({
                 </span>
               )}
             </div>
-            <p className="truncate text-[11px] text-neutral-500 dark:text-neutral-400">
-              {branch.street}, {branch.postal_code} ·{' '}
-              <span className="text-neutral-600 dark:text-neutral-300">
+            <p className="truncate text-[11px] text-neutral-600 dark:text-neutral-400">
+              {sanitizeDisplayText(branch.street)}, {branch.postal_code} ·{' '}
+              <span className="text-neutral-700 dark:text-neutral-300">
                 {zone?.zone_name ?? branch.price_zone_id}
               </span>
             </p>
           </div>
         </div>
-        <button
-          type="button"
-          role="checkbox"
-          aria-checked={checked}
-          onClick={() => onToggleBranch(branch.id)}
-          className={`flex h-5 w-5 shrink-0 items-center justify-center rounded border transition ${
+        <span
+          aria-hidden="true"
+          className={`v2-squish-thumb flex h-5 w-5 shrink-0 items-center justify-center rounded border transition-colors ${
             checked
               ? 'border-neutral-950 bg-neutral-950 text-white dark:border-neutral-100 dark:bg-neutral-100 dark:text-neutral-950'
               : 'border-neutral-300 bg-white dark:border-neutral-600 dark:bg-neutral-800'
           }`}
+          style={{ '--squish-x': '0px' } as React.CSSProperties}
         >
           {checked && <Check className="h-3.5 w-3.5" />}
-        </button>
-      </label>
+        </span>
+      </button>
     );
   };
 
-  if (!isOpen) return null;
+  if (!mounted) return null;
 
   const activeCitySelectedCount = activeCityBranches.filter((b) =>
     selectedSet.has(b.id)
@@ -310,129 +343,151 @@ export function BranchSelectorModal({
     activeCityBranches.length > 0 &&
     activeCitySelectedCount === activeCityBranches.length;
 
+  const footerBranchesLabel = formatCounted(
+    selectedBranchIds.length,
+    lang,
+    ['vybraná prodejna', 'vybrané prodejny', 'vybraných prodejen'],
+    ['selected store', 'selected stores']
+  );
+  const footerZonesLabel = formatCounted(
+    activeZoneIds.length,
+    lang,
+    ['cenová zóna', 'cenové zóny', 'cenových zón'],
+    ['price zone', 'price zones']
+  );
+
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-neutral-950/60 p-3 backdrop-blur-sm"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+      className={`fixed inset-0 z-50 flex items-end justify-center bg-black/60 p-0 backdrop-blur-sm sm:items-center sm:p-4 ${
+        isExiting ? 'v2-backdrop-exit pointer-events-none' : 'v2-backdrop-enter'
+      }`}
       role="dialog"
       aria-modal="true"
       aria-labelledby="branch-modal-title"
     >
-      <div className="flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-xl dark:border-neutral-800 dark:bg-neutral-900">
+      <div
+        ref={modalCardRef}
+        className={`flex max-h-[92dvh] w-full max-w-2xl flex-col overflow-hidden rounded-t-2xl border border-neutral-200 bg-white shadow-2xl sm:max-h-[88dvh] sm:rounded-2xl dark:border-neutral-800 dark:bg-[#141414] ${
+          isExiting ? 'v2-sheet-exit' : 'v2-sheet-enter'
+        }`}
+      >
+        <div className="mx-auto mb-0.5 mt-2.5 h-1.5 w-11 shrink-0 rounded-full bg-neutral-300 sm:hidden dark:bg-neutral-700" />
+
         {/* Záhlaví modálu */}
-        <div className="flex items-center justify-between border-b border-neutral-200 px-5 py-4 dark:border-neutral-800">
-          <div>
+        <div className="flex items-center justify-between gap-3 border-b border-neutral-200 px-4 py-3 sm:px-5 sm:py-4 [@media(max-height:500px)]:py-2 dark:border-neutral-800">
+          <div className="min-w-0 flex-1">
             <h2
               id="branch-modal-title"
-              className="text-base font-bold text-neutral-900 dark:text-white"
+              className="truncate text-base font-bold text-neutral-950 dark:text-white"
             >
               {t.branchModalTitle}
             </h2>
-            <p className="text-xs text-neutral-500 dark:text-neutral-400">
-              {t.branchModalSubtitlePrefix} ({activeZoneIds.length}{' '}
-              {t.branchModalActiveZones}).
+            <p className="truncate text-xs text-neutral-600 dark:text-neutral-400 [@media(max-height:500px)]:hidden">
+              {t.branchModalSubtitlePrefix} ({footerZonesLabel}).
             </p>
           </div>
           <button
             id="btn-close-branch-modal"
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1.5 text-neutral-500 hover:bg-neutral-100 dark:text-neutral-400 dark:hover:bg-neutral-800"
+            className="tactile-press inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-neutral-600 hover:bg-neutral-100 hover:text-neutral-950 dark:text-neutral-300 dark:hover:bg-neutral-800 dark:hover:text-white"
             aria-label={t.branchModalCloseAria}
           >
             <X className="h-5 w-5" />
           </button>
         </div>
 
-        {/* Vyhledávání + GPS + přepínač 3 režimů (Podle města / Podle řetězce / Moje vybrané) */}
-        <div className="space-y-2.5 border-b border-neutral-100 bg-neutral-50/70 px-5 py-3 dark:border-neutral-800 dark:bg-neutral-900/60">
-          <div className="flex flex-wrap items-center gap-2">
-            <div className="relative min-w-[200px] flex-1">
-              <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-neutral-400" />
-              <input
-                id="input-branch-search"
-                type="search"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder={t.branchSearchPlaceholder}
-                className="w-full rounded-lg border border-neutral-300 bg-white py-1.5 pl-9 pr-3 text-sm text-neutral-900 focus:border-neutral-500 focus:outline-none dark:border-neutral-700 dark:bg-neutral-800 dark:text-white"
-              />
-            </div>
+        {/* Vyhledávání + GPS + posuvný přepínač 3 režimů */}
+        <div className="space-y-2.5 border-b border-neutral-200/80 bg-neutral-50/70 px-4 py-3 sm:px-5 [@media(max-height:500px)]:py-2 dark:border-neutral-800 dark:bg-neutral-900/60">
+          <div className="flex flex-wrap items-stretch gap-2">
+            <FloatingInput
+              id="input-branch-search"
+              type="search"
+              label={t.branchSearchLabel}
+              value={searchQuery}
+              onChange={setSearchQuery}
+              placeholder={t.branchSearchPlaceholder}
+              leadingIcon={<Search className="h-4 w-4" />}
+              trailingSlot={
+                searchQuery ? (
+                  <button
+                    type="button"
+                    onClick={() => setSearchQuery('')}
+                    aria-label={t.clearSearchAria}
+                    className="tactile-press inline-flex h-11 w-11 items-center justify-center text-neutral-500 hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white"
+                  >
+                    <X className="h-4 w-4" />
+                  </button>
+                ) : undefined
+              }
+              className="min-w-0 flex-1 basis-44"
+            />
 
-            <button
+            <ProgressMorphButton
               id="btn-find-nearest-branches"
-              type="button"
-              disabled={locating}
+              state={locating ? 'loading' : 'idle'}
+              idleLabel={t.findNearestBtn}
+              loadingLabel={t.locatingBtn}
+              idleIcon={
+                <Navigation className="h-3.5 w-3.5 text-neutral-900 dark:text-neutral-100" />
+              }
               onClick={handleFindNearest}
-              className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition ${
+              className={`btn-ink-fill-neutral shrink-0 border ${
                 userCoords
                   ? 'border-neutral-900 bg-neutral-100 text-neutral-950 dark:border-neutral-300 dark:bg-neutral-800 dark:text-white'
                   : 'border-neutral-300 bg-white text-neutral-700 hover:border-neutral-500 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-200'
               }`}
-            >
-              {locating ? (
-                <Loader2 className="h-3.5 w-3.5 animate-spin" />
-              ) : (
-                <Navigation className="h-3.5 w-3.5 text-neutral-900 dark:text-neutral-100" />
-              )}
-              <span>{locating ? t.locatingBtn : t.findNearestBtn}</span>
-            </button>
+            />
           </div>
 
           {!normQuery && (
-            <div
-              role="tablist"
-              className="grid grid-cols-3 gap-1 rounded-xl bg-neutral-200/70 p-1 dark:bg-neutral-800"
-            >
-              <button
-                id="tab-branches-by-city"
-                type="button"
-                role="tab"
-                aria-selected={activeTab === 'city'}
-                onClick={() => setActiveTab('city')}
-                className={`inline-flex items-center justify-center gap-1 whitespace-nowrap rounded-lg px-1.5 py-1.5 text-[11px] font-semibold transition sm:gap-1.5 sm:px-2.5 sm:text-xs ${
-                  activeTab === 'city'
-                    ? 'bg-white text-neutral-950 shadow-sm dark:bg-neutral-900 dark:text-white'
-                    : 'text-neutral-600 hover:text-neutral-900 dark:text-neutral-300 dark:hover:text-white'
-                }`}
-              >
-                <MapPin className="hidden h-3.5 w-3.5 sm:block" />
-                <span>{t.branchTabByCity}</span>
-              </button>
-
-              <button
-                id="tab-branches-by-chain"
-                type="button"
-                role="tab"
-                aria-selected={activeTab === 'chain'}
-                onClick={() => setActiveTab('chain')}
-                className={`inline-flex items-center justify-center gap-1 whitespace-nowrap rounded-lg px-1.5 py-1.5 text-[11px] font-semibold transition sm:gap-1.5 sm:px-2.5 sm:text-xs ${
-                  activeTab === 'chain'
-                    ? 'bg-white text-neutral-950 shadow-sm dark:bg-neutral-900 dark:text-white'
-                    : 'text-neutral-600 hover:text-neutral-900 dark:text-neutral-300 dark:hover:text-white'
-                }`}
-              >
-                <Store className="hidden h-3.5 w-3.5 sm:block" />
-                <span>{t.branchTabByChain}</span>
-              </button>
-
-              <button
-                id="tab-branches-selected"
-                type="button"
-                role="tab"
-                aria-selected={activeTab === 'selected'}
-                onClick={() => setActiveTab('selected')}
-                className={`inline-flex items-center justify-center gap-1 whitespace-nowrap rounded-lg px-1.5 py-1.5 text-[11px] font-semibold transition sm:gap-1.5 sm:px-2.5 sm:text-xs ${
-                  activeTab === 'selected'
-                    ? 'bg-white text-neutral-950 shadow-sm dark:bg-neutral-900 dark:text-white'
-                    : 'text-neutral-600 hover:text-neutral-900 dark:text-neutral-300 dark:hover:text-white'
-                }`}
-              >
-                <span>{t.branchTabSelected}</span>
-                <span className="rounded-full bg-neutral-200 px-1.5 py-0.2 font-mono text-[10px] font-bold text-neutral-900 dark:bg-neutral-700 dark:text-neutral-100">
-                  {selectedBranchIds.length}
-                </span>
-              </button>
-            </div>
+            <SlidingSegmentedControl<SelectorTab>
+              ariaLabel={t.branchModalTitle}
+              value={activeTab}
+              onChange={setActiveTab}
+              size="sm"
+              className="w-full"
+              options={[
+                {
+                  id: 'tab-branches-by-city',
+                  value: 'city',
+                  label: (
+                    <>
+                      <MapPin className="hidden h-3.5 w-3.5 sm:block" />
+                      <span>{t.branchTabByCity}</span>
+                    </>
+                  ),
+                },
+                {
+                  id: 'tab-branches-by-chain',
+                  value: 'chain',
+                  label: (
+                    <>
+                      <Store className="hidden h-3.5 w-3.5 sm:block" />
+                      <span>{t.branchTabByChain}</span>
+                    </>
+                  ),
+                },
+                {
+                  id: 'tab-branches-selected',
+                  value: 'selected',
+                  label: (
+                    <>
+                      <span>{t.branchTabSelected}</span>
+                      <PopBadge
+                        triggerKey={selectedBranchIds.length}
+                        className="rounded-full bg-neutral-200 px-1.5 py-0.5 font-mono text-[10px] font-bold leading-none text-neutral-900 dark:bg-neutral-700 dark:text-neutral-100"
+                      >
+                        {selectedBranchIds.length}
+                      </PopBadge>
+                    </>
+                  ),
+                },
+              ]}
+            />
           )}
 
           {userCoords && (
@@ -443,7 +498,7 @@ export function BranchSelectorModal({
               <button
                 type="button"
                 onClick={() => setUserCoords(null)}
-                className="font-semibold underline hover:no-underline"
+                className="v2-hover-underline min-h-[32px] font-semibold"
               >
                 {t.nearestClearBtn}
               </button>
@@ -451,16 +506,19 @@ export function BranchSelectorModal({
           )}
 
           {geoError && (
-            <p className="text-[11px] font-medium text-amber-800 dark:text-amber-300">
+            <p
+              key={geoErrorShakeKey}
+              role="alert"
+              className="v2-shake-error text-[11px] font-medium text-amber-800 dark:text-amber-300"
+            >
               {geoError}
             </p>
           )}
         </div>
 
-        {/* Hlavní obsah podle hledání nebo vybrané záložky */}
-        <div className="flex-1 space-y-3 overflow-y-auto p-5">
+        {/* Hlavní obsah */}
+        <div className="flex-1 space-y-3 overflow-y-auto overscroll-contain px-4 py-4 sm:px-5">
           {normQuery ? (
-            /* Přímé výsledky hledání bez nutnosti rozklikávat akordeony */
             <div className="overflow-hidden rounded-xl border border-neutral-200 bg-white dark:border-neutral-800 dark:bg-neutral-800/30">
               <div className="border-b border-neutral-100 px-4 py-2 text-xs font-semibold text-neutral-600 dark:border-neutral-800 dark:text-neutral-300">
                 {t.branchSearchResultsTitle.replace(
@@ -469,7 +527,7 @@ export function BranchSelectorModal({
                 )}
               </div>
               {searchMatchingBranches.length === 0 ? (
-                <p className="px-4 py-6 text-center text-xs text-neutral-500 dark:text-neutral-400">
+                <p className="px-4 py-6 text-center text-xs text-neutral-600 dark:text-neutral-400">
                   {t.branchNoSearchMatch}
                 </p>
               ) : (
@@ -480,7 +538,6 @@ export function BranchSelectorModal({
             </div>
           ) : activeTab === 'city' ? (
             <>
-              {/* Volitelný blok nejbližších prodejen při aktivní GPS */}
               {userCoords && nearbyBranches.length > 0 && (
                 <div className="overflow-hidden rounded-xl border border-neutral-200 bg-neutral-50 dark:border-neutral-800 dark:bg-neutral-900/60">
                   <div className="flex flex-wrap items-center justify-between gap-2 border-b border-neutral-200/80 px-4 py-2 dark:border-neutral-800">
@@ -491,9 +548,9 @@ export function BranchSelectorModal({
                     <button
                       type="button"
                       onClick={handleSelectNearbyAll}
-                      className="rounded-lg bg-neutral-950 px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-neutral-800 dark:bg-neutral-100 dark:text-neutral-950 dark:hover:bg-white"
+                      className="btn-ink-fill tactile-press min-h-[36px] rounded-lg bg-neutral-950 px-3 text-[11px] font-semibold text-white hover:bg-neutral-800 dark:bg-neutral-100 dark:text-neutral-950"
                     >
-                      {t.nearestSelectNearbyBtn}
+                      <span>{t.nearestSelectNearbyBtn}</span>
                     </button>
                   </div>
                   <div className="divide-y divide-neutral-200/70 px-4 dark:divide-neutral-800">
@@ -502,22 +559,25 @@ export function BranchSelectorModal({
                 </div>
               )}
 
-              {/* Kompaktní čipy 21 českých měst */}
+              {/* Kompaktní čipy českých měst s #24 Rubber Band na úzkých obrazovkách */}
               <div>
-                <p className="mb-2 text-[11px] text-neutral-500 dark:text-neutral-400">
+                <p className="mb-2 text-[11px] text-neutral-600 dark:text-neutral-400">
                   {t.branchCityHint}
                 </p>
-                <div className="flex flex-wrap gap-1.5">
+                <RubberBandStrip innerClassName="gap-1.5 py-0.5 sm:flex-wrap">
                   {citiesList.map((item) => {
                     const isActive = item.city === selectedCity;
                     return (
                       <button
                         key={item.city}
                         type="button"
-                        onClick={() => setSelectedCity(item.city)}
-                        className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium transition ${
+                        onClick={() => {
+                          triggerHaptic(5);
+                          setSelectedCity(item.city);
+                        }}
+                        className={`tactile-press inline-flex min-h-[36px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3 text-xs font-medium ${
                           isActive
-                            ? 'border-neutral-950 bg-neutral-950 text-white dark:border-neutral-100 dark:bg-neutral-100 dark:text-neutral-950 shadow-sm'
+                            ? 'border-neutral-950 bg-neutral-950 text-white shadow-sm dark:border-neutral-100 dark:bg-neutral-100 dark:text-neutral-950'
                             : item.selected > 0
                               ? 'border-neutral-400 bg-neutral-100 text-neutral-950 hover:border-neutral-600 dark:border-neutral-600 dark:bg-neutral-800 dark:text-neutral-100'
                               : 'border-neutral-200 bg-white text-neutral-700 hover:border-neutral-500 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-200'
@@ -526,9 +586,9 @@ export function BranchSelectorModal({
                         <span>{item.city}</span>
                         {item.selected > 0 && (
                           <span
-                            className={`rounded-full px-1.5 text-[10px] font-bold ${
+                            className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold leading-none ${
                               isActive
-                                ? 'bg-white/20 text-white'
+                                ? 'bg-white/25 text-white dark:bg-neutral-950/20 dark:text-neutral-950'
                                 : 'bg-neutral-900/10 text-neutral-900 dark:bg-white/15 dark:text-neutral-100'
                             }`}
                           >
@@ -538,19 +598,18 @@ export function BranchSelectorModal({
                       </button>
                     );
                   })}
-                </div>
+                </RubberBandStrip>
               </div>
 
-              {/* Prodejny pouze ve vybraném městě (typicky 4–8 řádků – nulové dlouhé scrollování) */}
               {selectedCity && (
                 <div className="overflow-hidden rounded-xl border border-neutral-200 bg-white dark:border-neutral-800 dark:bg-neutral-800/30">
                   <div className="flex flex-wrap items-center justify-between gap-2 border-b border-neutral-100 bg-neutral-50/70 px-4 py-2.5 dark:border-neutral-800 dark:bg-neutral-900/50">
-                    <div className="flex items-center gap-2">
-                      <MapPin className="h-4 w-4 text-neutral-900 dark:text-neutral-100" />
+                    <div className="flex flex-wrap items-center gap-2">
+                      <MapPin className="h-4 w-4 shrink-0 text-neutral-900 dark:text-neutral-100" />
                       <span className="text-sm font-bold text-neutral-900 dark:text-white">
                         {selectedCity}
                       </span>
-                      <span className="text-xs text-neutral-500 dark:text-neutral-400">
+                      <span className="text-xs text-neutral-600 dark:text-neutral-400">
                         ({activeCitySelectedCount}/{activeCityBranches.length}{' '}
                         {t.branchCountSuffix})
                       </span>
@@ -558,10 +617,13 @@ export function BranchSelectorModal({
                     <button
                       id="btn-toggle-city-all"
                       type="button"
-                      onClick={() => onToggleCityBranches(selectedCity)}
-                      className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
+                      onClick={() => {
+                        triggerHaptic(6);
+                        onToggleCityBranches(selectedCity);
+                      }}
+                      className={`tactile-press min-h-[36px] rounded-lg px-3 text-xs font-semibold ${
                         allInActiveCitySelected
-                          ? 'bg-neutral-950 text-white hover:bg-neutral-800 dark:bg-neutral-100 dark:text-neutral-950 dark:hover:bg-white'
+                          ? 'bg-neutral-950 text-white hover:bg-neutral-800 dark:bg-neutral-100 dark:text-neutral-950'
                           : 'border border-neutral-300 bg-white text-neutral-700 hover:border-neutral-500 dark:border-neutral-600 dark:bg-neutral-800 dark:text-neutral-200'
                       }`}
                     >
@@ -578,13 +640,15 @@ export function BranchSelectorModal({
               )}
             </>
           ) : activeTab === 'chain' ? (
-            /* Režim podle 6 řetězců (pro rychlý výběr celého řetězce jedním klikem) */
             <div className="space-y-2.5">
               <div className="flex justify-end">
                 <button
                   type="button"
-                  onClick={onSelectAll}
-                  className="rounded-lg border border-neutral-300 bg-white px-3 py-1.5 text-xs font-semibold text-neutral-700 hover:border-neutral-500 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-200"
+                  onClick={() => {
+                    triggerHaptic(6);
+                    onSelectAll();
+                  }}
+                  className="tactile-press min-h-[40px] rounded-lg border border-neutral-300 bg-white px-3 text-xs font-semibold text-neutral-700 hover:border-neutral-500 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-200"
                 >
                   {t.branchSelectAll}
                 </button>
@@ -617,13 +681,15 @@ export function BranchSelectorModal({
                     key={chain.id}
                     className="overflow-hidden rounded-xl border border-neutral-200 bg-white dark:border-neutral-800 dark:bg-neutral-800/40"
                   >
-                    <div className="flex items-center justify-between gap-3 px-4 py-3">
+                    <div className="flex items-center justify-between gap-2 px-4 py-3">
                       <button
                         type="button"
-                        onClick={() =>
-                          setExpandedChainId(isExpanded ? null : chain.id)
-                        }
-                        className="flex flex-1 items-center gap-3 text-left"
+                        aria-expanded={isExpanded}
+                        onClick={() => {
+                          triggerHaptic(5);
+                          setExpandedChainId(isExpanded ? null : chain.id);
+                        }}
+                        className="flex min-w-0 flex-1 items-center gap-3 text-left"
                       >
                         <span
                           className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-xs font-bold tracking-tight ring-1 ring-black/10"
@@ -631,29 +697,31 @@ export function BranchSelectorModal({
                         >
                           {chain.short_code}
                         </span>
-                        <div>
-                          <div className="flex items-center gap-2">
+                        <div className="min-w-0">
+                          <div className="flex flex-wrap items-center gap-1.5">
                             <span className="text-sm font-bold text-neutral-900 dark:text-white">
                               {chain.name}
                             </span>
-                            <span className="text-xs text-neutral-500 dark:text-neutral-400">
-                              ({selectedInChain.length}/{chainBranches.length}{' '}
-                              {t.branchCountSuffix})
+                            <span className="text-xs text-neutral-600 dark:text-neutral-400">
+                              ({selectedInChain.length}/{chainBranches.length})
                             </span>
                           </div>
-                          <p className="text-xs text-neutral-500 dark:text-neutral-400">
+                          <p className="truncate text-xs text-neutral-600 dark:text-neutral-400">
                             {t.loyaltyProgramPrefix} {chain.loyalty_program_name}
                           </p>
                         </div>
                       </button>
 
-                      <div className="flex items-center gap-2">
+                      <div className="flex shrink-0 items-center gap-1.5">
                         <button
                           type="button"
-                          onClick={() => onToggleWholeChain(chain.id)}
-                          className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
+                          onClick={() => {
+                            triggerHaptic(6);
+                            onToggleWholeChain(chain.id);
+                          }}
+                          className={`tactile-press min-h-[38px] rounded-lg px-2.5 text-xs font-semibold ${
                             allInChainSelected
-                              ? 'bg-neutral-950 text-white hover:bg-neutral-800 dark:bg-neutral-100 dark:text-neutral-950 dark:hover:bg-white'
+                              ? 'bg-neutral-950 text-white hover:bg-neutral-800 dark:bg-neutral-100 dark:text-neutral-950'
                               : 'border border-neutral-300 bg-neutral-50 text-neutral-700 hover:border-neutral-500 dark:border-neutral-600 dark:bg-neutral-800 dark:text-neutral-200'
                           }`}
                         >
@@ -661,60 +729,70 @@ export function BranchSelectorModal({
                         </button>
                         <button
                           type="button"
-                          onClick={() =>
-                            setExpandedChainId(isExpanded ? null : chain.id)
-                          }
-                          className="p-1 text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200"
+                          aria-expanded={isExpanded}
+                          onClick={() => {
+                            triggerHaptic(5);
+                            setExpandedChainId(isExpanded ? null : chain.id);
+                          }}
+                          className="tactile-press inline-flex h-10 w-10 items-center justify-center rounded-lg text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900 dark:text-neutral-400 dark:hover:bg-neutral-800 dark:hover:text-neutral-100"
                           aria-label={`${t.expandBranchesAria} ${chain.name}`}
                         >
-                          {isExpanded ? (
-                            <ChevronUp className="h-4 w-4" />
-                          ) : (
-                            <ChevronDown className="h-4 w-4" />
-                          )}
+                          <ChevronDown
+                            className={`h-4 w-4 transition-transform duration-200 ${
+                              isExpanded ? 'rotate-180' : ''
+                            }`}
+                          />
                         </button>
                       </div>
                     </div>
 
-                    {isExpanded && (
+                    <SmoothAccordion open={isExpanded}>
                       <div className="divide-y divide-neutral-100 border-t border-neutral-100 bg-neutral-50/50 px-4 dark:divide-neutral-800 dark:border-neutral-800 dark:bg-neutral-900/40">
                         {sortedChainBranches.map((branch) =>
                           renderBranchRow(branch, true)
                         )}
                       </div>
-                    )}
+                    </SmoothAccordion>
                   </div>
                 );
               })}
             </div>
           ) : (
-            /* Záložka „Moje vybrané“ */
             <div className="overflow-hidden rounded-xl border border-neutral-200 bg-white dark:border-neutral-800 dark:bg-neutral-800/30">
               {selectedBranchesSorted.length === 0 ? (
-                <p className="px-4 py-8 text-center text-xs text-neutral-500 dark:text-neutral-400">
+                <p className="px-4 py-8 text-center text-xs text-neutral-600 dark:text-neutral-400">
                   {t.branchNoSelectedYet}
                 </p>
               ) : (
                 <>
-                  <div className="flex items-center justify-between border-b border-neutral-100 bg-neutral-50/70 px-4 py-2 dark:border-neutral-800 dark:bg-neutral-900/50">
-                    <span className="text-xs font-semibold text-neutral-600 dark:text-neutral-300">
-                      {t.branchFooterSummary.replace(
-                        '{branches}',
-                        String(selectedBranchesSorted.length)
-                      )}
+                  <div className="flex items-center justify-between gap-2 border-b border-neutral-100 bg-neutral-50/70 px-4 py-2 dark:border-neutral-800 dark:bg-neutral-900/50">
+                    <span className="text-xs font-semibold text-neutral-700 dark:text-neutral-300">
+                      {footerBranchesLabel}
                     </span>
                     <button
                       type="button"
-                      onClick={onClearAll}
-                      className="text-xs font-semibold text-rose-700 hover:underline dark:text-rose-400"
+                      onClick={() => {
+                        triggerHaptic(8);
+                        onClearAll();
+                      }}
+                      className="v2-hover-underline min-h-[36px] text-xs font-semibold text-rose-700 dark:text-rose-400"
                     >
                       {t.branchClearAllBtn}
                     </button>
                   </div>
-                  <div className="divide-y divide-neutral-100 px-4 dark:divide-neutral-800">
-                    {selectedBranchesSorted.map((branch) =>
-                      renderBranchRow(branch, true)
-                    )}
+                  <div className="divide-y divide-neutral-100 dark:divide-neutral-800">
+                    {selectedBranchesSorted.map((branch) => (
+                      <SwipeToActionRow
+                        key={branch.id}
+                        actionLabel={t.removeShortLabel}
+                        onAction={() => onToggleBranch(branch.id)}
+                        className="rounded-none"
+                      >
+                        <div className="bg-white px-4 dark:bg-[#141414]">
+                          {renderBranchRow(branch, true)}
+                        </div>
+                      </SwipeToActionRow>
+                    ))}
                   </div>
                 </>
               )}
@@ -723,16 +801,12 @@ export function BranchSelectorModal({
         </div>
 
         {/* Patička modálu */}
-        <div className="flex items-center justify-between gap-2 border-t border-neutral-200 bg-neutral-50 px-5 py-3 dark:border-neutral-800 dark:bg-neutral-900">
-          <div className="flex flex-col">
-            <span className="text-xs text-neutral-600 dark:text-neutral-400">
-              {t.branchFooterSummary.replace(
-                '{branches}',
-                String(selectedBranchIds.length)
-              )}{' '}
-              ({t.branchFooterZones.replace('{zones}', String(activeZoneIds.length))})
+        <div className="safe-bottom-sheet flex items-center justify-between gap-3 border-t border-neutral-200 bg-neutral-50 px-4 pt-3 sm:px-5 dark:border-neutral-800 dark:bg-neutral-900">
+          <div className="flex min-w-0 flex-col">
+            <span className="truncate text-xs text-neutral-700 dark:text-neutral-300">
+              {footerBranchesLabel} ({footerZonesLabel})
             </span>
-            <span className="font-mono text-[10px] tracking-wide text-neutral-400/80 dark:text-neutral-500/80">
+            <span className="font-mono text-[10px] tracking-wide text-neutral-500 dark:text-neutral-400">
               Cenový Kompas V2 · by jhej106
             </span>
           </div>
@@ -740,7 +814,7 @@ export function BranchSelectorModal({
             id="btn-confirm-branches"
             type="button"
             onClick={onClose}
-            className="btn-ink-fill tactile-press rounded-lg bg-neutral-950 px-4 py-2 text-xs font-semibold text-white hover:bg-neutral-800 dark:bg-neutral-100 dark:text-neutral-950 dark:hover:bg-white"
+            className="btn-ink-fill tactile-press inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-lg bg-neutral-950 px-4 text-xs font-semibold text-white hover:bg-neutral-800 dark:bg-neutral-100 dark:text-neutral-950 dark:hover:bg-white"
           >
             <span>{t.branchConfirmBtn}</span>
           </button>

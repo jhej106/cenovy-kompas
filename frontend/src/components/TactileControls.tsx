@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import type { BaseUnit } from '../types';
 import { formatUnitCzk, type FormatLang } from '../utils/formatters';
-import { triggerHaptic } from '../utils/tactile';
+import { prefersReducedMotion, triggerHaptic } from '../utils/tactile';
 
 export interface ToastItem {
   id: number;
   message: string;
+  exiting?: boolean;
 }
 
 interface SquishToggleProps {
@@ -17,6 +18,9 @@ interface SquishToggleProps {
   size?: 'sm' | 'md';
 }
 
+/**
+ * #1 Toggle Squish – plně přerušitelný CSS transition + :active roztažení palce.
+ */
 export function SquishToggle({
   id,
   checked,
@@ -25,21 +29,9 @@ export function SquishToggle({
   ariaLabel,
   size = 'md',
 }: SquishToggleProps) {
-  const [hasInteracted, setHasInteracted] = useState(false);
-
   const trackCls = size === 'sm' ? 'h-5 w-9' : 'h-6 w-11';
   const thumbCls = size === 'sm' ? 'h-3.5 w-3.5' : 'h-4 w-4';
-  const dist = size === 'sm' ? '16px' : '20px';
-
-  const thumbTransformClass = hasInteracted
-    ? checked
-      ? 'squish-thumb-on'
-      : 'squish-thumb-off'
-    : checked
-      ? size === 'sm'
-        ? 'translate-x-4'
-        : 'translate-x-5'
-      : 'translate-x-0';
+  const shiftPx = checked ? (size === 'sm' ? 16 : 20) : 0;
 
   return (
     <button
@@ -52,22 +44,26 @@ export function SquishToggle({
       onClick={(e) => {
         e.stopPropagation();
         if (disabled) return;
-        setHasInteracted(true);
         triggerHaptic(8);
         onChange(!checked);
       }}
-      className={`tactile-press relative inline-flex shrink-0 items-center rounded-full border p-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 disabled:cursor-not-allowed disabled:opacity-50 ${trackCls} ${
-        checked
-          ? 'border-neutral-950 bg-neutral-950 dark:border-neutral-100 dark:bg-neutral-100'
-          : 'border-neutral-300 bg-neutral-200/80 dark:border-neutral-700 dark:bg-neutral-800'
-      }`}
-      style={{ '--squish-dist': dist } as CSSProperties}
+      className="tactile-press relative inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-end rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 disabled:cursor-not-allowed disabled:opacity-50"
+      style={{ '--squish-x': `${shiftPx}px` } as CSSProperties}
     >
       <span
-        className={`pointer-events-none block rounded-full shadow-sm ${thumbCls} ${
-          checked ? 'bg-white dark:bg-neutral-950' : 'bg-white dark:bg-neutral-300'
-        } ${thumbTransformClass}`}
-      />
+        className={`relative inline-flex shrink-0 items-center rounded-full border p-0.5 transition-colors duration-150 ${trackCls} ${
+          checked
+            ? 'border-neutral-950 bg-neutral-950 dark:border-neutral-100 dark:bg-neutral-100'
+            : 'border-neutral-300 bg-neutral-200/80 dark:border-neutral-700 dark:bg-neutral-800'
+        }`}
+      >
+        <span
+          className={`v2-squish-thumb pointer-events-none block rounded-full shadow-sm ${thumbCls} ${
+            checked ? 'bg-white dark:bg-neutral-950' : 'bg-white dark:bg-neutral-300'
+          }`}
+          style={{ transform: `translateX(${shiftPx}px)` }}
+        />
+      </span>
     </button>
   );
 }
@@ -109,13 +105,14 @@ export function SlidingSegmentedControl<T extends string>({
       ? 'bg-neutral-950 shadow-sm dark:bg-neutral-100'
       : 'bg-white shadow-sm dark:bg-neutral-800';
 
-  const padCls = size === 'sm' ? 'px-2.5 py-1.5 text-xs' : 'px-2 py-1 text-xs';
+  const padCls =
+    size === 'sm' ? 'min-h-[40px] px-2 py-1.5 text-xs' : 'min-h-[36px] px-1.5 py-1 text-xs';
 
   return (
     <div
       role="group"
       aria-label={ariaLabel}
-      className={`relative inline-grid shrink-0 rounded-lg border border-neutral-200 bg-neutral-100/85 p-0.5 dark:border-neutral-800 dark:bg-neutral-900 ${className}`}
+      className={`relative inline-grid max-w-full shrink-0 overflow-hidden rounded-lg border border-neutral-200 bg-neutral-100/85 p-0.5 dark:border-neutral-800 dark:bg-neutral-900 ${className}`}
       style={{ gridTemplateColumns: `repeat(${count}, minmax(0, 1fr))` }}
     >
       <span
@@ -124,7 +121,7 @@ export function SlidingSegmentedControl<T extends string>({
         style={{
           width: `calc((100% - 4px) / ${count})`,
           transform: `translateX(${activeIndex * 100}%)`,
-          transition: 'transform 260ms cubic-bezier(0.34, 1.35, 0.64, 1)',
+          transition: 'transform 240ms cubic-bezier(0.34, 1.35, 0.64, 1)',
         }}
       />
       {options.map((opt) => {
@@ -134,7 +131,7 @@ export function SlidingSegmentedControl<T extends string>({
             ? 'text-white dark:text-neutral-950'
             : 'text-neutral-950 dark:text-white';
         const inactiveText =
-          'text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100';
+          'text-neutral-600 hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-neutral-100';
 
         return (
           <button
@@ -149,11 +146,13 @@ export function SlidingSegmentedControl<T extends string>({
               }
               onChange(opt.value);
             }}
-            className={`relative z-10 inline-flex items-center justify-center gap-1 whitespace-nowrap rounded-md font-medium transition-colors duration-150 ${padCls} ${
+            className={`relative z-10 inline-flex min-w-0 items-center justify-center gap-1 overflow-hidden whitespace-nowrap rounded-md font-medium transition-colors duration-150 ${padCls} ${
               active ? activeText : inactiveText
             }`}
           >
-            {opt.label}
+            <span className="inline-flex min-w-0 max-w-full items-center justify-center gap-1 truncate">
+              {opt.label}
+            </span>
           </button>
         );
       })}
@@ -175,6 +174,9 @@ interface SlingshotSliderProps {
   disabled?: boolean;
 }
 
+/**
+ * #5 Elastic Slider – reálné pružinové propružení měřené vůči hranici stopy (getBoundingClientRect).
+ */
 export function SlingshotSlider({
   id,
   min,
@@ -190,7 +192,7 @@ export function SlingshotSlider({
 }: SlingshotSliderProps) {
   const [overshootPx, setOvershootPx] = useState(0);
   const [dragging, setDragging] = useState(false);
-  const lastXRef = useRef<number | null>(null);
+  const trackRef = useRef<HTMLDivElement | null>(null);
   const lastValueRef = useRef<number>(value);
 
   useEffect(() => {
@@ -201,26 +203,34 @@ export function SlingshotSlider({
   const clampedValue = Math.min(safeMax, Math.max(min, value));
   const pct = ((clampedValue - min) / (safeMax - min)) * 100;
 
+  const updateOvershoot = (clientX: number) => {
+    const track = trackRef.current;
+    if (!track || prefersReducedMotion()) return;
+    const rect = track.getBoundingClientRect();
+    if (clientX < rect.left) {
+      const over = rect.left - clientX;
+      setOvershootPx(-Math.tanh(over / 32) * 10);
+    } else if (clientX > rect.right) {
+      const over = clientX - rect.right;
+      setOvershootPx(Math.tanh(over / 32) * 10);
+    } else {
+      setOvershootPx(0);
+    }
+  };
+
   const handlePointerDown = (e: React.PointerEvent<HTMLInputElement>) => {
     if (disabled) return;
     setDragging(true);
-    lastXRef.current = e.clientX;
+    updateOvershoot(e.clientX);
   };
 
   const handlePointerMove = (e: React.PointerEvent<HTMLInputElement>) => {
-    if (!dragging || lastXRef.current === null || disabled) return;
-    const dx = e.clientX - lastXRef.current;
-    lastXRef.current = e.clientX;
-    // Tlumené pružinové vybočení při rychlém tahu nebo u okrajů stopy
-    const isAtEdge =
-      (clampedValue <= min && dx < 0) || (clampedValue >= safeMax && dx > 0);
-    const factor = isAtEdge ? 0.42 : 0.2;
-    setOvershootPx((prev) => Math.max(-10, Math.min(10, prev * 0.72 + dx * factor)));
+    if (!dragging || disabled) return;
+    updateOvershoot(e.clientX);
   };
 
   const handlePointerRelease = () => {
     setDragging(false);
-    lastXRef.current = null;
     setOvershootPx(0);
   };
 
@@ -235,14 +245,14 @@ export function SlingshotSlider({
   };
 
   const springStyle: CSSProperties = {
-    transform: `translateX(${overshootPx.toFixed(1)}px) scale(${dragging ? 1.12 : 1})`,
+    transform: `translateX(${overshootPx.toFixed(1)}px) scale(${dragging ? 1.14 : 1})`,
     transition: dragging
-      ? 'transform 90ms ease-out'
-      : 'transform 340ms cubic-bezier(0.34, 1.56, 0.64, 1)',
+      ? 'transform 70ms ease-out'
+      : 'transform 300ms cubic-bezier(0.34, 1.56, 0.64, 1)',
   };
 
   return (
-    <div className="space-y-1.5">
+    <div className="space-y-1">
       <div className="flex items-center justify-between gap-2 text-xs">
         <label
           htmlFor={id}
@@ -255,43 +265,47 @@ export function SlingshotSlider({
         </span>
       </div>
 
-      <div
-        className="relative flex h-6 select-none items-center"
-        style={{ touchAction: 'pan-y' }}
-      >
-        <div className="h-1.5 w-full overflow-hidden rounded-full bg-neutral-200/90 dark:bg-neutral-800">
-          <div
-            className="h-full rounded-full bg-neutral-950 dark:bg-neutral-100"
-            style={{ width: `${pct}%` }}
+      {/* Vnitřní padding px-2.5 chrání proti dočasnému přetečení při elastic overshootu */}
+      <div className="overflow-hidden px-2.5">
+        <div
+          ref={trackRef}
+          className="relative flex h-11 select-none items-center"
+          style={{ touchAction: 'pan-y' }}
+        >
+          <div className="h-1.5 w-full overflow-hidden rounded-full bg-neutral-200/90 dark:bg-neutral-800">
+            <div
+              className="h-full rounded-full bg-neutral-950 dark:bg-neutral-100"
+              style={{ width: `${pct}%` }}
+            />
+          </div>
+
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute top-1/2 -ml-2.5 -mt-2.5 h-5 w-5 rounded-full border-2 border-neutral-950 bg-white shadow-sm dark:border-neutral-100 dark:bg-neutral-950"
+            style={{ left: `${pct}%`, ...springStyle }}
+          />
+
+          <input
+            id={id}
+            type="range"
+            min={min}
+            max={safeMax}
+            step={step}
+            value={clampedValue}
+            disabled={disabled}
+            onChange={handleInputChange}
+            onPointerDown={handlePointerDown}
+            onPointerMove={handlePointerMove}
+            onPointerUp={handlePointerRelease}
+            onPointerCancel={handlePointerRelease}
+            onPointerLeave={handlePointerRelease}
+            className="absolute inset-0 h-full w-full cursor-pointer opacity-0 disabled:cursor-not-allowed"
           />
         </div>
-
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute top-1/2 -ml-2 -mt-2 h-4 w-4 rounded-full border-2 border-neutral-950 bg-white shadow-sm dark:border-neutral-100 dark:bg-neutral-950"
-          style={{ left: `${pct}%`, ...springStyle }}
-        />
-
-        <input
-          id={id}
-          type="range"
-          min={min}
-          max={safeMax}
-          step={step}
-          value={clampedValue}
-          disabled={disabled}
-          onChange={handleInputChange}
-          onPointerDown={handlePointerDown}
-          onPointerMove={handlePointerMove}
-          onPointerUp={handlePointerRelease}
-          onPointerCancel={handlePointerRelease}
-          onPointerLeave={handlePointerRelease}
-          className="absolute inset-0 h-full w-full cursor-pointer opacity-0 disabled:cursor-not-allowed"
-        />
       </div>
 
       {(minLabel || maxLabel) && (
-        <div className="flex items-center justify-between font-mono text-[10px] tabular-nums text-neutral-400 dark:text-neutral-500">
+        <div className="flex items-center justify-between font-mono text-[10px] tabular-nums text-neutral-600 dark:text-neutral-400">
           <span>{minLabel ?? ''}</span>
           <span>{maxLabel ?? ''}</span>
         </div>
@@ -324,10 +338,13 @@ export function PriceRangeBar({
   tooltipTemplate,
 }: PriceRangeBarProps) {
   if (
+    !Number.isFinite(currentUnitPrice) ||
     minUnitPrice === null ||
     minUnitPrice === undefined ||
+    !Number.isFinite(minUnitPrice) ||
     maxUnitPrice === null ||
     maxUnitPrice === undefined ||
+    !Number.isFinite(maxUnitPrice) ||
     maxUnitPrice <= minUnitPrice * 1.02
   ) {
     return null;
@@ -339,7 +356,9 @@ export function PriceRangeBar({
 
   const currentPct = clampPct(currentUnitPrice);
   const medianPct =
-    medianUnitPrice && medianUnitPrice > 0 ? clampPct(medianUnitPrice) : null;
+    medianUnitPrice && Number.isFinite(medianUnitPrice) && medianUnitPrice > 0
+      ? clampPct(medianUnitPrice)
+      : null;
   const isFavorable =
     isYearlyLow ||
     (medianUnitPrice !== null &&
@@ -349,7 +368,7 @@ export function PriceRangeBar({
   const minTxt = formatUnitCzk(minUnitPrice, baseUnit, lang);
   const maxTxt = formatUnitCzk(maxUnitPrice, baseUnit, lang);
   const medTxt =
-    medianUnitPrice && medianUnitPrice > 0
+    medianUnitPrice && Number.isFinite(medianUnitPrice) && medianUnitPrice > 0
       ? formatUnitCzk(medianUnitPrice, baseUnit, lang)
       : '—';
   const titleText = tooltipTemplate
@@ -374,8 +393,8 @@ export function PriceRangeBar({
         {medianPct !== null && (
           <span
             aria-hidden="true"
-            className="absolute top-[-2px] h-2.5 w-[1.5px] -translate-x-1/2 rounded-full bg-neutral-400 dark:bg-neutral-500"
-            style={{ left: `${medianPct}%` }}
+            className="absolute top-[-2px] h-2.5 w-[1.5px] -translate-x-1/2 rounded-full bg-neutral-500 dark:bg-neutral-400"
+            style={{ left: `clamp(2px, ${medianPct}%, calc(100% - 2px))` }}
           />
         )}
 
@@ -386,13 +405,13 @@ export function PriceRangeBar({
               ? 'bg-emerald-600 dark:bg-emerald-400'
               : 'bg-neutral-900 dark:bg-neutral-100'
           }`}
-          style={{ left: `${currentPct}%` }}
+          style={{ left: `clamp(5px, ${currentPct}%, calc(100% - 5px))` }}
         />
       </div>
 
-      <div className="flex items-center justify-between font-mono text-[10px] tabular-nums leading-none text-neutral-400 dark:text-neutral-500">
-        <span>{minTxt}</span>
-        <span>{maxTxt}</span>
+      <div className="flex items-center justify-between gap-2 font-mono text-[10px] tabular-nums leading-none text-neutral-600 dark:text-neutral-400">
+        <span className="truncate">{minTxt}</span>
+        <span className="truncate text-right">{maxTxt}</span>
       </div>
     </div>
   );
@@ -403,6 +422,9 @@ interface OfferCardSkeletonProps {
   count?: number;
 }
 
+/**
+ * #10 Skeleton Shimmer – GPU světelný odlesk odpovídající skutečné geometrii V2 karet/řádků.
+ */
 export function OfferCardSkeleton({ viewMode, count }: OfferCardSkeletonProps) {
   const itemCount = count ?? (viewMode === 'rows' ? 8 : 6);
 
@@ -413,20 +435,20 @@ export function OfferCardSkeleton({ viewMode, count }: OfferCardSkeletonProps) {
         className="divide-y divide-neutral-200/80 overflow-hidden rounded-xl border border-neutral-200 bg-white dark:divide-neutral-800 dark:border-neutral-800 dark:bg-[#141414]"
       >
         {Array.from({ length: itemCount }).map((_, idx) => (
-          <div key={idx} className="flex items-center justify-between gap-3 px-3.5 py-2.5">
+          <div key={idx} className="flex items-center justify-between gap-3 px-4 py-3">
             <div className="flex min-w-0 flex-1 items-center gap-2.5">
-              <div className="skeleton-pulse h-6 w-6 shrink-0 rounded-full bg-neutral-200 dark:bg-neutral-800" />
+              <div className="skeleton-shimmer h-6 w-6 shrink-0 rounded-full bg-neutral-200 dark:bg-neutral-800" />
               <div className="min-w-0 flex-1 space-y-1.5">
-                <div className="skeleton-pulse h-3.5 w-3/5 rounded bg-neutral-200 dark:bg-neutral-800" />
-                <div className="skeleton-pulse h-2.5 w-2/5 rounded bg-neutral-100 dark:bg-neutral-900" />
+                <div className="skeleton-shimmer h-3.5 w-3/5 rounded bg-neutral-200 dark:bg-neutral-800" />
+                <div className="skeleton-shimmer h-2.5 w-2/5 rounded bg-neutral-100 dark:bg-neutral-900" />
               </div>
             </div>
             <div className="flex shrink-0 items-center gap-3">
               <div className="space-y-1 text-right">
-                <div className="skeleton-pulse ml-auto h-3.5 w-14 rounded bg-neutral-200 dark:bg-neutral-800" />
-                <div className="skeleton-pulse ml-auto h-2.5 w-12 rounded bg-neutral-100 dark:bg-neutral-900" />
+                <div className="skeleton-shimmer ml-auto h-3.5 w-14 rounded bg-neutral-200 dark:bg-neutral-800" />
+                <div className="skeleton-shimmer ml-auto h-2.5 w-12 rounded bg-neutral-100 dark:bg-neutral-900" />
               </div>
-              <div className="skeleton-pulse h-7 w-7 rounded-lg bg-neutral-200 dark:bg-neutral-800" />
+              <div className="skeleton-shimmer h-7 w-7 rounded-md bg-neutral-200 dark:bg-neutral-800" />
             </div>
           </div>
         ))}
@@ -439,33 +461,33 @@ export function OfferCardSkeleton({ viewMode, count }: OfferCardSkeletonProps) {
       {Array.from({ length: itemCount }).map((_, idx) => (
         <div
           key={idx}
-          className="flex min-h-[196px] flex-col justify-between rounded-xl border border-neutral-200 bg-white p-4 dark:border-neutral-800 dark:bg-[#141414]"
+          className="flex min-h-[204px] flex-col justify-between rounded-xl border border-neutral-200 bg-white p-4 dark:border-neutral-800 dark:bg-[#141414]"
         >
           <div className="space-y-3">
             <div className="flex items-center justify-between">
-              <div className="skeleton-pulse h-2.5 w-20 rounded bg-neutral-100 dark:bg-neutral-900" />
-              <div className="skeleton-pulse h-2.5 w-12 rounded bg-neutral-100 dark:bg-neutral-900" />
+              <div className="skeleton-shimmer h-2.5 w-20 rounded bg-neutral-100 dark:bg-neutral-900" />
+              <div className="skeleton-shimmer h-2.5 w-12 rounded bg-neutral-100 dark:bg-neutral-900" />
             </div>
             <div className="space-y-1.5">
-              <div className="skeleton-pulse h-4 w-4/5 rounded bg-neutral-200 dark:bg-neutral-800" />
-              <div className="skeleton-pulse h-4 w-1/2 rounded bg-neutral-100 dark:bg-neutral-900" />
+              <div className="skeleton-shimmer h-4 w-4/5 rounded bg-neutral-200 dark:bg-neutral-800" />
+              <div className="skeleton-shimmer h-4 w-1/2 rounded bg-neutral-100 dark:bg-neutral-900" />
             </div>
             <div className="flex items-end justify-between pt-2">
               <div className="space-y-1.5">
-                <div className="skeleton-pulse h-6 w-24 rounded bg-neutral-200 dark:bg-neutral-800" />
-                <div className="skeleton-pulse h-3 w-16 rounded bg-neutral-100 dark:bg-neutral-900" />
+                <div className="skeleton-shimmer h-6 w-24 rounded bg-neutral-200 dark:bg-neutral-800" />
+                <div className="skeleton-shimmer h-3 w-16 rounded bg-neutral-100 dark:bg-neutral-900" />
               </div>
-              <div className="skeleton-pulse h-8 w-8 rounded-lg bg-neutral-200 dark:bg-neutral-800" />
+              <div className="skeleton-shimmer h-7 w-7 rounded-md bg-neutral-200 dark:bg-neutral-800" />
             </div>
           </div>
           <div className="mt-4 space-y-2 border-t border-neutral-100 pt-2.5 dark:border-neutral-800/80">
-            <div className="skeleton-pulse h-1.5 w-full rounded-full bg-neutral-100 dark:bg-neutral-900" />
+            <div className="skeleton-shimmer h-1.5 w-full rounded-full bg-neutral-100 dark:bg-neutral-900" />
             <div className="flex items-center justify-between">
               <div className="flex gap-1">
-                <div className="skeleton-pulse h-5 w-5 rounded-full bg-neutral-200 dark:bg-neutral-800" />
-                <div className="skeleton-pulse h-5 w-5 rounded-full bg-neutral-100 dark:bg-neutral-900" />
+                <div className="skeleton-shimmer h-5 w-5 rounded-full bg-neutral-200 dark:bg-neutral-800" />
+                <div className="skeleton-shimmer h-5 w-5 rounded-full bg-neutral-100 dark:bg-neutral-900" />
               </div>
-              <div className="skeleton-pulse h-2.5 w-16 rounded bg-neutral-100 dark:bg-neutral-900" />
+              <div className="skeleton-shimmer h-2.5 w-16 rounded bg-neutral-100 dark:bg-neutral-900" />
             </div>
           </div>
         </div>
@@ -481,13 +503,15 @@ export function ToastStack({ toasts }: { toasts: ToastItem[] }) {
     <div
       aria-live="polite"
       aria-atomic="true"
-      className="pointer-events-none fixed bottom-5 left-1/2 z-[60] flex w-full max-w-sm -translate-x-1/2 flex-col items-center gap-2 px-4"
+      className="pointer-events-none fixed bottom-[calc(1.25rem+env(safe-area-inset-bottom,0px))] left-1/2 z-[60] flex w-full max-w-sm -translate-x-1/2 flex-col items-center gap-2 px-4"
     >
       {toasts.map((toast) => (
         <div
           key={toast.id}
           role="status"
-          className="toast-spring rounded-full border border-neutral-800 bg-neutral-950 px-4 py-2 text-xs font-medium text-white shadow-lg dark:border-neutral-200 dark:bg-neutral-100 dark:text-neutral-950"
+          className={`rounded-full border border-neutral-800 bg-neutral-950 px-4 py-2 text-xs font-medium text-white shadow-lg dark:border-neutral-200 dark:bg-neutral-100 dark:text-neutral-950 ${
+            toast.exiting ? 'toast-spring-exit' : 'toast-spring'
+          }`}
         >
           {toast.message}
         </div>
