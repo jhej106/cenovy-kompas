@@ -369,10 +369,10 @@ def run_all() -> None:
 
                 print(f"[OK] Viewport matrix passed: {name} ({w}x{h})")
 
-            # 2. Desktop cursor flicker & stable tilt-host check (Part 1.2)
+            # 2. Desktop cursor flicker, 9x9 tilted hit-test grid (81/81 inside <article>) & real off-center click + ECharts canvas
             page.set_viewport_size({"width": 1280, "height": 800})
             page.evaluate("() => window.scrollTo(0, 0)")
-            page.wait_for_timeout(240)
+            page.wait_for_timeout(560)
             host = page.locator(".v2-card-tilt-host").first
             hbox = host.bounding_box()
             assert hbox, "Missing card tilt host bbox"
@@ -385,44 +385,102 @@ def run_all() -> None:
             )
             assert card_styles["userSelect"] == "none", f"Expected user-select:none, got {card_styles}"
             assert card_styles["spotPE"] == "none", f"Spotlight ::after blocks pointer: {card_styles}"
-            # Sweep real mouse across edges, center, title, price, and bottom metadata
-            for fx, fy in (
-                (0.05, 0.5),
-                (0.5, 0.12),
-                (0.35, 0.32),
-                (0.22, 0.52),
-                (0.75, 0.52),
-                (0.95, 0.5),
-                (0.5, 0.88),
-            ):
-                px = hbox["x"] + hbox["width"] * fx
-                py = hbox["y"] + hbox["height"] * fy
-                page.mouse.move(px, py)
-                page.wait_for_timeout(50)
-                cur = page.evaluate(
-                    "([x, y]) => { const el = document.elementFromPoint(x, y); return el ? getComputedStyle(el).cursor : ''; }",
-                    [px, py],
-                )
-                assert cur == "pointer", f"Cursor flickered to {cur!r} at ({fx},{fy})"
-                assert host.get_attribute("data-tilting") == "true", (
-                    f"Tilt dropped while inside card at ({fx},{fy})"
-                )
+
+            # Full 9x9 grid hit-test (81 points across tilted 3D card): 0 points may land on .v2-flip-inner
+            dead_points = []
+            for row_i in range(9):
+                for col_i in range(9):
+                    fx = 0.08 + (0.84 * col_i / 8.0)
+                    fy = 0.08 + (0.84 * row_i / 8.0)
+                    px = hbox["x"] + hbox["width"] * fx
+                    py = hbox["y"] + hbox["height"] * fy
+                    page.mouse.move(px, py)
+                    page.wait_for_timeout(14)
+                    hit = page.evaluate(
+                        """([x, y]) => {
+                            const el = document.elementFromPoint(x, y);
+                            if (!el) return { ok: false, cls: 'null', cur: '' };
+                            return {
+                                ok: Boolean(el.closest("article[data-offer-card='true']")),
+                                cls: el.className || el.tagName,
+                                cur: getComputedStyle(el).cursor
+                            };
+                        }""",
+                        [px, py],
+                    )
+                    if not hit["ok"] or hit["cur"] != "pointer":
+                        dead_points.append((round(fx, 2), round(fy, 2), hit))
+                    assert host.get_attribute("data-tilting") == "true", (
+                        f"Tilt dropped while inside card at ({fx:.2f},{fy:.2f})"
+                    )
+            assert not dead_points, f"Dead/flicker points found on tilted card: {dead_points[:6]}"
             page.mouse.move(0, 0)
             page.wait_for_timeout(80)
             assert host.get_attribute("data-tilting") == "false"
-            print("[OK] Desktop cursor stability & host-driven Parallax Tilt verified (zero flicker)")
 
-            # 3. Mexican Wave on chains and categories (Part 2.2) + zero clipping
+            # Real mouse click at off-center quadrant (0.30, 0.40) while tilted -> MUST open detail + render ECharts canvas
+            click_x = hbox["x"] + hbox["width"] * 0.30
+            click_y = hbox["y"] + hbox["height"] * 0.40
+            page.mouse.move(click_x, click_y)
+            page.wait_for_timeout(40)
+            page.mouse.click(click_x, click_y)
+            page.wait_for_selector("#btn-close-product-detail", timeout=6000)
+            page.wait_for_selector("#detail-price-chart-section canvas", timeout=6000)
+            page.wait_for_timeout(320)
+            canvas_dim = page.locator("#detail-price-chart-section canvas").first.evaluate(
+                "(c) => ({ w: c.width, h: c.height })"
+            )
+            assert canvas_dim["w"] > 0 and canvas_dim["h"] > 0, (
+                f"ECharts canvas did not render dimensions: {canvas_dim}"
+            )
+            page.click("#btn-close-product-detail")
+            page.wait_for_timeout(280)
+
+            # Secondary buttons on card (flip) must NOT open ProductDetailModal
+            page.locator("[data-offer-card='true'] [data-flip-toggle='true']").first.click()
+            page.wait_for_timeout(220)
+            assert not page.locator("#btn-close-product-detail").is_visible(), (
+                "Flip button leaked click and opened ProductDetailModal!"
+            )
+            page.locator("[data-flip-back='true']").first.click()
+            page.wait_for_timeout(260)
+
+            # Also verify SingleOfferCard (when Seskupit is toggled off) opens detail + ECharts canvas on off-center click
+            page.click("#btn-toggle-grouping")
+            page.wait_for_timeout(520)
+            s_host = page.locator(".v2-card-tilt-host").first
+            s_box = s_host.bounding_box()
+            assert s_box, "Missing SingleOfferCard tilt host bbox"
+            sx = s_box["x"] + s_box["width"] * 0.30
+            sy = s_box["y"] + s_box["height"] * 0.40
+            page.mouse.move(sx, sy)
+            page.wait_for_timeout(40)
+            page.mouse.click(sx, sy)
+            page.wait_for_selector("#btn-close-product-detail", timeout=6000)
+            page.wait_for_selector("#detail-price-chart-section canvas", timeout=6000)
+            page.click("#btn-close-product-detail")
+            page.wait_for_timeout(280)
+            page.click("#btn-toggle-grouping")
+            page.wait_for_timeout(420)
+
+            print("[OK] Desktop 81/81 tilted card hit-test, off-center click -> ECharts canvas & SingleOfferCard verified")
+
+            # 3. Tuned Mexican Wave on chains and categories (720ms sine wave, 75ms neighbor step, zero clipping)
             chain_items = page.locator("[data-strip='chains'] [data-wave-item='true']")
             assert chain_items.count() >= 3
             chain_strip_box = page.locator("[data-strip='chains']").bounding_box()
             chain_items.nth(1).locator("button").click()
             page.wait_for_timeout(120)
             delays = chain_items.evaluate_all(
-                "(els) => els.map((e) => ({ cls: e.className, d: e.style.getPropertyValue('--wave-delay') }))"
+                """(els) => els.map((e) => ({
+                    cls: e.className,
+                    d: e.style.getPropertyValue('--wave-delay'),
+                    dur: getComputedStyle(e).animationDuration
+                }))"""
             )
             assert "v2-mexican-wave-a" in delays[0]["cls"], f"Chain wave A missing: {delays[:4]}"
-            assert delays[0]["d"] == "45ms" and delays[1]["d"] == "0ms" and delays[2]["d"] == "45ms", (
+            assert delays[0]["dur"] == "0.72s", f"Expected 0.72s wave duration, got {delays[0]}"
+            assert delays[0]["d"] == "75ms" and delays[1]["d"] == "0ms" and delays[2]["d"] == "75ms", (
                 f"Unexpected chain wave delays: {delays[:4]}"
             )
             pill_box = chain_items.nth(1).bounding_box()
@@ -440,18 +498,24 @@ def run_all() -> None:
             cat_items.nth(2).locator("button").click()
             page.wait_for_timeout(120)
             cdelays = cat_items.evaluate_all(
-                "(els) => els.map((e) => ({ cls: e.className, d: e.style.getPropertyValue('--wave-delay') }))"
+                """(els) => els.map((e) => ({
+                    cls: e.className,
+                    d: e.style.getPropertyValue('--wave-delay'),
+                    dur: getComputedStyle(e).animationDuration
+                }))"""
             )
             assert "v2-mexican-wave-a" in cdelays[0]["cls"]
-            assert cdelays[0]["d"] == "90ms" and cdelays[1]["d"] == "45ms" and cdelays[2]["d"] == "0ms", (
+            assert cdelays[0]["dur"] == "0.72s", f"Expected 0.72s category wave duration, got {cdelays[0]}"
+            assert cdelays[0]["d"] == "150ms" and cdelays[1]["d"] == "75ms" and cdelays[2]["d"] == "0ms", (
                 f"Unexpected category wave delays: {cdelays[:4]}"
             )
             cat_items.nth(0).locator("button").click()
-            page.wait_for_timeout(60)
+            chain_items.nth(0).locator("button").click()
+            page.wait_for_timeout(120)
             assert_no_overflow(page, "desktop-1280:category-wave")
-            print("[OK] Mexican Wave verified on both chains and categories with restart & zero clipping")
+            print("[OK] Tuned Mexican Wave (720ms / 75ms step) verified on chains and categories with restart & zero clipping")
 
-            # 4. Dark Mode high-contrast view-mode toggle + Mobile no-banner jump check (Part 1.1 & 1.5)
+            # 4. Dark Mode high-contrast view-mode toggle + Mobile no-banner jump + Opaque Watchlist (0px red swipe bleed)
             page.set_viewport_size({"width": 360, "height": 740})
             page.click("#btn-toggle-dark-mode")
             page.wait_for_timeout(150)
@@ -463,9 +527,12 @@ def run_all() -> None:
             )
             print(f"[OK] Dark Mode view-mode toggle contrast verified ({active_pill_bg})")
 
-            # Bookmark first card so watchlistHits >= 1
+            # Bookmark first card so watchlistHits >= 1 (watch toggle must NOT open detail modal)
             page.locator("[data-offer-card='true'] [data-watch-toggle='true']").first.click()
-            page.wait_for_timeout(200)
+            page.wait_for_timeout(220)
+            assert not page.locator("#btn-close-product-detail").is_visible(), (
+                "Bookmark toggle on card unexpectedly opened ProductDetailModal!"
+            )
             assert page.locator("#watchlist-price-drop-banner").count() == 0, (
                 "Old green alert banner still rendered on main feed!"
             )
@@ -493,10 +560,77 @@ def run_all() -> None:
             page.click("#btn-toggle-loyalty-mode")
             page.wait_for_timeout(150)
 
-            # Verify hits panel shows inside Watchlist tab + invalid target shake check
+            # Verify Watchlist opaque card bg, 0px hidden SwipeToActionRow, zero control collision in Dark & Light on Desktop & Mobile
             page.click("#tab-watchlist")
             page.wait_for_selector("#watchlist-hits-panel", timeout=5000)
-            assert_no_overflow(page, "watchlist:hits-panel")
+
+            for wl_mode in ("dark", "light"):
+                if wl_mode == "light":
+                    page.click("#btn-toggle-dark-mode")
+                    page.wait_for_timeout(160)
+                for wl_label, wl_w, wl_h in (("desktop-1280", 1280, 800), ("compact-360", 360, 740)):
+                    page.set_viewport_size({"width": wl_w, "height": wl_h})
+                    page.wait_for_timeout(160)
+                    assert_no_overflow(page, f"watchlist:{wl_mode}:{wl_label}")
+                    wl_check = page.evaluate(
+                        """() => {
+                            const swipe = document.querySelector("[data-swipe-action='true']");
+                            const article = swipe ? swipe.parentElement.querySelector("article") : null;
+                            const hits = document.querySelector("#watchlist-hits-panel");
+                            const trashBtns = Array.from(document.querySelectorAll("[data-watchlist-trash='true']"))
+                                .filter((b) => b.offsetParent !== null);
+                            if (!swipe || !article || trashBtns.length !== 1) {
+                                return { err: `missing elements: swipe=${Boolean(swipe)} article=${Boolean(article)} trash=${trashBtns.length}` };
+                            }
+                            const swipeCS = getComputedStyle(swipe);
+                            const swipeRect = swipe.getBoundingClientRect();
+                            const artBg = getComputedStyle(article).backgroundColor;
+                            const hitsBg = hits ? getComputedStyle(hits).backgroundColor : "rgb(0, 0, 0)";
+                            const trashRect = trashBtns[0].getBoundingClientRect();
+                            const sliderWrap = article.querySelector("input[type='range']")?.closest(".space-y-1");
+                            const sliderRect = sliderWrap ? sliderWrap.getBoundingClientRect() : null;
+                            const overlap = sliderRect
+                                ? !(trashRect.right <= sliderRect.left + 1 ||
+                                    trashRect.left >= sliderRect.right - 1 ||
+                                    trashRect.bottom <= sliderRect.top + 1 ||
+                                    trashRect.top >= sliderRect.bottom - 1)
+                                : false;
+                            return {
+                                err: null,
+                                swipeWidth: swipeRect.width,
+                                swipeVis: swipeCS.visibility,
+                                swipeOp: swipeCS.opacity,
+                                artBg,
+                                hitsBg,
+                                overlap
+                            };
+                        }"""
+                    )
+                    assert not wl_check["err"], f"Watchlist DOM error ({wl_mode}/{wl_label}): {wl_check}"
+                    assert wl_check["swipeWidth"] == 0 and wl_check["swipeVis"] == "hidden" and wl_check["swipeOp"] == "0", (
+                        f"Red Swipe-to-Action panel visible at rest ({wl_mode}/{wl_label}): {wl_check}"
+                    )
+                    assert not wl_check["artBg"].startswith("rgba("), (
+                        f"Watchlist card background is translucent ({wl_mode}/{wl_label}): {wl_check['artBg']}"
+                    )
+                    assert not wl_check["hitsBg"].startswith("rgba("), (
+                        f"Watchlist hits panel background is translucent ({wl_mode}/{wl_label}): {wl_check['hitsBg']}"
+                    )
+                    assert not wl_check["overlap"], (
+                        f"Trash button overlaps slider controls ({wl_mode}/{wl_label}): {wl_check}"
+                    )
+
+            # Clicking product icon in Watchlist opens ProductDetailModal + renders ECharts canvas
+            page.set_viewport_size({"width": 1280, "height": 800})
+            page.wait_for_timeout(160)
+            wl_article = page.locator("[data-swipe-action='true']").first.locator("..").locator("article")
+            wl_article.locator("button").first.click()
+            page.wait_for_selector("#btn-close-product-detail", timeout=6000)
+            page.wait_for_selector("#detail-price-chart-section canvas", timeout=6000)
+            page.click("#btn-close-product-detail")
+            page.wait_for_timeout(280)
+
+            # Invalid target price shake/alert check
             limit_input = page.locator("input[id^='watch-limit-']").first
             limit_input.fill("-5")
             page.locator("form button[type='submit']").first.click()
@@ -505,9 +639,9 @@ def run_all() -> None:
             assert "kladnou" in alert_text.lower() or "positive" in alert_text.lower()
             page.click("#tab-offers")
             page.wait_for_selector("#btn-toggle-advanced-filters", timeout=5000)
-            print("[OK] Alert banner removed from feed, zero Loyalty jump, hits panel & validation in Watchlist verified")
+            print("[OK] Watchlist opaque bg, 0px hidden swipe action, zero overlap (Light & Dark, Desktop & Mobile) & detail open verified")
 
-            # 5. Empty state + CompactOfferRow + Load More SVG Liquid Fill
+            # 5. Empty state + CompactOfferRow click opens detail & chart + Load More SVG Liquid Fill
             page.set_viewport_size({"width": 360, "height": 740})
             if page.locator("#btn-load-more .v2-liquid-wave-front").count() >= 1:
                 print("[OK] #btn-load-more dual-wave SVG Liquid Fill verified")
@@ -517,11 +651,17 @@ def run_all() -> None:
             page.locator("button:has-text('Zrušit všechny filtry')").first.click()
             page.wait_for_selector("[data-offer-card='true']", timeout=5000)
             page.click("#btn-view-rows-mob")
-            page.wait_for_timeout(250)
+            page.wait_for_timeout(280)
             assert_no_overflow(page, "360:rows-view")
+            # Clicking CompactOfferRow opens ProductDetailModal + ECharts canvas
+            page.locator("[data-offer-row='true']").first.click()
+            page.wait_for_selector("#btn-close-product-detail", timeout=6000)
+            page.wait_for_selector("#detail-price-chart-section canvas", timeout=6000)
+            page.click("#btn-close-product-detail")
+            page.wait_for_timeout(260)
             page.click("#btn-view-cards-mob")
             page.wait_for_timeout(200)
-            print("[OK] Empty state reset & CompactOfferRow verified")
+            print("[OK] Empty state reset & CompactOfferRow click -> ECharts canvas verified")
             ctx.close()
 
             # 6. Dirty data + 404 image fallback + 150%/200% font scaling at 320px

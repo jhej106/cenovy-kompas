@@ -210,6 +210,7 @@ export const RippleJellyButton = forwardRef<
   HTMLButtonElement,
   ButtonHTMLAttributes<HTMLButtonElement> & {
     hapticMs?: number;
+    disableJelly?: boolean;
   }
 >(function RippleJellyButton(
   {
@@ -219,6 +220,7 @@ export const RippleJellyButton = forwardRef<
     onPointerDown,
     disabled,
     hapticMs = 6,
+    disableJelly = false,
     ...rest
   },
   ref
@@ -243,7 +245,9 @@ export const RippleJellyButton = forwardRef<
   const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
     if (!disabled) {
       triggerHaptic(hapticMs);
-      triggerJelly(e.currentTarget);
+      if (!disableJelly) {
+        triggerJelly(e.currentTarget);
+      }
     }
     onClick?.(e);
   };
@@ -255,7 +259,7 @@ export const RippleJellyButton = forwardRef<
       disabled={disabled}
       onPointerDown={handlePointerDown}
       onClick={handleClick}
-      className={`tactile-press relative overflow-hidden ${className}`}
+      className={`${disableJelly ? 'transition-colors duration-200 active:scale-[0.98]' : 'tactile-press'} relative overflow-hidden ${className}`}
     >
       {ripples.map((r) => (
         <span
@@ -656,7 +660,17 @@ export function SwipeToActionRow({
   const lockedAxisRef = useRef<'x' | 'y' | null>(null);
   const REVEAL_PX = 84;
 
+  const isNonTouchDesktop = () =>
+    typeof window !== 'undefined' &&
+    window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
+    navigator.maxTouchPoints === 0;
+
+  const revealWidth =
+    offsetX < -8 ? Math.min(REVEAL_PX + 24, Math.round(-offsetX)) : 0;
+  const isRevealed = revealWidth > 0;
+
   const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
+    if (isNonTouchDesktop()) return;
     const touch = e.touches[0];
     if (!touch) return;
     startRef.current = { x: touch.clientX, y: touch.clientY, base: offsetX };
@@ -665,7 +679,7 @@ export function SwipeToActionRow({
   };
 
   const handleTouchMove = (e: React.TouchEvent<HTMLDivElement>) => {
-    if (!startRef.current) return;
+    if (!startRef.current || isNonTouchDesktop()) return;
     const touch = e.touches[0];
     if (!touch) return;
     const dx = touch.clientX - startRef.current.x;
@@ -691,10 +705,11 @@ export function SwipeToActionRow({
   };
 
   const handleTouchEnd = () => {
+    if (!startRef.current && offsetX === 0) return;
     setSwiping(false);
     startRef.current = null;
     lockedAxisRef.current = null;
-    if (offsetX <= -46) {
+    if (offsetX <= -46 && !isNonTouchDesktop()) {
       setOffsetX(-REVEAL_PX);
       triggerHaptic(6);
     } else {
@@ -704,12 +719,21 @@ export function SwipeToActionRow({
 
   return (
     <div className={`relative overflow-hidden rounded-xl ${className}`}>
+      {/* Akce Odebrat se vyrenderuje se šířkou odkryté mezery až při aktivním tahu prstem doleva (offsetX < -8px) */}
       <div
-        aria-hidden={offsetX === 0}
-        className="absolute inset-y-0 right-0 flex w-[84px] items-center justify-center bg-rose-600 text-white"
+        data-swipe-action="true"
+        aria-hidden={!isRevealed}
+        style={{
+          width: isRevealed ? `${revealWidth}px` : '0px',
+          opacity: isRevealed ? 1 : 0,
+          visibility: isRevealed ? 'visible' : 'hidden',
+          pointerEvents: isRevealed ? 'auto' : 'none',
+        }}
+        className="absolute inset-y-0 right-0 flex items-center justify-center overflow-hidden bg-rose-600 text-white"
       >
         <button
           type="button"
+          tabIndex={isRevealed ? 0 : -1}
           onClick={() => {
             triggerHaptic(10);
             setOffsetX(0);
@@ -718,8 +742,8 @@ export function SwipeToActionRow({
           aria-label={actionLabel}
           className="flex h-full min-h-[44px] w-full flex-col items-center justify-center gap-0.5 text-[10px] font-semibold"
         >
-          <Trash2 className="h-4 w-4" />
-          <span>{actionLabel}</span>
+          <Trash2 className="h-4 w-4 shrink-0" />
+          <span className="whitespace-nowrap">{actionLabel}</span>
         </button>
       </div>
       <div

@@ -190,18 +190,27 @@ function WatchlistRow({
         }
         className={`rounded-xl border p-4 transition-colors ${
           isBelowTarget
-            ? 'v2-pulse-glow-emerald border-emerald-500 bg-emerald-50/50 dark:border-emerald-600 dark:bg-emerald-950/25'
+            ? 'v2-pulse-glow-emerald border-emerald-500 bg-[#F2FBF6] dark:border-emerald-600 dark:bg-[#0E2018]'
             : 'border-neutral-200 bg-white dark:border-neutral-800 dark:bg-[#141414]'
         }`}
       >
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
           {/* Levá část: Produkt a aktuální akce */}
           <div className="flex min-w-0 flex-1 items-start gap-3">
-            <CategoryVisual
-              category={categorySlug}
-              ean={eanPrimary}
-              openFoodFactsEnabled={openFoodFactsEnabled}
-            />
+            <button
+              type="button"
+              onClick={() =>
+                onSelectProduct(entry.product_id, bestOffer?.price_zone_id ?? null)
+              }
+              aria-label={displayName}
+              className="tactile-press shrink-0 cursor-pointer rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+            >
+              <CategoryVisual
+                category={categorySlug}
+                ean={eanPrimary}
+                openFoodFactsEnabled={openFoodFactsEnabled}
+              />
+            </button>
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="text-[11px] font-medium text-neutral-600 dark:text-neutral-400">
@@ -232,7 +241,7 @@ function WatchlistRow({
                 onClick={() =>
                   onSelectProduct(entry.product_id, bestOffer?.price_zone_id ?? null)
                 }
-                className="v2-hover-underline mt-1 inline-flex min-w-0 max-w-full items-center gap-1.5 break-words text-left text-sm font-bold text-neutral-950 [overflow-wrap:anywhere] dark:text-white"
+                className="v2-hover-underline mt-1 inline-flex min-w-0 max-w-full cursor-pointer items-center gap-1.5 break-words text-left text-sm font-bold text-neutral-950 [overflow-wrap:anywhere] dark:text-white"
               >
                 <span>{displayName}</span>
                 <ExternalLink className="h-3.5 w-3.5 shrink-0 text-neutral-500 dark:text-neutral-400" />
@@ -313,12 +322,12 @@ function WatchlistRow({
             </div>
           </div>
 
-          {/* Pravá část: Cílová cena (FloatingInput + ProgressMorphButton + SlingshotSlider) */}
-          <div className="flex flex-col gap-2 border-t border-neutral-100 pt-3 md:min-w-[270px] md:border-t-0 md:pt-0 dark:border-neutral-800">
-            <div className="flex flex-wrap items-end gap-2 md:justify-end">
+          {/* Pravá část: Cílová cena (FloatingInput + ProgressMorphButton + jediný koš + SlingshotSlider) */}
+          <div className="flex flex-col gap-2.5 border-t border-neutral-200/80 pt-3 md:w-[292px] md:shrink-0 md:border-t-0 md:pt-0 dark:border-neutral-800">
+            <div className="flex flex-wrap items-end gap-2 md:flex-nowrap md:justify-end">
               <form
                 onSubmit={handleSaveTarget}
-                className="flex min-w-0 flex-wrap items-end gap-2"
+                className="flex min-w-0 flex-wrap items-end gap-2 md:flex-nowrap"
               >
                 <FloatingInput
                   id={`watch-limit-${entry.product_id}`}
@@ -349,6 +358,7 @@ function WatchlistRow({
 
               <button
                 type="button"
+                data-watchlist-trash="true"
                 onClick={() =>
                   guardTap(() => {
                     triggerHaptic(8);
@@ -468,7 +478,7 @@ export function WatchlistView({
         <div
           id="watchlist-hits-panel"
           role="status"
-          className="v2-pulse-glow-emerald space-y-2.5 rounded-xl border border-emerald-400/70 bg-emerald-50/90 p-4 text-xs text-emerald-950 dark:border-emerald-700/80 dark:bg-emerald-950/45 dark:text-emerald-100"
+          className="v2-pulse-glow-emerald space-y-2.5 rounded-xl border border-emerald-400/70 bg-[#ECFDF5] p-4 text-xs text-emerald-950 dark:border-emerald-700/80 dark:bg-[#0D1F17] dark:text-emerald-100"
         >
           <div className="flex items-center gap-2">
             <BellRing className="h-4 w-4 shrink-0 text-emerald-700 dark:text-emerald-400" />

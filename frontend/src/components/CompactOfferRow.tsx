@@ -96,7 +96,7 @@ export const CompactOfferRow = memo(function CompactOfferRow({
     >
       <RippleSurface
         onClick={() => onSelectProduct(offer.product_id, offer.price_zone_id)}
-        className="group flex min-h-[60px] min-w-0 cursor-pointer items-center justify-between gap-2.5 px-4 py-3 transition-colors hover:bg-neutral-50 active:bg-neutral-100/80 dark:hover:bg-neutral-900/70 dark:active:bg-neutral-800/60"
+        className="group flex min-h-[60px] min-w-0 cursor-pointer select-none items-center justify-between gap-2.5 px-4 py-3 transition-colors hover:bg-neutral-50 active:bg-neutral-100/80 dark:hover:bg-neutral-900/70 dark:active:bg-neutral-800/60"
       >
         <div className="relative z-10 flex min-w-0 flex-1 items-center gap-2.5">
           <span
@@ -150,6 +150,7 @@ export const CompactOfferRow = memo(function CompactOfferRow({
 
           <button
             type="button"
+            data-watch-toggle="true"
             onClick={(e) => {
               e.stopPropagation();
               triggerHaptic(8);

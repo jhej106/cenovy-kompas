@@ -133,26 +133,36 @@ export const SingleOfferCard = memo(function SingleOfferCard({
           ? ({ '--stagger-idx': staggerIndex } as React.CSSProperties)
           : undefined
       }
-      className={`v2-flip-scene v2-cv-card min-w-0 ${staggerCls}`}
+      className={`v2-cv-card min-w-0 ${staggerCls}`}
     >
       <div
         ref={hostRef}
         data-flipped={flipped ? 'true' : 'false'}
         onPointerMove={(e) => handleCardPointerMove(e, flipped)}
         onPointerLeave={handleCardPointerLeave}
+        onClick={(e) => {
+          if (flipped) return;
+          const target = e.target as HTMLElement | null;
+          if (target?.closest('button, a, input, [data-no-card-open="true"]')) return;
+          onSelectProduct(offer.product_id, offer.price_zone_id);
+        }}
         className="v2-card-tilt-host"
       >
-      <div className="v2-flip-inner" data-flipped={flipped ? 'true' : 'false'}>
-        <article
-          data-offer-card="true"
-          aria-hidden={flipped}
-          onClick={() => {
-            if (!flipped) onSelectProduct(offer.product_id, offer.price_zone_id);
-          }}
-          className={`v2-flip-face v2-tilt-card v2-spotlight-card group flex min-w-0 cursor-pointer select-none flex-col justify-between rounded-xl border border-neutral-200 bg-white p-4 dark:border-neutral-800 dark:bg-[#141414] ${
-            flipped ? 'pointer-events-none' : ''
-          }`}
-        >
+        <div className="v2-tilt-stage">
+          <div className="v2-flip-scene">
+            <div className="v2-flip-inner" data-flipped={flipped ? 'true' : 'false'}>
+              <article
+                data-offer-card="true"
+                aria-hidden={flipped}
+                onClick={(e) => {
+                  if (flipped) return;
+                  e.stopPropagation();
+                  onSelectProduct(offer.product_id, offer.price_zone_id);
+                }}
+                className={`v2-flip-face v2-tilt-card v2-spotlight-card group flex min-w-0 cursor-pointer select-none flex-col justify-between rounded-xl border border-neutral-200 bg-white p-4 dark:border-neutral-800 dark:bg-[#141414] ${
+                  flipped ? '!pointer-events-none' : ''
+                }`}
+              >
           <div className="relative z-10 min-w-0">
             <div className="flex items-center justify-between gap-2 text-[11px] text-neutral-600 dark:text-neutral-400">
               <span className="min-w-0 truncate">
@@ -305,7 +315,7 @@ export const SingleOfferCard = memo(function SingleOfferCard({
         <div
           aria-hidden={!flipped}
           className={`v2-flip-face v2-flip-back flex flex-col justify-between gap-3 rounded-xl border border-emerald-500/40 bg-white p-4 dark:border-emerald-500/40 dark:bg-[#121714] ${
-            flipped ? '' : 'pointer-events-none invisible'
+            flipped ? '' : '!pointer-events-none invisible'
           }`}
         >
           <div className="space-y-2.5">
@@ -367,7 +377,9 @@ export const SingleOfferCard = memo(function SingleOfferCard({
             </LiquidFillButton>
           </div>
         </div>
-      </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   );

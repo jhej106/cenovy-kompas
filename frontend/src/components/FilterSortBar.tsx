@@ -233,7 +233,7 @@ export function FilterSortBar({
       className: `inline-flex shrink-0 ${
         wave.seq % 2 === 1 ? 'v2-mexican-wave-a' : 'v2-mexican-wave-b'
       }`,
-      style: { '--wave-delay': `${dist * 45}ms` } as CSSProperties,
+      style: { '--wave-delay': `${dist * 75}ms` } as CSSProperties,
     };
   };
 
@@ -431,7 +431,7 @@ export function FilterSortBar({
         </span>
       </div>
 
-      {/* Plná šířka: Pás obchodních řetězců s Mexickou vlnou + #24 Rubber Band + #2 Jelly + #7 Ripple */}
+      {/* Plná šířka: Pás obchodních řetězců s jemnou Mexickou vlnou (720 ms / 75 ms krok) */}
       <div className="md:border-t md:border-neutral-100 md:pt-2.5 md:dark:border-neutral-800/80">
         <RubberBandStrip
           dataStrip="chains"
@@ -444,6 +444,7 @@ export function FilterSortBar({
             return (
               <span data-wave-item="true" className={wp.className} style={wp.style}>
                 <RippleJellyButton
+                  disableJelly
                   type="button"
                   onClick={() => {
                     triggerChainWave(0);
@@ -474,6 +475,7 @@ export function FilterSortBar({
                 style={wp.style}
               >
                 <RippleJellyButton
+                  disableJelly
                   type="button"
                   onClick={() => {
                     triggerChainWave(waveIdx);
@@ -520,13 +522,14 @@ export function FilterSortBar({
         </RubberBandStrip>
       </div>
 
-      {/* Plná šířka: Pás kategorií s Mexickou vlnou + #24 Rubber Band + #2 Jelly + #7 Ripple */}
+      {/* Plná šířka: Pás kategorií s jemnou Mexickou vlnou (720 ms / 75 ms krok) */}
       <RubberBandStrip dataStrip="categories" className="w-full" innerClassName="gap-1">
         {(() => {
           const wp = getWaveProps(catWave, 0);
           return (
             <span data-wave-item="true" className={wp.className} style={wp.style}>
               <RippleJellyButton
+                disableJelly
                 ref={(el) => {
                   catBtnRefs.current.all = el;
                 }}
@@ -557,6 +560,7 @@ export function FilterSortBar({
               style={wp.style}
             >
               <RippleJellyButton
+                disableJelly
                 ref={(el) => {
                   catBtnRefs.current[cat] = el;
                 }}
