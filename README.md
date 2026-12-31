@@ -52,7 +52,7 @@ Při běžném prohlížení akčních letáků vidí zákazník aktuální ceno
 
 - **Kompletní příručka k projektu (jak apku používat, upravit „O mně“ i spravovat):** [docs/PROJECT_HANDBOOK_CZ.md](./docs/PROJECT_HANDBOOK_CZ.md)
 - **Úplný začátečník (instalace, API klíč, GitHub krok za krokem):** [docs/SETUP_FOR_BEGINNERS.md](./docs/SETUP_FOR_BEGINNERS.md)
-- **Roadmapa budoucího rozvoje (přidání anglické dokumentace a CZ/EN verze apky):** [docs/ROADMAP.md](./docs/ROADMAP.md)
+- **Stav a historie projektu (funkčně dokončeno ve V2, aktivní denní provoz):** [docs/ROADMAP.md](./docs/ROADMAP.md)
 - **Technická architektura a diagram pipeline:** [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md)
 - **Úprava adaptérů, poboček a Newsletter Bridge:** [docs/ADAPTER_AND_NEWSLETTER_GUIDE.md](./docs/ADAPTER_AND_NEWSLETTER_GUIDE.md)
 - **Zjištění z reálného nasazení (proč Penny nemá newsletter, Kaufland upozornění a jak jsme to vyřešili):** [docs/REAL_WORLD_FINDINGS_CZ.md](./docs/REAL_WORLD_FINDINGS_CZ.md)

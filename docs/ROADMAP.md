@@ -1,4 +1,7 @@
-# Roadmapa budoucího rozvoje – Cenový Kompas
+# Stav a historie projektu – Cenový Kompas
+
+> **Aktuální stav:** **Funkčně dokončeno (`V2`) · V aktivním denním provozu**
+> Cenový Kompas splnil svůj cíl. Rozhraní i funkce považujeme za hotové a nebudeme je uměle nafukovat. Projekt běží v režimu dlouhodobého automatického provozu: 2× denně čte nové letáky 6 řetězců, zpřesňuje cenovou historii a dostává servisní údržbu adaptérů i opravy nahlášených chyb.
 
 **Cenový Kompas** má jasnou minimalistickou filozofii: dělat **jednu věc maximálně přehledně, rychle a čistě na oko** – ukazovat čistá matematická fakta o vývoji cen potravin bez vizuálního smogu, bez účtů, bez sledování a s provozem infrastruktury za **0 Kč**.
 
@@ -20,7 +23,7 @@ flowchart TD
     v161 --> v17["v1.7 – Nordic Graphite rework UI (v1.7.0–v1.7.3 Hotovo)"]
     v17 --> v18["v1.8 – Přidání řetězce Globus (Hotovo)"]
     v18 --> v19["v1.9 – Matcher v3 (Hotovo)"]
-    v19 --> v2["V2 – Kompletní rework UI (Tactile Nordic Graphite) (Hotovo)"]
+    v19 --> v2["V2 – Kompletní rework UI (Tactile Nordic Graphite) (Funkčně dokončeno)"]
 ```
 
 ---
@@ -28,8 +31,9 @@ flowchart TD
 ## Hotovo (`v1.0` až `V2`)
 
 - [x] **`V2` – Kompletní rework UI (Tactile Nordic Graphite) + oprava více variant balení · `0 Kč`:**
-  - *Fyzikální mikrointerakce (GPU 60 FPS, 0 kB animačních knihoven):* `toggle squish` přepínače, `micro-jelly` tlačítka, `liquid/ink fill` efekty na hlavních akcích, `slingshot slider` (filtr minimálního skóre a rychlé nastavení cílové ceny ve Watchlistu i detailu produktu), `Gesture Spring Bottom Sheet` (zavírání švihem palce na mobilu), jemná Android haptika a plné respektování `prefers-reduced-motion`.
-  - *Ovládání jednou rukou & Pure Black AMOLED:* Auto-hide horní lišta na mobilu při scrollování dolů, posuvné černobílé pilulky (*sliding pills*), *View Transitions* při přepínání pohledů, monochromatické skeleton načítání, volitelný *Pure Black AMOLED* tmavý režim (`#000000`) a pružinové plovoucí toasty.
+  - *Content-first mobilní rozvržení & vlastní ovládací prvky:* Přeskupení mobilního rozhraní tak, aby první produktové karty byly vidět vysoko bez zbytečných rámečků, odstranění všech nativních `<select>` prvků a náhrada za vlastní `CustomSelect` (desktop popover + mobilní Bottom Sheet) a přesun hlídání ceny do čistého rozbalovacího panelu pod cenový graf.
+  - *Fyzikální mikrointerakce (GPU 60 FPS, 0 kB animačních knihoven):* `Toggle Squish` přepínače, živý dvouvrstvý SVG `Liquid Fill`, plynulá Mexická vlna napříč pilulkami řetězců a kategorií, 3D `Card Flip` + `Parallax Tilt` + `Spotlight Hover`, `Slingshot Slider`, `Gesture Spring Bottom Sheet`, jemná Android haptika a plné respektování `prefers-reduced-motion`.
+  - *Ovládání jednou rukou & Pure Black AMOLED:* Auto-hide horní lišta na mobilu při scrollování dolů, kontrastní posuvné pilulky (*sliding pills*), *View Transitions* při přepínání pohledů, monochromatické skeleton načítání, volitelný *Pure Black AMOLED* tmavý režim (`#000000`) a pružinové plovoucí toasty.
   - *Oprava více velikostí balení v grafu & nejvýhodnější varianta:* Konec planého hlášení změny gramáže u souběžně prodávaných velikostí (např. *Coca-Cola* 2 l / 1,32 l / 0,5 l), oddělené barevně rozlišené křivky pro každou velikost s filtrovacími pilulkami, oprava překrývajícího se svislého popisku u osy Y a nový faktický štítek **Nejvýhodnější balení / varianta** s přesnou úsporou za jednotku.
   - *6M Price Range Bar & úklid odkazů:* Kompaktní ukazatel polohy dnešní ceny mezi 6M minimem, mediánem a maximem na kartách i v detailu produktu; přesun **GitHub projektu** (`jhej106/cenovy-kompas`) do *O aplikaci* a nahrazení v *O mně* za **Můj GitHub** (`github.com/jhej106`).
 - [x] **`v1.9.0` – Matcher v3 (přesnější párování produktů napříč 6 řetězci) · `0 Kč`:** Tvrdá zeď značek a izolace privátních řad (*Královské, Excellent, Dobré maso, Řezníkův talíř, Pikok, K-Classic, Jarmark, Globus* aj.), rozlišení variant (druhy masa, klobás, příchutě, stupně piva, káva, 5l sudy, kombo nabídky, vrstvy papíru), oprava metráže rolí (`16x18 m` -> `16 ks`), sjednocení Fáze 3 Quality Gate a zpětné vyčištění SQLite databáze bez volání Vision AI.
@@ -51,9 +55,9 @@ flowchart TD
 
 ---
 
-## Plánované verze
+## Režim údržby (po dokončení V2)
 
-Všechny hlavní milníky včetně **V2** jsou vydané. Případné další nápady evidujeme v sekci níže, aby aplikace zůstala maximálně přehledná a klidná.
+Všechny plánované funkce a milníky až po **V2** jsou hotové a nasazené. Projekt dále pokračuje v režimu **aktivního denního provozu** (2× denně automatické zpracování nových letáků, dlouhodobé zpřesňování 6M/12M cenové historie, údržba adaptérů při změnách na webech řetězců a opravy nahlášených chyb). Případné drobné nápady evidujeme nepovinně níže, aby aplikace zůstala maximálně přehledná a klidná.
 
 ---
 

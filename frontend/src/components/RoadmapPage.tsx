@@ -20,14 +20,15 @@ interface RoadmapMilestone {
 const ROADMAP_CONTENT = {
   cs: {
     backBtn: 'Zpět na nabídky',
-    eyebrow: 'Roadmapa · V2',
-    heading: 'Kam směřuje Cenový Kompas',
+    eyebrow: 'Stav projektu · V2',
+    heading: 'Stav a historie projektu',
     subtitle:
       'Minimalistický, nekomerční nástroj pro čistá matematická fakta o cenách potravin. Bez účtů, bez vizuálního smogu a s provozem serverů za 0 Kč.',
     githubLink: 'docs/ROADMAP.md',
     sectionNext: 'Aktuální stav',
+    statusBadge: 'Funkčně dokončeno (V2) · Automatický provoz 2× denně',
     allShippedNote:
-      'Všechny hlavní milníky do V2 jsou vydané. Další nápady držíme nepovinně níže, aby aplikace zůstala klidná a rychlá.',
+      'Cenový Kompas splnil svůj cíl. Rozhraní i funkce považujeme za hotové a nebudeme je uměle nafukovat. Projekt běží v aktivním denním provozu: 2× denně čte nové letáky 6 řetězců, zpřesňuje cenovou historii a dostává servisní údržbu adaptérů i opravy nahlášených chyb.',
     nextTag: 'Příští verze',
     plannedTag: 'V plánu',
     sectionShipped: 'Vydané verze',
@@ -43,7 +44,7 @@ const ROADMAP_CONTENT = {
         title: 'Kompletní rework UI – Tactile Nordic Graphite',
         cost: '0 Kč',
         items: [
-          'Fyzikální mikrointerakce (60 FPS na GPU: squish přepínače, micro-jelly tlačítka, ink fill, slingshot slider, gesture bottom sheet, haptika a prefers-reduced-motion), auto-hide mobilní hlavička, posuvné pilulky, skeleton načítání, View Transitions, Pure Black AMOLED režim, toasty, 6M Price Range Bar, přesun GitHub projektu do O aplikaci, oddělené křivky více velikostí balení s označením nejvýhodnější varianty a oprava detekce souběžných balení.',
+          'Content-first mobilní rozvržení a fyzikální mikrointerakce (60 FPS na GPU, 0 kB animačních knihoven): squish přepínače, živý dvouvrstvý SVG Liquid Fill, Mexická vlna u řetězců a kategorií, 3D Card Flip + Parallax Tilt, vlastní CustomSelect (bez nativních dropdownů), slingshot slider, gesture bottom sheet, haptika a prefers-reduced-motion; dále Pure Black AMOLED režim, 6M Price Range Bar, oddělené křivky více velikostí balení s označením nejvýhodnější varianty a přesun GitHub projektu do O aplikaci.',
         ],
       },
       {
@@ -173,14 +174,15 @@ const ROADMAP_CONTENT = {
 
   en: {
     backBtn: 'Back to deals',
-    eyebrow: 'Roadmap · V2',
-    heading: 'Where Cenový Kompas is headed',
+    eyebrow: 'Project status · V2',
+    heading: 'Project status & history',
     subtitle:
       'A minimalist, non-commercial tool for pure mathematical grocery price facts. Zero accounts, zero visual clutter, and 0 CZK server costs.',
     githubLink: 'docs/ROADMAP.md',
     sectionNext: 'Current status',
+    statusBadge: 'Feature-complete (V2) · Automated twice-daily operation',
     allShippedNote:
-      'All core milestones through V2 are shipped. Future ideas stay optional below to keep the app calm and fast.',
+      'Cenový Kompas has reached its goal. The interface and feature set are considered complete and will not be bloated with unnecessary extras. The project runs in active daily operation: reading flyers across 6 chains twice a day, refining price history, and receiving adapter maintenance and bug fixes.',
     nextTag: 'Next release',
     plannedTag: 'Planned',
     sectionShipped: 'Shipped',
@@ -196,7 +198,7 @@ const ROADMAP_CONTENT = {
         title: 'Complete UI rework – Tactile Nordic Graphite',
         cost: '0 CZK',
         items: [
-          'GPU microinteractions (60 FPS: squish toggles, micro-jelly buttons, ink fill, slingshot slider, gesture bottom sheet, haptics, prefers-reduced-motion), auto-hide mobile header, sliding pills, skeleton loading, View Transitions, Pure Black AMOLED mode, toasts, 6M Price Range Bar, Project GitHub moved to About app, separate multi-size chart lines with best-value variant callout, and coexisting multi-size shrinkflation fix.',
+          'Content-first mobile layout and GPU microinteractions (60 FPS, 0 kB motion dependencies): squish toggles, dual-wave SVG Liquid Fill, Mexican Wave across store & category pills, 3D Card Flip + Parallax Tilt, CustomSelect (replacing native dropdowns), slingshot slider, gesture bottom sheet, haptics, and prefers-reduced-motion; plus Pure Black AMOLED mode, 6M Price Range Bar, separate multi-size chart lines with best-value variant callout, and Project GitHub moved to About app.',
         ],
       },
       {
@@ -410,11 +412,18 @@ export function RoadmapPage({ onBack }: RoadmapPageProps) {
         </h3>
 
         {c.planned.length === 0 ? (
-          <div className="flex items-center gap-3 rounded-xl border border-emerald-200/80 bg-emerald-50/60 px-4 py-3.5 text-xs text-emerald-900 dark:border-emerald-900/60 dark:bg-emerald-950/25 dark:text-emerald-200">
-            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-white">
+          <div className="flex items-start gap-3 rounded-xl border border-emerald-200/80 bg-emerald-50/70 px-4 py-3.5 text-xs text-emerald-950 dark:border-emerald-900/60 dark:bg-emerald-950/30 dark:text-emerald-100">
+            <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-white">
               <Check className="h-3.5 w-3.5" />
             </span>
-            <p className="font-medium">{c.allShippedNote}</p>
+            <div className="min-w-0 space-y-1">
+              <p className="text-sm font-semibold tracking-tight text-emerald-950 dark:text-emerald-100">
+                {c.statusBadge}
+              </p>
+              <p className="leading-relaxed text-emerald-900/90 dark:text-emerald-200/90">
+                {c.allShippedNote}
+              </p>
+            </div>
           </div>
         ) : (
           <div className="relative space-y-6 before:absolute before:bottom-3 before:left-[7px] before:top-2 before:w-px before:bg-neutral-200 dark:before:bg-neutral-800">

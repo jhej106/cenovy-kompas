@@ -27,7 +27,7 @@ Standard promotional flyers show only this week's headline price, without long-t
    - *Stage 3 (Mathematical Anomaly Detector):* Compares each price against its 180-day SQLite history (normal items pass at 0 extra AI tokens).
    - *Stage 4 (Batch AI Referee):* Reviews only flagged outliers in a single compact batch (`APPROVE`, `QUARANTINE`, or `FIX_PARSE` — strictly forbidden from altering prices).
    - *Stage 5 (Staging, Legal Lint & Atomic Swap):* Builds static JSON files in `.staging/`, runs `legal_guard.py`, and atomically swaps live data (or rolls back untouched on failure).
-3. **Clean Mobile-First PWA (`v1.1+`):**
+3. **Clean Mobile-First PWA (`V2`):**
    - **Smart Grouping:** Combines identical products across your selected chains into a single card (toggleable to individual store cards).
    - **Loyalty Mode Toggle:** Switches prices and ratings globally between standard prices and loyalty-app prices (*Můj Albert, Lidl Plus, Kaufland Card, PENNY karta, BILLA Klub, Můj Globus*).
    - **Collapsible Advanced Filters & Subcategories (0 CZK):** Deterministic Czech subcategory classifier (*Frozen -> Ice Cream / Ready Meals*, *Dairy -> Cheese / Butter / Yogurts*, etc.) tucked into an expandable drawer so the interface stays uncluttered.
@@ -63,7 +63,7 @@ Standard promotional flyers show only this week's headline price, without long-t
 - **Project Handbook:** [docs/PROJECT_HANDBOOK_CZ.md](./docs/PROJECT_HANDBOOK_CZ.md)
 - **Architecture Diagram:** [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md)
 - **Real-World Production Findings Journal:** [docs/REAL_WORLD_FINDINGS_CZ.md](./docs/REAL_WORLD_FINDINGS_CZ.md)
-- **Roadmap:** [docs/ROADMAP.md](./docs/ROADMAP.md)
+- **Project Status & History (Feature-Complete V2, Active Daily Maintenance):** [docs/ROADMAP.md](./docs/ROADMAP.md)
 - **Legal & Compliance:** [LEGAL_AND_DISCLAIMER.md](./LEGAL_AND_DISCLAIMER.md) · [PRIVACY.md](./PRIVACY.md) · [ATTRIBUTION.md](./ATTRIBUTION.md)
 
 ---
