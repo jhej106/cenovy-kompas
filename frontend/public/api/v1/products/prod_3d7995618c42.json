@@ -17,7 +17,7 @@
         "id": 3508,
         "product_id": "prod_3d7995618c42",
         "price_zone_id": "albert_hypermarket",
-        "flyer_id": 19,
+        "flyer_id": 39,
         "price_czk": 18.9,
         "loyalty_price_czk": null,
         "unit_price_czk": 57.27,
@@ -29,8 +29,8 @@
         "loyalty_only": false,
         "price_type": "flyer_promo",
         "valid_from": "2026-12-23",
-        "valid_to": "2026-12-29",
-        "last_verified_at": "2026-12-25T21:55:31+00:00"
+        "valid_to": "2027-01-05",
+        "last_verified_at": "2026-12-31T12:36:19+00:00"
       },
       {
         "id": 1335,
@@ -57,7 +57,7 @@
         "id": 3631,
         "product_id": "prod_3d7995618c42",
         "price_zone_id": "albert_supermarket",
-        "flyer_id": 20,
+        "flyer_id": 41,
         "price_czk": 18.9,
         "loyalty_price_czk": null,
         "unit_price_czk": 57.27,
@@ -69,8 +69,8 @@
         "loyalty_only": false,
         "price_type": "flyer_promo",
         "valid_from": "2026-12-23",
-        "valid_to": "2026-12-29",
-        "last_verified_at": "2026-12-25T21:55:31+00:00"
+        "valid_to": "2027-01-12",
+        "last_verified_at": "2026-12-31T12:36:19+00:00"
       },
       {
         "id": 1767,
@@ -118,7 +118,7 @@
         "id": 4347,
         "product_id": "prod_3d7995618c42",
         "price_zone_id": "lidl_national",
-        "flyer_id": 37,
+        "flyer_id": 42,
         "price_czk": 19.9,
         "loyalty_price_czk": null,
         "unit_price_czk": 60.3,
@@ -131,7 +131,7 @@
         "price_type": "flyer_promo",
         "valid_from": "2026-12-28",
         "valid_to": "2026-12-31",
-        "last_verified_at": "2026-12-29T12:55:43+00:00"
+        "last_verified_at": "2026-12-31T12:36:19+00:00"
       }
     ]
   },
@@ -299,7 +299,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-29T12:55:43+00:00",
+      "last_verified_at": "2026-12-31T12:36:19+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,

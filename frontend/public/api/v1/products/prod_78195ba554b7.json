@@ -9,7 +9,7 @@
     "current_package_unit": "ks",
     "base_unit": "ks",
     "created_at": "2026-12-29T19:57:14+00:00",
-    "updated_at": "2026-12-29T20:30:16+00:00"
+    "updated_at": "2026-12-31T12:36:19+00:00"
   },
   "history_by_zone": {
     "globus_hypermarket": [
@@ -32,9 +32,145 @@
         "valid_to": "2026-12-31",
         "last_verified_at": "2026-12-29T19:55:29+00:00"
       }
+    ],
+    "albert_hypermarket": [
+      {
+        "id": 9535,
+        "product_id": "prod_78195ba554b7",
+        "price_zone_id": "albert_hypermarket",
+        "flyer_id": 39,
+        "price_czk": 139.9,
+        "loyalty_price_czk": 129.9,
+        "unit_price_czk": 8.74,
+        "loyalty_unit_price_czk": 8.12,
+        "package_size": 16.0,
+        "package_unit": "ks",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-30",
+        "valid_to": "2027-01-05",
+        "last_verified_at": "2026-12-31T12:36:19+00:00"
+      }
+    ],
+    "albert_supermarket": [
+      {
+        "id": 9968,
+        "product_id": "prod_78195ba554b7",
+        "price_zone_id": "albert_supermarket",
+        "flyer_id": 40,
+        "price_czk": 139.9,
+        "loyalty_price_czk": 129.9,
+        "unit_price_czk": 8.74,
+        "loyalty_unit_price_czk": 8.12,
+        "package_size": 16.0,
+        "package_unit": "ks",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-30",
+        "valid_to": "2027-01-05",
+        "last_verified_at": "2026-12-31T12:36:19+00:00"
+      }
     ]
   },
   "active_offers": [
+    {
+      "offer_id": "albert_hypermarket:prod_78195ba554b7:9535",
+      "product_id": "prod_78195ba554b7",
+      "canonical_name": "Tassimo Kapsle",
+      "brand": "Tassimo",
+      "category_slug": "pantry",
+      "subcategory_slug": "pantry_other",
+      "ean_primary": null,
+      "chain_id": "albert",
+      "price_zone_id": "albert_hypermarket",
+      "price_czk": 139.9,
+      "loyalty_price_czk": 129.9,
+      "loyalty_only": false,
+      "unit_price_czk": 8.74,
+      "loyalty_unit_price_czk": 8.12,
+      "package_size": 16.0,
+      "package_unit": "ks",
+      "base_unit": "ks",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-30",
+      "valid_to": "2027-01-05",
+      "last_verified_at": "2026-12-31T12:36:19+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
+      "offer_id": "albert_supermarket:prod_78195ba554b7:9968",
+      "product_id": "prod_78195ba554b7",
+      "canonical_name": "Tassimo Kapsle",
+      "brand": "Tassimo",
+      "category_slug": "pantry",
+      "subcategory_slug": "pantry_other",
+      "ean_primary": null,
+      "chain_id": "albert",
+      "price_zone_id": "albert_supermarket",
+      "price_czk": 139.9,
+      "loyalty_price_czk": 129.9,
+      "loyalty_only": false,
+      "unit_price_czk": 8.74,
+      "loyalty_unit_price_czk": 8.12,
+      "package_size": 16.0,
+      "package_unit": "ks",
+      "base_unit": "ks",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-30",
+      "valid_to": "2027-01-05",
+      "last_verified_at": "2026-12-31T12:36:19+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    },
     {
       "offer_id": "globus_hypermarket:prod_78195ba554b7:9151",
       "product_id": "prod_78195ba554b7",

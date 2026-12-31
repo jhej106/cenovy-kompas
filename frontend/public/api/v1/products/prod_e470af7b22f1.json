@@ -1,0 +1,39 @@
+{
+  "product": {
+    "id": "prod_e470af7b22f1",
+    "canonical_name": "Tepe Zubní kartáček",
+    "brand": "Tepe",
+    "category_slug": "drugstore",
+    "ean_primary": null,
+    "current_package_size": 6.0,
+    "current_package_unit": "ks",
+    "base_unit": "ks",
+    "created_at": "2026-12-31T12:41:37+00:00",
+    "updated_at": "2026-12-31T12:36:19+00:00"
+  },
+  "history_by_zone": {
+    "albert_supermarket": [
+      {
+        "id": 10273,
+        "product_id": "prod_e470af7b22f1",
+        "price_zone_id": "albert_supermarket",
+        "flyer_id": 41,
+        "price_czk": 109.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 18.32,
+        "loyalty_unit_price_czk": null,
+        "package_size": 6.0,
+        "package_unit": "ks",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2027-01-04",
+        "valid_to": "2027-01-12",
+        "last_verified_at": "2026-12-31T12:36:19+00:00"
+      }
+    ]
+  },
+  "active_offers": [],
+  "shrinkflation_events": []
+}

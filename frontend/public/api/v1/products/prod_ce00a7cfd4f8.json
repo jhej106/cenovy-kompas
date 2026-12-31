@@ -34,54 +34,6 @@
       }
     ]
   },
-  "active_offers": [
-    {
-      "offer_id": "billa_standard:prod_ce00a7cfd4f8:4023",
-      "product_id": "prod_ce00a7cfd4f8",
-      "canonical_name": "Pampers Premium Dětské plenky a kalhotky",
-      "brand": "Pampers",
-      "category_slug": "drugstore",
-      "subcategory_slug": "paper_goods",
-      "ean_primary": null,
-      "chain_id": "billa",
-      "price_zone_id": "billa_standard",
-      "price_czk": 349.0,
-      "loyalty_price_czk": null,
-      "loyalty_only": false,
-      "unit_price_czk": 6.71,
-      "loyalty_unit_price_czk": null,
-      "package_size": 52.0,
-      "package_unit": "ks",
-      "base_unit": "ks",
-      "is_per_100g": false,
-      "min_quantity": 1,
-      "valid_from": "2026-12-23",
-      "valid_to": "2026-12-29",
-      "last_verified_at": "2026-12-25T21:55:31+00:00",
-      "standard_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "loyalty_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "shrinkflation": null
-    }
-  ],
+  "active_offers": [],
   "shrinkflation_events": []
 }

@@ -9,7 +9,7 @@
     "current_package_unit": "ml",
     "base_unit": "l",
     "created_at": "2026-12-25T22:37:42+00:00",
-    "updated_at": "2026-12-29T20:30:16+00:00"
+    "updated_at": "2026-12-31T12:36:19+00:00"
   },
   "history_by_zone": {
     "lidl_national": [
@@ -50,6 +50,25 @@
         "valid_from": "2026-12-28",
         "valid_to": "2026-12-31",
         "last_verified_at": "2026-12-29T12:55:43+00:00"
+      },
+      {
+        "id": 10320,
+        "product_id": "prod_fa962e529dc3",
+        "price_zone_id": "lidl_national",
+        "flyer_id": 42,
+        "price_czk": 19.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 99.5,
+        "loyalty_unit_price_czk": null,
+        "package_size": 200.0,
+        "package_unit": "ml",
+        "is_per_100g": false,
+        "min_quantity": 3,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-28",
+        "valid_to": "2026-12-31",
+        "last_verified_at": "2026-12-31T12:36:19+00:00"
       }
     ]
   },
@@ -78,25 +97,53 @@
       "valid_to": "2026-12-31",
       "last_verified_at": "2026-12-29T12:55:43+00:00",
       "standard_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
+        "grade": "A",
+        "score": 90.2,
+        "label_cz": "Historicky mimořádně výhodná cena",
+        "is_yearly_low": true,
         "history_mode": "flyer_only",
-        "components": null,
+        "components": {
+          "median_score": 95.2,
+          "rarity_score": 100.0,
+          "percentile_score": 66.7,
+          "market_score": null,
+          "median_180d_unit_price_czk": 99.5,
+          "min_180d_unit_price_czk": 66.35,
+          "max_180d_unit_price_czk": 99.5,
+          "regular_receipt_median_unit_price_czk": null,
+          "promo_weeks_ratio_26w": 0.0385,
+          "min_365d_unit_price_czk": 66.35,
+          "other_chains_median_unit_price_czk": null,
+          "sanity_cap_applied": false
+        },
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Jednotková cena 66,35 Kč/l je o 33,3 % nižší než 180denní medián (99,50 Kč/l).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců."
         ]
       },
       "loyalty_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
+        "grade": "B",
+        "score": 63.7,
+        "label_cz": "Nadprůměrně výhodná cena oproti historii",
+        "is_yearly_low": true,
         "history_mode": "flyer_only",
-        "components": null,
+        "components": {
+          "median_score": 57.1,
+          "rarity_score": 100.0,
+          "percentile_score": 33.3,
+          "market_score": null,
+          "median_180d_unit_price_czk": 82.92,
+          "min_180d_unit_price_czk": 66.35,
+          "max_180d_unit_price_czk": 99.5,
+          "regular_receipt_median_unit_price_czk": null,
+          "promo_weeks_ratio_26w": 0.0385,
+          "min_365d_unit_price_czk": 66.35,
+          "other_chains_median_unit_price_czk": null,
+          "sanity_cap_applied": false
+        },
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Jednotková cena 66,35 Kč/l je o 20,0 % nižší než 180denní medián (82,92 Kč/l).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců."
         ]
       },
       "shrinkflation": null

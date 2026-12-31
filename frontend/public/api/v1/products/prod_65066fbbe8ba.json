@@ -95,7 +95,7 @@
   },
   "active_offers": [
     {
-      "offer_id": "albert_hypermarket:prod_65066fbbe8ba:2165",
+      "offer_id": "albert_hypermarket:prod_65066fbbe8ba:1363",
       "product_id": "prod_65066fbbe8ba",
       "canonical_name": "Excellent Paštika ve skle",
       "brand": "Excellent",
@@ -115,8 +115,8 @@
       "is_per_100g": false,
       "min_quantity": 1,
       "valid_from": "2026-12-23",
-      "valid_to": "2026-12-29",
-      "last_verified_at": "2026-12-25T21:18:50+00:00",
+      "valid_to": "2027-01-03",
+      "last_verified_at": "2026-12-25T21:55:31+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -142,7 +142,7 @@
       "shrinkflation": null
     },
     {
-      "offer_id": "albert_supermarket:prod_65066fbbe8ba:2505",
+      "offer_id": "albert_supermarket:prod_65066fbbe8ba:1795",
       "product_id": "prod_65066fbbe8ba",
       "canonical_name": "Excellent Paštika ve skle",
       "brand": "Excellent",
@@ -162,8 +162,8 @@
       "is_per_100g": false,
       "min_quantity": 1,
       "valid_from": "2026-12-23",
-      "valid_to": "2026-12-29",
-      "last_verified_at": "2026-12-25T21:18:50+00:00",
+      "valid_to": "2027-01-03",
+      "last_verified_at": "2026-12-25T21:55:31+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,

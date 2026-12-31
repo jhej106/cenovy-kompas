@@ -9,7 +9,7 @@
     "current_package_unit": "g",
     "base_unit": "kg",
     "created_at": "2026-12-25T21:21:10+00:00",
-    "updated_at": "2026-12-29T20:30:16+00:00"
+    "updated_at": "2026-12-31T12:36:19+00:00"
   },
   "history_by_zone": {
     "kaufland_praha": [
@@ -170,6 +170,27 @@
         "valid_from": "2026-12-28",
         "valid_to": "2027-01-05",
         "last_verified_at": "2026-12-28T13:33:08+00:00"
+      }
+    ],
+    "albert_supermarket": [
+      {
+        "id": 10140,
+        "product_id": "prod_99d3cfc6be0c",
+        "price_zone_id": "albert_supermarket",
+        "flyer_id": 41,
+        "price_czk": 26.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 179.33,
+        "loyalty_unit_price_czk": null,
+        "package_size": 150.0,
+        "package_unit": "g",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2027-01-04",
+        "valid_to": "2027-01-12",
+        "last_verified_at": "2026-12-31T12:36:19+00:00"
       }
     ]
   },

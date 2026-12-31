@@ -1,0 +1,39 @@
+{
+  "product": {
+    "id": "prod_ce2851641b71",
+    "canonical_name": "Somat Excellence 4v1 Tablety do myčky",
+    "brand": "Somat",
+    "category_slug": "drugstore",
+    "ean_primary": null,
+    "current_package_size": 75.0,
+    "current_package_unit": "ks",
+    "base_unit": "ks",
+    "created_at": "2026-12-31T12:41:30+00:00",
+    "updated_at": "2026-12-31T12:36:19+00:00"
+  },
+  "history_by_zone": {
+    "albert_supermarket": [
+      {
+        "id": 10116,
+        "product_id": "prod_ce2851641b71",
+        "price_zone_id": "albert_supermarket",
+        "flyer_id": 41,
+        "price_czk": 379.0,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 5.05,
+        "loyalty_unit_price_czk": null,
+        "package_size": 75.0,
+        "package_unit": "ks",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2027-01-04",
+        "valid_to": "2027-01-12",
+        "last_verified_at": "2026-12-31T12:36:19+00:00"
+      }
+    ]
+  },
+  "active_offers": [],
+  "shrinkflation_events": []
+}

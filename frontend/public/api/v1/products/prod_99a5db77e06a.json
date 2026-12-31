@@ -95,7 +95,7 @@
   },
   "active_offers": [
     {
-      "offer_id": "albert_hypermarket:prod_99a5db77e06a:3686",
+      "offer_id": "albert_hypermarket:prod_99a5db77e06a:1362",
       "product_id": "prod_99a5db77e06a",
       "canonical_name": "Excellent Grana Padano DOP 32%",
       "brand": "Excellent",
@@ -112,10 +112,10 @@
       "package_size": 100.0,
       "package_unit": "g",
       "base_unit": "kg",
-      "is_per_100g": false,
+      "is_per_100g": true,
       "min_quantity": 1,
       "valid_from": "2026-12-23",
-      "valid_to": "2026-12-29",
+      "valid_to": "2027-01-03",
       "last_verified_at": "2026-12-25T21:55:31+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
@@ -142,7 +142,7 @@
       "shrinkflation": null
     },
     {
-      "offer_id": "albert_supermarket:prod_99a5db77e06a:3742",
+      "offer_id": "albert_supermarket:prod_99a5db77e06a:1794",
       "product_id": "prod_99a5db77e06a",
       "canonical_name": "Excellent Grana Padano DOP 32%",
       "brand": "Excellent",
@@ -159,10 +159,10 @@
       "package_size": 100.0,
       "package_unit": "g",
       "base_unit": "kg",
-      "is_per_100g": false,
+      "is_per_100g": true,
       "min_quantity": 1,
       "valid_from": "2026-12-23",
-      "valid_to": "2026-12-29",
+      "valid_to": "2027-01-03",
       "last_verified_at": "2026-12-25T21:55:31+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",

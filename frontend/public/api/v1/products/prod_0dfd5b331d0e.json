@@ -36,7 +36,7 @@
         "id": 3675,
         "product_id": "prod_0dfd5b331d0e",
         "price_zone_id": "albert_hypermarket",
-        "flyer_id": 21,
+        "flyer_id": 39,
         "price_czk": 19.9,
         "loyalty_price_czk": null,
         "unit_price_czk": 199.0,
@@ -48,8 +48,8 @@
         "loyalty_only": false,
         "price_type": "flyer_promo",
         "valid_from": "2026-12-23",
-        "valid_to": "2026-12-29",
-        "last_verified_at": "2026-12-25T21:55:31+00:00"
+        "valid_to": "2027-01-05",
+        "last_verified_at": "2026-12-31T12:36:19+00:00"
       },
       {
         "id": 1390,
@@ -95,7 +95,7 @@
         "id": 3731,
         "product_id": "prod_0dfd5b331d0e",
         "price_zone_id": "albert_supermarket",
-        "flyer_id": 22,
+        "flyer_id": 41,
         "price_czk": 19.9,
         "loyalty_price_czk": null,
         "unit_price_czk": 199.0,
@@ -107,8 +107,8 @@
         "loyalty_only": false,
         "price_type": "flyer_promo",
         "valid_from": "2026-12-23",
-        "valid_to": "2026-12-29",
-        "last_verified_at": "2026-12-25T21:55:31+00:00"
+        "valid_to": "2027-01-12",
+        "last_verified_at": "2026-12-31T12:36:19+00:00"
       },
       {
         "id": 1822,
@@ -153,56 +153,56 @@
       "is_per_100g": true,
       "min_quantity": 1,
       "valid_from": "2026-12-23",
-      "valid_to": "2026-12-29",
-      "last_verified_at": "2026-12-25T21:55:31+00:00",
+      "valid_to": "2027-01-05",
+      "last_verified_at": "2026-12-31T12:36:19+00:00",
       "standard_rating": {
         "grade": "D",
-        "score": 31.7,
+        "score": 33.1,
         "label_cz": "Běžná nebo vyšší cena oproti 6měsíčnímu mediánu",
         "is_yearly_low": true,
         "history_mode": "flyer_only",
         "components": {
           "median_score": 0.0,
           "rarity_score": 100.0,
-          "percentile_score": 17.6,
+          "percentile_score": 23.8,
           "market_score": null,
           "median_180d_unit_price_czk": 199.0,
           "min_180d_unit_price_czk": 199.0,
           "max_180d_unit_price_czk": 239.0,
           "regular_receipt_median_unit_price_czk": null,
-          "promo_weeks_ratio_26w": 0.0385,
+          "promo_weeks_ratio_26w": 0.0769,
           "min_365d_unit_price_czk": 199.0,
           "other_chains_median_unit_price_czk": null,
           "sanity_cap_applied": false
         },
         "explanations": [
           "Jednotková cena 199,00 Kč/kg odpovídá 180dennímu mediánu (199,00 Kč/kg).",
-          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců."
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 2 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců."
         ]
       },
       "loyalty_rating": {
         "grade": "D",
-        "score": 31.7,
+        "score": 33.1,
         "label_cz": "Běžná nebo vyšší cena oproti 6měsíčnímu mediánu",
         "is_yearly_low": true,
         "history_mode": "flyer_only",
         "components": {
           "median_score": 0.0,
           "rarity_score": 100.0,
-          "percentile_score": 17.6,
+          "percentile_score": 23.8,
           "market_score": null,
           "median_180d_unit_price_czk": 199.0,
           "min_180d_unit_price_czk": 199.0,
           "max_180d_unit_price_czk": 239.0,
           "regular_receipt_median_unit_price_czk": null,
-          "promo_weeks_ratio_26w": 0.0385,
+          "promo_weeks_ratio_26w": 0.0769,
           "min_365d_unit_price_czk": 199.0,
           "other_chains_median_unit_price_czk": null,
           "sanity_cap_applied": false
         },
         "explanations": [
           "Jednotková cena 199,00 Kč/kg odpovídá 180dennímu mediánu (199,00 Kč/kg).",
-          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců."
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 2 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců."
         ]
       },
       "shrinkflation": null
@@ -228,56 +228,56 @@
       "is_per_100g": true,
       "min_quantity": 1,
       "valid_from": "2026-12-23",
-      "valid_to": "2026-12-29",
-      "last_verified_at": "2026-12-25T21:55:31+00:00",
+      "valid_to": "2027-01-12",
+      "last_verified_at": "2026-12-31T12:36:19+00:00",
       "standard_rating": {
         "grade": "D",
-        "score": 31.7,
+        "score": 33.1,
         "label_cz": "Běžná nebo vyšší cena oproti 6měsíčnímu mediánu",
         "is_yearly_low": true,
         "history_mode": "flyer_only",
         "components": {
           "median_score": 0.0,
           "rarity_score": 100.0,
-          "percentile_score": 17.6,
+          "percentile_score": 23.8,
           "market_score": null,
           "median_180d_unit_price_czk": 199.0,
           "min_180d_unit_price_czk": 199.0,
           "max_180d_unit_price_czk": 239.0,
           "regular_receipt_median_unit_price_czk": null,
-          "promo_weeks_ratio_26w": 0.0385,
+          "promo_weeks_ratio_26w": 0.0769,
           "min_365d_unit_price_czk": 199.0,
           "other_chains_median_unit_price_czk": null,
           "sanity_cap_applied": false
         },
         "explanations": [
           "Jednotková cena 199,00 Kč/kg odpovídá 180dennímu mediánu (199,00 Kč/kg).",
-          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců."
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 2 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců."
         ]
       },
       "loyalty_rating": {
         "grade": "D",
-        "score": 31.7,
+        "score": 33.1,
         "label_cz": "Běžná nebo vyšší cena oproti 6měsíčnímu mediánu",
         "is_yearly_low": true,
         "history_mode": "flyer_only",
         "components": {
           "median_score": 0.0,
           "rarity_score": 100.0,
-          "percentile_score": 17.6,
+          "percentile_score": 23.8,
           "market_score": null,
           "median_180d_unit_price_czk": 199.0,
           "min_180d_unit_price_czk": 199.0,
           "max_180d_unit_price_czk": 239.0,
           "regular_receipt_median_unit_price_czk": null,
-          "promo_weeks_ratio_26w": 0.0385,
+          "promo_weeks_ratio_26w": 0.0769,
           "min_365d_unit_price_czk": 199.0,
           "other_chains_median_unit_price_czk": null,
           "sanity_cap_applied": false
         },
         "explanations": [
           "Jednotková cena 199,00 Kč/kg odpovídá 180dennímu mediánu (199,00 Kč/kg).",
-          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců."
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 2 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců."
         ]
       },
       "shrinkflation": null

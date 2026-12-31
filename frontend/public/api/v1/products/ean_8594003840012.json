@@ -5,11 +5,11 @@
     "brand": "Kofola",
     "category_slug": "beverages",
     "ean_primary": "8594003840012",
-    "current_package_size": 1500.0,
+    "current_package_size": 2000.0,
     "current_package_unit": "ml",
     "base_unit": "l",
     "created_at": "2026-12-25T08:37:47+00:00",
-    "updated_at": "2026-12-29T20:30:16+00:00"
+    "updated_at": "2026-12-31T12:36:19+00:00"
   },
   "history_by_zone": {
     "lidl_national": [
@@ -492,7 +492,7 @@
         "id": 4337,
         "product_id": "ean_8594003840012",
         "price_zone_id": "lidl_national",
-        "flyer_id": 37,
+        "flyer_id": 42,
         "price_czk": 17.9,
         "loyalty_price_czk": null,
         "unit_price_czk": 11.93,
@@ -505,7 +505,7 @@
         "price_type": "flyer_promo",
         "valid_from": "2026-12-28",
         "valid_to": "2026-12-31",
-        "last_verified_at": "2026-12-29T12:55:43+00:00"
+        "last_verified_at": "2026-12-31T12:36:19+00:00"
       }
     ],
     "kaufland_praha": [
@@ -2775,8 +2775,8 @@
         "loyalty_only": false,
         "price_type": "flyer_promo",
         "valid_from": "2026-12-23",
-        "valid_to": "2026-12-30",
-        "last_verified_at": "2026-12-25T08:53:39+00:00"
+        "valid_to": "2026-12-29",
+        "last_verified_at": "2026-12-31T12:36:19+00:00"
       },
       {
         "id": 2302,
@@ -2813,8 +2813,27 @@
         "loyalty_only": false,
         "price_type": "flyer_promo",
         "valid_from": "2026-12-27",
-        "valid_to": "2027-01-03",
-        "last_verified_at": "2026-12-25T21:18:50+00:00"
+        "valid_to": "2026-12-29",
+        "last_verified_at": "2026-12-31T12:36:19+00:00"
+      },
+      {
+        "id": 9415,
+        "product_id": "ean_8594003840012",
+        "price_zone_id": "albert_hypermarket",
+        "flyer_id": 39,
+        "price_czk": 29.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 14.95,
+        "loyalty_unit_price_czk": null,
+        "package_size": 2000.0,
+        "package_unit": "ml",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-30",
+        "valid_to": "2027-01-05",
+        "last_verified_at": "2026-12-31T12:36:19+00:00"
       }
     ],
     "kaufland_stredni_cechy": [
@@ -2897,260 +2916,31 @@
         "loyalty_only": false,
         "price_type": "flyer_promo",
         "valid_from": "2026-12-27",
-        "valid_to": "2027-01-03",
-        "last_verified_at": "2026-12-25T21:18:50+00:00"
+        "valid_to": "2026-12-29",
+        "last_verified_at": "2026-12-31T12:36:19+00:00"
+      },
+      {
+        "id": 9846,
+        "product_id": "ean_8594003840012",
+        "price_zone_id": "albert_supermarket",
+        "flyer_id": 41,
+        "price_czk": 29.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 14.95,
+        "loyalty_unit_price_czk": null,
+        "package_size": 2000.0,
+        "package_unit": "ml",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-30",
+        "valid_to": "2027-01-12",
+        "last_verified_at": "2026-12-31T12:36:19+00:00"
       }
     ]
   },
   "active_offers": [
-    {
-      "offer_id": "billa_standard:ean_8594003840012:3784",
-      "product_id": "ean_8594003840012",
-      "canonical_name": "Kofola Originál",
-      "brand": "Kofola",
-      "category_slug": "beverages",
-      "subcategory_slug": "spirits",
-      "ean_primary": "8594003840012",
-      "chain_id": "billa",
-      "price_zone_id": "billa_standard",
-      "price_czk": 19.9,
-      "loyalty_price_czk": null,
-      "loyalty_only": false,
-      "unit_price_czk": 9.95,
-      "loyalty_unit_price_czk": null,
-      "package_size": 2000.0,
-      "package_unit": "ml",
-      "base_unit": "l",
-      "is_per_100g": false,
-      "min_quantity": 1,
-      "valid_from": "2026-12-23",
-      "valid_to": "2026-12-29",
-      "last_verified_at": "2026-12-25T21:55:31+00:00",
-      "standard_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "loyalty_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "shrinkflation": null
-    },
-    {
-      "offer_id": "albert_hypermarket:ean_8594003840012:1531",
-      "product_id": "ean_8594003840012",
-      "canonical_name": "Kofola Originál",
-      "brand": "Kofola",
-      "category_slug": "beverages",
-      "subcategory_slug": "spirits",
-      "ean_primary": "8594003840012",
-      "chain_id": "albert",
-      "price_zone_id": "albert_hypermarket",
-      "price_czk": 89.9,
-      "loyalty_price_czk": null,
-      "loyalty_only": false,
-      "unit_price_czk": 11.24,
-      "loyalty_unit_price_czk": null,
-      "package_size": 8000.0,
-      "package_unit": "ml",
-      "base_unit": "l",
-      "is_per_100g": false,
-      "min_quantity": 1,
-      "valid_from": "2026-12-27",
-      "valid_to": "2027-01-03",
-      "last_verified_at": "2026-12-25T21:18:50+00:00",
-      "standard_rating": {
-        "grade": "B",
-        "score": 66.8,
-        "label_cz": "Nadprůměrně výhodná cena oproti historii",
-        "is_yearly_low": true,
-        "history_mode": "combined",
-        "components": {
-          "median_score": 37.7,
-          "rarity_score": 100.0,
-          "percentile_score": 97.6,
-          "market_score": 53.0,
-          "median_180d_unit_price_czk": 12.95,
-          "min_180d_unit_price_czk": 11.24,
-          "max_180d_unit_price_czk": 19.95,
-          "regular_receipt_median_unit_price_czk": 19.95,
-          "promo_weeks_ratio_26w": 0.0385,
-          "min_365d_unit_price_czk": 11.24,
-          "other_chains_median_unit_price_czk": 11.69,
-          "sanity_cap_applied": false
-        },
-        "explanations": [
-          "Jednotková cena 11,24 Kč/l je o 13,2 % nižší než 180denní medián (12,95 Kč/l).",
-          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců.",
-          "Oproti evidované běžné regálové ceně z účtenek (19,95 Kč/l) je cena nižší o 43,7 %."
-        ]
-      },
-      "loyalty_rating": {
-        "grade": "C",
-        "score": 43.1,
-        "label_cz": "Často se opakující letáková cena",
-        "is_yearly_low": false,
-        "history_mode": "combined",
-        "components": {
-          "median_score": 17.0,
-          "rarity_score": 50.6,
-          "percentile_score": 92.1,
-          "market_score": 43.5,
-          "median_180d_unit_price_czk": 11.95,
-          "min_180d_unit_price_czk": 10.95,
-          "max_180d_unit_price_czk": 19.95,
-          "regular_receipt_median_unit_price_czk": 19.95,
-          "promo_weeks_ratio_26w": 0.3077,
-          "min_365d_unit_price_czk": 10.95,
-          "other_chains_median_unit_price_czk": 11.19,
-          "sanity_cap_applied": false
-        },
-        "explanations": [
-          "Jednotková cena 11,24 Kč/l je o 5,9 % nižší než 180denní medián (11,95 Kč/l).",
-          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 8 z 26 týdnů.",
-          "Oproti evidované běžné regálové ceně z účtenek (19,95 Kč/l) je cena nižší o 43,7 %."
-        ]
-      },
-      "shrinkflation": null
-    },
-    {
-      "offer_id": "albert_supermarket:ean_8594003840012:1963",
-      "product_id": "ean_8594003840012",
-      "canonical_name": "Kofola Originál",
-      "brand": "Kofola",
-      "category_slug": "beverages",
-      "subcategory_slug": "spirits",
-      "ean_primary": "8594003840012",
-      "chain_id": "albert",
-      "price_zone_id": "albert_supermarket",
-      "price_czk": 89.9,
-      "loyalty_price_czk": null,
-      "loyalty_only": false,
-      "unit_price_czk": 11.24,
-      "loyalty_unit_price_czk": null,
-      "package_size": 8000.0,
-      "package_unit": "ml",
-      "base_unit": "l",
-      "is_per_100g": false,
-      "min_quantity": 1,
-      "valid_from": "2026-12-27",
-      "valid_to": "2027-01-03",
-      "last_verified_at": "2026-12-25T21:18:50+00:00",
-      "standard_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "loyalty_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "shrinkflation": null
-    },
-    {
-      "offer_id": "kaufland_morava:ean_8594003840012:529",
-      "product_id": "ean_8594003840012",
-      "canonical_name": "Kofola Originál",
-      "brand": "Kofola",
-      "category_slug": "beverages",
-      "subcategory_slug": "spirits",
-      "ean_primary": "8594003840012",
-      "chain_id": "kaufland",
-      "price_zone_id": "kaufland_morava",
-      "price_czk": 22.9,
-      "loyalty_price_czk": 20.9,
-      "loyalty_only": false,
-      "unit_price_czk": 11.45,
-      "loyalty_unit_price_czk": 10.45,
-      "package_size": 2000.0,
-      "package_unit": "ml",
-      "base_unit": "l",
-      "is_per_100g": false,
-      "min_quantity": 1,
-      "valid_from": "2026-12-23",
-      "valid_to": "2026-12-30",
-      "last_verified_at": "2026-12-25T08:53:39+00:00",
-      "standard_rating": {
-        "grade": "C",
-        "score": 52.9,
-        "label_cz": "Často se opakující letáková cena",
-        "is_yearly_low": false,
-        "history_mode": "combined",
-        "components": {
-          "median_score": 12.0,
-          "rarity_score": 100.0,
-          "percentile_score": 89.2,
-          "market_score": 47.1,
-          "median_180d_unit_price_czk": 11.95,
-          "min_180d_unit_price_czk": 9.99,
-          "max_180d_unit_price_czk": 19.45,
-          "regular_receipt_median_unit_price_czk": 19.45,
-          "promo_weeks_ratio_26w": 0.0769,
-          "min_365d_unit_price_czk": 9.99,
-          "other_chains_median_unit_price_czk": 11.59,
-          "sanity_cap_applied": false
-        },
-        "explanations": [
-          "Jednotková cena 11,45 Kč/l je o 4,2 % nižší než 180denní medián (11,95 Kč/l).",
-          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 2 z 26 týdnů.",
-          "Oproti evidované běžné regálové ceně z účtenek (19,45 Kč/l) je cena nižší o 41,1 %."
-        ]
-      },
-      "loyalty_rating": {
-        "grade": "C",
-        "score": 55.3,
-        "label_cz": "Často se opakující letáková cena",
-        "is_yearly_low": false,
-        "history_mode": "combined",
-        "components": {
-          "median_score": 13.0,
-          "rarity_score": 100.0,
-          "percentile_score": 89.2,
-          "market_score": 66.3,
-          "median_180d_unit_price_czk": 10.95,
-          "min_180d_unit_price_czk": 9.99,
-          "max_180d_unit_price_czk": 19.45,
-          "regular_receipt_median_unit_price_czk": 19.45,
-          "promo_weeks_ratio_26w": 0.0769,
-          "min_365d_unit_price_czk": 9.99,
-          "other_chains_median_unit_price_czk": 11.59,
-          "sanity_cap_applied": false
-        },
-        "explanations": [
-          "Jednotková cena 10,45 Kč/l je o 4,6 % nižší než 180denní medián (10,95 Kč/l).",
-          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 2 z 26 týdnů.",
-          "Oproti evidované běžné regálové ceně z účtenek (19,45 Kč/l) je cena nižší o 46,3 %."
-        ]
-      },
-      "shrinkflation": null
-    },
     {
       "offer_id": "lidl_national:ean_8594003840012:4337",
       "product_id": "ean_8594003840012",
@@ -3173,56 +2963,56 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-29T12:55:43+00:00",
+      "last_verified_at": "2026-12-31T12:36:19+00:00",
       "standard_rating": {
-        "grade": "C",
-        "score": 41.3,
-        "label_cz": "Často se opakující letáková cena",
+        "grade": "D",
+        "score": 34.8,
+        "label_cz": "Běžná nebo vyšší cena oproti 6měsíčnímu mediánu",
         "is_yearly_low": false,
         "history_mode": "combined",
         "components": {
           "median_score": 11.9,
-          "rarity_score": 60.7,
-          "percentile_score": 87.1,
-          "market_score": 32.9,
+          "rarity_score": 10.1,
+          "percentile_score": 84.6,
+          "market_score": 100.0,
           "median_180d_unit_price_czk": 12.45,
           "min_180d_unit_price_czk": 9.95,
           "max_180d_unit_price_czk": 19.45,
           "regular_receipt_median_unit_price_czk": 19.45,
-          "promo_weeks_ratio_26w": 0.2692,
+          "promo_weeks_ratio_26w": 0.4615,
           "min_365d_unit_price_czk": 9.95,
-          "other_chains_median_unit_price_czk": 11.34,
+          "other_chains_median_unit_price_czk": 16.42,
           "sanity_cap_applied": false
         },
         "explanations": [
           "Jednotková cena 11,93 Kč/l je o 4,2 % nižší než 180denní medián (12,45 Kč/l).",
-          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 7 z 26 týdnů.",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 12 z 26 týdnů.",
           "Oproti evidované běžné regálové ceně z účtenek (19,45 Kč/l) je cena nižší o 38,7 %."
         ]
       },
       "loyalty_rating": {
         "grade": "D",
-        "score": 7.1,
+        "score": 14.7,
         "label_cz": "Běžná nebo vyšší cena oproti 6měsíčnímu mediánu",
         "is_yearly_low": false,
         "history_mode": "combined",
         "components": {
           "median_score": 0.0,
           "rarity_score": 0.0,
-          "percentile_score": 24.2,
-          "market_score": 22.1,
+          "percentile_score": 23.5,
+          "market_score": 100.0,
           "median_180d_unit_price_czk": 11.45,
           "min_180d_unit_price_czk": 9.95,
           "max_180d_unit_price_czk": 19.45,
           "regular_receipt_median_unit_price_czk": 19.45,
-          "promo_weeks_ratio_26w": 0.6154,
+          "promo_weeks_ratio_26w": 0.8462,
           "min_365d_unit_price_czk": 9.95,
-          "other_chains_median_unit_price_czk": 10.84,
+          "other_chains_median_unit_price_czk": 16.42,
           "sanity_cap_applied": false
         },
         "explanations": [
           "Jednotková cena 11,93 Kč/l je o 4,2 % vyšší než 180denní medián (11,45 Kč/l).",
-          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 16 z 26 týdnů.",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 22 z 26 týdnů.",
           "Oproti evidované běžné regálové ceně z účtenek (19,45 Kč/l) je cena nižší o 38,7 %."
         ]
       },
@@ -3243,155 +3033,125 @@
       }
     },
     {
-      "offer_id": "kaufland_praha:ean_8594003840012:507",
+      "offer_id": "albert_hypermarket:ean_8594003840012:9415",
       "product_id": "ean_8594003840012",
       "canonical_name": "Kofola Originál",
       "brand": "Kofola",
       "category_slug": "beverages",
       "subcategory_slug": "spirits",
       "ean_primary": "8594003840012",
-      "chain_id": "kaufland",
-      "price_zone_id": "kaufland_praha",
-      "price_czk": 23.9,
-      "loyalty_price_czk": 21.9,
+      "chain_id": "albert",
+      "price_zone_id": "albert_hypermarket",
+      "price_czk": 29.9,
+      "loyalty_price_czk": null,
       "loyalty_only": false,
-      "unit_price_czk": 11.95,
-      "loyalty_unit_price_czk": 10.95,
+      "unit_price_czk": 14.95,
+      "loyalty_unit_price_czk": null,
       "package_size": 2000.0,
       "package_unit": "ml",
       "base_unit": "l",
       "is_per_100g": false,
       "min_quantity": 1,
-      "valid_from": "2026-12-23",
-      "valid_to": "2026-12-30",
-      "last_verified_at": "2026-12-25T08:53:39+00:00",
+      "valid_from": "2026-12-30",
+      "valid_to": "2027-01-05",
+      "last_verified_at": "2026-12-31T12:36:19+00:00",
       "standard_rating": {
-        "grade": "C",
-        "score": 51.5,
-        "label_cz": "Často se opakující letáková cena",
+        "grade": "D",
+        "score": 4.7,
+        "label_cz": "Běžná nebo vyšší cena oproti 6měsíčnímu mediánu",
         "is_yearly_low": false,
         "history_mode": "combined",
         "components": {
-          "median_score": 11.5,
-          "rarity_score": 100.0,
-          "percentile_score": 88.1,
-          "market_score": 37.5,
+          "median_score": 0.0,
+          "rarity_score": 0.0,
+          "percentile_score": 1.6,
+          "market_score": 43.8,
           "median_180d_unit_price_czk": 12.45,
-          "min_180d_unit_price_czk": 9.99,
+          "min_180d_unit_price_czk": 11.24,
           "max_180d_unit_price_czk": 19.95,
           "regular_receipt_median_unit_price_czk": 19.95,
-          "promo_weeks_ratio_26w": 0.0769,
-          "min_365d_unit_price_czk": 9.99,
-          "other_chains_median_unit_price_czk": 11.59,
+          "promo_weeks_ratio_26w": 0.8462,
+          "min_365d_unit_price_czk": 11.24,
+          "other_chains_median_unit_price_czk": 14.91,
           "sanity_cap_applied": false
         },
         "explanations": [
-          "Jednotková cena 11,95 Kč/l je o 4,0 % nižší než 180denní medián (12,45 Kč/l).",
-          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 2 z 26 týdnů.",
-          "Oproti evidované běžné regálové ceně z účtenek (19,95 Kč/l) je cena nižší o 40,1 %."
+          "Jednotková cena 14,95 Kč/l je o 20,1 % vyšší než 180denní medián (12,45 Kč/l).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 22 z 26 týdnů.",
+          "Oproti evidované běžné regálové ceně z účtenek (19,95 Kč/l) je cena nižší o 25,1 %."
         ]
       },
       "loyalty_rating": {
-        "grade": "C",
-        "score": 53.9,
-        "label_cz": "Často se opakující letáková cena",
+        "grade": "D",
+        "score": 4.7,
+        "label_cz": "Běžná nebo vyšší cena oproti 6měsíčnímu mediánu",
         "is_yearly_low": false,
         "history_mode": "combined",
         "components": {
-          "median_score": 12.5,
-          "rarity_score": 100.0,
-          "percentile_score": 88.1,
-          "market_score": 56.7,
+          "median_score": 0.0,
+          "rarity_score": 0.0,
+          "percentile_score": 1.6,
+          "market_score": 43.8,
           "median_180d_unit_price_czk": 11.45,
-          "min_180d_unit_price_czk": 9.99,
+          "min_180d_unit_price_czk": 10.95,
           "max_180d_unit_price_czk": 19.95,
           "regular_receipt_median_unit_price_czk": 19.95,
-          "promo_weeks_ratio_26w": 0.0769,
-          "min_365d_unit_price_czk": 9.99,
-          "other_chains_median_unit_price_czk": 11.59,
+          "promo_weeks_ratio_26w": 0.8462,
+          "min_365d_unit_price_czk": 10.95,
+          "other_chains_median_unit_price_czk": 14.91,
           "sanity_cap_applied": false
         },
         "explanations": [
-          "Jednotková cena 10,95 Kč/l je o 4,4 % nižší než 180denní medián (11,45 Kč/l).",
-          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 2 z 26 týdnů.",
-          "Oproti evidované běžné regálové ceně z účtenek (19,95 Kč/l) je cena nižší o 45,1 %."
+          "Jednotková cena 14,95 Kč/l je o 30,6 % vyšší než 180denní medián (11,45 Kč/l).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 22 z 26 týdnů.",
+          "Oproti evidované běžné regálové ceně z účtenek (19,95 Kč/l) je cena nižší o 25,1 %."
         ]
       },
       "shrinkflation": null
     },
     {
-      "offer_id": "billa_express_city:ean_8594003840012:578",
+      "offer_id": "albert_supermarket:ean_8594003840012:9846",
       "product_id": "ean_8594003840012",
       "canonical_name": "Kofola Originál",
       "brand": "Kofola",
       "category_slug": "beverages",
       "subcategory_slug": "spirits",
       "ean_primary": "8594003840012",
-      "chain_id": "billa",
-      "price_zone_id": "billa_express_city",
-      "price_czk": 27.9,
-      "loyalty_price_czk": 25.9,
+      "chain_id": "albert",
+      "price_zone_id": "albert_supermarket",
+      "price_czk": 29.9,
+      "loyalty_price_czk": null,
       "loyalty_only": false,
-      "unit_price_czk": 13.95,
-      "loyalty_unit_price_czk": 12.95,
+      "unit_price_czk": 14.95,
+      "loyalty_unit_price_czk": null,
       "package_size": 2000.0,
       "package_unit": "ml",
       "base_unit": "l",
       "is_per_100g": false,
       "min_quantity": 1,
-      "valid_from": "2026-12-23",
-      "valid_to": "2026-12-30",
-      "last_verified_at": "2026-12-25T08:53:39+00:00",
+      "valid_from": "2026-12-30",
+      "valid_to": "2027-01-12",
+      "last_verified_at": "2026-12-31T12:36:19+00:00",
       "standard_rating": {
-        "grade": "C",
-        "score": 52.9,
-        "label_cz": "Často se opakující letáková cena",
-        "is_yearly_low": true,
-        "history_mode": "combined",
-        "components": {
-          "median_score": 19.1,
-          "rarity_score": 100.0,
-          "percentile_score": 95.6,
-          "market_score": 1.5,
-          "median_180d_unit_price_czk": 14.95,
-          "min_180d_unit_price_czk": 13.95,
-          "max_180d_unit_price_czk": 21.95,
-          "regular_receipt_median_unit_price_czk": 21.95,
-          "promo_weeks_ratio_26w": 0.0385,
-          "min_365d_unit_price_czk": 13.95,
-          "other_chains_median_unit_price_czk": 11.69,
-          "sanity_cap_applied": false
-        },
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
         "explanations": [
-          "Jednotková cena 13,95 Kč/l je o 6,7 % nižší než 180denní medián (14,95 Kč/l).",
-          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců.",
-          "Oproti evidované běžné regálové ceně z účtenek (21,95 Kč/l) je cena nižší o 36,4 %."
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "loyalty_rating": {
-        "grade": "C",
-        "score": 55.2,
-        "label_cz": "Často se opakující letáková cena",
-        "is_yearly_low": true,
-        "history_mode": "combined",
-        "components": {
-          "median_score": 20.5,
-          "rarity_score": 100.0,
-          "percentile_score": 95.6,
-          "market_score": 18.4,
-          "median_180d_unit_price_czk": 13.95,
-          "min_180d_unit_price_czk": 12.95,
-          "max_180d_unit_price_czk": 21.95,
-          "regular_receipt_median_unit_price_czk": 21.95,
-          "promo_weeks_ratio_26w": 0.0385,
-          "min_365d_unit_price_czk": 12.95,
-          "other_chains_median_unit_price_czk": 11.59,
-          "sanity_cap_applied": false
-        },
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
         "explanations": [
-          "Jednotková cena 12,95 Kč/l je o 7,2 % nižší než 180denní medián (13,95 Kč/l).",
-          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců.",
-          "Oproti evidované běžné regálové ceně z účtenek (21,95 Kč/l) je cena nižší o 41,0 %."
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "shrinkflation": null
@@ -3434,14 +3194,14 @@
           "min_180d_unit_price_czk": 9.95,
           "max_180d_unit_price_czk": 19.7,
           "regular_receipt_median_unit_price_czk": 19.7,
-          "promo_weeks_ratio_26w": 0.7308,
+          "promo_weeks_ratio_26w": 0.8462,
           "min_365d_unit_price_czk": 9.95,
-          "other_chains_median_unit_price_czk": 11.34,
+          "other_chains_median_unit_price_czk": 13.44,
           "sanity_cap_applied": false
         },
         "explanations": [
           "Jednotková cena 17,90 Kč/l je o 46,7 % vyšší než 180denní medián (12,20 Kč/l).",
-          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 19 z 26 týdnů.",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 22 z 26 týdnů.",
           "Oproti evidované běžné regálové ceně z účtenek (19,70 Kč/l) je cena nižší o 9,1 %."
         ]
       },
@@ -3460,14 +3220,14 @@
           "min_180d_unit_price_czk": 9.95,
           "max_180d_unit_price_czk": 19.7,
           "regular_receipt_median_unit_price_czk": 19.7,
-          "promo_weeks_ratio_26w": 0.7308,
+          "promo_weeks_ratio_26w": 0.8462,
           "min_365d_unit_price_czk": 9.95,
-          "other_chains_median_unit_price_czk": 10.84,
+          "other_chains_median_unit_price_czk": 13.44,
           "sanity_cap_applied": false
         },
         "explanations": [
           "Jednotková cena 17,90 Kč/l je o 59,8 % vyšší než 180denní medián (11,20 Kč/l).",
-          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 19 z 26 týdnů.",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 22 z 26 týdnů.",
           "Oproti evidované běžné regálové ceně z účtenek (19,70 Kč/l) je cena nižší o 9,1 %."
         ]
       },

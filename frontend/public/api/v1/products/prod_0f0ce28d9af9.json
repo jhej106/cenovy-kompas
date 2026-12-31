@@ -5,11 +5,11 @@
     "brand": "Božkov",
     "category_slug": "beverages",
     "ean_primary": null,
-    "current_package_size": 500.0,
+    "current_package_size": 700.0,
     "current_package_unit": "ml",
     "base_unit": "l",
     "created_at": "2026-12-25T22:37:42+00:00",
-    "updated_at": "2026-12-29T20:30:16+00:00"
+    "updated_at": "2026-12-31T12:36:19+00:00"
   },
   "history_by_zone": {
     "penny_national": [
@@ -57,7 +57,7 @@
         "id": 6969,
         "product_id": "prod_0f0ce28d9af9",
         "price_zone_id": "lidl_national",
-        "flyer_id": 37,
+        "flyer_id": 42,
         "price_czk": 129.9,
         "loyalty_price_czk": 109.9,
         "unit_price_czk": 259.8,
@@ -70,7 +70,49 @@
         "price_type": "flyer_promo",
         "valid_from": "2026-12-28",
         "valid_to": "2026-12-31",
-        "last_verified_at": "2026-12-29T12:55:43+00:00"
+        "last_verified_at": "2026-12-31T12:36:19+00:00"
+      }
+    ],
+    "albert_hypermarket": [
+      {
+        "id": 9569,
+        "product_id": "prod_0f0ce28d9af9",
+        "price_zone_id": "albert_hypermarket",
+        "flyer_id": 39,
+        "price_czk": 199.0,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 284.29,
+        "loyalty_unit_price_czk": null,
+        "package_size": 700.0,
+        "package_unit": "ml",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-30",
+        "valid_to": "2027-01-05",
+        "last_verified_at": "2026-12-31T12:36:19+00:00"
+      }
+    ],
+    "albert_supermarket": [
+      {
+        "id": 10002,
+        "product_id": "prod_0f0ce28d9af9",
+        "price_zone_id": "albert_supermarket",
+        "flyer_id": 41,
+        "price_czk": 199.0,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 284.29,
+        "loyalty_unit_price_czk": null,
+        "package_size": 700.0,
+        "package_unit": "ml",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-30",
+        "valid_to": "2027-01-12",
+        "last_verified_at": "2026-12-31T12:36:19+00:00"
       }
     ]
   },
@@ -97,7 +139,7 @@
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-29T12:55:43+00:00",
+      "last_verified_at": "2026-12-31T12:36:19+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -145,6 +187,100 @@
       "valid_from": "2026-12-27",
       "valid_to": "2027-01-02",
       "last_verified_at": "2026-12-25T22:44:52+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
+      "offer_id": "albert_hypermarket:prod_0f0ce28d9af9:9569",
+      "product_id": "prod_0f0ce28d9af9",
+      "canonical_name": "BOŽKOV Originál",
+      "brand": "Božkov",
+      "category_slug": "beverages",
+      "subcategory_slug": "spirits",
+      "ean_primary": null,
+      "chain_id": "albert",
+      "price_zone_id": "albert_hypermarket",
+      "price_czk": 199.0,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 284.29,
+      "loyalty_unit_price_czk": null,
+      "package_size": 700.0,
+      "package_unit": "ml",
+      "base_unit": "l",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-30",
+      "valid_to": "2027-01-05",
+      "last_verified_at": "2026-12-31T12:36:19+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
+      "offer_id": "albert_supermarket:prod_0f0ce28d9af9:10002",
+      "product_id": "prod_0f0ce28d9af9",
+      "canonical_name": "BOŽKOV Originál",
+      "brand": "Božkov",
+      "category_slug": "beverages",
+      "subcategory_slug": "spirits",
+      "ean_primary": null,
+      "chain_id": "albert",
+      "price_zone_id": "albert_supermarket",
+      "price_czk": 199.0,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 284.29,
+      "loyalty_unit_price_czk": null,
+      "package_size": 700.0,
+      "package_unit": "ml",
+      "base_unit": "l",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-30",
+      "valid_to": "2027-01-12",
+      "last_verified_at": "2026-12-31T12:36:19+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,

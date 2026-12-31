@@ -1,0 +1,204 @@
+{
+  "product": {
+    "id": "prod_e0831db3917c",
+    "canonical_name": "Granko",
+    "brand": "Granko",
+    "category_slug": "pantry",
+    "ean_primary": null,
+    "current_package_size": 400.0,
+    "current_package_unit": "g",
+    "base_unit": "kg",
+    "created_at": "2026-12-31T12:39:23+00:00",
+    "updated_at": "2026-12-31T12:36:19+00:00"
+  },
+  "history_by_zone": {
+    "albert_hypermarket": [
+      {
+        "id": 9387,
+        "product_id": "prod_e0831db3917c",
+        "price_zone_id": "albert_hypermarket",
+        "flyer_id": 39,
+        "price_czk": 99.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 222.0,
+        "loyalty_unit_price_czk": null,
+        "package_size": 450.0,
+        "package_unit": "g",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-30",
+        "valid_to": "2027-01-05",
+        "last_verified_at": "2026-12-31T12:36:19+00:00"
+      }
+    ],
+    "albert_supermarket": [
+      {
+        "id": 9818,
+        "product_id": "prod_e0831db3917c",
+        "price_zone_id": "albert_supermarket",
+        "flyer_id": 40,
+        "price_czk": 99.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 222.0,
+        "loyalty_unit_price_czk": null,
+        "package_size": 450.0,
+        "package_unit": "g",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-30",
+        "valid_to": "2027-01-03",
+        "last_verified_at": "2026-12-31T12:36:19+00:00"
+      },
+      {
+        "id": 10207,
+        "product_id": "prod_e0831db3917c",
+        "price_zone_id": "albert_supermarket",
+        "flyer_id": 41,
+        "price_czk": 99.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 249.75,
+        "loyalty_unit_price_czk": null,
+        "package_size": 400.0,
+        "package_unit": "g",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2027-01-04",
+        "valid_to": "2027-01-12",
+        "last_verified_at": "2026-12-31T12:36:19+00:00"
+      }
+    ]
+  },
+  "active_offers": [
+    {
+      "offer_id": "albert_hypermarket:prod_e0831db3917c:9387",
+      "product_id": "prod_e0831db3917c",
+      "canonical_name": "Granko",
+      "brand": "Granko",
+      "category_slug": "pantry",
+      "subcategory_slug": "pantry_other",
+      "ean_primary": null,
+      "chain_id": "albert",
+      "price_zone_id": "albert_hypermarket",
+      "price_czk": 99.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 222.0,
+      "loyalty_unit_price_czk": null,
+      "package_size": 450.0,
+      "package_unit": "g",
+      "base_unit": "kg",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-30",
+      "valid_to": "2027-01-05",
+      "last_verified_at": "2026-12-31T12:36:19+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
+      "offer_id": "albert_supermarket:prod_e0831db3917c:9818",
+      "product_id": "prod_e0831db3917c",
+      "canonical_name": "Granko",
+      "brand": "Granko",
+      "category_slug": "pantry",
+      "subcategory_slug": "pantry_other",
+      "ean_primary": null,
+      "chain_id": "albert",
+      "price_zone_id": "albert_supermarket",
+      "price_czk": 99.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 222.0,
+      "loyalty_unit_price_czk": null,
+      "package_size": 450.0,
+      "package_unit": "g",
+      "base_unit": "kg",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-30",
+      "valid_to": "2027-01-03",
+      "last_verified_at": "2026-12-31T12:36:19+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": {
+        "product_id": "prod_e0831db3917c",
+        "price_zone_id": "albert_supermarket",
+        "old_valid_from": "2026-12-30",
+        "new_valid_from": "2027-01-04",
+        "old_package_size": 450.0,
+        "new_package_size": 400.0,
+        "package_unit": "g",
+        "base_unit": "kg",
+        "size_drop_pct": 11.1,
+        "old_unit_price_czk": 222.0,
+        "new_unit_price_czk": 249.75,
+        "unit_price_change_pct": 12.5,
+        "factual_summary_cz": "Zaznamenaná změna velikosti balení z 450 g na 400 g (-11,1 %); jednotková cena se změnila z 222,00 na 249,75 Kč/kg (+12,5 %)."
+      }
+    }
+  ],
+  "shrinkflation_events": [
+    {
+      "product_id": "prod_e0831db3917c",
+      "price_zone_id": "albert_supermarket",
+      "old_valid_from": "2026-12-30",
+      "new_valid_from": "2027-01-04",
+      "old_package_size": 450.0,
+      "new_package_size": 400.0,
+      "package_unit": "g",
+      "base_unit": "kg",
+      "size_drop_pct": 11.1,
+      "old_unit_price_czk": 222.0,
+      "new_unit_price_czk": 249.75,
+      "unit_price_change_pct": 12.5,
+      "factual_summary_cz": "Zaznamenaná změna velikosti balení z 450 g na 400 g (-11,1 %); jednotková cena se změnila z 222,00 na 249,75 Kč/kg (+12,5 %)."
+    }
+  ]
+}

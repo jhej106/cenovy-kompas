@@ -9,7 +9,7 @@
     "current_package_unit": "ml",
     "base_unit": "l",
     "created_at": "2026-12-28T13:38:03+00:00",
-    "updated_at": "2026-12-29T20:30:16+00:00"
+    "updated_at": "2026-12-31T12:36:19+00:00"
   },
   "history_by_zone": {
     "kaufland_praha": [
@@ -94,6 +94,48 @@
         "valid_from": "2026-12-28",
         "valid_to": "2027-01-05",
         "last_verified_at": "2026-12-28T13:33:08+00:00"
+      }
+    ],
+    "albert_hypermarket": [
+      {
+        "id": 9660,
+        "product_id": "prod_2e329a0087c1",
+        "price_zone_id": "albert_hypermarket",
+        "flyer_id": 39,
+        "price_czk": 59.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 79.87,
+        "loyalty_unit_price_czk": null,
+        "package_size": 750.0,
+        "package_unit": "ml",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-30",
+        "valid_to": "2027-01-05",
+        "last_verified_at": "2026-12-31T12:36:19+00:00"
+      }
+    ],
+    "albert_supermarket": [
+      {
+        "id": 10093,
+        "product_id": "prod_2e329a0087c1",
+        "price_zone_id": "albert_supermarket",
+        "flyer_id": 40,
+        "price_czk": 59.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 79.87,
+        "loyalty_unit_price_czk": null,
+        "package_size": 750.0,
+        "package_unit": "ml",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-30",
+        "valid_to": "2027-01-05",
+        "last_verified_at": "2026-12-31T12:36:19+00:00"
       }
     ]
   },
@@ -262,6 +304,100 @@
       "valid_from": "2026-12-28",
       "valid_to": "2027-01-05",
       "last_verified_at": "2026-12-28T13:33:08+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
+      "offer_id": "albert_hypermarket:prod_2e329a0087c1:9660",
+      "product_id": "prod_2e329a0087c1",
+      "canonical_name": "Pur Prostředek na nádobí",
+      "brand": "Pur",
+      "category_slug": "drugstore",
+      "subcategory_slug": "drugstore_other",
+      "ean_primary": null,
+      "chain_id": "albert",
+      "price_zone_id": "albert_hypermarket",
+      "price_czk": 59.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 79.87,
+      "loyalty_unit_price_czk": null,
+      "package_size": 750.0,
+      "package_unit": "ml",
+      "base_unit": "l",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-30",
+      "valid_to": "2027-01-05",
+      "last_verified_at": "2026-12-31T12:36:19+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
+      "offer_id": "albert_supermarket:prod_2e329a0087c1:10093",
+      "product_id": "prod_2e329a0087c1",
+      "canonical_name": "Pur Prostředek na nádobí",
+      "brand": "Pur",
+      "category_slug": "drugstore",
+      "subcategory_slug": "drugstore_other",
+      "ean_primary": null,
+      "chain_id": "albert",
+      "price_zone_id": "albert_supermarket",
+      "price_czk": 59.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 79.87,
+      "loyalty_unit_price_czk": null,
+      "package_size": 750.0,
+      "package_unit": "ml",
+      "base_unit": "l",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-30",
+      "valid_to": "2027-01-05",
+      "last_verified_at": "2026-12-31T12:36:19+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,

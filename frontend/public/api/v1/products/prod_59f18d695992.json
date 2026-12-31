@@ -38,7 +38,7 @@
         "id": 1944,
         "product_id": "prod_59f18d695992",
         "price_zone_id": "albert_supermarket",
-        "flyer_id": 18,
+        "flyer_id": 41,
         "price_czk": 34.9,
         "loyalty_price_czk": null,
         "unit_price_czk": 105.76,
@@ -50,8 +50,8 @@
         "loyalty_only": false,
         "price_type": "flyer_promo",
         "valid_from": "2026-12-27",
-        "valid_to": "2027-01-03",
-        "last_verified_at": "2026-12-25T21:18:50+00:00"
+        "valid_to": "2027-01-12",
+        "last_verified_at": "2026-12-31T12:36:19+00:00"
       }
     ]
   },
@@ -124,8 +124,8 @@
       "is_per_100g": false,
       "min_quantity": 1,
       "valid_from": "2026-12-27",
-      "valid_to": "2027-01-03",
-      "last_verified_at": "2026-12-25T21:18:50+00:00",
+      "valid_to": "2027-01-12",
+      "last_verified_at": "2026-12-31T12:36:19+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,

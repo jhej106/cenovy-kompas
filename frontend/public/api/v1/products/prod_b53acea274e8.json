@@ -5,11 +5,11 @@
     "brand": "Palmolive",
     "category_slug": "drugstore",
     "ean_primary": null,
-    "current_package_size": 250.0,
+    "current_package_size": 500.0,
     "current_package_unit": "ml",
     "base_unit": "l",
     "created_at": "2026-12-25T22:00:59+00:00",
-    "updated_at": "2026-12-29T20:30:16+00:00"
+    "updated_at": "2026-12-31T12:36:19+00:00"
   },
   "history_by_zone": {
     "billa_standard": [
@@ -136,6 +136,48 @@
         "valid_from": "2026-12-28",
         "valid_to": "2027-01-05",
         "last_verified_at": "2026-12-28T13:33:08+00:00"
+      }
+    ],
+    "albert_hypermarket": [
+      {
+        "id": 9677,
+        "product_id": "prod_b53acea274e8",
+        "price_zone_id": "albert_hypermarket",
+        "flyer_id": 39,
+        "price_czk": 79.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 159.8,
+        "loyalty_unit_price_czk": null,
+        "package_size": 500.0,
+        "package_unit": "ml",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-30",
+        "valid_to": "2027-01-05",
+        "last_verified_at": "2026-12-31T12:36:19+00:00"
+      }
+    ],
+    "albert_supermarket": [
+      {
+        "id": 10107,
+        "product_id": "prod_b53acea274e8",
+        "price_zone_id": "albert_supermarket",
+        "flyer_id": 40,
+        "price_czk": 79.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 159.8,
+        "loyalty_unit_price_czk": null,
+        "package_size": 500.0,
+        "package_unit": "ml",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-30",
+        "valid_to": "2027-01-05",
+        "last_verified_at": "2026-12-31T12:36:19+00:00"
       }
     ]
   },
@@ -376,28 +418,75 @@
       "shrinkflation": null
     },
     {
-      "offer_id": "billa_standard:prod_b53acea274e8:4029",
+      "offer_id": "albert_hypermarket:prod_b53acea274e8:9677",
       "product_id": "prod_b53acea274e8",
       "canonical_name": "Palmolive Sprchový gel",
       "brand": "Palmolive",
       "category_slug": "drugstore",
       "subcategory_slug": "hygiene_cosmetics",
       "ean_primary": null,
-      "chain_id": "billa",
-      "price_zone_id": "billa_standard",
-      "price_czk": 49.9,
+      "chain_id": "albert",
+      "price_zone_id": "albert_hypermarket",
+      "price_czk": 79.9,
       "loyalty_price_czk": null,
       "loyalty_only": false,
-      "unit_price_czk": 199.6,
+      "unit_price_czk": 159.8,
       "loyalty_unit_price_czk": null,
-      "package_size": 250.0,
+      "package_size": 500.0,
       "package_unit": "ml",
       "base_unit": "l",
       "is_per_100g": false,
       "min_quantity": 1,
-      "valid_from": "2026-12-23",
-      "valid_to": "2026-12-29",
-      "last_verified_at": "2026-12-25T21:55:31+00:00",
+      "valid_from": "2026-12-30",
+      "valid_to": "2027-01-05",
+      "last_verified_at": "2026-12-31T12:36:19+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
+      "offer_id": "albert_supermarket:prod_b53acea274e8:10107",
+      "product_id": "prod_b53acea274e8",
+      "canonical_name": "Palmolive Sprchový gel",
+      "brand": "Palmolive",
+      "category_slug": "drugstore",
+      "subcategory_slug": "hygiene_cosmetics",
+      "ean_primary": null,
+      "chain_id": "albert",
+      "price_zone_id": "albert_supermarket",
+      "price_czk": 79.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 159.8,
+      "loyalty_unit_price_czk": null,
+      "package_size": 500.0,
+      "package_unit": "ml",
+      "base_unit": "l",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-30",
+      "valid_to": "2027-01-05",
+      "last_verified_at": "2026-12-31T12:36:19+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,

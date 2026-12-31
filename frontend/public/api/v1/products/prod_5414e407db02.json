@@ -38,7 +38,7 @@
         "id": 1507,
         "product_id": "prod_5414e407db02",
         "price_zone_id": "albert_hypermarket",
-        "flyer_id": 17,
+        "flyer_id": 39,
         "price_czk": 29.9,
         "loyalty_price_czk": null,
         "unit_price_czk": 59.8,
@@ -50,8 +50,8 @@
         "loyalty_only": false,
         "price_type": "flyer_promo",
         "valid_from": "2026-12-27",
-        "valid_to": "2027-01-03",
-        "last_verified_at": "2026-12-25T21:18:50+00:00"
+        "valid_to": "2027-01-05",
+        "last_verified_at": "2026-12-31T12:36:19+00:00"
       }
     ],
     "albert_supermarket": [
@@ -59,7 +59,7 @@
         "id": 1939,
         "product_id": "prod_5414e407db02",
         "price_zone_id": "albert_supermarket",
-        "flyer_id": 18,
+        "flyer_id": 40,
         "price_czk": 29.9,
         "loyalty_price_czk": null,
         "unit_price_czk": 59.8,
@@ -71,8 +71,8 @@
         "loyalty_only": false,
         "price_type": "flyer_promo",
         "valid_from": "2026-12-27",
-        "valid_to": "2027-01-03",
-        "last_verified_at": "2026-12-25T21:18:50+00:00"
+        "valid_to": "2027-01-05",
+        "last_verified_at": "2026-12-31T12:36:19+00:00"
       }
     ]
   },
@@ -98,8 +98,8 @@
       "is_per_100g": false,
       "min_quantity": 1,
       "valid_from": "2026-12-27",
-      "valid_to": "2027-01-03",
-      "last_verified_at": "2026-12-25T21:18:50+00:00",
+      "valid_to": "2027-01-05",
+      "last_verified_at": "2026-12-31T12:36:19+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -145,55 +145,8 @@
       "is_per_100g": false,
       "min_quantity": 1,
       "valid_from": "2026-12-27",
-      "valid_to": "2027-01-03",
-      "last_verified_at": "2026-12-25T21:18:50+00:00",
-      "standard_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "loyalty_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "shrinkflation": null
-    },
-    {
-      "offer_id": "billa_standard:prod_5414e407db02:3930",
-      "product_id": "prod_5414e407db02",
-      "canonical_name": "Lagris Čočka velkozrnná",
-      "brand": "Lagris",
-      "category_slug": "pantry",
-      "subcategory_slug": "pasta_rice_flour",
-      "ean_primary": null,
-      "chain_id": "billa",
-      "price_zone_id": "billa_standard",
-      "price_czk": 45.0,
-      "loyalty_price_czk": null,
-      "loyalty_only": false,
-      "unit_price_czk": 90.0,
-      "loyalty_unit_price_czk": null,
-      "package_size": 500.0,
-      "package_unit": "g",
-      "base_unit": "kg",
-      "is_per_100g": false,
-      "min_quantity": 1,
-      "valid_from": "2026-12-23",
-      "valid_to": "2026-12-29",
-      "last_verified_at": "2026-12-25T21:55:31+00:00",
+      "valid_to": "2027-01-05",
+      "last_verified_at": "2026-12-31T12:36:19+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,

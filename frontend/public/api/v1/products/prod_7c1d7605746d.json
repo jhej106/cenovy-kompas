@@ -152,7 +152,7 @@
         "id": 2045,
         "product_id": "prod_7c1d7605746d",
         "price_zone_id": "albert_supermarket",
-        "flyer_id": 12,
+        "flyer_id": 41,
         "price_czk": 34.9,
         "loyalty_price_czk": null,
         "unit_price_czk": 232.67,
@@ -164,14 +164,14 @@
         "loyalty_only": false,
         "price_type": "flyer_promo",
         "valid_from": "2026-12-27",
-        "valid_to": "2027-01-03",
-        "last_verified_at": "2026-12-25T21:18:50+00:00"
+        "valid_to": "2027-01-12",
+        "last_verified_at": "2026-12-31T12:36:19+00:00"
       }
     ]
   },
   "active_offers": [
     {
-      "offer_id": "albert_hypermarket:prod_7c1d7605746d:3455",
+      "offer_id": "albert_hypermarket:prod_7c1d7605746d:1613",
       "product_id": "prod_7c1d7605746d",
       "canonical_name": "Nature's Promise Bio Veggie Pomazánka",
       "brand": "Nature's Promise",
@@ -190,9 +190,9 @@
       "base_unit": "kg",
       "is_per_100g": false,
       "min_quantity": 1,
-      "valid_from": "2026-12-23",
-      "valid_to": "2026-12-29",
-      "last_verified_at": "2026-12-25T21:55:31+00:00",
+      "valid_from": "2026-12-27",
+      "valid_to": "2027-01-03",
+      "last_verified_at": "2026-12-25T21:18:50+00:00",
       "standard_rating": {
         "grade": "C",
         "score": 59.4,
@@ -208,14 +208,14 @@
           "min_180d_unit_price_czk": 199.2,
           "max_180d_unit_price_czk": 232.67,
           "regular_receipt_median_unit_price_czk": null,
-          "promo_weeks_ratio_26w": 0.0385,
+          "promo_weeks_ratio_26w": 0.0769,
           "min_365d_unit_price_czk": 199.2,
           "other_chains_median_unit_price_czk": null,
           "sanity_cap_applied": false
         },
         "explanations": [
           "Jednotková cena 199,20 Kč/kg je o 14,4 % nižší než 180denní medián (232,67 Kč/kg).",
-          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců."
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 2 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců."
         ]
       },
       "loyalty_rating": {
@@ -233,20 +233,20 @@
           "min_180d_unit_price_czk": 199.2,
           "max_180d_unit_price_czk": 232.67,
           "regular_receipt_median_unit_price_czk": null,
-          "promo_weeks_ratio_26w": 0.0385,
+          "promo_weeks_ratio_26w": 0.0769,
           "min_365d_unit_price_czk": 199.2,
           "other_chains_median_unit_price_czk": null,
           "sanity_cap_applied": false
         },
         "explanations": [
           "Jednotková cena 199,20 Kč/kg je o 14,4 % nižší než 180denní medián (232,67 Kč/kg).",
-          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců."
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 2 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců."
         ]
       },
       "shrinkflation": null
     },
     {
-      "offer_id": "albert_supermarket:prod_7c1d7605746d:3578",
+      "offer_id": "albert_supermarket:prod_7c1d7605746d:2044",
       "product_id": "prod_7c1d7605746d",
       "canonical_name": "Nature's Promise Bio Veggie Pomazánka",
       "brand": "Nature's Promise",
@@ -265,9 +265,9 @@
       "base_unit": "kg",
       "is_per_100g": false,
       "min_quantity": 1,
-      "valid_from": "2026-12-23",
-      "valid_to": "2026-12-29",
-      "last_verified_at": "2026-12-25T21:55:31+00:00",
+      "valid_from": "2026-12-27",
+      "valid_to": "2027-01-03",
+      "last_verified_at": "2026-12-25T21:18:50+00:00",
       "standard_rating": {
         "grade": "C",
         "score": 59.4,
@@ -283,14 +283,14 @@
           "min_180d_unit_price_czk": 199.2,
           "max_180d_unit_price_czk": 232.67,
           "regular_receipt_median_unit_price_czk": null,
-          "promo_weeks_ratio_26w": 0.0385,
+          "promo_weeks_ratio_26w": 0.0769,
           "min_365d_unit_price_czk": 199.2,
           "other_chains_median_unit_price_czk": null,
           "sanity_cap_applied": false
         },
         "explanations": [
           "Jednotková cena 199,20 Kč/kg je o 14,4 % nižší než 180denní medián (232,67 Kč/kg).",
-          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců."
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 2 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců."
         ]
       },
       "loyalty_rating": {
@@ -308,14 +308,14 @@
           "min_180d_unit_price_czk": 199.2,
           "max_180d_unit_price_czk": 232.67,
           "regular_receipt_median_unit_price_czk": null,
-          "promo_weeks_ratio_26w": 0.0385,
+          "promo_weeks_ratio_26w": 0.0769,
           "min_365d_unit_price_czk": 199.2,
           "other_chains_median_unit_price_czk": null,
           "sanity_cap_applied": false
         },
         "explanations": [
           "Jednotková cena 199,20 Kč/kg je o 14,4 % nižší než 180denní medián (232,67 Kč/kg).",
-          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců."
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 2 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců."
         ]
       },
       "shrinkflation": null

@@ -5,11 +5,11 @@
     "brand": "Silan",
     "category_slug": "drugstore",
     "ean_primary": null,
-    "current_package_size": 50.0,
+    "current_package_size": 130.0,
     "current_package_unit": "ks",
     "base_unit": "ks",
     "created_at": "2026-12-25T21:21:11+00:00",
-    "updated_at": "2026-12-29T20:30:16+00:00"
+    "updated_at": "2026-12-31T12:36:19+00:00"
   },
   "history_by_zone": {
     "albert_hypermarket": [
@@ -29,8 +29,8 @@
         "loyalty_only": false,
         "price_type": "flyer_promo",
         "valid_from": "2026-12-27",
-        "valid_to": "2027-01-03",
-        "last_verified_at": "2026-12-25T21:18:50+00:00"
+        "valid_to": "2026-12-29",
+        "last_verified_at": "2026-12-31T12:36:19+00:00"
       },
       {
         "id": 3220,
@@ -48,8 +48,27 @@
         "loyalty_only": false,
         "price_type": "flyer_promo",
         "valid_from": "2026-12-27",
-        "valid_to": "2027-01-03",
-        "last_verified_at": "2026-12-25T21:18:50+00:00"
+        "valid_to": "2026-12-29",
+        "last_verified_at": "2026-12-31T12:36:19+00:00"
+      },
+      {
+        "id": 9661,
+        "product_id": "prod_228e2c8beec0",
+        "price_zone_id": "albert_hypermarket",
+        "flyer_id": 39,
+        "price_czk": 139.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 1.08,
+        "loyalty_unit_price_czk": null,
+        "package_size": 130.0,
+        "package_unit": "ks",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-30",
+        "valid_to": "2027-01-05",
+        "last_verified_at": "2026-12-31T12:36:19+00:00"
       }
     ],
     "albert_supermarket": [
@@ -69,8 +88,8 @@
         "loyalty_only": false,
         "price_type": "flyer_promo",
         "valid_from": "2026-12-27",
-        "valid_to": "2027-01-03",
-        "last_verified_at": "2026-12-25T21:18:50+00:00"
+        "valid_to": "2026-12-29",
+        "last_verified_at": "2026-12-31T12:36:19+00:00"
       },
       {
         "id": 3402,
@@ -88,14 +107,33 @@
         "loyalty_only": false,
         "price_type": "flyer_promo",
         "valid_from": "2026-12-27",
-        "valid_to": "2027-01-03",
-        "last_verified_at": "2026-12-25T21:18:50+00:00"
+        "valid_to": "2026-12-29",
+        "last_verified_at": "2026-12-31T12:36:19+00:00"
+      },
+      {
+        "id": 10094,
+        "product_id": "prod_228e2c8beec0",
+        "price_zone_id": "albert_supermarket",
+        "flyer_id": 40,
+        "price_czk": 139.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 1.08,
+        "loyalty_unit_price_czk": null,
+        "package_size": 130.0,
+        "package_unit": "ks",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-30",
+        "valid_to": "2027-01-05",
+        "last_verified_at": "2026-12-31T12:36:19+00:00"
       }
     ]
   },
   "active_offers": [
     {
-      "offer_id": "albert_hypermarket:prod_228e2c8beec0:1649",
+      "offer_id": "albert_hypermarket:prod_228e2c8beec0:9661",
       "product_id": "prod_228e2c8beec0",
       "canonical_name": "Silan Aviváž",
       "brand": "Silan",
@@ -104,45 +142,73 @@
       "ean_primary": null,
       "chain_id": "albert",
       "price_zone_id": "albert_hypermarket",
-      "price_czk": 79.9,
+      "price_czk": 139.9,
       "loyalty_price_czk": null,
       "loyalty_only": false,
-      "unit_price_czk": 1.25,
+      "unit_price_czk": 1.08,
       "loyalty_unit_price_czk": null,
-      "package_size": 64.0,
+      "package_size": 130.0,
       "package_unit": "ks",
       "base_unit": "ks",
       "is_per_100g": false,
       "min_quantity": 1,
-      "valid_from": "2026-12-27",
-      "valid_to": "2027-01-03",
-      "last_verified_at": "2026-12-25T21:18:50+00:00",
+      "valid_from": "2026-12-30",
+      "valid_to": "2027-01-05",
+      "last_verified_at": "2026-12-31T12:36:19+00:00",
       "standard_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
+        "grade": "B",
+        "score": 79.4,
+        "label_cz": "Nadprůměrně výhodná cena oproti historii",
+        "is_yearly_low": true,
         "history_mode": "flyer_only",
-        "components": null,
+        "components": {
+          "median_score": 69.9,
+          "rarity_score": 100.0,
+          "percentile_score": 75.0,
+          "market_score": null,
+          "median_180d_unit_price_czk": 1.43,
+          "min_180d_unit_price_czk": 1.08,
+          "max_180d_unit_price_czk": 1.6,
+          "regular_receipt_median_unit_price_czk": null,
+          "promo_weeks_ratio_26w": 0.0385,
+          "min_365d_unit_price_czk": 1.08,
+          "other_chains_median_unit_price_czk": null,
+          "sanity_cap_applied": false
+        },
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Jednotková cena 1,08 Kč/ks je o 24,5 % nižší než 180denní medián (1,43 Kč/ks).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců."
         ]
       },
       "loyalty_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
+        "grade": "B",
+        "score": 79.4,
+        "label_cz": "Nadprůměrně výhodná cena oproti historii",
+        "is_yearly_low": true,
         "history_mode": "flyer_only",
-        "components": null,
+        "components": {
+          "median_score": 69.9,
+          "rarity_score": 100.0,
+          "percentile_score": 75.0,
+          "market_score": null,
+          "median_180d_unit_price_czk": 1.43,
+          "min_180d_unit_price_czk": 1.08,
+          "max_180d_unit_price_czk": 1.6,
+          "regular_receipt_median_unit_price_czk": null,
+          "promo_weeks_ratio_26w": 0.0385,
+          "min_365d_unit_price_czk": 1.08,
+          "other_chains_median_unit_price_czk": null,
+          "sanity_cap_applied": false
+        },
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Jednotková cena 1,08 Kč/ks je o 24,5 % nižší než 180denní medián (1,43 Kč/ks).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců."
         ]
       },
       "shrinkflation": null
     },
     {
-      "offer_id": "albert_supermarket:prod_228e2c8beec0:2080",
+      "offer_id": "albert_supermarket:prod_228e2c8beec0:10094",
       "product_id": "prod_228e2c8beec0",
       "canonical_name": "Silan Aviváž",
       "brand": "Silan",
@@ -151,39 +217,67 @@
       "ean_primary": null,
       "chain_id": "albert",
       "price_zone_id": "albert_supermarket",
-      "price_czk": 79.9,
+      "price_czk": 139.9,
       "loyalty_price_czk": null,
       "loyalty_only": false,
-      "unit_price_czk": 1.25,
+      "unit_price_czk": 1.08,
       "loyalty_unit_price_czk": null,
-      "package_size": 64.0,
+      "package_size": 130.0,
       "package_unit": "ks",
       "base_unit": "ks",
       "is_per_100g": false,
       "min_quantity": 1,
-      "valid_from": "2026-12-27",
-      "valid_to": "2027-01-03",
-      "last_verified_at": "2026-12-25T21:18:50+00:00",
+      "valid_from": "2026-12-30",
+      "valid_to": "2027-01-05",
+      "last_verified_at": "2026-12-31T12:36:19+00:00",
       "standard_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
+        "grade": "B",
+        "score": 79.4,
+        "label_cz": "Nadprůměrně výhodná cena oproti historii",
+        "is_yearly_low": true,
         "history_mode": "flyer_only",
-        "components": null,
+        "components": {
+          "median_score": 69.9,
+          "rarity_score": 100.0,
+          "percentile_score": 75.0,
+          "market_score": null,
+          "median_180d_unit_price_czk": 1.43,
+          "min_180d_unit_price_czk": 1.08,
+          "max_180d_unit_price_czk": 1.6,
+          "regular_receipt_median_unit_price_czk": null,
+          "promo_weeks_ratio_26w": 0.0385,
+          "min_365d_unit_price_czk": 1.08,
+          "other_chains_median_unit_price_czk": null,
+          "sanity_cap_applied": false
+        },
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Jednotková cena 1,08 Kč/ks je o 24,5 % nižší než 180denní medián (1,43 Kč/ks).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců."
         ]
       },
       "loyalty_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
+        "grade": "B",
+        "score": 79.4,
+        "label_cz": "Nadprůměrně výhodná cena oproti historii",
+        "is_yearly_low": true,
         "history_mode": "flyer_only",
-        "components": null,
+        "components": {
+          "median_score": 69.9,
+          "rarity_score": 100.0,
+          "percentile_score": 75.0,
+          "market_score": null,
+          "median_180d_unit_price_czk": 1.43,
+          "min_180d_unit_price_czk": 1.08,
+          "max_180d_unit_price_czk": 1.6,
+          "regular_receipt_median_unit_price_czk": null,
+          "promo_weeks_ratio_26w": 0.0385,
+          "min_365d_unit_price_czk": 1.08,
+          "other_chains_median_unit_price_czk": null,
+          "sanity_cap_applied": false
+        },
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Jednotková cena 1,08 Kč/ks je o 24,5 % nižší než 180denní medián (1,43 Kč/ks).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců."
         ]
       },
       "shrinkflation": null

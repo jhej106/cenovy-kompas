@@ -9,7 +9,7 @@
     "current_package_unit": "g",
     "base_unit": "kg",
     "created_at": "2026-12-25T22:37:42+00:00",
-    "updated_at": "2026-12-29T20:30:16+00:00"
+    "updated_at": "2026-12-31T12:36:19+00:00"
   },
   "history_by_zone": {
     "penny_national": [
@@ -52,12 +52,31 @@
         "valid_from": "2026-12-28",
         "valid_to": "2026-12-31",
         "last_verified_at": "2026-12-29T12:55:43+00:00"
+      },
+      {
+        "id": 10321,
+        "product_id": "prod_989e721f23fb",
+        "price_zone_id": "lidl_national",
+        "flyer_id": 42,
+        "price_czk": 11.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 119.0,
+        "loyalty_unit_price_czk": null,
+        "package_size": 100.0,
+        "package_unit": "g",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-28",
+        "valid_to": "2026-12-31",
+        "last_verified_at": "2026-12-31T12:36:19+00:00"
       }
     ]
   },
   "active_offers": [
     {
-      "offer_id": "lidl_national:prod_989e721f23fb:4255",
+      "offer_id": "lidl_national:prod_989e721f23fb:10321",
       "product_id": "prod_989e721f23fb",
       "canonical_name": "Křen",
       "brand": null,
@@ -74,11 +93,11 @@
       "package_size": 100.0,
       "package_unit": "g",
       "base_unit": "kg",
-      "is_per_100g": true,
+      "is_per_100g": false,
       "min_quantity": 1,
       "valid_from": "2026-12-28",
       "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-29T12:55:43+00:00",
+      "last_verified_at": "2026-12-31T12:36:19+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -87,7 +106,7 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "loyalty_rating": {
@@ -98,7 +117,7 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "shrinkflation": null

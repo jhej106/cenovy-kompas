@@ -105,7 +105,7 @@
         "components": {
           "median_score": 0.0,
           "rarity_score": 100.0,
-          "percentile_score": 40.0,
+          "percentile_score": 35.3,
           "market_score": null,
           "median_180d_unit_price_czk": 148.72,
           "min_180d_unit_price_czk": 138.43,
@@ -130,7 +130,7 @@
         "components": {
           "median_score": 0.0,
           "rarity_score": 100.0,
-          "percentile_score": 40.0,
+          "percentile_score": 35.3,
           "market_score": null,
           "median_180d_unit_price_czk": 148.72,
           "min_180d_unit_price_czk": 138.43,

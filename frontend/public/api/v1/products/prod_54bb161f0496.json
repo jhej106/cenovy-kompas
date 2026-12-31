@@ -9,7 +9,7 @@
     "current_package_unit": "g",
     "base_unit": "kg",
     "created_at": "2026-12-25T21:21:10+00:00",
-    "updated_at": "2026-12-29T20:30:16+00:00"
+    "updated_at": "2026-12-31T12:36:19+00:00"
   },
   "history_by_zone": {
     "billa_standard": [
@@ -50,8 +50,8 @@
         "loyalty_only": false,
         "price_type": "flyer_promo",
         "valid_from": "2026-12-27",
-        "valid_to": "2027-01-03",
-        "last_verified_at": "2026-12-25T21:18:50+00:00"
+        "valid_to": "2026-12-29",
+        "last_verified_at": "2026-12-31T12:36:19+00:00"
       },
       {
         "id": 3167,
@@ -69,8 +69,27 @@
         "loyalty_only": false,
         "price_type": "flyer_promo",
         "valid_from": "2026-12-27",
-        "valid_to": "2027-01-03",
-        "last_verified_at": "2026-12-25T21:18:50+00:00"
+        "valid_to": "2026-12-29",
+        "last_verified_at": "2026-12-31T12:36:19+00:00"
+      },
+      {
+        "id": 9391,
+        "product_id": "prod_54bb161f0496",
+        "price_zone_id": "albert_hypermarket",
+        "flyer_id": 39,
+        "price_czk": 39.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 234.71,
+        "loyalty_unit_price_czk": null,
+        "package_size": 170.0,
+        "package_unit": "g",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-30",
+        "valid_to": "2027-01-05",
+        "last_verified_at": "2026-12-31T12:36:19+00:00"
       }
     ],
     "albert_supermarket": [
@@ -90,8 +109,8 @@
         "loyalty_only": false,
         "price_type": "flyer_promo",
         "valid_from": "2026-12-27",
-        "valid_to": "2027-01-03",
-        "last_verified_at": "2026-12-25T21:18:50+00:00"
+        "valid_to": "2026-12-29",
+        "last_verified_at": "2026-12-31T12:36:19+00:00"
       },
       {
         "id": 3349,
@@ -109,14 +128,33 @@
         "loyalty_only": false,
         "price_type": "flyer_promo",
         "valid_from": "2026-12-27",
-        "valid_to": "2027-01-03",
-        "last_verified_at": "2026-12-25T21:18:50+00:00"
+        "valid_to": "2026-12-29",
+        "last_verified_at": "2026-12-31T12:36:19+00:00"
+      },
+      {
+        "id": 9822,
+        "product_id": "prod_54bb161f0496",
+        "price_zone_id": "albert_supermarket",
+        "flyer_id": 40,
+        "price_czk": 39.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 234.71,
+        "loyalty_unit_price_czk": null,
+        "package_size": 170.0,
+        "package_unit": "g",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-30",
+        "valid_to": "2027-01-05",
+        "last_verified_at": "2026-12-31T12:36:19+00:00"
       }
     ]
   },
   "active_offers": [
     {
-      "offer_id": "albert_hypermarket:prod_54bb161f0496:3167",
+      "offer_id": "albert_hypermarket:prod_54bb161f0496:9391",
       "product_id": "prod_54bb161f0496",
       "canonical_name": "Franz Josef Tuňák steak",
       "brand": "Franz Josef",
@@ -125,45 +163,73 @@
       "ean_primary": null,
       "chain_id": "albert",
       "price_zone_id": "albert_hypermarket",
-      "price_czk": 44.9,
+      "price_czk": 39.9,
       "loyalty_price_czk": null,
       "loyalty_only": false,
-      "unit_price_czk": 264.12,
+      "unit_price_czk": 234.71,
       "loyalty_unit_price_czk": null,
       "package_size": 170.0,
       "package_unit": "g",
       "base_unit": "kg",
       "is_per_100g": false,
       "min_quantity": 1,
-      "valid_from": "2026-12-27",
-      "valid_to": "2027-01-03",
-      "last_verified_at": "2026-12-25T21:18:50+00:00",
+      "valid_from": "2026-12-30",
+      "valid_to": "2027-01-05",
+      "last_verified_at": "2026-12-31T12:36:19+00:00",
       "standard_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
+        "grade": "B",
+        "score": 70.9,
+        "label_cz": "Nadprůměrně výhodná cena oproti historii",
+        "is_yearly_low": true,
         "history_mode": "flyer_only",
-        "components": null,
+        "components": {
+          "median_score": 52.9,
+          "rarity_score": 100.0,
+          "percentile_score": 75.0,
+          "market_score": null,
+          "median_180d_unit_price_czk": 288.0,
+          "min_180d_unit_price_czk": 234.71,
+          "max_180d_unit_price_czk": 311.88,
+          "regular_receipt_median_unit_price_czk": null,
+          "promo_weeks_ratio_26w": 0.0385,
+          "min_365d_unit_price_czk": 234.71,
+          "other_chains_median_unit_price_czk": null,
+          "sanity_cap_applied": false
+        },
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Jednotková cena 234,71 Kč/kg je o 18,5 % nižší než 180denní medián (288,00 Kč/kg).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců."
         ]
       },
       "loyalty_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
+        "grade": "B",
+        "score": 70.9,
+        "label_cz": "Nadprůměrně výhodná cena oproti historii",
+        "is_yearly_low": true,
         "history_mode": "flyer_only",
-        "components": null,
+        "components": {
+          "median_score": 52.9,
+          "rarity_score": 100.0,
+          "percentile_score": 75.0,
+          "market_score": null,
+          "median_180d_unit_price_czk": 288.0,
+          "min_180d_unit_price_czk": 234.71,
+          "max_180d_unit_price_czk": 311.88,
+          "regular_receipt_median_unit_price_czk": null,
+          "promo_weeks_ratio_26w": 0.0385,
+          "min_365d_unit_price_czk": 234.71,
+          "other_chains_median_unit_price_czk": null,
+          "sanity_cap_applied": false
+        },
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Jednotková cena 234,71 Kč/kg je o 18,5 % nižší než 180denní medián (288,00 Kč/kg).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců."
         ]
       },
       "shrinkflation": null
     },
     {
-      "offer_id": "albert_supermarket:prod_54bb161f0496:3349",
+      "offer_id": "albert_supermarket:prod_54bb161f0496:9822",
       "product_id": "prod_54bb161f0496",
       "canonical_name": "Franz Josef Tuňák steak",
       "brand": "Franz Josef",
@@ -172,86 +238,67 @@
       "ean_primary": null,
       "chain_id": "albert",
       "price_zone_id": "albert_supermarket",
-      "price_czk": 44.9,
+      "price_czk": 39.9,
       "loyalty_price_czk": null,
       "loyalty_only": false,
-      "unit_price_czk": 264.12,
+      "unit_price_czk": 234.71,
       "loyalty_unit_price_czk": null,
       "package_size": 170.0,
       "package_unit": "g",
       "base_unit": "kg",
       "is_per_100g": false,
       "min_quantity": 1,
-      "valid_from": "2026-12-27",
-      "valid_to": "2027-01-03",
-      "last_verified_at": "2026-12-25T21:18:50+00:00",
+      "valid_from": "2026-12-30",
+      "valid_to": "2027-01-05",
+      "last_verified_at": "2026-12-31T12:36:19+00:00",
       "standard_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
+        "grade": "B",
+        "score": 70.9,
+        "label_cz": "Nadprůměrně výhodná cena oproti historii",
+        "is_yearly_low": true,
         "history_mode": "flyer_only",
-        "components": null,
+        "components": {
+          "median_score": 52.9,
+          "rarity_score": 100.0,
+          "percentile_score": 75.0,
+          "market_score": null,
+          "median_180d_unit_price_czk": 288.0,
+          "min_180d_unit_price_czk": 234.71,
+          "max_180d_unit_price_czk": 311.88,
+          "regular_receipt_median_unit_price_czk": null,
+          "promo_weeks_ratio_26w": 0.0385,
+          "min_365d_unit_price_czk": 234.71,
+          "other_chains_median_unit_price_czk": null,
+          "sanity_cap_applied": false
+        },
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Jednotková cena 234,71 Kč/kg je o 18,5 % nižší než 180denní medián (288,00 Kč/kg).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců."
         ]
       },
       "loyalty_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
+        "grade": "B",
+        "score": 70.9,
+        "label_cz": "Nadprůměrně výhodná cena oproti historii",
+        "is_yearly_low": true,
         "history_mode": "flyer_only",
-        "components": null,
+        "components": {
+          "median_score": 52.9,
+          "rarity_score": 100.0,
+          "percentile_score": 75.0,
+          "market_score": null,
+          "median_180d_unit_price_czk": 288.0,
+          "min_180d_unit_price_czk": 234.71,
+          "max_180d_unit_price_czk": 311.88,
+          "regular_receipt_median_unit_price_czk": null,
+          "promo_weeks_ratio_26w": 0.0385,
+          "min_365d_unit_price_czk": 234.71,
+          "other_chains_median_unit_price_czk": null,
+          "sanity_cap_applied": false
+        },
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "shrinkflation": null
-    },
-    {
-      "offer_id": "billa_standard:prod_54bb161f0496:3931",
-      "product_id": "prod_54bb161f0496",
-      "canonical_name": "Franz Josef Tuňák steak",
-      "brand": "Franz Josef",
-      "category_slug": "pantry",
-      "subcategory_slug": "canned_sauces",
-      "ean_primary": null,
-      "chain_id": "billa",
-      "price_zone_id": "billa_standard",
-      "price_czk": 49.9,
-      "loyalty_price_czk": null,
-      "loyalty_only": false,
-      "unit_price_czk": 479.81,
-      "loyalty_unit_price_czk": null,
-      "package_size": 104.0,
-      "package_unit": "g",
-      "base_unit": "kg",
-      "is_per_100g": false,
-      "min_quantity": 1,
-      "valid_from": "2026-12-23",
-      "valid_to": "2026-12-29",
-      "last_verified_at": "2026-12-25T21:55:31+00:00",
-      "standard_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "loyalty_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Jednotková cena 234,71 Kč/kg je o 18,5 % nižší než 180denní medián (288,00 Kč/kg).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců."
         ]
       },
       "shrinkflation": null

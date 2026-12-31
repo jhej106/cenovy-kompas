@@ -324,54 +324,54 @@
       "last_verified_at": "2026-12-25T21:18:50+00:00",
       "standard_rating": {
         "grade": "C",
-        "score": 53.4,
+        "score": 53.6,
         "label_cz": "Často se opakující letáková cena",
         "is_yearly_low": true,
         "history_mode": "flyer_only",
         "components": {
-          "median_score": 21.3,
+          "median_score": 28.6,
           "rarity_score": 100.0,
-          "percentile_score": 81.2,
-          "market_score": 25.5,
-          "median_180d_unit_price_czk": 119.8,
+          "percentile_score": 77.3,
+          "market_score": 3.0,
+          "median_180d_unit_price_czk": 123.21,
           "min_180d_unit_price_czk": 110.86,
           "max_180d_unit_price_czk": 123.21,
           "regular_receipt_median_unit_price_czk": null,
           "promo_weeks_ratio_26w": 0.0385,
           "min_365d_unit_price_czk": 110.86,
-          "other_chains_median_unit_price_czk": 102.16,
+          "other_chains_median_unit_price_czk": 93.45,
           "sanity_cap_applied": false
         },
         "explanations": [
-          "Jednotková cena 110,86 Kč/l je o 7,5 % nižší než 180denní medián (119,80 Kč/l).",
+          "Jednotková cena 110,86 Kč/l je o 10,0 % nižší než 180denní medián (123,21 Kč/l).",
           "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců.",
-          "Medián aktuálních cen tohoto produktu v ostatních sledovaných řetězcích činí 102,16 Kč/l."
+          "Medián aktuálních cen tohoto produktu v ostatních sledovaných řetězcích činí 93,45 Kč/l."
         ]
       },
       "loyalty_rating": {
         "grade": "C",
-        "score": 49.6,
+        "score": 45.8,
         "label_cz": "Často se opakující letáková cena",
         "is_yearly_low": true,
         "history_mode": "flyer_only",
         "components": {
           "median_score": 21.3,
           "rarity_score": 100.0,
-          "percentile_score": 62.5,
-          "market_score": 25.5,
+          "percentile_score": 54.5,
+          "market_score": 3.0,
           "median_180d_unit_price_czk": 119.8,
           "min_180d_unit_price_czk": 110.86,
           "max_180d_unit_price_czk": 123.21,
           "regular_receipt_median_unit_price_czk": null,
           "promo_weeks_ratio_26w": 0.0385,
           "min_365d_unit_price_czk": 110.86,
-          "other_chains_median_unit_price_czk": 102.16,
+          "other_chains_median_unit_price_czk": 93.45,
           "sanity_cap_applied": false
         },
         "explanations": [
           "Jednotková cena 110,86 Kč/l je o 7,5 % nižší než 180denní medián (119,80 Kč/l).",
           "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců.",
-          "Medián aktuálních cen tohoto produktu v ostatních sledovaných řetězcích činí 102,16 Kč/l."
+          "Medián aktuálních cen tohoto produktu v ostatních sledovaných řetězcích činí 93,45 Kč/l."
         ]
       },
       "shrinkflation": null
@@ -401,101 +401,54 @@
       "last_verified_at": "2026-12-25T21:18:50+00:00",
       "standard_rating": {
         "grade": "C",
-        "score": 53.4,
+        "score": 53.6,
         "label_cz": "Často se opakující letáková cena",
         "is_yearly_low": true,
         "history_mode": "flyer_only",
         "components": {
-          "median_score": 21.3,
+          "median_score": 28.6,
           "rarity_score": 100.0,
-          "percentile_score": 81.2,
-          "market_score": 25.5,
-          "median_180d_unit_price_czk": 119.8,
+          "percentile_score": 77.3,
+          "market_score": 3.0,
+          "median_180d_unit_price_czk": 123.21,
           "min_180d_unit_price_czk": 110.86,
           "max_180d_unit_price_czk": 123.21,
           "regular_receipt_median_unit_price_czk": null,
           "promo_weeks_ratio_26w": 0.0385,
           "min_365d_unit_price_czk": 110.86,
-          "other_chains_median_unit_price_czk": 102.16,
+          "other_chains_median_unit_price_czk": 93.45,
           "sanity_cap_applied": false
         },
         "explanations": [
-          "Jednotková cena 110,86 Kč/l je o 7,5 % nižší než 180denní medián (119,80 Kč/l).",
+          "Jednotková cena 110,86 Kč/l je o 10,0 % nižší než 180denní medián (123,21 Kč/l).",
           "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců.",
-          "Medián aktuálních cen tohoto produktu v ostatních sledovaných řetězcích činí 102,16 Kč/l."
+          "Medián aktuálních cen tohoto produktu v ostatních sledovaných řetězcích činí 93,45 Kč/l."
         ]
       },
       "loyalty_rating": {
         "grade": "C",
-        "score": 49.6,
+        "score": 45.8,
         "label_cz": "Často se opakující letáková cena",
         "is_yearly_low": true,
         "history_mode": "flyer_only",
         "components": {
           "median_score": 21.3,
           "rarity_score": 100.0,
-          "percentile_score": 62.5,
-          "market_score": 25.5,
+          "percentile_score": 54.5,
+          "market_score": 3.0,
           "median_180d_unit_price_czk": 119.8,
           "min_180d_unit_price_czk": 110.86,
           "max_180d_unit_price_czk": 123.21,
           "regular_receipt_median_unit_price_czk": null,
           "promo_weeks_ratio_26w": 0.0385,
           "min_365d_unit_price_czk": 110.86,
-          "other_chains_median_unit_price_czk": 102.16,
+          "other_chains_median_unit_price_czk": 93.45,
           "sanity_cap_applied": false
         },
         "explanations": [
           "Jednotková cena 110,86 Kč/l je o 7,5 % nižší než 180denní medián (119,80 Kč/l).",
           "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců.",
-          "Medián aktuálních cen tohoto produktu v ostatních sledovaných řetězcích činí 102,16 Kč/l."
-        ]
-      },
-      "shrinkflation": null
-    },
-    {
-      "offer_id": "billa_standard:prod_3471de415909:3786",
-      "product_id": "prod_3471de415909",
-      "canonical_name": "Hellmann's Tatarská omáčka/Majonéza",
-      "brand": "Hellmann's",
-      "category_slug": "pantry",
-      "subcategory_slug": "canned_sauces",
-      "ean_primary": null,
-      "chain_id": "billa",
-      "price_zone_id": "billa_standard",
-      "price_czk": 44.9,
-      "loyalty_price_czk": null,
-      "loyalty_only": false,
-      "unit_price_czk": 110.86,
-      "loyalty_unit_price_czk": null,
-      "package_size": 405.0,
-      "package_unit": "ml",
-      "base_unit": "l",
-      "is_per_100g": false,
-      "min_quantity": 1,
-      "valid_from": "2026-12-23",
-      "valid_to": "2026-12-29",
-      "last_verified_at": "2026-12-25T21:55:31+00:00",
-      "standard_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "loyalty_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Medián aktuálních cen tohoto produktu v ostatních sledovaných řetězcích činí 93,45 Kč/l."
         ]
       },
       "shrinkflation": null

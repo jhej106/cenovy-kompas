@@ -9,7 +9,7 @@
     "current_package_unit": "g",
     "base_unit": "kg",
     "created_at": "2026-12-25T21:21:10+00:00",
-    "updated_at": "2026-12-29T20:30:16+00:00"
+    "updated_at": "2026-12-31T12:36:19+00:00"
   },
   "history_by_zone": {
     "albert_hypermarket": [
@@ -29,8 +29,8 @@
         "loyalty_only": false,
         "price_type": "flyer_promo",
         "valid_from": "2026-12-27",
-        "valid_to": "2027-01-03",
-        "last_verified_at": "2026-12-25T21:18:50+00:00"
+        "valid_to": "2026-12-29",
+        "last_verified_at": "2026-12-31T12:36:19+00:00"
       },
       {
         "id": 1666,
@@ -48,8 +48,8 @@
         "loyalty_only": false,
         "price_type": "flyer_promo",
         "valid_from": "2026-12-27",
-        "valid_to": "2027-01-03",
-        "last_verified_at": "2026-12-25T21:18:50+00:00"
+        "valid_to": "2026-12-29",
+        "last_verified_at": "2026-12-31T12:36:19+00:00"
       },
       {
         "id": 3055,
@@ -67,8 +67,27 @@
         "loyalty_only": false,
         "price_type": "flyer_promo",
         "valid_from": "2026-12-27",
-        "valid_to": "2027-01-03",
-        "last_verified_at": "2026-12-25T21:18:50+00:00"
+        "valid_to": "2026-12-29",
+        "last_verified_at": "2026-12-31T12:36:19+00:00"
+      },
+      {
+        "id": 9544,
+        "product_id": "prod_656688f9cbe7",
+        "price_zone_id": "albert_hypermarket",
+        "flyer_id": 39,
+        "price_czk": 54.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 332.73,
+        "loyalty_unit_price_czk": null,
+        "package_size": 165.0,
+        "package_unit": "g",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-30",
+        "valid_to": "2027-01-05",
+        "last_verified_at": "2026-12-31T12:36:19+00:00"
       }
     ],
     "albert_supermarket": [
@@ -88,8 +107,8 @@
         "loyalty_only": false,
         "price_type": "flyer_promo",
         "valid_from": "2026-12-27",
-        "valid_to": "2027-01-03",
-        "last_verified_at": "2026-12-25T21:18:50+00:00"
+        "valid_to": "2026-12-29",
+        "last_verified_at": "2026-12-31T12:36:19+00:00"
       },
       {
         "id": 2097,
@@ -107,8 +126,8 @@
         "loyalty_only": false,
         "price_type": "flyer_promo",
         "valid_from": "2026-12-27",
-        "valid_to": "2027-01-03",
-        "last_verified_at": "2026-12-25T21:18:50+00:00"
+        "valid_to": "2026-12-29",
+        "last_verified_at": "2026-12-31T12:36:19+00:00"
       },
       {
         "id": 3238,
@@ -126,8 +145,27 @@
         "loyalty_only": false,
         "price_type": "flyer_promo",
         "valid_from": "2026-12-27",
-        "valid_to": "2027-01-03",
-        "last_verified_at": "2026-12-25T21:18:50+00:00"
+        "valid_to": "2026-12-29",
+        "last_verified_at": "2026-12-31T12:36:19+00:00"
+      },
+      {
+        "id": 9977,
+        "product_id": "prod_656688f9cbe7",
+        "price_zone_id": "albert_supermarket",
+        "flyer_id": 41,
+        "price_czk": 54.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 332.73,
+        "loyalty_unit_price_czk": null,
+        "package_size": 165.0,
+        "package_unit": "g",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-30",
+        "valid_to": "2027-01-12",
+        "last_verified_at": "2026-12-31T12:36:19+00:00"
       }
     ],
     "kaufland_praha": [
@@ -217,7 +255,7 @@
   },
   "active_offers": [
     {
-      "offer_id": "albert_hypermarket:prod_656688f9cbe7:3055",
+      "offer_id": "albert_hypermarket:prod_656688f9cbe7:9544",
       "product_id": "prod_656688f9cbe7",
       "canonical_name": "Pringles Chips",
       "brand": "Pringles",
@@ -226,30 +264,30 @@
       "ean_primary": null,
       "chain_id": "albert",
       "price_zone_id": "albert_hypermarket",
-      "price_czk": 49.9,
+      "price_czk": 54.9,
       "loyalty_price_czk": null,
       "loyalty_only": false,
-      "unit_price_czk": 302.42,
+      "unit_price_czk": 332.73,
       "loyalty_unit_price_czk": null,
       "package_size": 165.0,
       "package_unit": "g",
       "base_unit": "kg",
       "is_per_100g": false,
       "min_quantity": 1,
-      "valid_from": "2026-12-27",
-      "valid_to": "2027-01-03",
-      "last_verified_at": "2026-12-25T21:18:50+00:00",
+      "valid_from": "2026-12-30",
+      "valid_to": "2027-01-05",
+      "last_verified_at": "2026-12-31T12:36:19+00:00",
       "standard_rating": {
         "grade": "B",
-        "score": 76.2,
+        "score": 62.0,
         "label_cz": "Nadprůměrně výhodná cena oproti historii",
-        "is_yearly_low": true,
+        "is_yearly_low": false,
         "history_mode": "flyer_only",
         "components": {
-          "median_score": 66.0,
+          "median_score": 44.0,
           "rarity_score": 100.0,
-          "percentile_score": 66.7,
-          "market_score": 81.5,
+          "percentile_score": 54.5,
+          "market_score": 63.0,
           "median_180d_unit_price_czk": 393.33,
           "min_180d_unit_price_czk": 302.42,
           "max_180d_unit_price_czk": 393.33,
@@ -260,23 +298,23 @@
           "sanity_cap_applied": false
         },
         "explanations": [
-          "Jednotková cena 302,42 Kč/kg je o 23,1 % nižší než 180denní medián (393,33 Kč/kg).",
-          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců.",
+          "Jednotková cena 332,73 Kč/kg je o 15,4 % nižší než 180denní medián (393,33 Kč/kg).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů.",
           "Medián aktuálních cen tohoto produktu v ostatních sledovaných řetězcích činí 363,03 Kč/kg."
         ]
       },
       "loyalty_rating": {
-        "grade": "C",
-        "score": 52.9,
-        "label_cz": "Často se opakující letáková cena",
-        "is_yearly_low": true,
+        "grade": "D",
+        "score": 32.7,
+        "label_cz": "Běžná nebo vyšší cena oproti 6měsíčnímu mediánu",
+        "is_yearly_low": false,
         "history_mode": "flyer_only",
         "components": {
-          "median_score": 37.3,
+          "median_score": 0.0,
           "rarity_score": 100.0,
-          "percentile_score": 33.3,
-          "market_score": 44.4,
-          "median_180d_unit_price_czk": 347.88,
+          "percentile_score": 27.3,
+          "market_score": 22.2,
+          "median_180d_unit_price_czk": 302.42,
           "min_180d_unit_price_czk": 302.42,
           "max_180d_unit_price_czk": 393.33,
           "regular_receipt_median_unit_price_czk": null,
@@ -286,15 +324,15 @@
           "sanity_cap_applied": false
         },
         "explanations": [
-          "Jednotková cena 302,42 Kč/kg je o 13,1 % nižší než 180denní medián (347,88 Kč/kg).",
-          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců.",
+          "Jednotková cena 332,73 Kč/kg je o 10,0 % vyšší než 180denní medián (302,42 Kč/kg).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů.",
           "Medián aktuálních cen tohoto produktu v ostatních sledovaných řetězcích činí 302,42 Kč/kg."
         ]
       },
       "shrinkflation": null
     },
     {
-      "offer_id": "albert_supermarket:prod_656688f9cbe7:3238",
+      "offer_id": "albert_supermarket:prod_656688f9cbe7:9977",
       "product_id": "prod_656688f9cbe7",
       "canonical_name": "Pringles Chips",
       "brand": "Pringles",
@@ -303,30 +341,30 @@
       "ean_primary": null,
       "chain_id": "albert",
       "price_zone_id": "albert_supermarket",
-      "price_czk": 49.9,
+      "price_czk": 54.9,
       "loyalty_price_czk": null,
       "loyalty_only": false,
-      "unit_price_czk": 302.42,
+      "unit_price_czk": 332.73,
       "loyalty_unit_price_czk": null,
       "package_size": 165.0,
       "package_unit": "g",
       "base_unit": "kg",
       "is_per_100g": false,
       "min_quantity": 1,
-      "valid_from": "2026-12-27",
-      "valid_to": "2027-01-03",
-      "last_verified_at": "2026-12-25T21:18:50+00:00",
+      "valid_from": "2026-12-30",
+      "valid_to": "2027-01-12",
+      "last_verified_at": "2026-12-31T12:36:19+00:00",
       "standard_rating": {
         "grade": "B",
-        "score": 76.2,
+        "score": 62.0,
         "label_cz": "Nadprůměrně výhodná cena oproti historii",
-        "is_yearly_low": true,
+        "is_yearly_low": false,
         "history_mode": "flyer_only",
         "components": {
-          "median_score": 66.0,
+          "median_score": 44.0,
           "rarity_score": 100.0,
-          "percentile_score": 66.7,
-          "market_score": 81.5,
+          "percentile_score": 54.5,
+          "market_score": 63.0,
           "median_180d_unit_price_czk": 393.33,
           "min_180d_unit_price_czk": 302.42,
           "max_180d_unit_price_czk": 393.33,
@@ -337,23 +375,23 @@
           "sanity_cap_applied": false
         },
         "explanations": [
-          "Jednotková cena 302,42 Kč/kg je o 23,1 % nižší než 180denní medián (393,33 Kč/kg).",
-          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců.",
+          "Jednotková cena 332,73 Kč/kg je o 15,4 % nižší než 180denní medián (393,33 Kč/kg).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů.",
           "Medián aktuálních cen tohoto produktu v ostatních sledovaných řetězcích činí 363,03 Kč/kg."
         ]
       },
       "loyalty_rating": {
-        "grade": "C",
-        "score": 52.9,
-        "label_cz": "Často se opakující letáková cena",
-        "is_yearly_low": true,
+        "grade": "D",
+        "score": 32.7,
+        "label_cz": "Běžná nebo vyšší cena oproti 6měsíčnímu mediánu",
+        "is_yearly_low": false,
         "history_mode": "flyer_only",
         "components": {
-          "median_score": 37.3,
+          "median_score": 0.0,
           "rarity_score": 100.0,
-          "percentile_score": 33.3,
-          "market_score": 44.4,
-          "median_180d_unit_price_czk": 347.88,
+          "percentile_score": 27.3,
+          "market_score": 22.2,
+          "median_180d_unit_price_czk": 302.42,
           "min_180d_unit_price_czk": 302.42,
           "max_180d_unit_price_czk": 393.33,
           "regular_receipt_median_unit_price_czk": null,
@@ -363,8 +401,8 @@
           "sanity_cap_applied": false
         },
         "explanations": [
-          "Jednotková cena 302,42 Kč/kg je o 13,1 % nižší než 180denní medián (347,88 Kč/kg).",
-          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců.",
+          "Jednotková cena 332,73 Kč/kg je o 10,0 % vyšší než 180denní medián (302,42 Kč/kg).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů.",
           "Medián aktuálních cen tohoto produktu v ostatních sledovaných řetězcích činí 302,42 Kč/kg."
         ]
       },

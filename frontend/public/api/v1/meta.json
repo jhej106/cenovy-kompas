@@ -1,26 +1,26 @@
 {
   "api_version": "v1",
-  "generated_at": "2026-12-29T20:42:29+00:00",
-  "as_of_date": "2026-12-29",
+  "generated_at": "2026-12-31T12:42:59+00:00",
+  "as_of_date": "2026-12-31",
   "data_mode": "live",
   "chains_count": 6,
   "zones_count": 11,
   "branches_count": 117,
-  "products_count": 3246,
-  "active_offers_count": 5404,
+  "products_count": 3697,
+  "active_offers_count": 4741,
   "budget_month_key": "2026-12",
-  "budget_spent_czk": 32.47,
+  "budget_spent_czk": 39.28,
   "budget_limit_czk": 80.0,
-  "flyers_processed_count": 38,
-  "quarantine_caught_count": 241,
+  "flyers_processed_count": 42,
+  "quarantine_caught_count": 258,
   "receipt_prices_count": 154,
   "monthly_budget_history": [
     {
       "month_key": "2026-12",
-      "spent_czk": 32.47,
-      "input_tokens": 1127676,
-      "output_tokens": 695497,
-      "api_calls": 405
+      "spent_czk": 39.28,
+      "input_tokens": 1346254,
+      "output_tokens": 844396,
+      "api_calls": 478
     }
   ],
   "chain_freshness": [
@@ -29,22 +29,22 @@
       "name": "Albert",
       "short_code": "AL",
       "accent_color": "#0284c7",
-      "flyers_count": 14,
-      "active_offers_count": 2198,
-      "last_flyer_valid_from": "2026-12-27",
-      "last_flyer_valid_to": "2027-01-03",
-      "last_processed_at": "2026-12-25T21:55:31+00:00"
+      "flyers_count": 17,
+      "active_offers_count": 1882,
+      "last_flyer_valid_from": "2027-01-04",
+      "last_flyer_valid_to": "2027-01-12",
+      "last_processed_at": "2026-12-31T12:36:19+00:00"
     },
     {
       "chain_id": "lidl",
       "name": "Lidl",
       "short_code": "LI",
       "accent_color": "#1e3a8a",
-      "flyers_count": 5,
-      "active_offers_count": 193,
+      "flyers_count": 6,
+      "active_offers_count": 188,
       "last_flyer_valid_from": "2026-12-28",
       "last_flyer_valid_to": "2026-12-31",
-      "last_processed_at": "2026-12-29T12:55:43+00:00"
+      "last_processed_at": "2026-12-31T12:36:19+00:00"
     },
     {
       "chain_id": "kaufland",
@@ -52,7 +52,7 @@
       "short_code": "KA",
       "accent_color": "#b91c1c",
       "flyers_count": 12,
-      "active_offers_count": 2026,
+      "active_offers_count": 1990,
       "last_flyer_valid_from": "2026-12-28",
       "last_flyer_valid_to": "2027-01-05",
       "last_processed_at": "2026-12-28T13:33:08+00:00"
@@ -63,7 +63,7 @@
       "short_code": "PE",
       "accent_color": "#e03e2d",
       "flyers_count": 3,
-      "active_offers_count": 441,
+      "active_offers_count": 432,
       "last_flyer_valid_from": "2026-12-27",
       "last_flyer_valid_to": "2027-01-02",
       "last_processed_at": "2026-12-25T22:44:52+00:00"
@@ -74,7 +74,7 @@
       "short_code": "BI",
       "accent_color": "#facc15",
       "flyers_count": 3,
-      "active_offers_count": 297,
+      "active_offers_count": 0,
       "last_flyer_valid_from": "2026-12-23",
       "last_flyer_valid_to": "2026-12-30",
       "last_processed_at": "2026-12-25T21:55:31+00:00"

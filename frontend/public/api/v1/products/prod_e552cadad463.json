@@ -50,6 +50,25 @@
         "valid_from": "2026-12-23",
         "valid_to": "2026-12-29",
         "last_verified_at": "2026-12-25T21:55:31+00:00"
+      },
+      {
+        "id": 9467,
+        "product_id": "prod_e552cadad463",
+        "price_zone_id": "albert_hypermarket",
+        "flyer_id": 39,
+        "price_czk": 22.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 229.0,
+        "loyalty_unit_price_czk": null,
+        "package_size": 100.0,
+        "package_unit": "g",
+        "is_per_100g": true,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-30",
+        "valid_to": "2027-01-05",
+        "last_verified_at": "2026-12-31T12:36:19+00:00"
       }
     ],
     "albert_supermarket": [
@@ -90,12 +109,31 @@
         "valid_from": "2026-12-23",
         "valid_to": "2026-12-29",
         "last_verified_at": "2026-12-25T21:55:31+00:00"
+      },
+      {
+        "id": 9899,
+        "product_id": "prod_e552cadad463",
+        "price_zone_id": "albert_supermarket",
+        "flyer_id": 40,
+        "price_czk": 22.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 229.0,
+        "loyalty_unit_price_czk": null,
+        "package_size": 100.0,
+        "package_unit": "g",
+        "is_per_100g": true,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-30",
+        "valid_to": "2027-01-05",
+        "last_verified_at": "2026-12-31T12:36:19+00:00"
       }
     ]
   },
   "active_offers": [
     {
-      "offer_id": "albert_hypermarket:prod_e552cadad463:3442",
+      "offer_id": "albert_hypermarket:prod_e552cadad463:9467",
       "product_id": "prod_e552cadad463",
       "canonical_name": "PREMIUM Debrecínská pečeně",
       "brand": "PREMIUM",
@@ -112,37 +150,65 @@
       "package_size": 100.0,
       "package_unit": "g",
       "base_unit": "kg",
-      "is_per_100g": false,
+      "is_per_100g": true,
       "min_quantity": 1,
-      "valid_from": "2026-12-23",
-      "valid_to": "2026-12-29",
-      "last_verified_at": "2026-12-25T21:55:31+00:00",
+      "valid_from": "2026-12-30",
+      "valid_to": "2027-01-05",
+      "last_verified_at": "2026-12-31T12:36:19+00:00",
       "standard_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
+        "grade": "C",
+        "score": 40.6,
+        "label_cz": "Často se opakující letáková cena",
+        "is_yearly_low": true,
         "history_mode": "flyer_only",
-        "components": null,
+        "components": {
+          "median_score": 6.1,
+          "rarity_score": 100.0,
+          "percentile_score": 43.8,
+          "market_score": null,
+          "median_180d_unit_price_czk": 234.0,
+          "min_180d_unit_price_czk": 229.0,
+          "max_180d_unit_price_czk": 239.0,
+          "regular_receipt_median_unit_price_czk": null,
+          "promo_weeks_ratio_26w": 0.0769,
+          "min_365d_unit_price_czk": 229.0,
+          "other_chains_median_unit_price_czk": null,
+          "sanity_cap_applied": false
+        },
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Jednotková cena 229,00 Kč/kg je o 2,1 % nižší než 180denní medián (234,00 Kč/kg).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 2 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců."
         ]
       },
       "loyalty_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
+        "grade": "C",
+        "score": 40.6,
+        "label_cz": "Často se opakující letáková cena",
+        "is_yearly_low": true,
         "history_mode": "flyer_only",
-        "components": null,
+        "components": {
+          "median_score": 6.1,
+          "rarity_score": 100.0,
+          "percentile_score": 43.8,
+          "market_score": null,
+          "median_180d_unit_price_czk": 234.0,
+          "min_180d_unit_price_czk": 229.0,
+          "max_180d_unit_price_czk": 239.0,
+          "regular_receipt_median_unit_price_czk": null,
+          "promo_weeks_ratio_26w": 0.0769,
+          "min_365d_unit_price_czk": 229.0,
+          "other_chains_median_unit_price_czk": null,
+          "sanity_cap_applied": false
+        },
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Jednotková cena 229,00 Kč/kg je o 2,1 % nižší než 180denní medián (234,00 Kč/kg).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 2 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců."
         ]
       },
       "shrinkflation": null
     },
     {
-      "offer_id": "albert_supermarket:prod_e552cadad463:3565",
+      "offer_id": "albert_supermarket:prod_e552cadad463:9899",
       "product_id": "prod_e552cadad463",
       "canonical_name": "PREMIUM Debrecínská pečeně",
       "brand": "PREMIUM",
@@ -159,31 +225,59 @@
       "package_size": 100.0,
       "package_unit": "g",
       "base_unit": "kg",
-      "is_per_100g": false,
+      "is_per_100g": true,
       "min_quantity": 1,
-      "valid_from": "2026-12-23",
-      "valid_to": "2026-12-29",
-      "last_verified_at": "2026-12-25T21:55:31+00:00",
+      "valid_from": "2026-12-30",
+      "valid_to": "2027-01-05",
+      "last_verified_at": "2026-12-31T12:36:19+00:00",
       "standard_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
+        "grade": "C",
+        "score": 40.6,
+        "label_cz": "Často se opakující letáková cena",
+        "is_yearly_low": true,
         "history_mode": "flyer_only",
-        "components": null,
+        "components": {
+          "median_score": 6.1,
+          "rarity_score": 100.0,
+          "percentile_score": 43.8,
+          "market_score": null,
+          "median_180d_unit_price_czk": 234.0,
+          "min_180d_unit_price_czk": 229.0,
+          "max_180d_unit_price_czk": 239.0,
+          "regular_receipt_median_unit_price_czk": null,
+          "promo_weeks_ratio_26w": 0.0769,
+          "min_365d_unit_price_czk": 229.0,
+          "other_chains_median_unit_price_czk": null,
+          "sanity_cap_applied": false
+        },
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Jednotková cena 229,00 Kč/kg je o 2,1 % nižší než 180denní medián (234,00 Kč/kg).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 2 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců."
         ]
       },
       "loyalty_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
+        "grade": "C",
+        "score": 40.6,
+        "label_cz": "Často se opakující letáková cena",
+        "is_yearly_low": true,
         "history_mode": "flyer_only",
-        "components": null,
+        "components": {
+          "median_score": 6.1,
+          "rarity_score": 100.0,
+          "percentile_score": 43.8,
+          "market_score": null,
+          "median_180d_unit_price_czk": 234.0,
+          "min_180d_unit_price_czk": 229.0,
+          "max_180d_unit_price_czk": 239.0,
+          "regular_receipt_median_unit_price_czk": null,
+          "promo_weeks_ratio_26w": 0.0769,
+          "min_365d_unit_price_czk": 229.0,
+          "other_chains_median_unit_price_czk": null,
+          "sanity_cap_applied": false
+        },
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Jednotková cena 229,00 Kč/kg je o 2,1 % nižší než 180denní medián (234,00 Kč/kg).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 2 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců."
         ]
       },
       "shrinkflation": null

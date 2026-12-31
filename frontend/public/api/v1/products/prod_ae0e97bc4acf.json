@@ -36,7 +36,7 @@
         "id": 3463,
         "product_id": "prod_ae0e97bc4acf",
         "price_zone_id": "albert_hypermarket",
-        "flyer_id": 19,
+        "flyer_id": 39,
         "price_czk": 21.9,
         "loyalty_price_czk": null,
         "unit_price_czk": 219.0,
@@ -48,8 +48,8 @@
         "loyalty_only": false,
         "price_type": "flyer_promo",
         "valid_from": "2026-12-23",
-        "valid_to": "2026-12-29",
-        "last_verified_at": "2026-12-25T21:55:31+00:00"
+        "valid_to": "2027-01-05",
+        "last_verified_at": "2026-12-31T12:36:19+00:00"
       }
     ],
     "albert_supermarket": [
@@ -76,7 +76,7 @@
         "id": 3586,
         "product_id": "prod_ae0e97bc4acf",
         "price_zone_id": "albert_supermarket",
-        "flyer_id": 20,
+        "flyer_id": 40,
         "price_czk": 21.9,
         "loyalty_price_czk": null,
         "unit_price_czk": 219.0,
@@ -88,8 +88,8 @@
         "loyalty_only": false,
         "price_type": "flyer_promo",
         "valid_from": "2026-12-23",
-        "valid_to": "2026-12-29",
-        "last_verified_at": "2026-12-25T21:55:31+00:00"
+        "valid_to": "2027-01-05",
+        "last_verified_at": "2026-12-31T12:36:19+00:00"
       }
     ]
   },
@@ -115,8 +115,8 @@
       "is_per_100g": true,
       "min_quantity": 1,
       "valid_from": "2026-12-23",
-      "valid_to": "2026-12-29",
-      "last_verified_at": "2026-12-25T21:55:31+00:00",
+      "valid_to": "2027-01-05",
+      "last_verified_at": "2026-12-31T12:36:19+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -162,8 +162,8 @@
       "is_per_100g": true,
       "min_quantity": 1,
       "valid_from": "2026-12-23",
-      "valid_to": "2026-12-29",
-      "last_verified_at": "2026-12-25T21:55:31+00:00",
+      "valid_to": "2027-01-05",
+      "last_verified_at": "2026-12-31T12:36:19+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,

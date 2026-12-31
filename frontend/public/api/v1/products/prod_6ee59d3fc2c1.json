@@ -95,7 +95,7 @@
   },
   "active_offers": [
     {
-      "offer_id": "albert_hypermarket:prod_6ee59d3fc2c1:3712",
+      "offer_id": "albert_hypermarket:prod_6ee59d3fc2c1:1373",
       "product_id": "prod_6ee59d3fc2c1",
       "canonical_name": "Excellent Trio pomazánka",
       "brand": "Excellent",
@@ -115,7 +115,7 @@
       "is_per_100g": false,
       "min_quantity": 1,
       "valid_from": "2026-12-23",
-      "valid_to": "2026-12-29",
+      "valid_to": "2027-01-03",
       "last_verified_at": "2026-12-25T21:55:31+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
@@ -142,7 +142,7 @@
       "shrinkflation": null
     },
     {
-      "offer_id": "albert_supermarket:prod_6ee59d3fc2c1:3768",
+      "offer_id": "albert_supermarket:prod_6ee59d3fc2c1:1805",
       "product_id": "prod_6ee59d3fc2c1",
       "canonical_name": "Excellent Trio pomazánka",
       "brand": "Excellent",
@@ -162,7 +162,7 @@
       "is_per_100g": false,
       "min_quantity": 1,
       "valid_from": "2026-12-23",
-      "valid_to": "2026-12-29",
+      "valid_to": "2027-01-03",
       "last_verified_at": "2026-12-25T21:55:31+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",

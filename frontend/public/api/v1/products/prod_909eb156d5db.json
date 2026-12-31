@@ -1,0 +1,39 @@
+{
+  "product": {
+    "id": "prod_909eb156d5db",
+    "canonical_name": "Nature's Promise Bio Mrkev",
+    "brand": "Nature's Promise",
+    "category_slug": "produce",
+    "ean_primary": null,
+    "current_package_size": 750.0,
+    "current_package_unit": "g",
+    "base_unit": "kg",
+    "created_at": "2026-12-31T12:41:32+00:00",
+    "updated_at": "2026-12-31T12:36:19+00:00"
+  },
+  "history_by_zone": {
+    "albert_supermarket": [
+      {
+        "id": 10174,
+        "product_id": "prod_909eb156d5db",
+        "price_zone_id": "albert_supermarket",
+        "flyer_id": 41,
+        "price_czk": 39.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 53.2,
+        "loyalty_unit_price_czk": null,
+        "package_size": 750.0,
+        "package_unit": "g",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2027-01-04",
+        "valid_to": "2027-01-12",
+        "last_verified_at": "2026-12-31T12:36:19+00:00"
+      }
+    ]
+  },
+  "active_offers": [],
+  "shrinkflation_events": []
+}

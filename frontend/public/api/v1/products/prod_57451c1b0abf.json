@@ -1,0 +1,39 @@
+{
+  "product": {
+    "id": "prod_57451c1b0abf",
+    "canonical_name": "Giana Tuňákový salát",
+    "brand": "Giana",
+    "category_slug": "pantry",
+    "ean_primary": null,
+    "current_package_size": 185.0,
+    "current_package_unit": "g",
+    "base_unit": "kg",
+    "created_at": "2026-12-31T12:41:30+00:00",
+    "updated_at": "2026-12-31T12:36:19+00:00"
+  },
+  "history_by_zone": {
+    "albert_supermarket": [
+      {
+        "id": 10113,
+        "product_id": "prod_57451c1b0abf",
+        "price_zone_id": "albert_supermarket",
+        "flyer_id": 41,
+        "price_czk": 34.9,
+        "loyalty_price_czk": 29.9,
+        "unit_price_czk": 188.65,
+        "loyalty_unit_price_czk": 161.62,
+        "package_size": 185.0,
+        "package_unit": "g",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2027-01-04",
+        "valid_to": "2027-01-12",
+        "last_verified_at": "2026-12-31T12:36:19+00:00"
+      }
+    ]
+  },
+  "active_offers": [],
+  "shrinkflation_events": []
+}

@@ -5,11 +5,11 @@
     "brand": "Bohemia",
     "category_slug": "pantry",
     "ean_primary": null,
-    "current_package_size": 65.0,
+    "current_package_size": 200.0,
     "current_package_unit": "g",
     "base_unit": "kg",
     "created_at": "2026-12-25T21:21:10+00:00",
-    "updated_at": "2026-12-29T20:30:16+00:00"
+    "updated_at": "2026-12-31T12:36:19+00:00"
   },
   "history_by_zone": {
     "lidl_national": [
@@ -231,8 +231,8 @@
         "loyalty_only": false,
         "price_type": "flyer_promo",
         "valid_from": "2026-12-27",
-        "valid_to": "2027-01-03",
-        "last_verified_at": "2026-12-25T21:18:50+00:00"
+        "valid_to": "2026-12-29",
+        "last_verified_at": "2026-12-31T12:36:19+00:00"
       },
       {
         "id": 1254,
@@ -250,8 +250,8 @@
         "loyalty_only": false,
         "price_type": "flyer_promo",
         "valid_from": "2026-12-27",
-        "valid_to": "2027-01-03",
-        "last_verified_at": "2026-12-25T21:18:50+00:00"
+        "valid_to": "2026-12-29",
+        "last_verified_at": "2026-12-31T12:36:19+00:00"
       },
       {
         "id": 3050,
@@ -269,8 +269,27 @@
         "loyalty_only": false,
         "price_type": "flyer_promo",
         "valid_from": "2026-12-27",
-        "valid_to": "2027-01-03",
-        "last_verified_at": "2026-12-25T21:18:50+00:00"
+        "valid_to": "2026-12-29",
+        "last_verified_at": "2026-12-31T12:36:19+00:00"
+      },
+      {
+        "id": 9543,
+        "product_id": "prod_f8d7200e1051",
+        "price_zone_id": "albert_hypermarket",
+        "flyer_id": 39,
+        "price_czk": 49.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 249.5,
+        "loyalty_unit_price_czk": null,
+        "package_size": 200.0,
+        "package_unit": "g",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-30",
+        "valid_to": "2027-01-05",
+        "last_verified_at": "2026-12-31T12:36:19+00:00"
       }
     ],
     "albert_supermarket": [
@@ -290,8 +309,8 @@
         "loyalty_only": false,
         "price_type": "flyer_promo",
         "valid_from": "2026-12-27",
-        "valid_to": "2027-01-03",
-        "last_verified_at": "2026-12-25T21:18:50+00:00"
+        "valid_to": "2026-12-29",
+        "last_verified_at": "2026-12-31T12:36:19+00:00"
       },
       {
         "id": 1686,
@@ -309,8 +328,8 @@
         "loyalty_only": false,
         "price_type": "flyer_promo",
         "valid_from": "2026-12-27",
-        "valid_to": "2027-01-03",
-        "last_verified_at": "2026-12-25T21:18:50+00:00"
+        "valid_to": "2026-12-29",
+        "last_verified_at": "2026-12-31T12:36:19+00:00"
       },
       {
         "id": 3233,
@@ -328,8 +347,27 @@
         "loyalty_only": false,
         "price_type": "flyer_promo",
         "valid_from": "2026-12-27",
-        "valid_to": "2027-01-03",
-        "last_verified_at": "2026-12-25T21:18:50+00:00"
+        "valid_to": "2026-12-29",
+        "last_verified_at": "2026-12-31T12:36:19+00:00"
+      },
+      {
+        "id": 9976,
+        "product_id": "prod_f8d7200e1051",
+        "price_zone_id": "albert_supermarket",
+        "flyer_id": 40,
+        "price_czk": 49.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 249.5,
+        "loyalty_unit_price_czk": null,
+        "package_size": 200.0,
+        "package_unit": "g",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-30",
+        "valid_to": "2027-01-05",
+        "last_verified_at": "2026-12-31T12:36:19+00:00"
       }
     ],
     "globus_hypermarket": [
@@ -374,53 +412,6 @@
     ]
   },
   "active_offers": [
-    {
-      "offer_id": "billa_standard:prod_f8d7200e1051:3790",
-      "product_id": "prod_f8d7200e1051",
-      "canonical_name": "Bohemia Chips",
-      "brand": "Bohemia",
-      "category_slug": "pantry",
-      "subcategory_slug": "sweets_snacks",
-      "ean_primary": null,
-      "chain_id": "billa",
-      "price_zone_id": "billa_standard",
-      "price_czk": 39.9,
-      "loyalty_price_czk": null,
-      "loyalty_only": false,
-      "unit_price_czk": 173.48,
-      "loyalty_unit_price_czk": null,
-      "package_size": 230.0,
-      "package_unit": "g",
-      "base_unit": "kg",
-      "is_per_100g": false,
-      "min_quantity": 1,
-      "valid_from": "2026-12-23",
-      "valid_to": "2026-12-29",
-      "last_verified_at": "2026-12-25T21:55:31+00:00",
-      "standard_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "loyalty_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "shrinkflation": null
-    },
     {
       "offer_id": "globus_hypermarket:prod_f8d7200e1051:9090",
       "product_id": "prod_f8d7200e1051",
@@ -469,7 +460,7 @@
       "shrinkflation": null
     },
     {
-      "offer_id": "albert_hypermarket:prod_f8d7200e1051:3050",
+      "offer_id": "albert_hypermarket:prod_f8d7200e1051:9543",
       "product_id": "prod_f8d7200e1051",
       "canonical_name": "Bohemia Chips",
       "brand": "Bohemia",
@@ -478,75 +469,75 @@
       "ean_primary": null,
       "chain_id": "albert",
       "price_zone_id": "albert_hypermarket",
-      "price_czk": 29.9,
-      "loyalty_price_czk": 23.0,
+      "price_czk": 49.9,
+      "loyalty_price_czk": null,
       "loyalty_only": false,
-      "unit_price_czk": 230.0,
-      "loyalty_unit_price_czk": 176.92,
-      "package_size": 130.0,
+      "unit_price_czk": 249.5,
+      "loyalty_unit_price_czk": null,
+      "package_size": 200.0,
       "package_unit": "g",
       "base_unit": "kg",
       "is_per_100g": false,
       "min_quantity": 1,
-      "valid_from": "2026-12-27",
-      "valid_to": "2027-01-03",
-      "last_verified_at": "2026-12-25T21:18:50+00:00",
+      "valid_from": "2026-12-30",
+      "valid_to": "2027-01-05",
+      "last_verified_at": "2026-12-31T12:36:19+00:00",
       "standard_rating": {
         "grade": "C",
-        "score": 57.8,
+        "score": 53.6,
         "label_cz": "Často se opakující letáková cena",
-        "is_yearly_low": true,
+        "is_yearly_low": false,
         "history_mode": "flyer_only",
         "components": {
-          "median_score": 40.9,
+          "median_score": 20.2,
           "rarity_score": 100.0,
-          "percentile_score": 66.7,
-          "market_score": 10.6,
+          "percentile_score": 54.5,
+          "market_score": 85.9,
           "median_180d_unit_price_czk": 268.46,
           "min_180d_unit_price_czk": 230.0,
           "max_180d_unit_price_czk": 268.46,
           "regular_receipt_median_unit_price_czk": null,
           "promo_weeks_ratio_26w": 0.0385,
           "min_365d_unit_price_czk": 230.0,
-          "other_chains_median_unit_price_czk": 199.6,
+          "other_chains_median_unit_price_czk": 306.73,
           "sanity_cap_applied": false
         },
         "explanations": [
-          "Jednotková cena 230,00 Kč/kg je o 14,3 % nižší než 180denní medián (268,46 Kč/kg).",
-          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců.",
-          "Medián aktuálních cen tohoto produktu v ostatních sledovaných řetězcích činí 199,60 Kč/kg."
+          "Jednotková cena 249,50 Kč/kg je o 7,1 % nižší než 180denní medián (268,46 Kč/kg).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů.",
+          "Medián aktuálních cen tohoto produktu v ostatních sledovaných řetězcích činí 306,73 Kč/kg."
         ]
       },
       "loyalty_rating": {
-        "grade": "A",
-        "score": 82.6,
-        "label_cz": "Historicky mimořádně výhodná cena",
-        "is_yearly_low": true,
+        "grade": "C",
+        "score": 35.0,
+        "label_cz": "Často se opakující letáková cena",
+        "is_yearly_low": false,
         "history_mode": "flyer_only",
         "components": {
-          "median_score": 82.9,
+          "median_score": 0.0,
           "rarity_score": 100.0,
-          "percentile_score": 66.7,
-          "market_score": 69.7,
-          "median_180d_unit_price_czk": 249.23,
+          "percentile_score": 27.3,
+          "market_score": 76.4,
+          "median_180d_unit_price_czk": 230.0,
           "min_180d_unit_price_czk": 176.92,
           "max_180d_unit_price_czk": 268.46,
           "regular_receipt_median_unit_price_czk": null,
           "promo_weeks_ratio_26w": 0.0385,
           "min_365d_unit_price_czk": 176.92,
-          "other_chains_median_unit_price_czk": 199.6,
-          "sanity_cap_applied": false
+          "other_chains_median_unit_price_czk": 291.34,
+          "sanity_cap_applied": true
         },
         "explanations": [
-          "Jednotková cena 176,92 Kč/kg je o 29,0 % nižší než 180denní medián (249,23 Kč/kg).",
-          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců.",
-          "Medián aktuálních cen tohoto produktu v ostatních sledovaných řetězcích činí 199,60 Kč/kg."
+          "Jednotková cena 249,50 Kč/kg je o 8,5 % vyšší než 180denní medián (230,00 Kč/kg).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů.",
+          "Medián aktuálních cen tohoto produktu v ostatních sledovaných řetězcích činí 291,34 Kč/kg."
         ]
       },
       "shrinkflation": null
     },
     {
-      "offer_id": "albert_supermarket:prod_f8d7200e1051:3233",
+      "offer_id": "albert_supermarket:prod_f8d7200e1051:9976",
       "product_id": "prod_f8d7200e1051",
       "canonical_name": "Bohemia Chips",
       "brand": "Bohemia",
@@ -555,69 +546,69 @@
       "ean_primary": null,
       "chain_id": "albert",
       "price_zone_id": "albert_supermarket",
-      "price_czk": 29.9,
-      "loyalty_price_czk": 23.0,
+      "price_czk": 49.9,
+      "loyalty_price_czk": null,
       "loyalty_only": false,
-      "unit_price_czk": 230.0,
-      "loyalty_unit_price_czk": 176.92,
-      "package_size": 130.0,
+      "unit_price_czk": 249.5,
+      "loyalty_unit_price_czk": null,
+      "package_size": 200.0,
       "package_unit": "g",
       "base_unit": "kg",
       "is_per_100g": false,
       "min_quantity": 1,
-      "valid_from": "2026-12-27",
-      "valid_to": "2027-01-03",
-      "last_verified_at": "2026-12-25T21:18:50+00:00",
+      "valid_from": "2026-12-30",
+      "valid_to": "2027-01-05",
+      "last_verified_at": "2026-12-31T12:36:19+00:00",
       "standard_rating": {
         "grade": "C",
-        "score": 57.8,
+        "score": 53.6,
         "label_cz": "Často se opakující letáková cena",
-        "is_yearly_low": true,
+        "is_yearly_low": false,
         "history_mode": "flyer_only",
         "components": {
-          "median_score": 40.9,
+          "median_score": 20.2,
           "rarity_score": 100.0,
-          "percentile_score": 66.7,
-          "market_score": 10.6,
+          "percentile_score": 54.5,
+          "market_score": 85.9,
           "median_180d_unit_price_czk": 268.46,
           "min_180d_unit_price_czk": 230.0,
           "max_180d_unit_price_czk": 268.46,
           "regular_receipt_median_unit_price_czk": null,
           "promo_weeks_ratio_26w": 0.0385,
           "min_365d_unit_price_czk": 230.0,
-          "other_chains_median_unit_price_czk": 199.6,
+          "other_chains_median_unit_price_czk": 306.73,
           "sanity_cap_applied": false
         },
         "explanations": [
-          "Jednotková cena 230,00 Kč/kg je o 14,3 % nižší než 180denní medián (268,46 Kč/kg).",
-          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců.",
-          "Medián aktuálních cen tohoto produktu v ostatních sledovaných řetězcích činí 199,60 Kč/kg."
+          "Jednotková cena 249,50 Kč/kg je o 7,1 % nižší než 180denní medián (268,46 Kč/kg).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů.",
+          "Medián aktuálních cen tohoto produktu v ostatních sledovaných řetězcích činí 306,73 Kč/kg."
         ]
       },
       "loyalty_rating": {
-        "grade": "A",
-        "score": 82.6,
-        "label_cz": "Historicky mimořádně výhodná cena",
-        "is_yearly_low": true,
+        "grade": "C",
+        "score": 35.0,
+        "label_cz": "Často se opakující letáková cena",
+        "is_yearly_low": false,
         "history_mode": "flyer_only",
         "components": {
-          "median_score": 82.9,
+          "median_score": 0.0,
           "rarity_score": 100.0,
-          "percentile_score": 66.7,
-          "market_score": 69.7,
-          "median_180d_unit_price_czk": 249.23,
+          "percentile_score": 27.3,
+          "market_score": 76.4,
+          "median_180d_unit_price_czk": 230.0,
           "min_180d_unit_price_czk": 176.92,
           "max_180d_unit_price_czk": 268.46,
           "regular_receipt_median_unit_price_czk": null,
           "promo_weeks_ratio_26w": 0.0385,
           "min_365d_unit_price_czk": 176.92,
-          "other_chains_median_unit_price_czk": 199.6,
-          "sanity_cap_applied": false
+          "other_chains_median_unit_price_czk": 291.34,
+          "sanity_cap_applied": true
         },
         "explanations": [
-          "Jednotková cena 176,92 Kč/kg je o 29,0 % nižší než 180denní medián (249,23 Kč/kg).",
-          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců.",
-          "Medián aktuálních cen tohoto produktu v ostatních sledovaných řetězcích činí 199,60 Kč/kg."
+          "Jednotková cena 249,50 Kč/kg je o 8,5 % vyšší než 180denní medián (230,00 Kč/kg).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů.",
+          "Medián aktuálních cen tohoto produktu v ostatních sledovaných řetězcích činí 291,34 Kč/kg."
         ]
       },
       "shrinkflation": null
