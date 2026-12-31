@@ -273,7 +273,7 @@ export function FilterSortBar({
                 type="button"
                 onClick={() => onSearchChange('')}
                 aria-label={t.clearSearchAria}
-                className="tactile-press inline-flex h-11 w-11 items-center justify-center text-neutral-500 hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white"
+                className="tactile-press inline-flex h-11 w-11 items-center justify-center rounded-lg text-neutral-500 hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -650,7 +650,7 @@ export function FilterSortBar({
                     triggerHaptic(6);
                     onResetAdvancedFilters();
                   }}
-                  className="v2-hover-underline tactile-press inline-flex min-h-[32px] shrink-0 items-center gap-1 whitespace-nowrap text-[11px] font-medium text-neutral-700 hover:text-neutral-950 dark:text-neutral-300 dark:hover:text-white"
+                  className="v2-hover-underline tactile-press inline-flex min-h-[32px] shrink-0 items-center gap-1 whitespace-nowrap rounded-md px-1.5 text-[11px] font-medium text-neutral-700 hover:text-neutral-950 dark:text-neutral-300 dark:hover:text-white"
                 >
                   <RotateCcw className="h-3 w-3 shrink-0" />
                   <span className="sm:hidden">{t.clearBtn}</span>

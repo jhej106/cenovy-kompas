@@ -743,7 +743,9 @@ export function ProductDetailModal({
                     triggerHaptic(5);
                     setIsWatchPanelOpen((prev) => !prev);
                   }}
-                  className="tactile-press flex min-h-[50px] w-full items-center justify-between gap-3 px-4 py-3 text-left transition hover:bg-neutral-50 dark:hover:bg-neutral-800/60"
+                  className={`v2-accordion-trigger flex min-h-[50px] w-full items-center justify-between gap-3 px-4 py-3 text-left hover:bg-neutral-50 dark:hover:bg-neutral-800/60 ${
+                    isWatchPanelOpen ? 'rounded-t-xl' : 'rounded-xl'
+                  }`}
                 >
                   <div className="flex min-w-0 items-center gap-2.5">
                     {watchEntry ? (
@@ -899,7 +901,9 @@ export function ProductDetailModal({
                       triggerHaptic(5);
                       setIsBreakdownOpen((prev) => !prev);
                     }}
-                    className="tactile-press flex min-h-[48px] w-full items-center justify-between gap-3 px-4 py-3 text-left transition hover:bg-neutral-50 dark:hover:bg-neutral-800/60"
+                    className={`v2-accordion-trigger flex min-h-[48px] w-full items-center justify-between gap-3 px-4 py-3 text-left hover:bg-neutral-50 dark:hover:bg-neutral-800/60 ${
+                      isBreakdownOpen ? 'rounded-t-xl' : 'rounded-xl'
+                    }`}
                   >
                     <div className="flex min-w-0 items-center gap-2.5">
                       <BarChart3 className="h-4 w-4 shrink-0 text-neutral-900 dark:text-neutral-100" />
@@ -948,7 +952,9 @@ export function ProductDetailModal({
                     triggerHaptic(5);
                     setIsStoresOpen((prev) => !prev);
                   }}
-                  className="tactile-press flex min-h-[48px] w-full items-center justify-between gap-3 px-4 py-3 text-left transition hover:bg-neutral-50 dark:hover:bg-neutral-800/60"
+                  className={`v2-accordion-trigger flex min-h-[48px] w-full items-center justify-between gap-3 px-4 py-3 text-left hover:bg-neutral-50 dark:hover:bg-neutral-800/60 ${
+                    isStoresOpen ? 'rounded-t-xl' : 'rounded-xl'
+                  }`}
                 >
                   <div className="flex min-w-0 items-center gap-2.5">
                     <Store className="h-4 w-4 shrink-0 text-neutral-900 dark:text-neutral-100" />

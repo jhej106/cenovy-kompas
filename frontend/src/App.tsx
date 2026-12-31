@@ -10,6 +10,7 @@ import {
   useMemo,
   useRef,
   useState,
+  type CSSProperties,
 } from 'react';
 import { BranchSelectorModal } from './components/BranchSelectorModal';
 import { CompactOfferRow } from './components/CompactOfferRow';
@@ -808,33 +809,45 @@ export function App() {
         )}
 
         {activeTab === 'roadmap' ? (
-          <RoadmapPage onBack={() => handleTabChange('offers')} />
+          <div className="v2-lang-wave" style={{ '--lang-wave-idx': 1 } as CSSProperties}>
+            <RoadmapPage onBack={() => handleTabChange('offers')} />
+          </div>
         ) : initialLoading ? (
-          <div className="space-y-3" aria-label={t.initialLoading}>
+          <div
+            className="v2-lang-wave space-y-3"
+            style={{ '--lang-wave-idx': 1 } as CSSProperties}
+            aria-label={t.initialLoading}
+          >
             <div className="skeleton-shimmer h-36 rounded-xl border border-neutral-200 bg-white dark:border-neutral-800 dark:bg-[#141414]" />
             <OfferCardSkeleton viewMode={viewMode} />
           </div>
         ) : activeTab === 'watchlist' ? (
-          <WatchlistView
-            watchlist={watchlist}
-            watchlistHits={watchlistHits}
-            catalogMap={catalogMap}
-            activeOffers={activeOffers}
-            chainsMap={chainsMap}
-            loyaltyMode={loyaltyMode}
-            openFoodFactsEnabled={openFoodFactsEnabled}
-            notificationsSupported={notificationsSupported}
-            notificationsEnabled={notificationsEnabled}
-            notificationsPermission={notificationsPermission}
-            onEnableNotifications={enableNotifications}
-            onDisableNotifications={disableNotifications}
-            onSelectProduct={handleSelectProduct}
-            onRemoveWatch={(productId) => handleToggleWatchWithToast(productId, null)}
-            onUpdateTargetPrice={handleUpdateTargetWithToast}
-            onSwitchToOffers={() => handleTabChange('offers')}
-          />
+          <div className="v2-lang-wave" style={{ '--lang-wave-idx': 1 } as CSSProperties}>
+            <WatchlistView
+              watchlist={watchlist}
+              watchlistHits={watchlistHits}
+              catalogMap={catalogMap}
+              activeOffers={activeOffers}
+              chainsMap={chainsMap}
+              loyaltyMode={loyaltyMode}
+              openFoodFactsEnabled={openFoodFactsEnabled}
+              notificationsSupported={notificationsSupported}
+              notificationsEnabled={notificationsEnabled}
+              notificationsPermission={notificationsPermission}
+              onEnableNotifications={enableNotifications}
+              onDisableNotifications={disableNotifications}
+              onSelectProduct={handleSelectProduct}
+              onRemoveWatch={(productId) => handleToggleWatchWithToast(productId, null)}
+              onUpdateTargetPrice={handleUpdateTargetWithToast}
+              onSwitchToOffers={() => handleTabChange('offers')}
+            />
+          </div>
         ) : (
           <>
+            <div
+              className="v2-lang-wave"
+              style={{ '--lang-wave-idx': 0 } as CSSProperties}
+            >
             <FilterSortBar
               searchQuery={searchQuery}
               onSearchChange={setSearchQuery}
@@ -868,7 +881,12 @@ export function App() {
               onResetAdvancedFilters={resetAdvancedFilters}
               totalResultsCount={totalDisplayed}
             />
+            </div>
 
+            <div
+              className="v2-lang-wave space-y-3 md:space-y-4"
+              style={{ '--lang-wave-idx': 1 } as CSSProperties}
+            >
             {zonesLoading && (
               <div className="space-y-2" aria-label={t.updatingZones}>
                 <p className="text-xs text-neutral-600 dark:text-neutral-400">
@@ -982,13 +1000,17 @@ export function App() {
                 </LiquidFillButton>
               </div>
             )}
+            </div>
           </>
         )}
       </main>
 
       {/* Patička s právními informacemi a otevřenou metodikou */}
       <footer className="safe-x safe-bottom mt-10 border-t border-neutral-200 bg-white pt-6 text-xs text-neutral-600 dark:border-neutral-800 dark:bg-[#141414] dark:text-neutral-400">
-        <div className="pb-16 sm:pb-2">
+        <div
+          className="v2-lang-wave pb-16 sm:pb-2"
+          style={{ '--lang-wave-idx': 2 } as CSSProperties}
+        >
           <div className="mx-auto flex max-w-6xl flex-col justify-between gap-3 sm:flex-row sm:items-center">
             <p>
               <strong className="text-neutral-900 dark:text-neutral-200">{t.appTitle}</strong> ·{' '}

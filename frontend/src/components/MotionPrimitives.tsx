@@ -641,7 +641,7 @@ export function ScrambleText({
 }
 
 /**
- * #17 Swipe-to-Action – na dotyku odhalí tlačítko Odebrat posunem řádku doleva.
+ * #17 Swipe-to-Action – na dotyku odhalí tlačítko Odebrat posunem řádku doleva beze švu a mezery.
  */
 export function SwipeToActionRow({
   onAction,
@@ -656,23 +656,59 @@ export function SwipeToActionRow({
 }) {
   const [offsetX, setOffsetX] = useState(0);
   const [swiping, setSwiping] = useState(false);
+  const [closing, setClosing] = useState(false);
   const startRef = useRef<{ x: number; y: number; base: number } | null>(null);
   const lockedAxisRef = useRef<'x' | 'y' | null>(null);
-  const REVEAL_PX = 84;
+  const closeTimerRef = useRef<number | null>(null);
+  const REVEAL_PX = 90;
+  const UNDERLAP_PX = 48;
+
+  useEffect(() => {
+    return () => {
+      if (closeTimerRef.current !== null) window.clearTimeout(closeTimerRef.current);
+    };
+  }, []);
 
   const isNonTouchDesktop = () =>
     typeof window !== 'undefined' &&
     window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
     navigator.maxTouchPoints === 0;
 
-  const revealWidth =
-    offsetX < -8 ? Math.min(REVEAL_PX + 24, Math.round(-offsetX)) : 0;
-  const isRevealed = revealWidth > 0;
+  const exposedPx = Math.max(0, Math.round(-offsetX));
+  const isRevealed = offsetX < -8;
+  const isBackdropActive = offsetX < -1 || closing;
+  const backdropWidthCss =
+    exposedPx > 0
+      ? `min(100%, ${exposedPx + UNDERLAP_PX}px)`
+      : `${REVEAL_PX + UNDERLAP_PX}px`;
+
+  const clearCloseTimer = () => {
+    if (closeTimerRef.current !== null) {
+      window.clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+  };
+
+  const closeRow = () => {
+    clearCloseTimer();
+    if (offsetX < -1) {
+      setClosing(true);
+      closeTimerRef.current = window.setTimeout(() => {
+        closeTimerRef.current = null;
+        setClosing(false);
+      }, 260);
+    } else {
+      setClosing(false);
+    }
+    setOffsetX(0);
+  };
 
   const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
     if (isNonTouchDesktop()) return;
     const touch = e.touches[0];
     if (!touch) return;
+    clearCloseTimer();
+    setClosing(false);
     startRef.current = { x: touch.clientX, y: touch.clientY, base: offsetX };
     lockedAxisRef.current = null;
     setSwiping(true);
@@ -699,7 +735,7 @@ export function SwipeToActionRow({
       raw > 0
         ? Math.min(14, raw * 0.25)
         : raw < -REVEAL_PX
-          ? -REVEAL_PX - Math.min(22, (-raw - REVEAL_PX) * 0.3)
+          ? -REVEAL_PX - Math.min(24, (-raw - REVEAL_PX) * 0.3)
           : raw;
     setOffsetX(clamped);
   };
@@ -710,37 +746,40 @@ export function SwipeToActionRow({
     startRef.current = null;
     lockedAxisRef.current = null;
     if (offsetX <= -46 && !isNonTouchDesktop()) {
+      clearCloseTimer();
+      setClosing(false);
       setOffsetX(-REVEAL_PX);
       triggerHaptic(6);
     } else {
-      setOffsetX(0);
+      closeRow();
     }
   };
 
   return (
     <div className={`relative overflow-hidden rounded-xl ${className}`}>
-      {/* Akce Odebrat se vyrenderuje se šířkou odkryté mezery až při aktivním tahu prstem doleva (offsetX < -8px) */}
+      {/* Červené pozadí souvisle pokračuje 48px pod zakulacenou přední kartu – nulová mezera i rohy */}
       <div
         data-swipe-action="true"
         aria-hidden={!isRevealed}
         style={{
-          width: isRevealed ? `${revealWidth}px` : '0px',
-          opacity: isRevealed ? 1 : 0,
-          visibility: isRevealed ? 'visible' : 'hidden',
+          width: isBackdropActive ? backdropWidthCss : '0px',
+          opacity: isBackdropActive ? 1 : 0,
+          visibility: isBackdropActive ? 'visible' : 'hidden',
           pointerEvents: isRevealed ? 'auto' : 'none',
         }}
-        className="absolute inset-y-0 right-0 flex items-center justify-center overflow-hidden bg-rose-600 text-white"
+        className="absolute inset-y-0 right-0 flex items-stretch justify-end overflow-hidden bg-rose-600 text-white"
       >
         <button
           type="button"
           tabIndex={isRevealed ? 0 : -1}
+          style={{ width: `${Math.max(REVEAL_PX, exposedPx)}px` }}
           onClick={() => {
             triggerHaptic(10);
-            setOffsetX(0);
+            closeRow();
             onAction();
           }}
           aria-label={actionLabel}
-          className="flex h-full min-h-[44px] w-full flex-col items-center justify-center gap-0.5 text-[10px] font-semibold"
+          className="flex h-full min-h-[44px] shrink-0 flex-col items-center justify-center gap-0.5 text-[10px] font-semibold"
         >
           <Trash2 className="h-4 w-4 shrink-0" />
           <span className="whitespace-nowrap">{actionLabel}</span>
@@ -754,9 +793,7 @@ export function SwipeToActionRow({
         style={{
           touchAction: 'pan-y',
           transform: `translateX(${offsetX.toFixed(1)}px)`,
-          transition: swiping
-            ? 'none'
-            : `transform ${MOTION_MS.accordion}ms cubic-bezier(0.34, 1.56, 0.64, 1)`,
+          transition: swiping ? 'none' : 'transform 240ms cubic-bezier(0.22, 1, 0.36, 1)',
         }}
         className="relative z-10"
       >
@@ -1053,5 +1090,119 @@ export function GooeyQuickMenu({
         </div>
       </div>
     </>
+  );
+}
+
+/**
+ * V2 Language Switch A: Segmentové najíždění znaků/slov (Slot Roll / letištní tabule).
+ * Starý text odjede nahoru, nový plynule najede zespodu s maskovaným ořezem a bez layout skoku.
+ */
+export function SlotRollText({
+  text,
+  className = '',
+  splitBy = 'char',
+  charStepMs = 30,
+}: {
+  text: string;
+  className?: string;
+  splitBy?: 'char' | 'word';
+  charStepMs?: number;
+}) {
+  const [state, setState] = useState<{
+    current: string;
+    previous: string | null;
+    seq: number;
+  }>({ current: text, previous: null, seq: 0 });
+  const timerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    setState((prev) => {
+      if (prev.current === text) return prev;
+      if (prefersReducedMotion()) {
+        return { current: text, previous: null, seq: prev.seq + 1 };
+      }
+      return { current: text, previous: prev.current, seq: prev.seq + 1 };
+    });
+  }, [text]);
+
+  useEffect(() => {
+    if (state.previous === null) return;
+    if (timerRef.current !== null) window.clearTimeout(timerRef.current);
+    const curUnits =
+      splitBy === 'char'
+        ? Array.from(state.current)
+        : state.current.split(/(\s+)/).filter((part) => part.length > 0);
+    const prevUnits =
+      splitBy === 'char'
+        ? Array.from(state.previous)
+        : state.previous.split(/(\s+)/).filter((part) => part.length > 0);
+    const maxSlots = Math.max(curUnits.length, prevUnits.length);
+    const totalMs = 320 + maxSlots * charStepMs;
+    timerRef.current = window.setTimeout(() => {
+      timerRef.current = null;
+      setState((prev) => (prev.previous === null ? prev : { ...prev, previous: null }));
+    }, totalMs);
+    return () => {
+      if (timerRef.current !== null) {
+        window.clearTimeout(timerRef.current);
+        timerRef.current = null;
+      }
+    };
+  }, [charStepMs, splitBy, state.current, state.previous, state.seq]);
+
+  if (state.previous === null) {
+    return (
+      <span data-slot-roll="idle" className={`inline-block whitespace-nowrap ${className}`}>
+        {state.current}
+      </span>
+    );
+  }
+
+  const curUnits =
+    splitBy === 'char'
+      ? Array.from(state.current)
+      : state.current.split(/(\s+)/).filter((part) => part.length > 0);
+  const prevUnits =
+    splitBy === 'char'
+      ? Array.from(state.previous)
+      : state.previous.split(/(\s+)/).filter((part) => part.length > 0);
+  const slotCount = Math.max(curUnits.length, prevUnits.length);
+
+  return (
+    <span
+      data-slot-roll="active"
+      className={`inline-flex items-baseline overflow-hidden whitespace-nowrap ${className}`}
+    >
+      {Array.from({ length: slotCount }).map((_, idx) => {
+        const curUnit = curUnits[idx] ?? '';
+        const prevUnit = prevUnits[idx] ?? '';
+        const delayStyle = { '--slot-delay': `${idx * charStepMs}ms` } as CSSProperties;
+        return (
+          <span
+            key={`slot-${idx}`}
+            className="relative inline-block overflow-hidden align-bottom"
+          >
+            <span aria-hidden="true" className="invisible whitespace-pre">
+              {curUnit || ' '}
+            </span>
+            <span
+              key={`out-${state.seq}-${idx}`}
+              aria-hidden="true"
+              style={delayStyle}
+              className="v2-slot-out pointer-events-none absolute inset-0 whitespace-pre"
+            >
+              {prevUnit}
+            </span>
+            <span
+              key={`in-${state.seq}-${idx}`}
+              style={delayStyle}
+              className="v2-slot-in absolute inset-0 whitespace-pre"
+            >
+              {curUnit}
+            </span>
+          </span>
+        );
+      })}
+    </span>
   );
 }

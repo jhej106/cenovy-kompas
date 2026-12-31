@@ -418,7 +418,7 @@ export function BranchSelectorModal({
                     type="button"
                     onClick={() => setSearchQuery('')}
                     aria-label={t.clearSearchAria}
-                    className="tactile-press inline-flex h-11 w-11 items-center justify-center text-neutral-500 hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white"
+                    className="tactile-press inline-flex h-11 w-11 items-center justify-center rounded-lg text-neutral-500 hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white"
                   >
                     <X className="h-4 w-4" />
                   </button>

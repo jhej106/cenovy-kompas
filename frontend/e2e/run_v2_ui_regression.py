@@ -662,7 +662,380 @@ def run_all() -> None:
             page.click("#btn-view-cards-mob")
             page.wait_for_timeout(200)
             print("[OK] Empty state reset & CompactOfferRow click -> ECharts canvas verified")
+
+            # 5b. Item 1: Zero sharp square on press/hold (:active / pointerdown) in Light & Dark Mode
+            for mode_name in ("light", "dark"):
+                if mode_name == "dark":
+                    page.click("#btn-toggle-dark-mode")
+                    page.wait_for_timeout(160)
+                page.set_viewport_size({"width": 1280, "height": 800})
+                page.wait_for_timeout(120)
+                for h_sel in (
+                    "header button",
+                    "#btn-open-branch-selector",
+                    "#btn-toggle-language",
+                    "#btn-toggle-dark-mode",
+                    "#btn-open-settings",
+                ):
+                    b_loc = page.locator(h_sel).first
+                    bb = b_loc.bounding_box()
+                    assert bb, f"Missing header btn bbox {h_sel}"
+                    page.mouse.move(bb["x"] + bb["width"] / 2, bb["y"] + bb["height"] / 2)
+                    page.mouse.down()
+                    page.wait_for_timeout(60)
+                    st = b_loc.evaluate(
+                        """(el) => {
+                            const cs = getComputedStyle(el);
+                            return {
+                                br: parseFloat(cs.borderTopLeftRadius) || 0,
+                                outline: cs.outlineStyle,
+                                tap: cs.webkitTapHighlightColor
+                            };
+                        }"""
+                    )
+                    # Release outside button on empty page margin so click handler does not fire
+                    page.mouse.move(8, 180)
+                    page.mouse.up()
+                    page.wait_for_timeout(60)
+                    assert st["br"] >= 8, f"Header button {h_sel} radius < 8px ({mode_name}): {st}"
+                    assert st["outline"] == "none", f"Header button {h_sel} showed outline on hold ({mode_name}): {st}"
+                    assert st["tap"] in ("rgba(0, 0, 0, 0)", "transparent"), (
+                        f"Header button {h_sel} tap highlight not transparent ({mode_name}): {st}"
+                    )
+
+                # Settings modal -> About app -> hold #btn-toggle-detailed-stats
+                page.click("#btn-open-settings")
+                page.wait_for_selector("#btn-close-legal-modal", timeout=5000)
+                page.wait_for_timeout(420)
+                page.click("#btn-toggle-about-app")
+                page.wait_for_selector("#btn-toggle-detailed-stats", timeout=5000)
+                page.wait_for_timeout(320)
+                stats_btn = page.locator("#btn-toggle-detailed-stats")
+                stats_btn.scroll_into_view_if_needed()
+                sbb = stats_btn.bounding_box()
+                title_bb = page.locator("#legal-modal-title").bounding_box()
+                assert sbb and title_bb, "Missing #btn-toggle-detailed-stats or title bbox"
+                page.mouse.move(sbb["x"] + sbb["width"] / 2, sbb["y"] + sbb["height"] / 2)
+                page.mouse.down()
+                page.wait_for_timeout(80)
+                s_st = stats_btn.evaluate(
+                    """(el) => {
+                        const cs = getComputedStyle(el);
+                        return {
+                            br: parseFloat(cs.borderTopLeftRadius) || 0,
+                            transform: cs.transform,
+                            outline: cs.outlineStyle,
+                            tap: cs.webkitTapHighlightColor
+                        };
+                    }"""
+                )
+                # Release on inert modal title text so neither button nor backdrop receives click
+                page.mouse.move(title_bb["x"] + 8, title_bb["y"] + title_bb["height"] / 2)
+                page.mouse.up()
+                assert s_st["br"] >= 8, f"#btn-toggle-detailed-stats sharp radius ({mode_name}): {s_st}"
+                assert s_st["transform"] == "none", (
+                    f"#btn-toggle-detailed-stats shrank away from parent box ({mode_name}): {s_st}"
+                )
+                assert s_st["outline"] == "none", f"#btn-toggle-detailed-stats outline on hold ({mode_name}): {s_st}"
+                assert s_st["tap"] in ("rgba(0, 0, 0, 0)", "transparent")
+
+                # 5d. Item 3: Settings Modal Tabs Jelly Wall-Impact (Variant 1, Light & Dark)
+                seg_group = page.locator("#tab-legal-methodology").locator("..")
+                gbox = seg_group.bounding_box()
+                assert gbox, "Missing settings tab group bbox"
+                group_inner_left = gbox["x"]
+                group_inner_right = gbox["x"] + gbox["width"]
+
+                # Click left wall (Metodika)
+                page.click("#tab-legal-methodology")
+                min_left = 1e9
+                saw_left_impact = False
+                left_origin_x = None
+                left_cls = ""
+                for _ in range(18):
+                    page.wait_for_timeout(20)
+                    info = page.evaluate(
+                        """() => {
+                            const j = document.querySelector("[data-pill-jelly='true']");
+                            if (!j) return null;
+                            const cs = getComputedStyle(j);
+                            const r = j.getBoundingClientRect();
+                            return {
+                                impact: j.getAttribute("data-wall-impact"),
+                                origin: cs.transformOrigin,
+                                cls: j.className,
+                                left: r.left,
+                                right: r.right
+                            };
+                        }"""
+                    )
+                    if info:
+                        min_left = min(min_left, info["left"])
+                        if info["impact"] == "left":
+                            saw_left_impact = True
+                            left_origin_x = float(info["origin"].split()[0].replace("px", ""))
+                            left_cls = info["cls"]
+                assert saw_left_impact, f"Left wall impact missing ({mode_name})"
+                assert left_origin_x is not None and left_origin_x <= 2.0, (
+                    f"Left wall transformOrigin not pinned to left edge ({mode_name}): {left_origin_x}"
+                )
+                assert "v2-pill-wall-" in left_cls, f"Missing wall keyframe class ({mode_name}): {left_cls}"
+                assert min_left >= group_inner_left - 1.0, (
+                    f"Pill overshot past left wall ({mode_name}): min_left={min_left}, group_left={group_inner_left}"
+                )
+
+                # Click right wall (Nastavení)
+                page.click("#tab-legal-privacy")
+                max_right = -1e9
+                saw_right_impact = False
+                right_origin_ok = False
+                for _ in range(18):
+                    page.wait_for_timeout(20)
+                    info = page.evaluate(
+                        """() => {
+                            const j = document.querySelector("[data-pill-jelly='true']");
+                            if (!j) return null;
+                            const cs = getComputedStyle(j);
+                            const r = j.getBoundingClientRect();
+                            return {
+                                impact: j.getAttribute("data-wall-impact"),
+                                origin: cs.transformOrigin,
+                                w: j.offsetWidth,
+                                right: r.right
+                            };
+                        }"""
+                    )
+                    if info:
+                        max_right = max(max_right, info["right"])
+                        if info["impact"] == "right":
+                            saw_right_impact = True
+                            ox = float(info["origin"].split()[0].replace("px", ""))
+                            if ox >= info["w"] - 2.0:
+                                right_origin_ok = True
+                assert saw_right_impact and right_origin_ok, (
+                    f"Right wall impact/origin failed ({mode_name}): impact={saw_right_impact}, origin_ok={right_origin_ok}"
+                )
+                assert max_right <= group_inner_right + 1.0, (
+                    f"Pill overshot past right wall ({mode_name}): max_right={max_right}, group_right={group_inner_right}"
+                )
+
+                # Click center tab (Právo) -> smooth center arrival (no hard wall squash)
+                page.click("#tab-legal-compliance")
+                page.wait_for_timeout(60)
+                center_impact = page.locator("[data-pill-jelly='true']").get_attribute("data-wall-impact")
+                assert center_impact == "center", f"Expected center settle ({mode_name}), got {center_impact}"
+                page.wait_for_timeout(320)
+
+                page.click("#btn-close-legal-modal")
+                page.wait_for_timeout(260)
+
+            print("[OK] Item 1 press/hold hygiene (no sharp squares, transparent tap highlight) verified in Light & Dark")
+            print("[OK] Item 3 Settings tabs jelly wall-impact (left/right pinned origin, 0 overshoot, smooth center) verified in Light & Dark")
+
+            # 5c. Item 2: CZ <-> EN Slot Roll (A) + Blur-Slide Wave (C) + Interruptibility
+            for vp_label, vw, vh in (("desktop-1280", 1280, 800), ("compact-360", 360, 740)):
+                page.set_viewport_size({"width": vw, "height": vh})
+                page.wait_for_timeout(120)
+                early_state = page.evaluate(
+                    """async () => {
+                        const btn = document.querySelector("#btn-toggle-language");
+                        btn.click();
+                        await new Promise((res) => setTimeout(res, 15));
+                        return {
+                            phase: document.documentElement.dataset.langPhase,
+                            slotActive: btn.querySelectorAll("[data-slot-roll='active']").length,
+                            slotOut: btn.querySelectorAll(".v2-slot-out").length,
+                            slotIn: btn.querySelectorAll(".v2-slot-in").length,
+                        };
+                    }"""
+                )
+                assert early_state["phase"] == "leaving", f"Expected leaving phase at {vp_label}, got {early_state}"
+                assert early_state["slotActive"] == 1 and early_state["slotOut"] >= 1 and early_state["slotIn"] >= 1, (
+                    f"Slot Roll missing on #btn-toggle-language at {vp_label}: {early_state}"
+                )
+                page.wait_for_function(
+                    "() => document.documentElement.lang === 'en' && document.documentElement.dataset.langPhase === 'entering'",
+                    timeout=1500,
+                )
+                page.wait_for_timeout(480)
+                settled = page.evaluate(
+                    """() => {
+                        const w = document.querySelector(".v2-lang-wave");
+                        return {
+                            lang: document.documentElement.lang,
+                            phase: document.documentElement.dataset.langPhase,
+                            op: w ? getComputedStyle(w).opacity : "1",
+                            flt: w ? getComputedStyle(w).filter : "none",
+                            btn: document.querySelector("#btn-toggle-language")?.innerText?.trim()
+                        };
+                    }"""
+                )
+                assert settled["phase"] == "idle" and settled["lang"] == "en" and settled["btn"] == "CZ", (
+                    f"Language switch did not settle cleanly at {vp_label}: {settled}"
+                )
+                assert settled["op"] == "1" and settled["flt"] == "none", (
+                    f"Stuck opacity/blur after language wave at {vp_label}: {settled}"
+                )
+                assert_no_overflow(page, f"{vp_label}:lang-en")
+
+                # Rapid double-click interruptibility (en -> cs -> en)
+                page.click("#btn-toggle-language")
+                page.wait_for_timeout(60)
+                page.click("#btn-toggle-language")
+                page.wait_for_timeout(650)
+                rapid = page.evaluate(
+                    "() => ({ lang: document.documentElement.lang, phase: document.documentElement.dataset.langPhase })"
+                )
+                assert rapid["lang"] == "en" and rapid["phase"] == "idle", (
+                    f"Rapid double language toggle got stuck at {vp_label}: {rapid}"
+                )
+                # Switch back to Czech cleanly
+                page.click("#btn-toggle-language")
+                page.wait_for_timeout(650)
+                assert page.evaluate("() => document.documentElement.lang") == "cs"
+
+            print("[OK] Item 2 CZ <-> EN Slot Roll (A) + Blur-Slide Wave (C) + interruptibility verified on desktop & mobile")
             ctx.close()
+
+            # 5e. Item 4: Seamless Mobile Touch Swipe in Watchlist (0px white gap, continuous red underlap, Light & Dark)
+            touch_ctx = browser.new_context(
+                viewport={"width": 390, "height": 844},
+                has_touch=True,
+                is_mobile=True,
+            )
+            tpage = touch_ctx.new_page()
+            tpage.on("pageerror", lambda err: errors.append(f"touch pageerror: {err}"))
+            tpage.route("**/*", make_dist_router())
+            tpage.goto(BASE_URL, wait_until="networkidle")
+            tpage.wait_for_selector("[data-offer-card='true'] [data-watch-toggle='true']", timeout=10000)
+            tpage.locator("[data-offer-card='true'] [data-watch-toggle='true']").first.click()
+            tpage.wait_for_timeout(200)
+            tpage.click("#tab-watchlist")
+            tpage.wait_for_selector("[data-swipe-action='true']", state="attached", timeout=5000)
+            tpage.wait_for_timeout(320)
+
+            for sw_mode in ("light", "dark"):
+                if sw_mode == "dark":
+                    tpage.click("#btn-toggle-dark-mode")
+                    tpage.wait_for_timeout(160)
+
+                # At rest: 0px bleed
+                rest_sw = tpage.evaluate(
+                    """() => {
+                        const s = document.querySelector("[data-swipe-action='true']");
+                        const cs = getComputedStyle(s);
+                        return { w: s.getBoundingClientRect().width, vis: cs.visibility, op: cs.opacity };
+                    }"""
+                )
+                assert rest_sw["w"] == 0 and rest_sw["vis"] == "hidden" and rest_sw["op"] == "0", (
+                    f"Touch swipe panel visible at rest ({sw_mode}): {rest_sw}"
+                )
+
+                # Synthetic touch drag left (-110px) -> snaps open to -90px
+                tpage.evaluate(
+                    """async () => {
+                        const art = document.querySelector("[data-swipe-action='true']").parentElement.querySelector("article");
+                        const target = art.parentElement;
+                        const r = target.getBoundingClientRect();
+                        const y = r.top + r.height / 2;
+                        const startX = r.left + r.width * 0.7;
+                        const tick = () => new Promise((res) => setTimeout(res, 25));
+                        const mk = (type, x) => {
+                            const touch = new Touch({ identifier: 1, target, clientX: x, clientY: y, pageX: x, pageY: y });
+                            target.dispatchEvent(new TouchEvent(type, {
+                                bubbles: true, cancelable: true,
+                                touches: type === 'touchend' ? [] : [touch],
+                                targetTouches: type === 'touchend' ? [] : [touch],
+                                changedTouches: [touch]
+                            }));
+                        };
+                        mk('touchstart', startX);
+                        await tick();
+                        mk('touchmove', startX - 24);
+                        await tick();
+                        mk('touchmove', startX - 64);
+                        await tick();
+                        mk('touchmove', startX - 110);
+                        await tick();
+                        mk('touchend', startX - 110);
+                    }"""
+                )
+                tpage.wait_for_timeout(320)
+                open_sw = tpage.evaluate(
+                    """() => {
+                        const swipe = document.querySelector("[data-swipe-action='true']");
+                        const outer = swipe.parentElement;
+                        const art = outer.querySelector("article");
+                        const btn = swipe.querySelector("button");
+                        const sr = swipe.getBoundingClientRect();
+                        const or_ = outer.getBoundingClientRect();
+                        const ar = art.getBoundingClientRect();
+                        const br = btn.getBoundingClientRect();
+                        const scs = getComputedStyle(swipe);
+                        const exposedCenter = (ar.right + or_.right) / 2;
+                        const btnCenter = (br.left + br.right) / 2;
+                        return {
+                            vis: scs.visibility,
+                            op: scs.opacity,
+                            underlapPx: ar.right - sr.left,
+                            slidePx: or_.right - ar.right,
+                            rightDiff: Math.abs(sr.right - or_.right),
+                            centerDiff: Math.abs(btnCenter - exposedCenter),
+                            artBg: getComputedStyle(art).backgroundColor
+                        };
+                    }"""
+                )
+                assert open_sw["vis"] == "visible" and open_sw["op"] == "1", f"Swipe not visible ({sw_mode}): {open_sw}"
+                assert open_sw["slidePx"] >= 84, f"Card did not slide open ({sw_mode}): {open_sw}"
+                assert open_sw["underlapPx"] >= 32, (
+                    f"Red panel lacks seamless underlap under rounded card ({sw_mode}): {open_sw}"
+                )
+                assert open_sw["rightDiff"] <= 1.0 and open_sw["centerDiff"] <= 4.0, (
+                    f"Odebrat button misalignment ({sw_mode}): {open_sw}"
+                )
+                assert not open_sw["artBg"].startswith("rgba("), f"Translucent card ({sw_mode}): {open_sw}"
+
+                # Drag right to close cleanly
+                tpage.evaluate(
+                    """async () => {
+                        const art = document.querySelector("[data-swipe-action='true']").parentElement.querySelector("article");
+                        const target = art.parentElement;
+                        const r = target.getBoundingClientRect();
+                        const y = r.top + r.height / 2;
+                        const startX = r.left + r.width * 0.4;
+                        const tick = () => new Promise((res) => setTimeout(res, 25));
+                        const mk = (type, x) => {
+                            const touch = new Touch({ identifier: 2, target, clientX: x, clientY: y, pageX: x, pageY: y });
+                            target.dispatchEvent(new TouchEvent(type, {
+                                bubbles: true, cancelable: true,
+                                touches: type === 'touchend' ? [] : [touch],
+                                targetTouches: type === 'touchend' ? [] : [touch],
+                                changedTouches: [touch]
+                            }));
+                        };
+                        mk('touchstart', startX);
+                        await tick();
+                        mk('touchmove', startX + 40);
+                        await tick();
+                        mk('touchmove', startX + 110);
+                        await tick();
+                        mk('touchend', startX + 110);
+                    }"""
+                )
+                tpage.wait_for_timeout(320)
+                closed_sw = tpage.evaluate(
+                    """() => {
+                        const s = document.querySelector("[data-swipe-action='true']");
+                        const cs = getComputedStyle(s);
+                        return { w: s.getBoundingClientRect().width, vis: cs.visibility, op: cs.opacity };
+                    }"""
+                )
+                assert closed_sw["w"] == 0 and closed_sw["vis"] == "hidden" and closed_sw["op"] == "0", (
+                    f"Swipe panel stayed visible after close ({sw_mode}): {closed_sw}"
+                )
+
+            print("[OK] Item 4 seamless mobile touch swipe (48px red underlap, 0px white gap, centered Odebrat, 0px rest bleed) verified in Light & Dark")
+            touch_ctx.close()
 
             # 6. Dirty data + 404 image fallback + 150%/200% font scaling at 320px
             dirty_ctx = browser.new_context(viewport={"width": 320, "height": 568})
@@ -701,7 +1074,7 @@ def run_all() -> None:
             print("[OK] Network error recovery verified")
             err_ctx.close()
 
-            # 8. prefers-reduced-motion: reduce check
+            # 8. prefers-reduced-motion: reduce check (+ instant CZ/EN switch)
             rm_ctx = browser.new_context(
                 viewport={"width": 390, "height": 844},
                 reduced_motion="reduce",
@@ -714,7 +1087,15 @@ def run_all() -> None:
                 "(el) => getComputedStyle(el).transitionDuration"
             )
             assert trans_dur == "0s", f"Expected 0s transitionDuration with reduced motion, got {trans_dur}"
-            print("[OK] prefers-reduced-motion: reduce verified")
+            rpage.click("#btn-toggle-language")
+            rpage.wait_for_timeout(40)
+            rm_lang = rpage.evaluate(
+                "() => ({ lang: document.documentElement.lang, phase: document.documentElement.dataset.langPhase })"
+            )
+            assert rm_lang["lang"] == "en" and rm_lang["phase"] == "idle", (
+                f"Reduced motion language switch was not instant: {rm_lang}"
+            )
+            print("[OK] prefers-reduced-motion: reduce (+ instant CZ/EN switch) verified")
             rm_ctx.close()
 
         finally:

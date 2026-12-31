@@ -1,11 +1,17 @@
 import { Bookmark, MapPin, Moon, Settings, Sun } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useI18n } from '../i18n/I18nContext';
+import { TRANSLATIONS } from '../i18n/translations';
 import type { ApiMeta } from '../types';
 import { formatDateShort } from '../utils/formatters';
 import { triggerHaptic, triggerJelly } from '../utils/tactile';
 import { BrandMark } from './BrandMark';
-import { MagneticButton, MorphingIcon, PopPresenceBadge } from './MotionPrimitives';
+import {
+  MagneticButton,
+  MorphingIcon,
+  PopPresenceBadge,
+  SlotRollText,
+} from './MotionPrimitives';
 import { SlidingSegmentedControl } from './TactileControls';
 
 interface HeaderProps {
@@ -37,7 +43,8 @@ export function Header({
   onOpenBranchModal,
   onOpenLegalModal,
 }: HeaderProps) {
-  const { lang, toggleLang, t } = useI18n();
+  const { lang, targetLang, toggleLang, t } = useI18n();
+  const tTarget = TRANSLATIONS[targetLang];
   const [headerHidden, setHeaderHidden] = useState(false);
   const lastScrollYRef = useRef(0);
 
@@ -85,7 +92,7 @@ export function Header({
             triggerJelly(e.currentTarget);
             onTabChange('offers');
           }}
-          className="tactile-press flex min-h-[44px] min-w-0 shrink-0 items-center gap-1.5 text-left min-[360px]:gap-2 sm:gap-2.5"
+          className="tactile-press flex min-h-[44px] min-w-0 shrink-0 items-center gap-1.5 rounded-lg px-0.5 text-left min-[360px]:gap-2 sm:gap-2.5"
         >
           <BrandMark className="h-[22px] w-[22px] shrink-0 min-[360px]:h-6 min-[360px]:w-6 sm:h-8 sm:w-8" />
           <div className="flex items-center gap-2.5">
@@ -118,10 +125,12 @@ export function Header({
             >
               <MapPin className="h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" />
               <span className="hidden lg:inline">
-                {t.storesBtn} ({selectedBranchesCount} · {activeChainsCount}/{meta?.chains_count ?? 6})
+                <SlotRollText text={tTarget.storesBtn} splitBy="word" charStepMs={28} /> (
+                {selectedBranchesCount} · {activeChainsCount}/{meta?.chains_count ?? 6})
               </span>
               <span className="hidden md:inline lg:hidden">
-                {t.storesBtn} ({selectedBranchesCount})
+                <SlotRollText text={tTarget.storesBtn} splitBy="word" charStepMs={28} /> (
+                {selectedBranchesCount})
               </span>
               <span className="font-mono text-[11px] font-semibold md:hidden">
                 {selectedBranchesCount}
@@ -140,9 +149,13 @@ export function Header({
               }}
               title={t.switchLangTitle}
               aria-label={t.switchLangTitle}
-              className="tactile-press inline-flex h-11 w-9 shrink-0 items-center justify-center rounded-lg border border-neutral-200 bg-transparent font-mono text-[11px] font-semibold text-neutral-700 hover:border-neutral-400 hover:text-neutral-950 min-[360px]:w-11 dark:border-neutral-800 dark:text-neutral-300 dark:hover:border-neutral-600 dark:hover:text-white"
+              className="tactile-press inline-flex h-11 w-9 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-neutral-200 bg-transparent font-mono text-[11px] font-semibold text-neutral-700 hover:border-neutral-400 hover:text-neutral-950 min-[360px]:w-11 dark:border-neutral-800 dark:text-neutral-300 dark:hover:border-neutral-600 dark:hover:text-white"
             >
-              {lang === 'cs' ? 'EN' : 'CZ'}
+              <SlotRollText
+                text={targetLang === 'cs' ? 'EN' : 'CZ'}
+                splitBy="char"
+                charStepMs={32}
+              />
             </button>
           </MagneticButton>
 
@@ -200,7 +213,7 @@ export function Header({
               value: 'offers',
               label: (
                 <span className="truncate font-semibold tracking-tight">
-                  {t.tabOffers}
+                  <SlotRollText text={tTarget.tabOffers} splitBy="word" charStepMs={28} />
                 </span>
               ),
             },
@@ -210,8 +223,20 @@ export function Header({
               label: (
                 <span className="inline-flex min-w-0 items-center gap-1 font-semibold tracking-tight">
                   <Bookmark className="h-3.5 w-3.5 shrink-0" />
-                  <span className="truncate sm:hidden">{t.watchlistTabShort}</span>
-                  <span className="hidden truncate sm:inline">{t.tabWatchlist}</span>
+                  <span className="truncate sm:hidden">
+                    <SlotRollText
+                      text={tTarget.watchlistTabShort}
+                      splitBy="word"
+                      charStepMs={28}
+                    />
+                  </span>
+                  <span className="hidden truncate sm:inline">
+                    <SlotRollText
+                      text={tTarget.tabWatchlist}
+                      splitBy="word"
+                      charStepMs={28}
+                    />
+                  </span>
                   <span className="shrink-0 font-mono text-[11px] opacity-75">
                     ({watchlistCount})
                   </span>

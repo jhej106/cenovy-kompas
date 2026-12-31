@@ -15,11 +15,11 @@ import {
   User,
   X,
 } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { AUTHOR_PROFILE } from '../constants/author';
 import { ALL_CATEGORIES, getCategoryLabel } from '../constants/categories';
 import { useI18n } from '../i18n/I18nContext';
-import { GRADE_LABELS } from '../i18n/translations';
+import { GRADE_LABELS, TRANSLATIONS } from '../i18n/translations';
 import type { ApiMeta, CategorySlug } from '../types';
 import {
   formatCounted,
@@ -35,7 +35,7 @@ import {
   usePresence,
 } from '../utils/tactile';
 import { LiquidFillAnchor, LiquidFillButton } from './LiquidFill';
-import { LiquidProgressBar, SmoothAccordion } from './MotionPrimitives';
+import { LiquidProgressBar, SlotRollText, SmoothAccordion } from './MotionPrimitives';
 import { SlidingSegmentedControl, SquishToggle } from './TactileControls';
 
 export type LegalModalTab = 'methodology' | 'legal' | 'privacy';
@@ -91,7 +91,8 @@ export function LegalMethodologyModal({
   onWipeAllData,
   onNotify,
 }: LegalMethodologyModalProps) {
-  const { lang, setLang, t } = useI18n();
+  const { lang, targetLang, setLang, t } = useI18n();
+  const tTarget = TRANSLATIONS[targetLang];
   const { mounted, isExiting } = usePresence(isOpen, MOTION_MS.modalExit);
   const modalCardRef = useRef<HTMLDivElement | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
@@ -187,7 +188,8 @@ export function LegalMethodologyModal({
         <div className="flex items-center justify-between gap-3 border-b border-neutral-200 px-4 py-3 sm:px-5 sm:py-4 [@media(max-height:500px)]:py-2 dark:border-neutral-800">
           <h2
             id="legal-modal-title"
-            className="truncate text-base font-bold text-neutral-950 dark:text-white"
+            className="v2-lang-wave truncate text-base font-bold text-neutral-950 dark:text-white"
+            style={{ '--lang-wave-idx': 0 } as CSSProperties}
           >
             {t.legalModalTitle}
           </h2>
@@ -202,13 +204,14 @@ export function LegalMethodologyModal({
           </button>
         </div>
 
-        {/* Záložky (SlidingSegmentedControl bez ořezávání na 320 px) */}
+        {/* Záložky (SlidingSegmentedControl s želatinovým nárazem do stěny – Varianta 1) */}
         <div className="border-b border-neutral-200 bg-neutral-50/70 px-4 py-2.5 sm:px-5 dark:border-neutral-800 dark:bg-neutral-900/60">
           <SlidingSegmentedControl<LegalModalTab>
             ariaLabel={t.legalModalTitle}
             value={tab}
             onChange={setTab}
             size="sm"
+            wallImpact
             className="w-full"
             options={[
               {
@@ -217,8 +220,20 @@ export function LegalMethodologyModal({
                 label: (
                   <>
                     <BookOpen className="hidden h-3.5 w-3.5 sm:block" />
-                    <span className="sm:hidden">{t.tabMethodologyShort}</span>
-                    <span className="hidden sm:inline">{t.tabMethodology}</span>
+                    <span className="sm:hidden">
+                      <SlotRollText
+                        text={tTarget.tabMethodologyShort}
+                        splitBy="word"
+                        charStepMs={28}
+                      />
+                    </span>
+                    <span className="hidden sm:inline">
+                      <SlotRollText
+                        text={tTarget.tabMethodology}
+                        splitBy="word"
+                        charStepMs={28}
+                      />
+                    </span>
                   </>
                 ),
               },
@@ -228,8 +243,20 @@ export function LegalMethodologyModal({
                 label: (
                   <>
                     <Scale className="hidden h-3.5 w-3.5 sm:block" />
-                    <span className="sm:hidden">{t.tabLegalShort}</span>
-                    <span className="hidden sm:inline">{t.tabLegal}</span>
+                    <span className="sm:hidden">
+                      <SlotRollText
+                        text={tTarget.tabLegalShort}
+                        splitBy="word"
+                        charStepMs={28}
+                      />
+                    </span>
+                    <span className="hidden sm:inline">
+                      <SlotRollText
+                        text={tTarget.tabLegal}
+                        splitBy="word"
+                        charStepMs={28}
+                      />
+                    </span>
                   </>
                 ),
               },
@@ -239,8 +266,20 @@ export function LegalMethodologyModal({
                 label: (
                   <>
                     <ShieldCheck className="hidden h-3.5 w-3.5 sm:block" />
-                    <span className="sm:hidden">{t.tabPrivacyShort}</span>
-                    <span className="hidden sm:inline">{t.tabPrivacy}</span>
+                    <span className="sm:hidden">
+                      <SlotRollText
+                        text={tTarget.tabPrivacyShort}
+                        splitBy="word"
+                        charStepMs={28}
+                      />
+                    </span>
+                    <span className="hidden sm:inline">
+                      <SlotRollText
+                        text={tTarget.tabPrivacy}
+                        splitBy="word"
+                        charStepMs={28}
+                      />
+                    </span>
                   </>
                 ),
               },
@@ -249,7 +288,10 @@ export function LegalMethodologyModal({
         </div>
 
         {/* Obsah */}
-        <div className="safe-bottom-sheet flex-1 space-y-4 overflow-y-auto overscroll-contain px-4 pt-4 text-xs leading-relaxed text-neutral-700 sm:px-5 sm:pt-5 dark:text-neutral-300">
+        <div
+          className="safe-bottom-sheet v2-lang-wave flex-1 space-y-4 overflow-y-auto overscroll-contain px-4 pt-4 text-xs leading-relaxed text-neutral-700 sm:px-5 sm:pt-5 dark:text-neutral-300"
+          style={{ '--lang-wave-idx': 1 } as CSSProperties}
+        >
           {tab === 'methodology' && (
             <div className="space-y-4">
               <p>
@@ -389,7 +431,7 @@ export function LegalMethodologyModal({
                   </div>
                   <SlidingSegmentedControl<'cs' | 'en'>
                     ariaLabel={t.languageSettingTitle}
-                    value={lang}
+                    value={targetLang}
                     onChange={setLang}
                     tone="contrast"
                     options={[
@@ -819,7 +861,9 @@ export function LegalMethodologyModal({
                                 triggerHaptic(5);
                                 setDetailedStatsOpen((prev) => !prev);
                               }}
-                              className="tactile-press flex min-h-[44px] w-full items-center justify-between gap-2 px-3 py-2 text-left text-[11px] font-semibold text-neutral-700 transition hover:bg-neutral-50 dark:text-neutral-200 dark:hover:bg-neutral-800/60"
+                              className={`v2-accordion-trigger flex min-h-[44px] w-full items-center justify-between gap-2 px-3 py-2 text-left text-[11px] font-semibold text-neutral-700 hover:bg-neutral-50 dark:text-neutral-200 dark:hover:bg-neutral-800/60 ${
+                                detailedStatsOpen ? 'rounded-t-lg' : 'rounded-lg'
+                              }`}
                             >
                               <span className="inline-flex items-center gap-1.5">
                                 <BarChart3 className="h-3.5 w-3.5 text-neutral-900 dark:text-neutral-100" />

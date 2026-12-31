@@ -101,6 +101,7 @@ interface SlidingSegmentedControlProps<T extends string> {
   className?: string;
   size?: 'xs' | 'sm';
   tone?: 'surface' | 'contrast';
+  wallImpact?: boolean;
 }
 
 export function SlidingSegmentedControl<T extends string>({
@@ -111,12 +112,35 @@ export function SlidingSegmentedControl<T extends string>({
   className = '',
   size = 'xs',
   tone = 'surface',
+  wallImpact = false,
 }: SlidingSegmentedControlProps<T>) {
   const activeIndex = Math.max(
     0,
     options.findIndex((opt) => opt.value === value)
   );
   const count = Math.max(1, options.length);
+  const prevIndexRef = useRef(activeIndex);
+  const [impactState, setImpactState] = useState<{
+    kind: 'none' | 'left' | 'right' | 'center';
+    seq: number;
+  }>({ kind: 'none', seq: 0 });
+
+  useEffect(() => {
+    if (!wallImpact) {
+      prevIndexRef.current = activeIndex;
+      return;
+    }
+    if (prevIndexRef.current === activeIndex) return;
+    prevIndexRef.current = activeIndex;
+
+    if (prefersReducedMotion()) {
+      setImpactState({ kind: 'none', seq: 0 });
+      return;
+    }
+    const kind: 'left' | 'right' | 'center' =
+      activeIndex === 0 ? 'left' : activeIndex === count - 1 ? 'right' : 'center';
+    setImpactState((prev) => ({ kind, seq: prev.seq + 1 }));
+  }, [activeIndex, count, wallImpact]);
 
   const pillColor =
     tone === 'contrast'
@@ -126,22 +150,69 @@ export function SlidingSegmentedControl<T extends string>({
   const padCls =
     size === 'sm' ? 'min-h-[40px] px-2.5 py-1.5 text-xs' : 'min-h-[36px] px-2 py-1 text-xs';
 
+  const isOuterWall = activeIndex === 0 || activeIndex === count - 1;
+  const wallJellyAnimCls =
+    impactState.kind === 'left' || impactState.kind === 'right'
+      ? impactState.seq % 2 === 1
+        ? 'v2-pill-wall-a'
+        : 'v2-pill-wall-b'
+      : impactState.kind === 'center'
+        ? impactState.seq % 2 === 1
+          ? 'v2-pill-center-a'
+          : 'v2-pill-center-b'
+        : '';
+
+  const wallTransformOrigin =
+    impactState.kind === 'left'
+      ? 'left center'
+      : impactState.kind === 'right'
+        ? 'right center'
+        : 'center center';
+
   return (
     <div
       role="group"
       aria-label={ariaLabel}
-      className={`relative inline-grid max-w-full shrink-0 overflow-hidden rounded-lg border border-neutral-200 bg-neutral-100/85 p-0.5 dark:border-neutral-800 dark:bg-[#0E0E0E] ${className}`}
+      className={`relative inline-grid max-w-full shrink-0 overflow-hidden rounded-lg border border-neutral-200 bg-neutral-100/85 dark:border-neutral-800 dark:bg-[#0E0E0E] ${
+        wallImpact ? 'p-1' : 'p-0.5'
+      } ${className}`}
       style={{ gridTemplateColumns: `repeat(${count}, minmax(0, 1fr))` }}
     >
-      <span
-        aria-hidden="true"
-        className={`pointer-events-none absolute bottom-0.5 left-0.5 top-0.5 rounded-md ${pillColor}`}
-        style={{
-          width: `calc((100% - 4px) / ${count})`,
-          transform: `translateX(${activeIndex * 100}%)`,
-          transition: 'transform 320ms cubic-bezier(0.34, 1.56, 0.64, 1)',
-        }}
-      />
+      {wallImpact ? (
+        <span
+          data-pill-track="true"
+          aria-hidden="true"
+          className="pointer-events-none absolute bottom-1 left-1 top-1"
+          style={{
+            width: `calc((100% - 8px) / ${count})`,
+            transform: `translateX(${activeIndex * 100}%)`,
+            transition: isOuterWall
+              ? 'transform 155ms cubic-bezier(0.22, 0.92, 0.36, 1)'
+              : 'transform 340ms cubic-bezier(0.34, 1.28, 0.64, 1)',
+            willChange: 'transform',
+          }}
+        >
+          <span
+            data-pill-jelly="true"
+            data-wall-impact={impactState.kind}
+            className={`block h-full w-full rounded-md ${pillColor} ${wallJellyAnimCls}`}
+            style={{
+              transformOrigin: wallTransformOrigin,
+              willChange: 'transform',
+            }}
+          />
+        </span>
+      ) : (
+        <span
+          aria-hidden="true"
+          className={`pointer-events-none absolute bottom-0.5 left-0.5 top-0.5 rounded-md ${pillColor}`}
+          style={{
+            width: `calc((100% - 4px) / ${count})`,
+            transform: `translateX(${activeIndex * 100}%)`,
+            transition: 'transform 320ms cubic-bezier(0.34, 1.56, 0.64, 1)',
+          }}
+        />
+      )}
       {options.map((opt) => {
         const active = opt.value === value;
         const activeText =
@@ -166,7 +237,7 @@ export function SlidingSegmentedControl<T extends string>({
               }
               onChange(opt.value);
             }}
-            className={`relative z-10 inline-flex min-w-0 items-center justify-center gap-1 overflow-hidden whitespace-nowrap rounded-md font-medium transition-colors duration-150 ${padCls} ${
+            className={`relative z-10 inline-flex min-w-0 items-center justify-center gap-1 overflow-hidden whitespace-nowrap rounded-md font-medium transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/60 ${padCls} ${
               active ? activeText : inactiveText
             }`}
           >

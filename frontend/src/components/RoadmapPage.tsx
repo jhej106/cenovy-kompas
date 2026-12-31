@@ -375,7 +375,7 @@ export function RoadmapPage({ onBack }: RoadmapPageProps) {
               triggerHaptic(5);
               onBack();
             }}
-            className="tactile-press group inline-flex min-h-[40px] items-center gap-1.5 text-xs font-medium text-neutral-600 hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white"
+            className="tactile-press group inline-flex min-h-[40px] items-center gap-1.5 rounded-lg px-1.5 text-xs font-medium text-neutral-600 hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white"
           >
             <ArrowLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-0.5" />
             <span>{c.backBtn}</span>
@@ -531,7 +531,7 @@ export function RoadmapPage({ onBack }: RoadmapPageProps) {
               triggerHaptic(5);
               setShowAllShipped((v) => !v);
             }}
-            className="tactile-press inline-flex min-h-[40px] items-center gap-1.5 text-xs font-medium text-neutral-600 hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white"
+            className="tactile-press inline-flex min-h-[40px] items-center gap-1.5 rounded-lg px-1.5 text-xs font-medium text-neutral-600 hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white"
           >
             <span>
               {showAllShipped
