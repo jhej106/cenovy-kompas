@@ -3,84 +3,9 @@
   "chain_id": "penny",
   "zone_name": "Penny Market ČR (celostátní zóna)",
   "format_type": "discount",
-  "as_of_date": "2026-12-31",
+  "as_of_date": "2027-01-01",
   "offers_count": 432,
   "offers": [
-    {
-      "offer_id": "penny_national:prod_af97fad961bb:6651",
-      "product_id": "prod_af97fad961bb",
-      "canonical_name": "Anglická slanina Řezníkův talíř",
-      "brand": "Řezníkův talíř",
-      "category_slug": "meat",
-      "subcategory_slug": "sausages_ham",
-      "ean_primary": null,
-      "chain_id": "penny",
-      "price_zone_id": "penny_national",
-      "price_czk": 149.0,
-      "loyalty_price_czk": null,
-      "loyalty_only": false,
-      "unit_price_czk": 149.0,
-      "loyalty_unit_price_czk": null,
-      "package_size": 1000.0,
-      "package_unit": "g",
-      "base_unit": "kg",
-      "is_per_100g": false,
-      "min_quantity": 1,
-      "valid_from": "2026-12-27",
-      "valid_to": "2027-01-02",
-      "last_verified_at": "2026-12-25T22:44:52+00:00",
-      "standard_rating": {
-        "grade": "B",
-        "score": 74.0,
-        "label_cz": "Nadprůměrně výhodná cena oproti historii",
-        "is_yearly_low": true,
-        "history_mode": "flyer_only",
-        "components": {
-          "median_score": 61.0,
-          "rarity_score": 100.0,
-          "percentile_score": 70.6,
-          "market_score": null,
-          "median_180d_unit_price_czk": 189.45,
-          "min_180d_unit_price_czk": 149.0,
-          "max_180d_unit_price_czk": 199.0,
-          "regular_receipt_median_unit_price_czk": null,
-          "promo_weeks_ratio_26w": 0.0385,
-          "min_365d_unit_price_czk": 149.0,
-          "other_chains_median_unit_price_czk": null,
-          "sanity_cap_applied": false
-        },
-        "explanations": [
-          "Jednotková cena 149,00 Kč/kg je o 21,4 % nižší než 180denní medián (189,45 Kč/kg).",
-          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců."
-        ]
-      },
-      "loyalty_rating": {
-        "grade": "B",
-        "score": 74.0,
-        "label_cz": "Nadprůměrně výhodná cena oproti historii",
-        "is_yearly_low": true,
-        "history_mode": "flyer_only",
-        "components": {
-          "median_score": 61.0,
-          "rarity_score": 100.0,
-          "percentile_score": 70.6,
-          "market_score": null,
-          "median_180d_unit_price_czk": 189.45,
-          "min_180d_unit_price_czk": 149.0,
-          "max_180d_unit_price_czk": 199.0,
-          "regular_receipt_median_unit_price_czk": null,
-          "promo_weeks_ratio_26w": 0.0385,
-          "min_365d_unit_price_czk": 149.0,
-          "other_chains_median_unit_price_czk": null,
-          "sanity_cap_applied": false
-        },
-        "explanations": [
-          "Jednotková cena 149,00 Kč/kg je o 21,4 % nižší než 180denní medián (189,45 Kč/kg).",
-          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců."
-        ]
-      },
-      "shrinkflation": null
-    },
     {
       "offer_id": "penny_national:prod_78f8404425a6:6582",
       "product_id": "prod_78f8404425a6",
@@ -106,16 +31,16 @@
       "last_verified_at": "2026-12-25T22:44:52+00:00",
       "standard_rating": {
         "grade": "B",
-        "score": 62.2,
+        "score": 79.5,
         "label_cz": "Nadprůměrně výhodná cena oproti historii",
         "is_yearly_low": true,
         "history_mode": "flyer_only",
         "components": {
-          "median_score": 38.4,
+          "median_score": 73.9,
           "rarity_score": 100.0,
-          "percentile_score": 68.8,
+          "percentile_score": 66.7,
           "market_score": null,
-          "median_180d_unit_price_czk": 59.6,
+          "median_180d_unit_price_czk": 69.6,
           "min_180d_unit_price_czk": 51.6,
           "max_180d_unit_price_czk": 79.6,
           "regular_receipt_median_unit_price_czk": null,
@@ -125,22 +50,22 @@
           "sanity_cap_applied": false
         },
         "explanations": [
-          "Jednotková cena 51,60 Kč/kg je o 13,4 % nižší než 180denní medián (59,60 Kč/kg).",
+          "Jednotková cena 51,60 Kč/kg je o 25,9 % nižší než 180denní medián (69,60 Kč/kg).",
           "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců."
         ]
       },
       "loyalty_rating": {
         "grade": "B",
-        "score": 62.2,
+        "score": 79.5,
         "label_cz": "Nadprůměrně výhodná cena oproti historii",
         "is_yearly_low": true,
         "history_mode": "flyer_only",
         "components": {
-          "median_score": 38.4,
+          "median_score": 73.9,
           "rarity_score": 100.0,
-          "percentile_score": 68.8,
+          "percentile_score": 66.7,
           "market_score": null,
-          "median_180d_unit_price_czk": 59.6,
+          "median_180d_unit_price_czk": 69.6,
           "min_180d_unit_price_czk": 51.6,
           "max_180d_unit_price_czk": 79.6,
           "regular_receipt_median_unit_price_czk": null,
@@ -150,7 +75,82 @@
           "sanity_cap_applied": false
         },
         "explanations": [
-          "Jednotková cena 51,60 Kč/kg je o 13,4 % nižší než 180denní medián (59,60 Kč/kg).",
+          "Jednotková cena 51,60 Kč/kg je o 25,9 % nižší než 180denní medián (69,60 Kč/kg).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
+      "offer_id": "penny_national:prod_af97fad961bb:6651",
+      "product_id": "prod_af97fad961bb",
+      "canonical_name": "Anglická slanina Řezníkův talíř",
+      "brand": "Řezníkův talíř",
+      "category_slug": "meat",
+      "subcategory_slug": "sausages_ham",
+      "ean_primary": null,
+      "chain_id": "penny",
+      "price_zone_id": "penny_national",
+      "price_czk": 149.0,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 149.0,
+      "loyalty_unit_price_czk": null,
+      "package_size": 1000.0,
+      "package_unit": "g",
+      "base_unit": "kg",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-27",
+      "valid_to": "2027-01-02",
+      "last_verified_at": "2026-12-25T22:44:52+00:00",
+      "standard_rating": {
+        "grade": "B",
+        "score": 73.1,
+        "label_cz": "Nadprůměrně výhodná cena oproti historii",
+        "is_yearly_low": true,
+        "history_mode": "flyer_only",
+        "components": {
+          "median_score": 61.0,
+          "rarity_score": 100.0,
+          "percentile_score": 66.7,
+          "market_score": null,
+          "median_180d_unit_price_czk": 189.45,
+          "min_180d_unit_price_czk": 149.0,
+          "max_180d_unit_price_czk": 199.0,
+          "regular_receipt_median_unit_price_czk": null,
+          "promo_weeks_ratio_26w": 0.0385,
+          "min_365d_unit_price_czk": 149.0,
+          "other_chains_median_unit_price_czk": null,
+          "sanity_cap_applied": false
+        },
+        "explanations": [
+          "Jednotková cena 149,00 Kč/kg je o 21,4 % nižší než 180denní medián (189,45 Kč/kg).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "B",
+        "score": 73.1,
+        "label_cz": "Nadprůměrně výhodná cena oproti historii",
+        "is_yearly_low": true,
+        "history_mode": "flyer_only",
+        "components": {
+          "median_score": 61.0,
+          "rarity_score": 100.0,
+          "percentile_score": 66.7,
+          "market_score": null,
+          "median_180d_unit_price_czk": 189.45,
+          "min_180d_unit_price_czk": 149.0,
+          "max_180d_unit_price_czk": 199.0,
+          "regular_receipt_median_unit_price_czk": null,
+          "promo_weeks_ratio_26w": 0.0385,
+          "min_365d_unit_price_czk": 149.0,
+          "other_chains_median_unit_price_czk": null,
+          "sanity_cap_applied": false
+        },
+        "explanations": [
+          "Jednotková cena 149,00 Kč/kg je o 21,4 % nižší než 180denní medián (189,45 Kč/kg).",
           "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců."
         ]
       },
@@ -181,22 +181,22 @@
       "last_verified_at": "2026-12-25T22:44:52+00:00",
       "standard_rating": {
         "grade": "C",
-        "score": 56.1,
+        "score": 59.3,
         "label_cz": "Často se opakující letáková cena",
         "is_yearly_low": false,
         "history_mode": "combined",
         "components": {
           "median_score": 18.7,
           "rarity_score": 100.0,
-          "percentile_score": 84.1,
-          "market_score": 58.7,
+          "percentile_score": 83.1,
+          "market_score": 92.8,
           "median_180d_unit_price_czk": 54.8,
           "min_180d_unit_price_czk": 44.8,
           "max_180d_unit_price_czk": 66.8,
           "regular_receipt_median_unit_price_czk": 66.8,
           "promo_weeks_ratio_26w": 0.0769,
           "min_365d_unit_price_czk": 44.8,
-          "other_chains_median_unit_price_czk": 54.73,
+          "other_chains_median_unit_price_czk": 65.45,
           "sanity_cap_applied": false
         },
         "explanations": [
@@ -207,22 +207,22 @@
       },
       "loyalty_rating": {
         "grade": "D",
-        "score": 24.0,
+        "score": 27.3,
         "label_cz": "Běžná nebo vyšší cena oproti 6měsíčnímu mediánu",
         "is_yearly_low": false,
         "history_mode": "combined",
         "components": {
           "median_score": 0.0,
           "rarity_score": 40.5,
-          "percentile_score": 40.2,
-          "market_score": 58.7,
+          "percentile_score": 39.8,
+          "market_score": 92.8,
           "median_180d_unit_price_czk": 50.8,
           "min_180d_unit_price_czk": 42.8,
           "max_180d_unit_price_czk": 66.8,
           "regular_receipt_median_unit_price_czk": 66.8,
           "promo_weeks_ratio_26w": 0.3462,
           "min_365d_unit_price_czk": 42.8,
-          "other_chains_median_unit_price_czk": 54.73,
+          "other_chains_median_unit_price_czk": 65.45,
           "sanity_cap_applied": false
         },
         "explanations": [
@@ -265,7 +265,7 @@
         "components": {
           "median_score": 0.0,
           "rarity_score": 100.0,
-          "percentile_score": 35.3,
+          "percentile_score": 33.3,
           "market_score": null,
           "median_180d_unit_price_czk": 148.72,
           "min_180d_unit_price_czk": 138.43,
@@ -290,7 +290,7 @@
         "components": {
           "median_score": 0.0,
           "rarity_score": 100.0,
-          "percentile_score": 35.3,
+          "percentile_score": 33.3,
           "market_score": null,
           "median_180d_unit_price_czk": 148.72,
           "min_180d_unit_price_czk": 138.43,
@@ -341,14 +341,14 @@
           "median_score": 0.0,
           "rarity_score": 0.0,
           "percentile_score": 1.4,
-          "market_score": 0.0,
+          "market_score": 0.6,
           "median_180d_unit_price_czk": 12.2,
           "min_180d_unit_price_czk": 9.95,
           "max_180d_unit_price_czk": 19.7,
           "regular_receipt_median_unit_price_czk": 19.7,
           "promo_weeks_ratio_26w": 0.8462,
           "min_365d_unit_price_czk": 9.95,
-          "other_chains_median_unit_price_czk": 13.44,
+          "other_chains_median_unit_price_czk": 14.95,
           "sanity_cap_applied": false
         },
         "explanations": [
@@ -367,14 +367,14 @@
           "median_score": 0.0,
           "rarity_score": 0.0,
           "percentile_score": 1.4,
-          "market_score": 0.0,
+          "market_score": 0.6,
           "median_180d_unit_price_czk": 11.2,
           "min_180d_unit_price_czk": 9.95,
           "max_180d_unit_price_czk": 19.7,
           "regular_receipt_median_unit_price_czk": 19.7,
           "promo_weeks_ratio_26w": 0.8462,
           "min_365d_unit_price_czk": 9.95,
-          "other_chains_median_unit_price_czk": 13.44,
+          "other_chains_median_unit_price_czk": 14.95,
           "sanity_cap_applied": false
         },
         "explanations": [

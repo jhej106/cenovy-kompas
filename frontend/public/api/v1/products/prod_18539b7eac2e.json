@@ -301,53 +301,6 @@
   },
   "active_offers": [
     {
-      "offer_id": "lidl_national:prod_18539b7eac2e:4235",
-      "product_id": "prod_18539b7eac2e",
-      "canonical_name": "Jahody",
-      "brand": null,
-      "category_slug": "produce",
-      "subcategory_slug": "fruit",
-      "ean_primary": null,
-      "chain_id": "lidl",
-      "price_zone_id": "lidl_national",
-      "price_czk": 39.9,
-      "loyalty_price_czk": null,
-      "loyalty_only": false,
-      "unit_price_czk": 159.6,
-      "loyalty_unit_price_czk": null,
-      "package_size": 250.0,
-      "package_unit": "g",
-      "base_unit": "kg",
-      "is_per_100g": false,
-      "min_quantity": 1,
-      "valid_from": "2026-12-28",
-      "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-31T12:36:19+00:00",
-      "standard_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "loyalty_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "shrinkflation": null
-    },
-    {
       "offer_id": "penny_national:prod_18539b7eac2e:6547",
       "product_id": "prod_18539b7eac2e",
       "canonical_name": "Jahody",
@@ -370,53 +323,6 @@
       "valid_from": "2026-12-27",
       "valid_to": "2027-01-02",
       "last_verified_at": "2026-12-25T22:44:52+00:00",
-      "standard_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "loyalty_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "shrinkflation": null
-    },
-    {
-      "offer_id": "globus_hypermarket:prod_18539b7eac2e:9100",
-      "product_id": "prod_18539b7eac2e",
-      "canonical_name": "Jahody",
-      "brand": null,
-      "category_slug": "produce",
-      "subcategory_slug": "fruit",
-      "ean_primary": null,
-      "chain_id": "globus",
-      "price_zone_id": "globus_hypermarket",
-      "price_czk": 54.9,
-      "loyalty_price_czk": null,
-      "loyalty_only": false,
-      "unit_price_czk": 219.6,
-      "loyalty_unit_price_czk": null,
-      "package_size": 250.0,
-      "package_unit": "g",
-      "base_unit": "kg",
-      "is_per_100g": false,
-      "min_quantity": 1,
-      "valid_from": "2026-12-27",
-      "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-29T19:55:29+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,

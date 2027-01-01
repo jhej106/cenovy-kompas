@@ -9,7 +9,7 @@
     "current_package_unit": "ml",
     "base_unit": "l",
     "created_at": "2026-12-25T21:21:10+00:00",
-    "updated_at": "2026-12-31T12:36:19+00:00"
+    "updated_at": "2027-01-01T13:04:20+00:00"
   },
   "history_by_zone": {
     "albert_hypermarket": [
@@ -176,6 +176,27 @@
         "valid_from": "2026-12-28",
         "valid_to": "2027-01-05",
         "last_verified_at": "2026-12-28T13:33:08+00:00"
+      }
+    ],
+    "lidl_national": [
+      {
+        "id": 10430,
+        "product_id": "prod_3726040c43da",
+        "price_zone_id": "lidl_national",
+        "flyer_id": 43,
+        "price_czk": 13.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 27.8,
+        "loyalty_unit_price_czk": null,
+        "package_size": 500.0,
+        "package_unit": "ml",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2027-01-04",
+        "valid_to": "2027-01-10",
+        "last_verified_at": "2027-01-01T13:04:20+00:00"
       }
     ]
   },

@@ -17,7 +17,7 @@
         "id": 3825,
         "product_id": "prod_3746df4b4301",
         "price_zone_id": "billa_standard",
-        "flyer_id": 23,
+        "flyer_id": 44,
         "price_czk": 79.9,
         "loyalty_price_czk": null,
         "unit_price_czk": 266.33,
@@ -29,11 +29,59 @@
         "loyalty_only": false,
         "price_type": "flyer_promo",
         "valid_from": "2026-12-23",
-        "valid_to": "2026-12-29",
-        "last_verified_at": "2026-12-25T21:55:31+00:00"
+        "valid_to": "2027-01-05",
+        "last_verified_at": "2027-01-01T13:04:20+00:00"
       }
     ]
   },
-  "active_offers": [],
+  "active_offers": [
+    {
+      "offer_id": "billa_standard:prod_3746df4b4301:3825",
+      "product_id": "prod_3746df4b4301",
+      "canonical_name": "Billa Premium Vepřové trhané maso sous vide",
+      "brand": "Billa Premium",
+      "category_slug": "meat",
+      "subcategory_slug": "pork_beef",
+      "ean_primary": null,
+      "chain_id": "billa",
+      "price_zone_id": "billa_standard",
+      "price_czk": 79.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 266.33,
+      "loyalty_unit_price_czk": null,
+      "package_size": 300.0,
+      "package_unit": "g",
+      "base_unit": "kg",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-23",
+      "valid_to": "2027-01-05",
+      "last_verified_at": "2027-01-01T13:04:20+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    }
+  ],
   "shrinkflation_events": []
 }

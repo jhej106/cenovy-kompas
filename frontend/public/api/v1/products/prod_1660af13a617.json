@@ -53,54 +53,6 @@
       }
     ]
   },
-  "active_offers": [
-    {
-      "offer_id": "lidl_national:prod_1660af13a617:4377",
-      "product_id": "prod_1660af13a617",
-      "canonical_name": "Kania Sladká chilli omáčka",
-      "brand": null,
-      "category_slug": "pantry",
-      "subcategory_slug": "canned_sauces",
-      "ean_primary": null,
-      "chain_id": "lidl",
-      "price_zone_id": "lidl_national",
-      "price_czk": 44.9,
-      "loyalty_price_czk": 44.9,
-      "loyalty_only": true,
-      "unit_price_czk": 64.14,
-      "loyalty_unit_price_czk": 64.14,
-      "package_size": 700.0,
-      "package_unit": "ml",
-      "base_unit": "l",
-      "is_per_100g": false,
-      "min_quantity": 1,
-      "valid_from": "2026-12-28",
-      "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-31T12:36:19+00:00",
-      "standard_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "loyalty_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "shrinkflation": null
-    }
-  ],
+  "active_offers": [],
   "shrinkflation_events": []
 }

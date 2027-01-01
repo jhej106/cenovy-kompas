@@ -34,54 +34,6 @@
       }
     ]
   },
-  "active_offers": [
-    {
-      "offer_id": "globus_hypermarket:prod_5f65eb7e1681:9155",
-      "product_id": "prod_5f65eb7e1681",
-      "canonical_name": "Hořčice",
-      "brand": null,
-      "category_slug": "pantry",
-      "subcategory_slug": "canned_sauces",
-      "ean_primary": null,
-      "chain_id": "globus",
-      "price_zone_id": "globus_hypermarket",
-      "price_czk": 17.9,
-      "loyalty_price_czk": null,
-      "loyalty_only": false,
-      "unit_price_czk": 51.14,
-      "loyalty_unit_price_czk": null,
-      "package_size": 350.0,
-      "package_unit": "g",
-      "base_unit": "kg",
-      "is_per_100g": false,
-      "min_quantity": 1,
-      "valid_from": "2026-12-27",
-      "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-29T19:55:29+00:00",
-      "standard_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "loyalty_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "shrinkflation": null
-    }
-  ],
+  "active_offers": [],
   "shrinkflation_events": []
 }

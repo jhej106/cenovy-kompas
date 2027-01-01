@@ -1,0 +1,87 @@
+{
+  "product": {
+    "id": "prod_e5d34a65ced2",
+    "canonical_name": "Ondoliva Olivový olej extra panenský",
+    "brand": "Ondoliva",
+    "category_slug": "pantry",
+    "ean_primary": null,
+    "current_package_size": 750.0,
+    "current_package_unit": "ml",
+    "base_unit": "l",
+    "created_at": "2027-01-01T13:08:37+00:00",
+    "updated_at": "2027-01-01T13:04:20+00:00"
+  },
+  "history_by_zone": {
+    "billa_standard": [
+      {
+        "id": 10621,
+        "product_id": "prod_e5d34a65ced2",
+        "price_zone_id": "billa_standard",
+        "flyer_id": 44,
+        "price_czk": 189.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 253.2,
+        "loyalty_unit_price_czk": null,
+        "package_size": 750.0,
+        "package_unit": "ml",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-30",
+        "valid_to": "2027-01-05",
+        "last_verified_at": "2027-01-01T13:04:20+00:00"
+      }
+    ]
+  },
+  "active_offers": [
+    {
+      "offer_id": "billa_standard:prod_e5d34a65ced2:10621",
+      "product_id": "prod_e5d34a65ced2",
+      "canonical_name": "Ondoliva Olivový olej extra panenský",
+      "brand": "Ondoliva",
+      "category_slug": "pantry",
+      "subcategory_slug": "canned_sauces",
+      "ean_primary": null,
+      "chain_id": "billa",
+      "price_zone_id": "billa_standard",
+      "price_czk": 189.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 253.2,
+      "loyalty_unit_price_czk": null,
+      "package_size": 750.0,
+      "package_unit": "ml",
+      "base_unit": "l",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-30",
+      "valid_to": "2027-01-05",
+      "last_verified_at": "2027-01-01T13:04:20+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    }
+  ],
+  "shrinkflation_events": []
+}

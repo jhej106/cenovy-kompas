@@ -9,7 +9,7 @@
     "current_package_unit": "g",
     "base_unit": "kg",
     "created_at": "2026-12-25T22:36:32+00:00",
-    "updated_at": "2026-12-29T20:30:16+00:00"
+    "updated_at": "2027-01-01T13:04:20+00:00"
   },
   "history_by_zone": {
     "lidl_national": [
@@ -94,6 +94,27 @@
         "valid_from": "2026-12-27",
         "valid_to": "2026-12-31",
         "last_verified_at": "2026-12-29T19:55:29+00:00"
+      }
+    ],
+    "billa_standard": [
+      {
+        "id": 10611,
+        "product_id": "prod_f052adbf1036",
+        "price_zone_id": "billa_standard",
+        "flyer_id": 44,
+        "price_czk": 9.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 66.0,
+        "loyalty_unit_price_czk": null,
+        "package_size": 150.0,
+        "package_unit": "g",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-30",
+        "valid_to": "2027-01-05",
+        "last_verified_at": "2027-01-01T13:04:20+00:00"
       }
     ]
   },
@@ -193,15 +214,15 @@
       "shrinkflation": null
     },
     {
-      "offer_id": "globus_hypermarket:prod_f052adbf1036:9123",
+      "offer_id": "billa_standard:prod_f052adbf1036:10611",
       "product_id": "prod_f052adbf1036",
       "canonical_name": "Olma Florian smetanový jogurt",
       "brand": "Olma",
       "category_slug": "dairy",
       "subcategory_slug": "yogurt_desserts",
       "ean_primary": null,
-      "chain_id": "globus",
-      "price_zone_id": "globus_hypermarket",
+      "chain_id": "billa",
+      "price_zone_id": "billa_standard",
       "price_czk": 9.9,
       "loyalty_price_czk": null,
       "loyalty_only": false,
@@ -212,9 +233,9 @@
       "base_unit": "kg",
       "is_per_100g": false,
       "min_quantity": 1,
-      "valid_from": "2026-12-27",
-      "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-29T19:55:29+00:00",
+      "valid_from": "2026-12-30",
+      "valid_to": "2027-01-05",
+      "last_verified_at": "2027-01-01T13:04:20+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,

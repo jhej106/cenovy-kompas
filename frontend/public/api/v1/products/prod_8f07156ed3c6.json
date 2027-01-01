@@ -1,0 +1,39 @@
+{
+  "product": {
+    "id": "prod_8f07156ed3c6",
+    "canonical_name": "CROWNFIELD Ovesná tyčinka",
+    "brand": "CROWNFIELD",
+    "category_slug": "pantry",
+    "ean_primary": null,
+    "current_package_size": 40.0,
+    "current_package_unit": "g",
+    "base_unit": "kg",
+    "created_at": "2027-01-01T13:05:48+00:00",
+    "updated_at": "2027-01-01T13:04:20+00:00"
+  },
+  "history_by_zone": {
+    "lidl_national": [
+      {
+        "id": 10386,
+        "product_id": "prod_8f07156ed3c6",
+        "price_zone_id": "lidl_national",
+        "flyer_id": 43,
+        "price_czk": 5.9,
+        "loyalty_price_czk": 5.9,
+        "unit_price_czk": 147.5,
+        "loyalty_unit_price_czk": 147.5,
+        "package_size": 40.0,
+        "package_unit": "g",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": true,
+        "price_type": "flyer_promo",
+        "valid_from": "2027-01-04",
+        "valid_to": "2027-01-10",
+        "last_verified_at": "2027-01-01T13:04:20+00:00"
+      }
+    ]
+  },
+  "active_offers": [],
+  "shrinkflation_events": []
+}

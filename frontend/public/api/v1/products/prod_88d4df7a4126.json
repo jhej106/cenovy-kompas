@@ -9,7 +9,7 @@
     "current_package_unit": "g",
     "base_unit": "kg",
     "created_at": "2026-12-25T22:36:31+00:00",
-    "updated_at": "2026-12-31T12:36:19+00:00"
+    "updated_at": "2027-01-01T13:04:20+00:00"
   },
   "history_by_zone": {
     "lidl_national": [
@@ -94,6 +94,27 @@
         "valid_from": "2026-12-30",
         "valid_to": "2027-01-05",
         "last_verified_at": "2026-12-31T12:36:19+00:00"
+      }
+    ],
+    "billa_standard": [
+      {
+        "id": 10724,
+        "product_id": "prod_88d4df7a4126",
+        "price_zone_id": "billa_standard",
+        "flyer_id": 44,
+        "price_czk": 24.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 24.9,
+        "loyalty_unit_price_czk": null,
+        "package_size": 1000.0,
+        "package_unit": "g",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-30",
+        "valid_to": "2027-01-05",
+        "last_verified_at": "2027-01-01T13:04:20+00:00"
       }
     ]
   },
@@ -193,28 +214,28 @@
       "shrinkflation": null
     },
     {
-      "offer_id": "globus_hypermarket:prod_88d4df7a4126:9098",
+      "offer_id": "billa_standard:prod_88d4df7a4126:10724",
       "product_id": "prod_88d4df7a4126",
       "canonical_name": "Jablka červená",
       "brand": null,
       "category_slug": "produce",
       "subcategory_slug": "fruit",
       "ean_primary": null,
-      "chain_id": "globus",
-      "price_zone_id": "globus_hypermarket",
-      "price_czk": 19.9,
+      "chain_id": "billa",
+      "price_zone_id": "billa_standard",
+      "price_czk": 24.9,
       "loyalty_price_czk": null,
       "loyalty_only": false,
-      "unit_price_czk": 19.9,
+      "unit_price_czk": 24.9,
       "loyalty_unit_price_czk": null,
       "package_size": 1000.0,
       "package_unit": "g",
       "base_unit": "kg",
       "is_per_100g": false,
       "min_quantity": 1,
-      "valid_from": "2026-12-27",
-      "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-29T19:55:29+00:00",
+      "valid_from": "2026-12-30",
+      "valid_to": "2027-01-05",
+      "last_verified_at": "2027-01-01T13:04:20+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,

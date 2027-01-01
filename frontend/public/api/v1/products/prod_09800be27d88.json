@@ -34,54 +34,6 @@
       }
     ]
   },
-  "active_offers": [
-    {
-      "offer_id": "lidl_national:prod_09800be27d88:4309",
-      "product_id": "prod_09800be27d88",
-      "canonical_name": "Let's Have A Party! Francouzský sýr Raclette",
-      "brand": "Let's Have A Party!",
-      "category_slug": "dairy",
-      "subcategory_slug": "cheese",
-      "ean_primary": null,
-      "chain_id": "lidl",
-      "price_zone_id": "lidl_national",
-      "price_czk": 219.9,
-      "loyalty_price_czk": null,
-      "loyalty_only": false,
-      "unit_price_czk": 366.5,
-      "loyalty_unit_price_czk": null,
-      "package_size": 600.0,
-      "package_unit": "g",
-      "base_unit": "kg",
-      "is_per_100g": false,
-      "min_quantity": 1,
-      "valid_from": "2026-12-28",
-      "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-31T12:36:19+00:00",
-      "standard_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "loyalty_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "shrinkflation": null
-    }
-  ],
+  "active_offers": [],
   "shrinkflation_events": []
 }

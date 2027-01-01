@@ -34,54 +34,6 @@
       }
     ]
   },
-  "active_offers": [
-    {
-      "offer_id": "globus_hypermarket:prod_ef9f15fa84ce:9205",
-      "product_id": "prod_ef9f15fa84ce",
-      "canonical_name": "Dilmah nescený nealkoholický nápoj",
-      "brand": "Dilmah",
-      "category_slug": "beverages",
-      "subcategory_slug": "coffee_tea",
-      "ean_primary": null,
-      "chain_id": "globus",
-      "price_zone_id": "globus_hypermarket",
-      "price_czk": 24.9,
-      "loyalty_price_czk": null,
-      "loyalty_only": false,
-      "unit_price_czk": 49.8,
-      "loyalty_unit_price_czk": null,
-      "package_size": 500.0,
-      "package_unit": "ml",
-      "base_unit": "l",
-      "is_per_100g": false,
-      "min_quantity": 1,
-      "valid_from": "2026-12-27",
-      "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-29T19:55:29+00:00",
-      "standard_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "loyalty_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "shrinkflation": null
-    }
-  ],
+  "active_offers": [],
   "shrinkflation_events": []
 }

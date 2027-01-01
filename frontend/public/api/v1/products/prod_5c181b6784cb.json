@@ -5,11 +5,11 @@
     "brand": "Radegast",
     "category_slug": "beverages",
     "ean_primary": null,
-    "current_package_size": 1980.0,
+    "current_package_size": 500.0,
     "current_package_unit": "ml",
     "base_unit": "l",
     "created_at": "2026-12-25T22:40:12+00:00",
-    "updated_at": "2026-12-29T20:30:16+00:00"
+    "updated_at": "2027-01-01T13:04:20+00:00"
   },
   "history_by_zone": {
     "lidl_national": [
@@ -198,19 +198,40 @@
         "valid_to": "2026-12-31",
         "last_verified_at": "2026-12-29T19:55:29+00:00"
       }
+    ],
+    "billa_standard": [
+      {
+        "id": 10483,
+        "product_id": "prod_5c181b6784cb",
+        "price_zone_id": "billa_standard",
+        "flyer_id": 44,
+        "price_czk": 19.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 39.8,
+        "loyalty_unit_price_czk": null,
+        "package_size": 500.0,
+        "package_unit": "ml",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-30",
+        "valid_to": "2027-01-05",
+        "last_verified_at": "2027-01-01T13:04:20+00:00"
+      }
     ]
   },
   "active_offers": [
     {
-      "offer_id": "globus_hypermarket:prod_5c181b6784cb:9056",
+      "offer_id": "billa_standard:prod_5c181b6784cb:10483",
       "product_id": "prod_5c181b6784cb",
       "canonical_name": "Radegast Ryze Hořká 12 Pivo",
       "brand": "Radegast",
       "category_slug": "beverages",
       "subcategory_slug": "beer",
       "ean_primary": null,
-      "chain_id": "globus",
-      "price_zone_id": "globus_hypermarket",
+      "chain_id": "billa",
+      "price_zone_id": "billa_standard",
       "price_czk": 19.9,
       "loyalty_price_czk": null,
       "loyalty_only": false,
@@ -221,9 +242,9 @@
       "base_unit": "l",
       "is_per_100g": false,
       "min_quantity": 1,
-      "valid_from": "2026-12-27",
-      "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-29T19:55:29+00:00",
+      "valid_from": "2026-12-30",
+      "valid_to": "2027-01-05",
+      "last_verified_at": "2027-01-01T13:04:20+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
@@ -232,7 +253,7 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "loyalty_rating": {
@@ -243,7 +264,7 @@
         "history_mode": "flyer_only",
         "components": null,
         "explanations": [
-          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "shrinkflation": null

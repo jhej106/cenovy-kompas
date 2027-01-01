@@ -204,7 +204,7 @@
         "components": {
           "median_score": 0.0,
           "rarity_score": 100.0,
-          "percentile_score": 37.5,
+          "percentile_score": 33.3,
           "market_score": null,
           "median_180d_unit_price_czk": 186.04,
           "min_180d_unit_price_czk": 165.83,
@@ -229,7 +229,7 @@
         "components": {
           "median_score": 0.0,
           "rarity_score": 100.0,
-          "percentile_score": 37.5,
+          "percentile_score": 33.3,
           "market_score": null,
           "median_180d_unit_price_czk": 186.04,
           "min_180d_unit_price_czk": 165.83,
@@ -293,7 +293,7 @@
         "components": {
           "median_score": 0.0,
           "rarity_score": 100.0,
-          "percentile_score": 37.5,
+          "percentile_score": 33.3,
           "market_score": null,
           "median_180d_unit_price_czk": 186.04,
           "min_180d_unit_price_czk": 165.83,
@@ -318,7 +318,7 @@
         "components": {
           "median_score": 0.0,
           "rarity_score": 100.0,
-          "percentile_score": 37.5,
+          "percentile_score": 33.3,
           "market_score": null,
           "median_180d_unit_price_czk": 186.04,
           "min_180d_unit_price_czk": 165.83,

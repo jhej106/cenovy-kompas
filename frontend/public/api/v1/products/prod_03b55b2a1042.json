@@ -17,7 +17,7 @@
         "id": 3791,
         "product_id": "prod_03b55b2a1042",
         "price_zone_id": "billa_standard",
-        "flyer_id": 23,
+        "flyer_id": 44,
         "price_czk": 54.9,
         "loyalty_price_czk": null,
         "unit_price_czk": 332.73,
@@ -29,8 +29,8 @@
         "loyalty_only": false,
         "price_type": "flyer_promo",
         "valid_from": "2026-12-23",
-        "valid_to": "2026-12-29",
-        "last_verified_at": "2026-12-25T21:55:31+00:00"
+        "valid_to": "2027-01-05",
+        "last_verified_at": "2027-01-01T13:04:20+00:00"
       }
     ],
     "penny_national": [
@@ -99,75 +99,28 @@
   },
   "active_offers": [
     {
-      "offer_id": "globus_hypermarket:prod_03b55b2a1042:9091",
+      "offer_id": "billa_standard:prod_03b55b2a1042:3791",
       "product_id": "prod_03b55b2a1042",
       "canonical_name": "Pringles",
       "brand": "Pringles",
       "category_slug": "pantry",
       "subcategory_slug": "sweets_snacks",
       "ean_primary": null,
-      "chain_id": "globus",
-      "price_zone_id": "globus_hypermarket",
-      "price_czk": 59.9,
+      "chain_id": "billa",
+      "price_zone_id": "billa_standard",
+      "price_czk": 54.9,
       "loyalty_price_czk": null,
       "loyalty_only": false,
-      "unit_price_czk": 363.03,
+      "unit_price_czk": 332.73,
       "loyalty_unit_price_czk": null,
       "package_size": 165.0,
       "package_unit": "g",
       "base_unit": "kg",
       "is_per_100g": false,
       "min_quantity": 1,
-      "valid_from": "2026-12-27",
-      "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-29T19:55:29+00:00",
-      "standard_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "loyalty_rating": {
-        "grade": "INSUFFICIENT_DATA",
-        "score": null,
-        "label_cz": "Krátce sledovaný produkt",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": null,
-        "explanations": [
-          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
-        ]
-      },
-      "shrinkflation": null
-    },
-    {
-      "offer_id": "lidl_national:prod_03b55b2a1042:4329",
-      "product_id": "prod_03b55b2a1042",
-      "canonical_name": "Pringles",
-      "brand": "Pringles",
-      "category_slug": "pantry",
-      "subcategory_slug": "sweets_snacks",
-      "ean_primary": null,
-      "chain_id": "lidl",
-      "price_zone_id": "lidl_national",
-      "price_czk": 59.9,
-      "loyalty_price_czk": null,
-      "loyalty_only": false,
-      "unit_price_czk": 363.03,
-      "loyalty_unit_price_czk": null,
-      "package_size": 165.0,
-      "package_unit": "g",
-      "base_unit": "kg",
-      "is_per_100g": false,
-      "min_quantity": 1,
-      "valid_from": "2026-12-28",
-      "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-31T12:36:19+00:00",
+      "valid_from": "2026-12-23",
+      "valid_to": "2027-01-05",
+      "last_verified_at": "2027-01-01T13:04:20+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,

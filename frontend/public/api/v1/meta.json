@@ -1,20 +1,27 @@
 {
   "api_version": "v1",
-  "generated_at": "2026-12-31T12:42:59+00:00",
-  "as_of_date": "2026-12-31",
+  "generated_at": "2027-01-01T13:08:49+00:00",
+  "as_of_date": "2027-01-01",
   "data_mode": "live",
   "chains_count": 6,
   "zones_count": 11,
   "branches_count": 117,
-  "products_count": 3697,
-  "active_offers_count": 4741,
-  "budget_month_key": "2026-12",
-  "budget_spent_czk": 39.28,
+  "products_count": 4018,
+  "active_offers_count": 4624,
+  "budget_month_key": "2027-01",
+  "budget_spent_czk": 3.41,
   "budget_limit_czk": 80.0,
-  "flyers_processed_count": 42,
-  "quarantine_caught_count": 258,
+  "flyers_processed_count": 44,
+  "quarantine_caught_count": 266,
   "receipt_prices_count": 154,
   "monthly_budget_history": [
+    {
+      "month_key": "2027-01",
+      "spent_czk": 3.41,
+      "input_tokens": 136758,
+      "output_tokens": 70027,
+      "api_calls": 46
+    },
     {
       "month_key": "2026-12",
       "spent_czk": 39.28,
@@ -40,11 +47,11 @@
       "name": "Lidl",
       "short_code": "LI",
       "accent_color": "#1e3a8a",
-      "flyers_count": 6,
-      "active_offers_count": 188,
-      "last_flyer_valid_from": "2026-12-28",
-      "last_flyer_valid_to": "2026-12-31",
-      "last_processed_at": "2026-12-31T12:36:19+00:00"
+      "flyers_count": 7,
+      "active_offers_count": 0,
+      "last_flyer_valid_from": "2027-01-04",
+      "last_flyer_valid_to": "2027-01-10",
+      "last_processed_at": "2027-01-01T13:04:20+00:00"
     },
     {
       "chain_id": "kaufland",
@@ -73,11 +80,11 @@
       "name": "Billa",
       "short_code": "BI",
       "accent_color": "#facc15",
-      "flyers_count": 3,
-      "active_offers_count": 0,
-      "last_flyer_valid_from": "2026-12-23",
-      "last_flyer_valid_to": "2026-12-30",
-      "last_processed_at": "2026-12-25T21:55:31+00:00"
+      "flyers_count": 4,
+      "active_offers_count": 320,
+      "last_flyer_valid_from": "2026-12-30",
+      "last_flyer_valid_to": "2027-01-05",
+      "last_processed_at": "2027-01-01T13:04:20+00:00"
     },
     {
       "chain_id": "globus",
@@ -85,7 +92,7 @@
       "short_code": "GL",
       "accent_color": "#ea580c",
       "flyers_count": 1,
-      "active_offers_count": 249,
+      "active_offers_count": 0,
       "last_flyer_valid_from": "2026-12-27",
       "last_flyer_valid_to": "2026-12-31",
       "last_processed_at": "2026-12-29T19:55:29+00:00"

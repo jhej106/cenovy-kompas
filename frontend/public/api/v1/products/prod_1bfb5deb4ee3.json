@@ -5,11 +5,11 @@
     "brand": "Yum Yum",
     "category_slug": "pantry",
     "ean_primary": null,
-    "current_package_size": 70.0,
+    "current_package_size": 60.0,
     "current_package_unit": "g",
     "base_unit": "kg",
     "created_at": "2026-12-29T19:57:14+00:00",
-    "updated_at": "2026-12-29T20:30:16+00:00"
+    "updated_at": "2027-01-01T13:04:20+00:00"
   },
   "history_by_zone": {
     "globus_hypermarket": [
@@ -32,32 +32,53 @@
         "valid_to": "2026-12-31",
         "last_verified_at": "2026-12-29T19:55:29+00:00"
       }
+    ],
+    "billa_standard": [
+      {
+        "id": 10638,
+        "product_id": "prod_1bfb5deb4ee3",
+        "price_zone_id": "billa_standard",
+        "flyer_id": 44,
+        "price_czk": 13.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 231.67,
+        "loyalty_unit_price_czk": null,
+        "package_size": 60.0,
+        "package_unit": "g",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2026-12-30",
+        "valid_to": "2027-01-05",
+        "last_verified_at": "2027-01-01T13:04:20+00:00"
+      }
     ]
   },
   "active_offers": [
     {
-      "offer_id": "globus_hypermarket:prod_1bfb5deb4ee3:9157",
+      "offer_id": "billa_standard:prod_1bfb5deb4ee3:10638",
       "product_id": "prod_1bfb5deb4ee3",
       "canonical_name": "Yum Yum instantní polévka",
       "brand": "Yum Yum",
       "category_slug": "pantry",
       "subcategory_slug": "canned_sauces",
       "ean_primary": null,
-      "chain_id": "globus",
-      "price_zone_id": "globus_hypermarket",
+      "chain_id": "billa",
+      "price_zone_id": "billa_standard",
       "price_czk": 13.9,
       "loyalty_price_czk": null,
       "loyalty_only": false,
-      "unit_price_czk": 198.57,
+      "unit_price_czk": 231.67,
       "loyalty_unit_price_czk": null,
-      "package_size": 70.0,
+      "package_size": 60.0,
       "package_unit": "g",
       "base_unit": "kg",
       "is_per_100g": false,
       "min_quantity": 1,
-      "valid_from": "2026-12-27",
-      "valid_to": "2026-12-31",
-      "last_verified_at": "2026-12-29T19:55:29+00:00",
+      "valid_from": "2026-12-30",
+      "valid_to": "2027-01-05",
+      "last_verified_at": "2027-01-01T13:04:20+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,
