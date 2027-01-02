@@ -437,14 +437,14 @@
       "last_verified_at": "2026-12-31T12:36:19+00:00",
       "standard_rating": {
         "grade": "C",
-        "score": 54.1,
+        "score": 53.3,
         "label_cz": "Často se opakující letáková cena",
         "is_yearly_low": false,
         "history_mode": "flyer_only",
         "components": {
           "median_score": 20.2,
           "rarity_score": 100.0,
-          "percentile_score": 50.0,
+          "percentile_score": 46.2,
           "market_score": 100.0,
           "median_180d_unit_price_czk": 268.46,
           "min_180d_unit_price_czk": 230.0,
@@ -470,7 +470,7 @@
         "components": {
           "median_score": 0.0,
           "rarity_score": 100.0,
-          "percentile_score": 25.0,
+          "percentile_score": 23.1,
           "market_score": 100.0,
           "median_180d_unit_price_czk": 230.0,
           "min_180d_unit_price_czk": 176.92,
@@ -514,14 +514,14 @@
       "last_verified_at": "2026-12-31T12:36:19+00:00",
       "standard_rating": {
         "grade": "C",
-        "score": 54.1,
+        "score": 53.3,
         "label_cz": "Často se opakující letáková cena",
         "is_yearly_low": false,
         "history_mode": "flyer_only",
         "components": {
           "median_score": 20.2,
           "rarity_score": 100.0,
-          "percentile_score": 50.0,
+          "percentile_score": 46.2,
           "market_score": 100.0,
           "median_180d_unit_price_czk": 268.46,
           "min_180d_unit_price_czk": 230.0,
@@ -547,7 +547,7 @@
         "components": {
           "median_score": 0.0,
           "rarity_score": 100.0,
-          "percentile_score": 25.0,
+          "percentile_score": 23.1,
           "market_score": 100.0,
           "median_180d_unit_price_czk": 230.0,
           "min_180d_unit_price_czk": 176.92,

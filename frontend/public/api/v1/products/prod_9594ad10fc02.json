@@ -9,7 +9,7 @@
     "current_package_unit": "g",
     "base_unit": "kg",
     "created_at": "2026-12-25T21:21:10+00:00",
-    "updated_at": "2027-01-01T13:04:20+00:00"
+    "updated_at": "2027-01-02T11:43:42+00:00"
   },
   "history_by_zone": {
     "kaufland_praha": [
@@ -179,6 +179,27 @@
         "valid_to": "2027-01-05",
         "last_verified_at": "2027-01-01T13:04:20+00:00"
       }
+    ],
+    "globus_hypermarket": [
+      {
+        "id": 10763,
+        "product_id": "prod_9594ad10fc02",
+        "price_zone_id": "globus_hypermarket",
+        "flyer_id": 45,
+        "price_czk": 24.9,
+        "loyalty_price_czk": 21.9,
+        "unit_price_czk": 99.6,
+        "loyalty_unit_price_czk": 87.6,
+        "package_size": 250.0,
+        "package_unit": "g",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2027-01-02",
+        "valid_to": "2027-01-12",
+        "last_verified_at": "2027-01-02T11:43:42+00:00"
+      }
     ]
   },
   "active_offers": [
@@ -299,6 +320,53 @@
       "valid_from": "2026-12-30",
       "valid_to": "2027-01-05",
       "last_verified_at": "2027-01-01T13:04:20+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
+      "offer_id": "globus_hypermarket:prod_9594ad10fc02:10763",
+      "product_id": "prod_9594ad10fc02",
+      "canonical_name": "Máslo",
+      "brand": null,
+      "category_slug": "dairy",
+      "subcategory_slug": "butter_fats",
+      "ean_primary": null,
+      "chain_id": "globus",
+      "price_zone_id": "globus_hypermarket",
+      "price_czk": 24.9,
+      "loyalty_price_czk": 21.9,
+      "loyalty_only": false,
+      "unit_price_czk": 99.6,
+      "loyalty_unit_price_czk": 87.6,
+      "package_size": 250.0,
+      "package_unit": "g",
+      "base_unit": "kg",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2027-01-02",
+      "valid_to": "2027-01-12",
+      "last_verified_at": "2027-01-02T11:43:42+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,

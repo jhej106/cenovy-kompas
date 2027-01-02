@@ -9,7 +9,7 @@
     "current_package_unit": "g",
     "base_unit": "kg",
     "created_at": "2026-12-25T21:57:21+00:00",
-    "updated_at": "2026-12-29T20:30:16+00:00"
+    "updated_at": "2027-01-02T11:43:42+00:00"
   },
   "history_by_zone": {
     "albert_hypermarket": [
@@ -53,8 +53,77 @@
         "valid_to": "2026-12-29",
         "last_verified_at": "2026-12-25T21:55:31+00:00"
       }
+    ],
+    "globus_hypermarket": [
+      {
+        "id": 11006,
+        "product_id": "prod_75498b33d8e5",
+        "price_zone_id": "globus_hypermarket",
+        "flyer_id": 45,
+        "price_czk": 89.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 485.95,
+        "loyalty_unit_price_czk": null,
+        "package_size": 185.0,
+        "package_unit": "g",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2027-01-02",
+        "valid_to": "2027-01-12",
+        "last_verified_at": "2027-01-02T11:43:42+00:00"
+      }
     ]
   },
-  "active_offers": [],
+  "active_offers": [
+    {
+      "offer_id": "globus_hypermarket:prod_75498b33d8e5:11006",
+      "product_id": "prod_75498b33d8e5",
+      "canonical_name": "Merci Lovelies",
+      "brand": "Merci",
+      "category_slug": "pantry",
+      "subcategory_slug": "sweets_snacks",
+      "ean_primary": null,
+      "chain_id": "globus",
+      "price_zone_id": "globus_hypermarket",
+      "price_czk": 89.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 485.95,
+      "loyalty_unit_price_czk": null,
+      "package_size": 185.0,
+      "package_unit": "g",
+      "base_unit": "kg",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2027-01-02",
+      "valid_to": "2027-01-12",
+      "last_verified_at": "2027-01-02T11:43:42+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    }
+  ],
   "shrinkflation_events": []
 }

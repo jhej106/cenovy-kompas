@@ -168,6 +168,25 @@
         "valid_from": "2026-12-27",
         "valid_to": "2026-12-31",
         "last_verified_at": "2026-12-29T19:55:29+00:00"
+      },
+      {
+        "id": 10901,
+        "product_id": "prod_53feab01e14f",
+        "price_zone_id": "globus_hypermarket",
+        "flyer_id": 45,
+        "price_czk": 399.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 4.0,
+        "loyalty_unit_price_czk": null,
+        "package_size": 100.0,
+        "package_unit": "ks",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2027-01-02",
+        "valid_to": "2027-01-12",
+        "last_verified_at": "2027-01-02T11:43:42+00:00"
       }
     ]
   },
@@ -196,53 +215,55 @@
       "valid_to": "2027-01-05",
       "last_verified_at": "2026-12-31T12:36:19+00:00",
       "standard_rating": {
-        "grade": "B",
-        "score": 76.7,
-        "label_cz": "Nadprůměrně výhodná cena oproti historii",
+        "grade": "A",
+        "score": 85.8,
+        "label_cz": "Historicky mimořádně výhodná cena",
         "is_yearly_low": true,
         "history_mode": "flyer_only",
         "components": {
-          "median_score": 68.3,
+          "median_score": 94.4,
           "rarity_score": 100.0,
-          "percentile_score": 66.7,
-          "market_score": null,
-          "median_180d_unit_price_czk": 4.98,
+          "percentile_score": 63.6,
+          "market_score": 56.1,
+          "median_180d_unit_price_czk": 5.66,
           "min_180d_unit_price_czk": 3.79,
           "max_180d_unit_price_czk": 5.66,
           "regular_receipt_median_unit_price_czk": null,
           "promo_weeks_ratio_26w": 0.0385,
           "min_365d_unit_price_czk": 3.79,
-          "other_chains_median_unit_price_czk": null,
+          "other_chains_median_unit_price_czk": 4.0,
           "sanity_cap_applied": false
         },
         "explanations": [
-          "Jednotková cena 3,79 Kč/ks je o 23,9 % nižší než 180denní medián (4,98 Kč/ks).",
-          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců."
+          "Jednotková cena 3,79 Kč/ks je o 33,0 % nižší než 180denní medián (5,66 Kč/ks).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců.",
+          "Medián aktuálních cen tohoto produktu v ostatních sledovaných řetězcích činí 4,00 Kč/ks."
         ]
       },
       "loyalty_rating": {
-        "grade": "B",
-        "score": 76.7,
-        "label_cz": "Nadprůměrně výhodná cena oproti historii",
+        "grade": "A",
+        "score": 85.8,
+        "label_cz": "Historicky mimořádně výhodná cena",
         "is_yearly_low": true,
         "history_mode": "flyer_only",
         "components": {
-          "median_score": 68.3,
+          "median_score": 94.4,
           "rarity_score": 100.0,
-          "percentile_score": 66.7,
-          "market_score": null,
-          "median_180d_unit_price_czk": 4.98,
+          "percentile_score": 63.6,
+          "market_score": 56.1,
+          "median_180d_unit_price_czk": 5.66,
           "min_180d_unit_price_czk": 3.79,
           "max_180d_unit_price_czk": 5.66,
           "regular_receipt_median_unit_price_czk": null,
           "promo_weeks_ratio_26w": 0.0385,
           "min_365d_unit_price_czk": 3.79,
-          "other_chains_median_unit_price_czk": null,
+          "other_chains_median_unit_price_czk": 4.0,
           "sanity_cap_applied": false
         },
         "explanations": [
-          "Jednotková cena 3,79 Kč/ks je o 23,9 % nižší než 180denní medián (4,98 Kč/ks).",
-          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců."
+          "Jednotková cena 3,79 Kč/ks je o 33,0 % nižší než 180denní medián (5,66 Kč/ks).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců.",
+          "Medián aktuálních cen tohoto produktu v ostatních sledovaných řetězcích činí 4,00 Kč/ks."
         ]
       },
       "shrinkflation": null
@@ -271,53 +292,102 @@
       "valid_to": "2027-01-03",
       "last_verified_at": "2026-12-31T12:36:19+00:00",
       "standard_rating": {
-        "grade": "B",
-        "score": 76.7,
-        "label_cz": "Nadprůměrně výhodná cena oproti historii",
+        "grade": "A",
+        "score": 85.8,
+        "label_cz": "Historicky mimořádně výhodná cena",
         "is_yearly_low": true,
         "history_mode": "flyer_only",
         "components": {
-          "median_score": 68.3,
+          "median_score": 94.4,
           "rarity_score": 100.0,
-          "percentile_score": 66.7,
-          "market_score": null,
-          "median_180d_unit_price_czk": 4.98,
+          "percentile_score": 63.6,
+          "market_score": 56.1,
+          "median_180d_unit_price_czk": 5.66,
           "min_180d_unit_price_czk": 3.79,
           "max_180d_unit_price_czk": 5.66,
           "regular_receipt_median_unit_price_czk": null,
           "promo_weeks_ratio_26w": 0.0385,
           "min_365d_unit_price_czk": 3.79,
-          "other_chains_median_unit_price_czk": null,
+          "other_chains_median_unit_price_czk": 4.0,
           "sanity_cap_applied": false
         },
         "explanations": [
-          "Jednotková cena 3,79 Kč/ks je o 23,9 % nižší než 180denní medián (4,98 Kč/ks).",
-          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců."
+          "Jednotková cena 3,79 Kč/ks je o 33,0 % nižší než 180denní medián (5,66 Kč/ks).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců.",
+          "Medián aktuálních cen tohoto produktu v ostatních sledovaných řetězcích činí 4,00 Kč/ks."
         ]
       },
       "loyalty_rating": {
-        "grade": "B",
-        "score": 76.7,
-        "label_cz": "Nadprůměrně výhodná cena oproti historii",
+        "grade": "A",
+        "score": 85.8,
+        "label_cz": "Historicky mimořádně výhodná cena",
         "is_yearly_low": true,
         "history_mode": "flyer_only",
         "components": {
-          "median_score": 68.3,
+          "median_score": 94.4,
           "rarity_score": 100.0,
-          "percentile_score": 66.7,
-          "market_score": null,
-          "median_180d_unit_price_czk": 4.98,
+          "percentile_score": 63.6,
+          "market_score": 56.1,
+          "median_180d_unit_price_czk": 5.66,
           "min_180d_unit_price_czk": 3.79,
           "max_180d_unit_price_czk": 5.66,
           "regular_receipt_median_unit_price_czk": null,
           "promo_weeks_ratio_26w": 0.0385,
           "min_365d_unit_price_czk": 3.79,
-          "other_chains_median_unit_price_czk": null,
+          "other_chains_median_unit_price_czk": 4.0,
           "sanity_cap_applied": false
         },
         "explanations": [
-          "Jednotková cena 3,79 Kč/ks je o 23,9 % nižší než 180denní medián (4,98 Kč/ks).",
-          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců."
+          "Jednotková cena 3,79 Kč/ks je o 33,0 % nižší než 180denní medián (5,66 Kč/ks).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců.",
+          "Medián aktuálních cen tohoto produktu v ostatních sledovaných řetězcích činí 4,00 Kč/ks."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
+      "offer_id": "globus_hypermarket:prod_53feab01e14f:10901",
+      "product_id": "prod_53feab01e14f",
+      "canonical_name": "Persil Prací gel",
+      "brand": "Persil",
+      "category_slug": "drugstore",
+      "subcategory_slug": "laundry_cleaning",
+      "ean_primary": null,
+      "chain_id": "globus",
+      "price_zone_id": "globus_hypermarket",
+      "price_czk": 399.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 4.0,
+      "loyalty_unit_price_czk": null,
+      "package_size": 100.0,
+      "package_unit": "ks",
+      "base_unit": "ks",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2027-01-02",
+      "valid_to": "2027-01-12",
+      "last_verified_at": "2027-01-02T11:43:42+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (2 výskytů). Pro objektivní skóre sbíráme další historii."
         ]
       },
       "shrinkflation": null

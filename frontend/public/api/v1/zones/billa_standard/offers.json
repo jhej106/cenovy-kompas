@@ -3,7 +3,7 @@
   "chain_id": "billa",
   "zone_name": "Billa Standardní prodejny",
   "format_type": "supermarket",
-  "as_of_date": "2027-01-01",
+  "as_of_date": "2027-01-02",
   "offers_count": 320,
   "offers": [
     {
@@ -31,14 +31,14 @@
       "last_verified_at": "2027-01-01T13:04:20+00:00",
       "standard_rating": {
         "grade": "D",
-        "score": 33.2,
+        "score": 32.8,
         "label_cz": "Běžná nebo vyšší cena oproti 6měsíčnímu mediánu",
         "is_yearly_low": false,
         "history_mode": "flyer_only",
         "components": {
           "median_score": 0.0,
           "rarity_score": 100.0,
-          "percentile_score": 41.2,
+          "percentile_score": 38.9,
           "market_score": 0.0,
           "median_180d_unit_price_czk": 66.56,
           "min_180d_unit_price_czk": 57.66,
@@ -46,25 +46,25 @@
           "regular_receipt_median_unit_price_czk": null,
           "promo_weeks_ratio_26w": 0.0769,
           "min_365d_unit_price_czk": 57.66,
-          "other_chains_median_unit_price_czk": 54.44,
+          "other_chains_median_unit_price_czk": 57.67,
           "sanity_cap_applied": false
         },
         "explanations": [
           "Jednotková cena 73,23 Kč/l je o 10,0 % vyšší než 180denní medián (66,56 Kč/l).",
           "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 2 z 26 týdnů.",
-          "Medián aktuálních cen tohoto produktu v ostatních sledovaných řetězcích činí 54,44 Kč/l."
+          "Medián aktuálních cen tohoto produktu v ostatních sledovaných řetězcích činí 57,67 Kč/l."
         ]
       },
       "loyalty_rating": {
         "grade": "D",
-        "score": 33.2,
+        "score": 32.8,
         "label_cz": "Běžná nebo vyšší cena oproti 6měsíčnímu mediánu",
         "is_yearly_low": false,
         "history_mode": "flyer_only",
         "components": {
           "median_score": 0.0,
           "rarity_score": 100.0,
-          "percentile_score": 41.2,
+          "percentile_score": 38.9,
           "market_score": 0.0,
           "median_180d_unit_price_czk": 66.56,
           "min_180d_unit_price_czk": 57.66,
@@ -72,13 +72,13 @@
           "regular_receipt_median_unit_price_czk": null,
           "promo_weeks_ratio_26w": 0.0769,
           "min_365d_unit_price_czk": 57.66,
-          "other_chains_median_unit_price_czk": 54.44,
+          "other_chains_median_unit_price_czk": 57.67,
           "sanity_cap_applied": false
         },
         "explanations": [
           "Jednotková cena 73,23 Kč/l je o 10,0 % vyšší než 180denní medián (66,56 Kč/l).",
           "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 2 z 26 týdnů.",
-          "Medián aktuálních cen tohoto produktu v ostatních sledovaných řetězcích činí 54,44 Kč/l."
+          "Medián aktuálních cen tohoto produktu v ostatních sledovaných řetězcích činí 57,67 Kč/l."
         ]
       },
       "shrinkflation": null

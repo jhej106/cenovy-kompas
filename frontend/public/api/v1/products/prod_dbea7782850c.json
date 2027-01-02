@@ -157,16 +157,16 @@
       "last_verified_at": "2026-12-25T21:55:31+00:00",
       "standard_rating": {
         "grade": "B",
-        "score": 79.5,
+        "score": 74.4,
         "label_cz": "Nadprůměrně výhodná cena oproti historii",
         "is_yearly_low": true,
         "history_mode": "flyer_only",
         "components": {
-          "median_score": 78.3,
+          "median_score": 68.3,
           "rarity_score": 100.0,
-          "percentile_score": 56.5,
+          "percentile_score": 56.0,
           "market_score": null,
-          "median_180d_unit_price_czk": 292.0,
+          "median_180d_unit_price_czk": 278.66,
           "min_180d_unit_price_czk": 212.0,
           "max_180d_unit_price_czk": 292.0,
           "regular_receipt_median_unit_price_czk": null,
@@ -176,22 +176,22 @@
           "sanity_cap_applied": false
         },
         "explanations": [
-          "Jednotková cena 212,00 Kč/l je o 27,4 % nižší než 180denní medián (292,00 Kč/l).",
+          "Jednotková cena 212,00 Kč/l je o 23,9 % nižší než 180denní medián (278,66 Kč/l).",
           "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 2 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců."
         ]
       },
       "loyalty_rating": {
         "grade": "B",
-        "score": 79.5,
+        "score": 74.4,
         "label_cz": "Nadprůměrně výhodná cena oproti historii",
         "is_yearly_low": true,
         "history_mode": "flyer_only",
         "components": {
-          "median_score": 78.3,
+          "median_score": 68.3,
           "rarity_score": 100.0,
-          "percentile_score": 56.5,
+          "percentile_score": 56.0,
           "market_score": null,
-          "median_180d_unit_price_czk": 292.0,
+          "median_180d_unit_price_czk": 278.66,
           "min_180d_unit_price_czk": 212.0,
           "max_180d_unit_price_czk": 292.0,
           "regular_receipt_median_unit_price_czk": null,
@@ -201,7 +201,7 @@
           "sanity_cap_applied": false
         },
         "explanations": [
-          "Jednotková cena 212,00 Kč/l je o 27,4 % nižší než 180denní medián (292,00 Kč/l).",
+          "Jednotková cena 212,00 Kč/l je o 23,9 % nižší než 180denní medián (278,66 Kč/l).",
           "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 2 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců."
         ]
       },
@@ -232,16 +232,16 @@
       "last_verified_at": "2026-12-25T21:55:31+00:00",
       "standard_rating": {
         "grade": "B",
-        "score": 79.5,
+        "score": 74.4,
         "label_cz": "Nadprůměrně výhodná cena oproti historii",
         "is_yearly_low": true,
         "history_mode": "flyer_only",
         "components": {
-          "median_score": 78.3,
+          "median_score": 68.3,
           "rarity_score": 100.0,
-          "percentile_score": 56.5,
+          "percentile_score": 56.0,
           "market_score": null,
-          "median_180d_unit_price_czk": 292.0,
+          "median_180d_unit_price_czk": 278.66,
           "min_180d_unit_price_czk": 212.0,
           "max_180d_unit_price_czk": 292.0,
           "regular_receipt_median_unit_price_czk": null,
@@ -251,22 +251,22 @@
           "sanity_cap_applied": false
         },
         "explanations": [
-          "Jednotková cena 212,00 Kč/l je o 27,4 % nižší než 180denní medián (292,00 Kč/l).",
+          "Jednotková cena 212,00 Kč/l je o 23,9 % nižší než 180denní medián (278,66 Kč/l).",
           "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 2 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců."
         ]
       },
       "loyalty_rating": {
         "grade": "B",
-        "score": 79.5,
+        "score": 74.4,
         "label_cz": "Nadprůměrně výhodná cena oproti historii",
         "is_yearly_low": true,
         "history_mode": "flyer_only",
         "components": {
-          "median_score": 78.3,
+          "median_score": 68.3,
           "rarity_score": 100.0,
-          "percentile_score": 56.5,
+          "percentile_score": 56.0,
           "market_score": null,
-          "median_180d_unit_price_czk": 292.0,
+          "median_180d_unit_price_czk": 278.66,
           "min_180d_unit_price_czk": 212.0,
           "max_180d_unit_price_czk": 292.0,
           "regular_receipt_median_unit_price_czk": null,
@@ -276,7 +276,7 @@
           "sanity_cap_applied": false
         },
         "explanations": [
-          "Jednotková cena 212,00 Kč/l je o 27,4 % nižší než 180denní medián (292,00 Kč/l).",
+          "Jednotková cena 212,00 Kč/l je o 23,9 % nižší než 180denní medián (278,66 Kč/l).",
           "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 2 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců."
         ]
       },

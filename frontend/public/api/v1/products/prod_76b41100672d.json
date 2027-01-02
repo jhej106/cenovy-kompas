@@ -97,15 +97,15 @@
       "valid_to": "2027-01-02",
       "last_verified_at": "2026-12-25T22:44:52+00:00",
       "standard_rating": {
-        "grade": "C",
-        "score": 35.0,
-        "label_cz": "Často se opakující letáková cena",
+        "grade": "D",
+        "score": 34.8,
+        "label_cz": "Běžná nebo vyšší cena oproti 6měsíčnímu mediánu",
         "is_yearly_low": false,
         "history_mode": "flyer_only",
         "components": {
           "median_score": 0.0,
           "rarity_score": 100.0,
-          "percentile_score": 33.3,
+          "percentile_score": 31.6,
           "market_score": null,
           "median_180d_unit_price_czk": 148.72,
           "min_180d_unit_price_czk": 138.43,
@@ -114,7 +114,7 @@
           "promo_weeks_ratio_26w": 0.0769,
           "min_365d_unit_price_czk": 138.43,
           "other_chains_median_unit_price_czk": null,
-          "sanity_cap_applied": true
+          "sanity_cap_applied": false
         },
         "explanations": [
           "Jednotková cena 149,67 Kč/kg je o 0,6 % vyšší než 180denní medián (148,72 Kč/kg).",
@@ -122,15 +122,15 @@
         ]
       },
       "loyalty_rating": {
-        "grade": "C",
-        "score": 35.0,
-        "label_cz": "Často se opakující letáková cena",
+        "grade": "D",
+        "score": 34.8,
+        "label_cz": "Běžná nebo vyšší cena oproti 6měsíčnímu mediánu",
         "is_yearly_low": false,
         "history_mode": "flyer_only",
         "components": {
           "median_score": 0.0,
           "rarity_score": 100.0,
-          "percentile_score": 33.3,
+          "percentile_score": 31.6,
           "market_score": null,
           "median_180d_unit_price_czk": 148.72,
           "min_180d_unit_price_czk": 138.43,
@@ -139,7 +139,7 @@
           "promo_weeks_ratio_26w": 0.0769,
           "min_365d_unit_price_czk": 138.43,
           "other_chains_median_unit_price_czk": null,
-          "sanity_cap_applied": true
+          "sanity_cap_applied": false
         },
         "explanations": [
           "Jednotková cena 149,67 Kč/kg je o 0,6 % vyšší než 180denní medián (148,72 Kč/kg).",

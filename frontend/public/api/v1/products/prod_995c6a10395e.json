@@ -9,7 +9,7 @@
     "current_package_unit": "ks",
     "base_unit": "ks",
     "created_at": "2026-12-25T21:21:10+00:00",
-    "updated_at": "2026-12-29T20:30:16+00:00"
+    "updated_at": "2027-01-02T11:43:42+00:00"
   },
   "history_by_zone": {
     "kaufland_praha": [
@@ -137,6 +137,27 @@
         "valid_to": "2027-01-03",
         "last_verified_at": "2026-12-25T21:18:50+00:00"
       }
+    ],
+    "globus_hypermarket": [
+      {
+        "id": 10773,
+        "product_id": "prod_995c6a10395e",
+        "price_zone_id": "globus_hypermarket",
+        "flyer_id": 45,
+        "price_czk": 12.9,
+        "loyalty_price_czk": 9.9,
+        "unit_price_czk": 12.9,
+        "loyalty_unit_price_czk": 9.9,
+        "package_size": 1.0,
+        "package_unit": "ks",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2027-01-02",
+        "valid_to": "2027-01-12",
+        "last_verified_at": "2027-01-02T11:43:42+00:00"
+      }
     ]
   },
   "active_offers": [
@@ -210,6 +231,53 @@
       "valid_from": "2026-12-27",
       "valid_to": "2027-01-03",
       "last_verified_at": "2026-12-25T21:18:50+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
+      "offer_id": "globus_hypermarket:prod_995c6a10395e:10773",
+      "product_id": "prod_995c6a10395e",
+      "canonical_name": "Kaki",
+      "brand": null,
+      "category_slug": "produce",
+      "subcategory_slug": "fruit",
+      "ean_primary": null,
+      "chain_id": "globus",
+      "price_zone_id": "globus_hypermarket",
+      "price_czk": 12.9,
+      "loyalty_price_czk": 9.9,
+      "loyalty_only": false,
+      "unit_price_czk": 12.9,
+      "loyalty_unit_price_czk": 9.9,
+      "package_size": 1.0,
+      "package_unit": "ks",
+      "base_unit": "ks",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2027-01-02",
+      "valid_to": "2027-01-12",
+      "last_verified_at": "2027-01-02T11:43:42+00:00",
       "standard_rating": {
         "grade": "INSUFFICIENT_DATA",
         "score": null,

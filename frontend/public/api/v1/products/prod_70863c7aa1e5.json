@@ -1,0 +1,87 @@
+{
+  "product": {
+    "id": "prod_70863c7aa1e5",
+    "canonical_name": "Zimní směs do ostřikovačů -20 °C",
+    "brand": null,
+    "category_slug": "drugstore",
+    "ean_primary": null,
+    "current_package_size": 5000.0,
+    "current_package_unit": "ml",
+    "base_unit": "l",
+    "created_at": "2027-01-02T11:46:08+00:00",
+    "updated_at": "2027-01-02T11:43:42+00:00"
+  },
+  "history_by_zone": {
+    "globus_hypermarket": [
+      {
+        "id": 10776,
+        "product_id": "prod_70863c7aa1e5",
+        "price_zone_id": "globus_hypermarket",
+        "flyer_id": 45,
+        "price_czk": 79.9,
+        "loyalty_price_czk": null,
+        "unit_price_czk": 15.98,
+        "loyalty_unit_price_czk": null,
+        "package_size": 5000.0,
+        "package_unit": "ml",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2027-01-02",
+        "valid_to": "2027-01-12",
+        "last_verified_at": "2027-01-02T11:43:42+00:00"
+      }
+    ]
+  },
+  "active_offers": [
+    {
+      "offer_id": "globus_hypermarket:prod_70863c7aa1e5:10776",
+      "product_id": "prod_70863c7aa1e5",
+      "canonical_name": "Zimní směs do ostřikovačů -20 °C",
+      "brand": null,
+      "category_slug": "drugstore",
+      "subcategory_slug": "drugstore_other",
+      "ean_primary": null,
+      "chain_id": "globus",
+      "price_zone_id": "globus_hypermarket",
+      "price_czk": 79.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 15.98,
+      "loyalty_unit_price_czk": null,
+      "package_size": 5000.0,
+      "package_unit": "ml",
+      "base_unit": "l",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2027-01-02",
+      "valid_to": "2027-01-12",
+      "last_verified_at": "2027-01-02T11:43:42+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    }
+  ],
+  "shrinkflation_events": []
+}

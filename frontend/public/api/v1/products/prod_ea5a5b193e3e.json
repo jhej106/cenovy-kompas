@@ -169,9 +169,77 @@
         "valid_to": "2027-01-12",
         "last_verified_at": "2026-12-31T12:36:19+00:00"
       }
+    ],
+    "globus_hypermarket": [
+      {
+        "id": 10983,
+        "product_id": "prod_ea5a5b193e3e",
+        "price_zone_id": "globus_hypermarket",
+        "flyer_id": 45,
+        "price_czk": 21.9,
+        "loyalty_price_czk": 19.9,
+        "unit_price_czk": 136.88,
+        "loyalty_unit_price_czk": 124.37,
+        "package_size": 160.0,
+        "package_unit": "g",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2027-01-02",
+        "valid_to": "2027-01-12",
+        "last_verified_at": "2027-01-02T11:43:42+00:00"
+      }
     ]
   },
   "active_offers": [
+    {
+      "offer_id": "globus_hypermarket:prod_ea5a5b193e3e:10983",
+      "product_id": "prod_ea5a5b193e3e",
+      "canonical_name": "Hamé Paštika",
+      "brand": "Hamé",
+      "category_slug": "pantry",
+      "subcategory_slug": "canned_sauces",
+      "ean_primary": null,
+      "chain_id": "globus",
+      "price_zone_id": "globus_hypermarket",
+      "price_czk": 21.9,
+      "loyalty_price_czk": 19.9,
+      "loyalty_only": false,
+      "unit_price_czk": 136.88,
+      "loyalty_unit_price_czk": 124.37,
+      "package_size": 160.0,
+      "package_unit": "g",
+      "base_unit": "kg",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2027-01-02",
+      "valid_to": "2027-01-12",
+      "last_verified_at": "2027-01-02T11:43:42+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    },
     {
       "offer_id": "albert_hypermarket:prod_ea5a5b193e3e:9390",
       "product_id": "prod_ea5a5b193e3e",
@@ -196,53 +264,55 @@
       "valid_to": "2027-01-05",
       "last_verified_at": "2026-12-31T12:36:19+00:00",
       "standard_rating": {
-        "grade": "C",
-        "score": 35.0,
-        "label_cz": "Často se opakující letáková cena",
+        "grade": "D",
+        "score": 31.0,
+        "label_cz": "Běžná nebo vyšší cena oproti 6měsíčnímu mediánu",
         "is_yearly_low": false,
         "history_mode": "flyer_only",
         "components": {
           "median_score": 0.0,
           "rarity_score": 100.0,
-          "percentile_score": 33.3,
-          "market_score": null,
+          "percentile_score": 30.0,
+          "market_score": 0.0,
           "median_180d_unit_price_czk": 186.04,
           "min_180d_unit_price_czk": 165.83,
           "max_180d_unit_price_czk": 206.25,
           "regular_receipt_median_unit_price_czk": null,
           "promo_weeks_ratio_26w": 0.0385,
           "min_365d_unit_price_czk": 165.83,
-          "other_chains_median_unit_price_czk": null,
-          "sanity_cap_applied": true
+          "other_chains_median_unit_price_czk": 136.88,
+          "sanity_cap_applied": false
         },
         "explanations": [
           "Jednotková cena 198,67 Kč/kg je o 6,8 % vyšší než 180denní medián (186,04 Kč/kg).",
-          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů."
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů.",
+          "Medián aktuálních cen tohoto produktu v ostatních sledovaných řetězcích činí 136,88 Kč/kg."
         ]
       },
       "loyalty_rating": {
-        "grade": "C",
-        "score": 35.0,
-        "label_cz": "Často se opakující letáková cena",
+        "grade": "D",
+        "score": 31.0,
+        "label_cz": "Běžná nebo vyšší cena oproti 6měsíčnímu mediánu",
         "is_yearly_low": false,
         "history_mode": "flyer_only",
         "components": {
           "median_score": 0.0,
           "rarity_score": 100.0,
-          "percentile_score": 33.3,
-          "market_score": null,
+          "percentile_score": 30.0,
+          "market_score": 0.0,
           "median_180d_unit_price_czk": 186.04,
           "min_180d_unit_price_czk": 165.83,
           "max_180d_unit_price_czk": 206.25,
           "regular_receipt_median_unit_price_czk": null,
           "promo_weeks_ratio_26w": 0.0385,
           "min_365d_unit_price_czk": 165.83,
-          "other_chains_median_unit_price_czk": null,
-          "sanity_cap_applied": true
+          "other_chains_median_unit_price_czk": 124.37,
+          "sanity_cap_applied": false
         },
         "explanations": [
           "Jednotková cena 198,67 Kč/kg je o 6,8 % vyšší než 180denní medián (186,04 Kč/kg).",
-          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů."
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů.",
+          "Medián aktuálních cen tohoto produktu v ostatních sledovaných řetězcích činí 124,37 Kč/kg."
         ]
       },
       "shrinkflation": {
@@ -285,53 +355,55 @@
       "valid_to": "2027-01-03",
       "last_verified_at": "2026-12-31T12:36:19+00:00",
       "standard_rating": {
-        "grade": "C",
-        "score": 35.0,
-        "label_cz": "Často se opakující letáková cena",
+        "grade": "D",
+        "score": 31.0,
+        "label_cz": "Běžná nebo vyšší cena oproti 6měsíčnímu mediánu",
         "is_yearly_low": false,
         "history_mode": "flyer_only",
         "components": {
           "median_score": 0.0,
           "rarity_score": 100.0,
-          "percentile_score": 33.3,
-          "market_score": null,
+          "percentile_score": 30.0,
+          "market_score": 0.0,
           "median_180d_unit_price_czk": 186.04,
           "min_180d_unit_price_czk": 165.83,
           "max_180d_unit_price_czk": 206.25,
           "regular_receipt_median_unit_price_czk": null,
           "promo_weeks_ratio_26w": 0.0385,
           "min_365d_unit_price_czk": 165.83,
-          "other_chains_median_unit_price_czk": null,
-          "sanity_cap_applied": true
+          "other_chains_median_unit_price_czk": 136.88,
+          "sanity_cap_applied": false
         },
         "explanations": [
           "Jednotková cena 198,67 Kč/kg je o 6,8 % vyšší než 180denní medián (186,04 Kč/kg).",
-          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů."
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů.",
+          "Medián aktuálních cen tohoto produktu v ostatních sledovaných řetězcích činí 136,88 Kč/kg."
         ]
       },
       "loyalty_rating": {
-        "grade": "C",
-        "score": 35.0,
-        "label_cz": "Často se opakující letáková cena",
+        "grade": "D",
+        "score": 31.0,
+        "label_cz": "Běžná nebo vyšší cena oproti 6měsíčnímu mediánu",
         "is_yearly_low": false,
         "history_mode": "flyer_only",
         "components": {
           "median_score": 0.0,
           "rarity_score": 100.0,
-          "percentile_score": 33.3,
-          "market_score": null,
+          "percentile_score": 30.0,
+          "market_score": 0.0,
           "median_180d_unit_price_czk": 186.04,
           "min_180d_unit_price_czk": 165.83,
           "max_180d_unit_price_czk": 206.25,
           "regular_receipt_median_unit_price_czk": null,
           "promo_weeks_ratio_26w": 0.0385,
           "min_365d_unit_price_czk": 165.83,
-          "other_chains_median_unit_price_czk": null,
-          "sanity_cap_applied": true
+          "other_chains_median_unit_price_czk": 124.37,
+          "sanity_cap_applied": false
         },
         "explanations": [
           "Jednotková cena 198,67 Kč/kg je o 6,8 % vyšší než 180denní medián (186,04 Kč/kg).",
-          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů."
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů.",
+          "Medián aktuálních cen tohoto produktu v ostatních sledovaných řetězcích činí 124,37 Kč/kg."
         ]
       },
       "shrinkflation": {

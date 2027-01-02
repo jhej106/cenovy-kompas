@@ -1,0 +1,87 @@
+{
+  "product": {
+    "id": "prod_203cda73a735",
+    "canonical_name": "Cif čisticí krém",
+    "brand": "Cif",
+    "category_slug": "drugstore",
+    "ean_primary": null,
+    "current_package_size": 500.0,
+    "current_package_unit": "ml",
+    "base_unit": "l",
+    "created_at": "2027-01-02T11:46:37+00:00",
+    "updated_at": "2027-01-02T11:43:42+00:00"
+  },
+  "history_by_zone": {
+    "globus_hypermarket": [
+      {
+        "id": 11045,
+        "product_id": "prod_203cda73a735",
+        "price_zone_id": "globus_hypermarket",
+        "flyer_id": 45,
+        "price_czk": 54.9,
+        "loyalty_price_czk": 49.9,
+        "unit_price_czk": 109.8,
+        "loyalty_unit_price_czk": 99.8,
+        "package_size": 500.0,
+        "package_unit": "ml",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2027-01-02",
+        "valid_to": "2027-01-12",
+        "last_verified_at": "2027-01-02T11:43:42+00:00"
+      }
+    ]
+  },
+  "active_offers": [
+    {
+      "offer_id": "globus_hypermarket:prod_203cda73a735:11045",
+      "product_id": "prod_203cda73a735",
+      "canonical_name": "Cif čisticí krém",
+      "brand": "Cif",
+      "category_slug": "drugstore",
+      "subcategory_slug": "laundry_cleaning",
+      "ean_primary": null,
+      "chain_id": "globus",
+      "price_zone_id": "globus_hypermarket",
+      "price_czk": 54.9,
+      "loyalty_price_czk": 49.9,
+      "loyalty_only": false,
+      "unit_price_czk": 109.8,
+      "loyalty_unit_price_czk": 99.8,
+      "package_size": 500.0,
+      "package_unit": "ml",
+      "base_unit": "l",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2027-01-02",
+      "valid_to": "2027-01-12",
+      "last_verified_at": "2027-01-02T11:43:42+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    }
+  ],
+  "shrinkflation_events": []
+}

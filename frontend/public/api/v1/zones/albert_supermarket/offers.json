@@ -3,86 +3,9 @@
   "chain_id": "albert",
   "zone_name": "Albert Supermarket (celá ČR)",
   "format_type": "supermarket",
-  "as_of_date": "2027-01-01",
+  "as_of_date": "2027-01-02",
   "offers_count": 941,
   "offers": [
-    {
-      "offer_id": "albert_supermarket:ean_8594404000015:10102",
-      "product_id": "ean_8594404000015",
-      "canonical_name": "Pilsner Urquell světlý ležák",
-      "brand": "Pilsner Urquell",
-      "category_slug": "beverages",
-      "subcategory_slug": "beer",
-      "ean_primary": "8594404000015",
-      "chain_id": "albert",
-      "price_zone_id": "albert_supermarket",
-      "price_czk": 173.0,
-      "loyalty_price_czk": null,
-      "loyalty_only": false,
-      "unit_price_czk": 57.67,
-      "loyalty_unit_price_czk": null,
-      "package_size": 3000.0,
-      "package_unit": "ml",
-      "base_unit": "l",
-      "is_per_100g": false,
-      "min_quantity": 1,
-      "valid_from": "2026-12-30",
-      "valid_to": "2027-01-05",
-      "last_verified_at": "2026-12-31T12:36:19+00:00",
-      "standard_rating": {
-        "grade": "A",
-        "score": 91.5,
-        "label_cz": "Historicky mimořádně výhodná cena",
-        "is_yearly_low": true,
-        "history_mode": "flyer_only",
-        "components": {
-          "median_score": 100.0,
-          "rarity_score": 100.0,
-          "percentile_score": 76.9,
-          "market_score": 60.7,
-          "median_180d_unit_price_czk": 229.0,
-          "min_180d_unit_price_czk": 57.67,
-          "max_180d_unit_price_czk": 229.0,
-          "regular_receipt_median_unit_price_czk": null,
-          "promo_weeks_ratio_26w": 0.0385,
-          "min_365d_unit_price_czk": 57.67,
-          "other_chains_median_unit_price_czk": 62.22,
-          "sanity_cap_applied": false
-        },
-        "explanations": [
-          "Jednotková cena 57,67 Kč/l je o 74,8 % nižší než 180denní medián (229,00 Kč/l).",
-          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců.",
-          "Medián aktuálních cen tohoto produktu v ostatních sledovaných řetězcích činí 62,22 Kč/l."
-        ]
-      },
-      "loyalty_rating": {
-        "grade": "A",
-        "score": 91.5,
-        "label_cz": "Historicky mimořádně výhodná cena",
-        "is_yearly_low": true,
-        "history_mode": "flyer_only",
-        "components": {
-          "median_score": 100.0,
-          "rarity_score": 100.0,
-          "percentile_score": 76.9,
-          "market_score": 60.7,
-          "median_180d_unit_price_czk": 229.0,
-          "min_180d_unit_price_czk": 57.67,
-          "max_180d_unit_price_czk": 229.0,
-          "regular_receipt_median_unit_price_czk": null,
-          "promo_weeks_ratio_26w": 0.0385,
-          "min_365d_unit_price_czk": 57.67,
-          "other_chains_median_unit_price_czk": 62.22,
-          "sanity_cap_applied": false
-        },
-        "explanations": [
-          "Jednotková cena 57,67 Kč/l je o 74,8 % nižší než 180denní medián (229,00 Kč/l).",
-          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců.",
-          "Medián aktuálních cen tohoto produktu v ostatních sledovaných řetězcích činí 62,22 Kč/l."
-        ]
-      },
-      "shrinkflation": null
-    },
     {
       "offer_id": "albert_supermarket:prod_3c2b6a36d4e8:2642",
       "product_id": "prod_3c2b6a36d4e8",
@@ -154,6 +77,83 @@
         "explanations": [
           "Jednotková cena 16,65 Kč/l je o 63,3 % nižší než 180denní medián (45,38 Kč/l).",
           "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 2 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
+      "offer_id": "albert_supermarket:ean_8594404000015:10102",
+      "product_id": "ean_8594404000015",
+      "canonical_name": "Pilsner Urquell světlý ležák",
+      "brand": "Pilsner Urquell",
+      "category_slug": "beverages",
+      "subcategory_slug": "beer",
+      "ean_primary": "8594404000015",
+      "chain_id": "albert",
+      "price_zone_id": "albert_supermarket",
+      "price_czk": 173.0,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 57.67,
+      "loyalty_unit_price_czk": null,
+      "package_size": 3000.0,
+      "package_unit": "ml",
+      "base_unit": "l",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-30",
+      "valid_to": "2027-01-05",
+      "last_verified_at": "2026-12-31T12:36:19+00:00",
+      "standard_rating": {
+        "grade": "A",
+        "score": 88.8,
+        "label_cz": "Historicky mimořádně výhodná cena",
+        "is_yearly_low": true,
+        "history_mode": "flyer_only",
+        "components": {
+          "median_score": 100.0,
+          "rarity_score": 100.0,
+          "percentile_score": 71.4,
+          "market_score": 44.9,
+          "median_180d_unit_price_czk": 229.0,
+          "min_180d_unit_price_czk": 57.67,
+          "max_180d_unit_price_czk": 229.0,
+          "regular_receipt_median_unit_price_czk": null,
+          "promo_weeks_ratio_26w": 0.0385,
+          "min_365d_unit_price_czk": 57.67,
+          "other_chains_median_unit_price_czk": 57.8,
+          "sanity_cap_applied": false
+        },
+        "explanations": [
+          "Jednotková cena 57,67 Kč/l je o 74,8 % nižší než 180denní medián (229,00 Kč/l).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců.",
+          "Medián aktuálních cen tohoto produktu v ostatních sledovaných řetězcích činí 57,80 Kč/l."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "A",
+        "score": 88.8,
+        "label_cz": "Historicky mimořádně výhodná cena",
+        "is_yearly_low": true,
+        "history_mode": "flyer_only",
+        "components": {
+          "median_score": 100.0,
+          "rarity_score": 100.0,
+          "percentile_score": 71.4,
+          "market_score": 44.9,
+          "median_180d_unit_price_czk": 229.0,
+          "min_180d_unit_price_czk": 57.67,
+          "max_180d_unit_price_czk": 229.0,
+          "regular_receipt_median_unit_price_czk": null,
+          "promo_weeks_ratio_26w": 0.0385,
+          "min_365d_unit_price_czk": 57.67,
+          "other_chains_median_unit_price_czk": 57.8,
+          "sanity_cap_applied": false
+        },
+        "explanations": [
+          "Jednotková cena 57,67 Kč/l je o 74,8 % nižší než 180denní medián (229,00 Kč/l).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců.",
+          "Medián aktuálních cen tohoto produktu v ostatních sledovaných řetězcích činí 57,80 Kč/l."
         ]
       },
       "shrinkflation": null
@@ -234,6 +234,83 @@
       "shrinkflation": null
     },
     {
+      "offer_id": "albert_supermarket:prod_53feab01e14f:9708",
+      "product_id": "prod_53feab01e14f",
+      "canonical_name": "Persil Prací gel",
+      "brand": "Persil",
+      "category_slug": "drugstore",
+      "subcategory_slug": "laundry_cleaning",
+      "ean_primary": null,
+      "chain_id": "albert",
+      "price_zone_id": "albert_supermarket",
+      "price_czk": 379.0,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 3.79,
+      "loyalty_unit_price_czk": null,
+      "package_size": 100.0,
+      "package_unit": "ks",
+      "base_unit": "ks",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-30",
+      "valid_to": "2027-01-03",
+      "last_verified_at": "2026-12-31T12:36:19+00:00",
+      "standard_rating": {
+        "grade": "A",
+        "score": 85.8,
+        "label_cz": "Historicky mimořádně výhodná cena",
+        "is_yearly_low": true,
+        "history_mode": "flyer_only",
+        "components": {
+          "median_score": 94.4,
+          "rarity_score": 100.0,
+          "percentile_score": 63.6,
+          "market_score": 56.1,
+          "median_180d_unit_price_czk": 5.66,
+          "min_180d_unit_price_czk": 3.79,
+          "max_180d_unit_price_czk": 5.66,
+          "regular_receipt_median_unit_price_czk": null,
+          "promo_weeks_ratio_26w": 0.0385,
+          "min_365d_unit_price_czk": 3.79,
+          "other_chains_median_unit_price_czk": 4.0,
+          "sanity_cap_applied": false
+        },
+        "explanations": [
+          "Jednotková cena 3,79 Kč/ks je o 33,0 % nižší než 180denní medián (5,66 Kč/ks).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců.",
+          "Medián aktuálních cen tohoto produktu v ostatních sledovaných řetězcích činí 4,00 Kč/ks."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "A",
+        "score": 85.8,
+        "label_cz": "Historicky mimořádně výhodná cena",
+        "is_yearly_low": true,
+        "history_mode": "flyer_only",
+        "components": {
+          "median_score": 94.4,
+          "rarity_score": 100.0,
+          "percentile_score": 63.6,
+          "market_score": 56.1,
+          "median_180d_unit_price_czk": 5.66,
+          "min_180d_unit_price_czk": 3.79,
+          "max_180d_unit_price_czk": 5.66,
+          "regular_receipt_median_unit_price_czk": null,
+          "promo_weeks_ratio_26w": 0.0385,
+          "min_365d_unit_price_czk": 3.79,
+          "other_chains_median_unit_price_czk": 4.0,
+          "sanity_cap_applied": false
+        },
+        "explanations": [
+          "Jednotková cena 3,79 Kč/ks je o 33,0 % nižší než 180denní medián (5,66 Kč/ks).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců.",
+          "Medián aktuálních cen tohoto produktu v ostatních sledovaných řetězcích činí 4,00 Kč/ks."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
       "offer_id": "albert_supermarket:prod_dbea7782850c:1741",
       "product_id": "prod_dbea7782850c",
       "canonical_name": "Sommelier Collection Prosecco DOCG",
@@ -258,16 +335,16 @@
       "last_verified_at": "2026-12-25T21:55:31+00:00",
       "standard_rating": {
         "grade": "B",
-        "score": 79.5,
+        "score": 74.4,
         "label_cz": "Nadprůměrně výhodná cena oproti historii",
         "is_yearly_low": true,
         "history_mode": "flyer_only",
         "components": {
-          "median_score": 78.3,
+          "median_score": 68.3,
           "rarity_score": 100.0,
-          "percentile_score": 56.5,
+          "percentile_score": 56.0,
           "market_score": null,
-          "median_180d_unit_price_czk": 292.0,
+          "median_180d_unit_price_czk": 278.66,
           "min_180d_unit_price_czk": 212.0,
           "max_180d_unit_price_czk": 292.0,
           "regular_receipt_median_unit_price_czk": null,
@@ -277,22 +354,22 @@
           "sanity_cap_applied": false
         },
         "explanations": [
-          "Jednotková cena 212,00 Kč/l je o 27,4 % nižší než 180denní medián (292,00 Kč/l).",
+          "Jednotková cena 212,00 Kč/l je o 23,9 % nižší než 180denní medián (278,66 Kč/l).",
           "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 2 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců."
         ]
       },
       "loyalty_rating": {
         "grade": "B",
-        "score": 79.5,
+        "score": 74.4,
         "label_cz": "Nadprůměrně výhodná cena oproti historii",
         "is_yearly_low": true,
         "history_mode": "flyer_only",
         "components": {
-          "median_score": 78.3,
+          "median_score": 68.3,
           "rarity_score": 100.0,
-          "percentile_score": 56.5,
+          "percentile_score": 56.0,
           "market_score": null,
-          "median_180d_unit_price_czk": 292.0,
+          "median_180d_unit_price_czk": 278.66,
           "min_180d_unit_price_czk": 212.0,
           "max_180d_unit_price_czk": 292.0,
           "regular_receipt_median_unit_price_czk": null,
@@ -302,83 +379,8 @@
           "sanity_cap_applied": false
         },
         "explanations": [
-          "Jednotková cena 212,00 Kč/l je o 27,4 % nižší než 180denní medián (292,00 Kč/l).",
+          "Jednotková cena 212,00 Kč/l je o 23,9 % nižší než 180denní medián (278,66 Kč/l).",
           "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 2 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců."
-        ]
-      },
-      "shrinkflation": null
-    },
-    {
-      "offer_id": "albert_supermarket:prod_53feab01e14f:9708",
-      "product_id": "prod_53feab01e14f",
-      "canonical_name": "Persil Prací gel",
-      "brand": "Persil",
-      "category_slug": "drugstore",
-      "subcategory_slug": "laundry_cleaning",
-      "ean_primary": null,
-      "chain_id": "albert",
-      "price_zone_id": "albert_supermarket",
-      "price_czk": 379.0,
-      "loyalty_price_czk": null,
-      "loyalty_only": false,
-      "unit_price_czk": 3.79,
-      "loyalty_unit_price_czk": null,
-      "package_size": 100.0,
-      "package_unit": "ks",
-      "base_unit": "ks",
-      "is_per_100g": false,
-      "min_quantity": 1,
-      "valid_from": "2026-12-30",
-      "valid_to": "2027-01-03",
-      "last_verified_at": "2026-12-31T12:36:19+00:00",
-      "standard_rating": {
-        "grade": "B",
-        "score": 76.7,
-        "label_cz": "Nadprůměrně výhodná cena oproti historii",
-        "is_yearly_low": true,
-        "history_mode": "flyer_only",
-        "components": {
-          "median_score": 68.3,
-          "rarity_score": 100.0,
-          "percentile_score": 66.7,
-          "market_score": null,
-          "median_180d_unit_price_czk": 4.98,
-          "min_180d_unit_price_czk": 3.79,
-          "max_180d_unit_price_czk": 5.66,
-          "regular_receipt_median_unit_price_czk": null,
-          "promo_weeks_ratio_26w": 0.0385,
-          "min_365d_unit_price_czk": 3.79,
-          "other_chains_median_unit_price_czk": null,
-          "sanity_cap_applied": false
-        },
-        "explanations": [
-          "Jednotková cena 3,79 Kč/ks je o 23,9 % nižší než 180denní medián (4,98 Kč/ks).",
-          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců."
-        ]
-      },
-      "loyalty_rating": {
-        "grade": "B",
-        "score": 76.7,
-        "label_cz": "Nadprůměrně výhodná cena oproti historii",
-        "is_yearly_low": true,
-        "history_mode": "flyer_only",
-        "components": {
-          "median_score": 68.3,
-          "rarity_score": 100.0,
-          "percentile_score": 66.7,
-          "market_score": null,
-          "median_180d_unit_price_czk": 4.98,
-          "min_180d_unit_price_czk": 3.79,
-          "max_180d_unit_price_czk": 5.66,
-          "regular_receipt_median_unit_price_czk": null,
-          "promo_weeks_ratio_26w": 0.0385,
-          "min_365d_unit_price_czk": 3.79,
-          "other_chains_median_unit_price_czk": null,
-          "sanity_cap_applied": false
-        },
-        "explanations": [
-          "Jednotková cena 3,79 Kč/ks je o 23,9 % nižší než 180denní medián (4,98 Kč/ks).",
-          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců."
         ]
       },
       "shrinkflation": null
@@ -408,14 +410,14 @@
       "last_verified_at": "2026-12-31T12:36:19+00:00",
       "standard_rating": {
         "grade": "B",
-        "score": 74.2,
+        "score": 72.9,
         "label_cz": "Nadprůměrně výhodná cena oproti historii",
         "is_yearly_low": true,
         "history_mode": "flyer_only",
         "components": {
           "median_score": 69.9,
           "rarity_score": 100.0,
-          "percentile_score": 66.7,
+          "percentile_score": 60.0,
           "market_score": 44.4,
           "median_180d_unit_price_czk": 1.43,
           "min_180d_unit_price_czk": 1.08,
@@ -434,14 +436,14 @@
       },
       "loyalty_rating": {
         "grade": "B",
-        "score": 74.2,
+        "score": 72.9,
         "label_cz": "Nadprůměrně výhodná cena oproti historii",
         "is_yearly_low": true,
         "history_mode": "flyer_only",
         "components": {
           "median_score": 69.9,
           "rarity_score": 100.0,
-          "percentile_score": 66.7,
+          "percentile_score": 60.0,
           "market_score": 44.4,
           "median_180d_unit_price_czk": 1.43,
           "min_180d_unit_price_czk": 1.08,
@@ -456,83 +458,6 @@
           "Jednotková cena 1,08 Kč/ks je o 24,5 % nižší než 180denní medián (1,43 Kč/ks).",
           "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců.",
           "Medián aktuálních cen tohoto produktu v ostatních sledovaných řetězcích činí 1,08 Kč/ks."
-        ]
-      },
-      "shrinkflation": null
-    },
-    {
-      "offer_id": "albert_supermarket:prod_54bb161f0496:9822",
-      "product_id": "prod_54bb161f0496",
-      "canonical_name": "Franz Josef Tuňák steak",
-      "brand": "Franz Josef",
-      "category_slug": "pantry",
-      "subcategory_slug": "canned_sauces",
-      "ean_primary": null,
-      "chain_id": "albert",
-      "price_zone_id": "albert_supermarket",
-      "price_czk": 39.9,
-      "loyalty_price_czk": null,
-      "loyalty_only": false,
-      "unit_price_czk": 234.71,
-      "loyalty_unit_price_czk": null,
-      "package_size": 170.0,
-      "package_unit": "g",
-      "base_unit": "kg",
-      "is_per_100g": false,
-      "min_quantity": 1,
-      "valid_from": "2026-12-30",
-      "valid_to": "2027-01-05",
-      "last_verified_at": "2026-12-31T12:36:19+00:00",
-      "standard_rating": {
-        "grade": "B",
-        "score": 72.1,
-        "label_cz": "Nadprůměrně výhodná cena oproti historii",
-        "is_yearly_low": true,
-        "history_mode": "flyer_only",
-        "components": {
-          "median_score": 52.9,
-          "rarity_score": 100.0,
-          "percentile_score": 66.7,
-          "market_score": 100.0,
-          "median_180d_unit_price_czk": 288.0,
-          "min_180d_unit_price_czk": 234.71,
-          "max_180d_unit_price_czk": 311.88,
-          "regular_receipt_median_unit_price_czk": null,
-          "promo_weeks_ratio_26w": 0.0385,
-          "min_365d_unit_price_czk": 234.71,
-          "other_chains_median_unit_price_czk": 374.17,
-          "sanity_cap_applied": false
-        },
-        "explanations": [
-          "Jednotková cena 234,71 Kč/kg je o 18,5 % nižší než 180denní medián (288,00 Kč/kg).",
-          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců.",
-          "Medián aktuálních cen tohoto produktu v ostatních sledovaných řetězcích činí 374,17 Kč/kg."
-        ]
-      },
-      "loyalty_rating": {
-        "grade": "B",
-        "score": 72.1,
-        "label_cz": "Nadprůměrně výhodná cena oproti historii",
-        "is_yearly_low": true,
-        "history_mode": "flyer_only",
-        "components": {
-          "median_score": 52.9,
-          "rarity_score": 100.0,
-          "percentile_score": 66.7,
-          "market_score": 100.0,
-          "median_180d_unit_price_czk": 288.0,
-          "min_180d_unit_price_czk": 234.71,
-          "max_180d_unit_price_czk": 311.88,
-          "regular_receipt_median_unit_price_czk": null,
-          "promo_weeks_ratio_26w": 0.0385,
-          "min_365d_unit_price_czk": 234.71,
-          "other_chains_median_unit_price_czk": 374.17,
-          "sanity_cap_applied": false
-        },
-        "explanations": [
-          "Jednotková cena 234,71 Kč/kg je o 18,5 % nižší než 180denní medián (288,00 Kč/kg).",
-          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců.",
-          "Medián aktuálních cen tohoto produktu v ostatních sledovaných řetězcích činí 374,17 Kč/kg."
         ]
       },
       "shrinkflation": null
@@ -562,14 +487,14 @@
       "last_verified_at": "2026-12-25T21:55:31+00:00",
       "standard_rating": {
         "grade": "B",
-        "score": 71.0,
+        "score": 71.3,
         "label_cz": "Nadprůměrně výhodná cena oproti historii",
         "is_yearly_low": true,
         "history_mode": "flyer_only",
         "components": {
           "median_score": 62.2,
           "rarity_score": 100.0,
-          "percentile_score": 54.5,
+          "percentile_score": 56.0,
           "market_score": null,
           "median_180d_unit_price_czk": 153.2,
           "min_180d_unit_price_czk": 119.87,
@@ -587,14 +512,14 @@
       },
       "loyalty_rating": {
         "grade": "C",
-        "score": 54.2,
+        "score": 54.5,
         "label_cz": "Často se opakující letáková cena",
         "is_yearly_low": true,
         "history_mode": "flyer_only",
         "components": {
           "median_score": 28.6,
           "rarity_score": 100.0,
-          "percentile_score": 54.5,
+          "percentile_score": 56.0,
           "market_score": null,
           "median_180d_unit_price_czk": 133.2,
           "min_180d_unit_price_czk": 119.87,
@@ -608,6 +533,83 @@
         "explanations": [
           "Jednotková cena 119,87 Kč/l je o 10,0 % nižší než 180denní medián (133,20 Kč/l).",
           "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 2 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
+      "offer_id": "albert_supermarket:prod_54bb161f0496:9822",
+      "product_id": "prod_54bb161f0496",
+      "canonical_name": "Franz Josef Tuňák steak",
+      "brand": "Franz Josef",
+      "category_slug": "pantry",
+      "subcategory_slug": "canned_sauces",
+      "ean_primary": null,
+      "chain_id": "albert",
+      "price_zone_id": "albert_supermarket",
+      "price_czk": 39.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 234.71,
+      "loyalty_unit_price_czk": null,
+      "package_size": 170.0,
+      "package_unit": "g",
+      "base_unit": "kg",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-30",
+      "valid_to": "2027-01-05",
+      "last_verified_at": "2026-12-31T12:36:19+00:00",
+      "standard_rating": {
+        "grade": "B",
+        "score": 70.8,
+        "label_cz": "Nadprůměrně výhodná cena oproti historii",
+        "is_yearly_low": true,
+        "history_mode": "flyer_only",
+        "components": {
+          "median_score": 52.9,
+          "rarity_score": 100.0,
+          "percentile_score": 60.0,
+          "market_score": 100.0,
+          "median_180d_unit_price_czk": 288.0,
+          "min_180d_unit_price_czk": 234.71,
+          "max_180d_unit_price_czk": 311.88,
+          "regular_receipt_median_unit_price_czk": null,
+          "promo_weeks_ratio_26w": 0.0385,
+          "min_365d_unit_price_czk": 234.71,
+          "other_chains_median_unit_price_czk": 374.17,
+          "sanity_cap_applied": false
+        },
+        "explanations": [
+          "Jednotková cena 234,71 Kč/kg je o 18,5 % nižší než 180denní medián (288,00 Kč/kg).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců.",
+          "Medián aktuálních cen tohoto produktu v ostatních sledovaných řetězcích činí 374,17 Kč/kg."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "B",
+        "score": 70.8,
+        "label_cz": "Nadprůměrně výhodná cena oproti historii",
+        "is_yearly_low": true,
+        "history_mode": "flyer_only",
+        "components": {
+          "median_score": 52.9,
+          "rarity_score": 100.0,
+          "percentile_score": 60.0,
+          "market_score": 100.0,
+          "median_180d_unit_price_czk": 288.0,
+          "min_180d_unit_price_czk": 234.71,
+          "max_180d_unit_price_czk": 311.88,
+          "regular_receipt_median_unit_price_czk": null,
+          "promo_weeks_ratio_26w": 0.0385,
+          "min_365d_unit_price_czk": 234.71,
+          "other_chains_median_unit_price_czk": 374.17,
+          "sanity_cap_applied": false
+        },
+        "explanations": [
+          "Jednotková cena 234,71 Kč/kg je o 18,5 % nižší než 180denní medián (288,00 Kč/kg).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců.",
+          "Medián aktuálních cen tohoto produktu v ostatních sledovaných řetězcích činí 374,17 Kč/kg."
         ]
       },
       "shrinkflation": null
@@ -714,14 +716,14 @@
       "last_verified_at": "2026-12-31T12:36:19+00:00",
       "standard_rating": {
         "grade": "B",
-        "score": 66.5,
+        "score": 65.8,
         "label_cz": "Nadprůměrně výhodná cena oproti historii",
         "is_yearly_low": false,
         "history_mode": "flyer_only",
         "components": {
           "median_score": 57.5,
           "rarity_score": 100.0,
-          "percentile_score": 33.3,
+          "percentile_score": 30.0,
           "market_score": 89.2,
           "median_180d_unit_price_czk": 29.8,
           "min_180d_unit_price_czk": 21.8,
@@ -740,14 +742,14 @@
       },
       "loyalty_rating": {
         "grade": "B",
-        "score": 66.5,
+        "score": 65.8,
         "label_cz": "Nadprůměrně výhodná cena oproti historii",
         "is_yearly_low": false,
         "history_mode": "flyer_only",
         "components": {
           "median_score": 57.5,
           "rarity_score": 100.0,
-          "percentile_score": 33.3,
+          "percentile_score": 30.0,
           "market_score": 89.2,
           "median_180d_unit_price_czk": 29.8,
           "min_180d_unit_price_czk": 21.8,
@@ -791,14 +793,14 @@
       "last_verified_at": "2026-12-31T12:36:19+00:00",
       "standard_rating": {
         "grade": "B",
-        "score": 63.0,
+        "score": 62.6,
         "label_cz": "Nadprůměrně výhodná cena oproti historii",
         "is_yearly_low": true,
         "history_mode": "flyer_only",
         "components": {
           "median_score": 61.3,
           "rarity_score": 100.0,
-          "percentile_score": 52.0,
+          "percentile_score": 50.0,
           "market_score": 0.0,
           "median_180d_unit_price_czk": 186.53,
           "min_180d_unit_price_czk": 146.53,
@@ -817,14 +819,14 @@
       },
       "loyalty_rating": {
         "grade": "B",
-        "score": 63.0,
+        "score": 62.6,
         "label_cz": "Nadprůměrně výhodná cena oproti historii",
         "is_yearly_low": false,
         "history_mode": "flyer_only",
         "components": {
           "median_score": 61.3,
           "rarity_score": 100.0,
-          "percentile_score": 52.0,
+          "percentile_score": 50.0,
           "market_score": 0.0,
           "median_180d_unit_price_czk": 186.53,
           "min_180d_unit_price_czk": 113.2,
@@ -868,7 +870,7 @@
       "last_verified_at": "2026-12-25T21:18:50+00:00",
       "standard_rating": {
         "grade": "B",
-        "score": 61.2,
+        "score": 61.9,
         "label_cz": "Nadprůměrně výhodná cena oproti historii",
         "is_yearly_low": true,
         "history_mode": "flyer_only",
@@ -876,25 +878,25 @@
           "median_score": 37.4,
           "rarity_score": 100.0,
           "percentile_score": 66.7,
-          "market_score": 60.2,
+          "market_score": 66.9,
           "median_180d_unit_price_czk": 458.0,
           "min_180d_unit_price_czk": 398.0,
           "max_180d_unit_price_czk": 458.0,
           "regular_receipt_median_unit_price_czk": null,
           "promo_weeks_ratio_26w": 0.0385,
           "min_365d_unit_price_czk": 398.0,
-          "other_chains_median_unit_price_czk": 428.43,
+          "other_chains_median_unit_price_czk": 442.72,
           "sanity_cap_applied": false
         },
         "explanations": [
           "Jednotková cena 398,00 Kč/l je o 13,1 % nižší než 180denní medián (458,00 Kč/l).",
           "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců.",
-          "Medián aktuálních cen tohoto produktu v ostatních sledovaných řetězcích činí 428,43 Kč/l."
+          "Medián aktuálních cen tohoto produktu v ostatních sledovaných řetězcích činí 442,72 Kč/l."
         ]
       },
       "loyalty_rating": {
         "grade": "C",
-        "score": 46.7,
+        "score": 47.4,
         "label_cz": "Často se opakující letáková cena",
         "is_yearly_low": true,
         "history_mode": "flyer_only",
@@ -902,20 +904,20 @@
           "median_score": 20.0,
           "rarity_score": 100.0,
           "percentile_score": 33.3,
-          "market_score": 60.2,
+          "market_score": 66.9,
           "median_180d_unit_price_czk": 428.0,
           "min_180d_unit_price_czk": 398.0,
           "max_180d_unit_price_czk": 458.0,
           "regular_receipt_median_unit_price_czk": null,
           "promo_weeks_ratio_26w": 0.0385,
           "min_365d_unit_price_czk": 398.0,
-          "other_chains_median_unit_price_czk": 428.43,
+          "other_chains_median_unit_price_czk": 442.72,
           "sanity_cap_applied": false
         },
         "explanations": [
           "Jednotková cena 398,00 Kč/l je o 7,0 % nižší než 180denní medián (428,00 Kč/l).",
           "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců.",
-          "Medián aktuálních cen tohoto produktu v ostatních sledovaných řetězcích činí 428,43 Kč/l."
+          "Medián aktuálních cen tohoto produktu v ostatních sledovaných řetězcích činí 442,72 Kč/l."
         ]
       },
       "shrinkflation": null
@@ -945,14 +947,14 @@
       "last_verified_at": "2026-12-31T12:36:19+00:00",
       "standard_rating": {
         "grade": "B",
-        "score": 61.1,
+        "score": 60.3,
         "label_cz": "Nadprůměrně výhodná cena oproti historii",
         "is_yearly_low": false,
         "history_mode": "flyer_only",
         "components": {
           "median_score": 44.0,
           "rarity_score": 100.0,
-          "percentile_score": 50.0,
+          "percentile_score": 46.2,
           "market_score": 63.0,
           "median_180d_unit_price_czk": 393.33,
           "min_180d_unit_price_czk": 302.42,
@@ -971,14 +973,14 @@
       },
       "loyalty_rating": {
         "grade": "D",
-        "score": 32.2,
+        "score": 31.8,
         "label_cz": "Běžná nebo vyšší cena oproti 6měsíčnímu mediánu",
         "is_yearly_low": false,
         "history_mode": "flyer_only",
         "components": {
           "median_score": 0.0,
           "rarity_score": 100.0,
-          "percentile_score": 25.0,
+          "percentile_score": 23.1,
           "market_score": 22.2,
           "median_180d_unit_price_czk": 302.42,
           "min_180d_unit_price_czk": 302.42,
@@ -1298,6 +1300,83 @@
       "shrinkflation": null
     },
     {
+      "offer_id": "albert_supermarket:prod_6e471f6bab72:3632",
+      "product_id": "prod_6e471f6bab72",
+      "canonical_name": "Staropramen 12",
+      "brand": "Staropramen",
+      "category_slug": "beverages",
+      "subcategory_slug": "beer",
+      "ean_primary": null,
+      "chain_id": "albert",
+      "price_zone_id": "albert_supermarket",
+      "price_czk": 13.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 27.8,
+      "loyalty_unit_price_czk": null,
+      "package_size": 500.0,
+      "package_unit": "ml",
+      "base_unit": "l",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-23",
+      "valid_to": "2027-01-05",
+      "last_verified_at": "2026-12-31T12:36:19+00:00",
+      "standard_rating": {
+        "grade": "C",
+        "score": 53.4,
+        "label_cz": "Často se opakující letáková cena",
+        "is_yearly_low": true,
+        "history_mode": "flyer_only",
+        "components": {
+          "median_score": 19.2,
+          "rarity_score": 100.0,
+          "percentile_score": 65.6,
+          "market_score": 66.1,
+          "median_180d_unit_price_czk": 29.8,
+          "min_180d_unit_price_czk": 27.8,
+          "max_180d_unit_price_czk": 33.8,
+          "regular_receipt_median_unit_price_czk": null,
+          "promo_weeks_ratio_26w": 0.0769,
+          "min_365d_unit_price_czk": 27.8,
+          "other_chains_median_unit_price_czk": 30.8,
+          "sanity_cap_applied": false
+        },
+        "explanations": [
+          "Jednotková cena 27,80 Kč/l je o 6,7 % nižší než 180denní medián (29,80 Kč/l).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 2 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců.",
+          "Medián aktuálních cen tohoto produktu v ostatních sledovaných řetězcích činí 30,80 Kč/l."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "C",
+        "score": 53.4,
+        "label_cz": "Často se opakující letáková cena",
+        "is_yearly_low": true,
+        "history_mode": "flyer_only",
+        "components": {
+          "median_score": 19.2,
+          "rarity_score": 100.0,
+          "percentile_score": 65.6,
+          "market_score": 66.1,
+          "median_180d_unit_price_czk": 29.8,
+          "min_180d_unit_price_czk": 27.8,
+          "max_180d_unit_price_czk": 33.8,
+          "regular_receipt_median_unit_price_czk": null,
+          "promo_weeks_ratio_26w": 0.0769,
+          "min_365d_unit_price_czk": 27.8,
+          "other_chains_median_unit_price_czk": 30.8,
+          "sanity_cap_applied": false
+        },
+        "explanations": [
+          "Jednotková cena 27,80 Kč/l je o 6,7 % nižší než 180denní medián (29,80 Kč/l).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 2 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců.",
+          "Medián aktuálních cen tohoto produktu v ostatních sledovaných řetězcích činí 30,80 Kč/l."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
       "offer_id": "albert_supermarket:prod_f8d7200e1051:9976",
       "product_id": "prod_f8d7200e1051",
       "canonical_name": "Bohemia Chips",
@@ -1322,14 +1401,14 @@
       "last_verified_at": "2026-12-31T12:36:19+00:00",
       "standard_rating": {
         "grade": "C",
-        "score": 54.1,
+        "score": 53.3,
         "label_cz": "Často se opakující letáková cena",
         "is_yearly_low": false,
         "history_mode": "flyer_only",
         "components": {
           "median_score": 20.2,
           "rarity_score": 100.0,
-          "percentile_score": 50.0,
+          "percentile_score": 46.2,
           "market_score": 100.0,
           "median_180d_unit_price_czk": 268.46,
           "min_180d_unit_price_czk": 230.0,
@@ -1355,7 +1434,7 @@
         "components": {
           "median_score": 0.0,
           "rarity_score": 100.0,
-          "percentile_score": 25.0,
+          "percentile_score": 23.1,
           "market_score": 100.0,
           "median_180d_unit_price_czk": 230.0,
           "min_180d_unit_price_czk": 176.92,
@@ -1399,14 +1478,14 @@
       "last_verified_at": "2026-12-25T21:18:50+00:00",
       "standard_rating": {
         "grade": "C",
-        "score": 53.4,
+        "score": 53.2,
         "label_cz": "Často se opakující letáková cena",
         "is_yearly_low": true,
         "history_mode": "flyer_only",
         "components": {
           "median_score": 28.6,
           "rarity_score": 100.0,
-          "percentile_score": 76.0,
+          "percentile_score": 75.0,
           "market_score": 3.0,
           "median_180d_unit_price_czk": 123.21,
           "min_180d_unit_price_czk": 110.86,
@@ -1425,14 +1504,14 @@
       },
       "loyalty_rating": {
         "grade": "C",
-        "score": 45.3,
+        "score": 44.9,
         "label_cz": "Často se opakující letáková cena",
         "is_yearly_low": true,
         "history_mode": "flyer_only",
         "components": {
           "median_score": 21.3,
           "rarity_score": 100.0,
-          "percentile_score": 52.0,
+          "percentile_score": 50.0,
           "market_score": 3.0,
           "median_180d_unit_price_czk": 119.8,
           "min_180d_unit_price_czk": 110.86,
@@ -1447,83 +1526,6 @@
           "Jednotková cena 110,86 Kč/l je o 7,5 % nižší než 180denní medián (119,80 Kč/l).",
           "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců.",
           "Medián aktuálních cen tohoto produktu v ostatních sledovaných řetězcích činí 93,45 Kč/l."
-        ]
-      },
-      "shrinkflation": null
-    },
-    {
-      "offer_id": "albert_supermarket:prod_6e471f6bab72:3632",
-      "product_id": "prod_6e471f6bab72",
-      "canonical_name": "Staropramen 12",
-      "brand": "Staropramen",
-      "category_slug": "beverages",
-      "subcategory_slug": "beer",
-      "ean_primary": null,
-      "chain_id": "albert",
-      "price_zone_id": "albert_supermarket",
-      "price_czk": 13.9,
-      "loyalty_price_czk": null,
-      "loyalty_only": false,
-      "unit_price_czk": 27.8,
-      "loyalty_unit_price_czk": null,
-      "package_size": 500.0,
-      "package_unit": "ml",
-      "base_unit": "l",
-      "is_per_100g": false,
-      "min_quantity": 1,
-      "valid_from": "2026-12-23",
-      "valid_to": "2027-01-05",
-      "last_verified_at": "2026-12-31T12:36:19+00:00",
-      "standard_rating": {
-        "grade": "C",
-        "score": 53.3,
-        "label_cz": "Často se opakující letáková cena",
-        "is_yearly_low": true,
-        "history_mode": "flyer_only",
-        "components": {
-          "median_score": 19.2,
-          "rarity_score": 100.0,
-          "percentile_score": 65.5,
-          "market_score": 66.1,
-          "median_180d_unit_price_czk": 29.8,
-          "min_180d_unit_price_czk": 27.8,
-          "max_180d_unit_price_czk": 33.8,
-          "regular_receipt_median_unit_price_czk": null,
-          "promo_weeks_ratio_26w": 0.0769,
-          "min_365d_unit_price_czk": 27.8,
-          "other_chains_median_unit_price_czk": 30.8,
-          "sanity_cap_applied": false
-        },
-        "explanations": [
-          "Jednotková cena 27,80 Kč/l je o 6,7 % nižší než 180denní medián (29,80 Kč/l).",
-          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 2 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců.",
-          "Medián aktuálních cen tohoto produktu v ostatních sledovaných řetězcích činí 30,80 Kč/l."
-        ]
-      },
-      "loyalty_rating": {
-        "grade": "C",
-        "score": 53.3,
-        "label_cz": "Často se opakující letáková cena",
-        "is_yearly_low": true,
-        "history_mode": "flyer_only",
-        "components": {
-          "median_score": 19.2,
-          "rarity_score": 100.0,
-          "percentile_score": 65.5,
-          "market_score": 66.1,
-          "median_180d_unit_price_czk": 29.8,
-          "min_180d_unit_price_czk": 27.8,
-          "max_180d_unit_price_czk": 33.8,
-          "regular_receipt_median_unit_price_czk": null,
-          "promo_weeks_ratio_26w": 0.0769,
-          "min_365d_unit_price_czk": 27.8,
-          "other_chains_median_unit_price_czk": 30.8,
-          "sanity_cap_applied": false
-        },
-        "explanations": [
-          "Jednotková cena 27,80 Kč/l je o 6,7 % nižší než 180denní medián (29,80 Kč/l).",
-          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 2 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců.",
-          "Medián aktuálních cen tohoto produktu v ostatních sledovaných řetězcích činí 30,80 Kč/l."
         ]
       },
       "shrinkflation": null
@@ -1599,6 +1601,81 @@
         "explanations": [
           "Jednotková cena 269,00 Kč/kg odpovídá 180dennímu mediánu (269,00 Kč/kg).",
           "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců."
+        ]
+      },
+      "shrinkflation": null
+    },
+    {
+      "offer_id": "albert_supermarket:prod_0dfd5b331d0e:3731",
+      "product_id": "prod_0dfd5b331d0e",
+      "canonical_name": "Česká chuť Kladenská pečeně",
+      "brand": "Česká chuť",
+      "category_slug": "meat",
+      "subcategory_slug": "meat_other",
+      "ean_primary": null,
+      "chain_id": "albert",
+      "price_zone_id": "albert_supermarket",
+      "price_czk": 19.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 199.0,
+      "loyalty_unit_price_czk": null,
+      "package_size": 100.0,
+      "package_unit": "g",
+      "base_unit": "kg",
+      "is_per_100g": true,
+      "min_quantity": 1,
+      "valid_from": "2026-12-23",
+      "valid_to": "2027-01-12",
+      "last_verified_at": "2026-12-31T12:36:19+00:00",
+      "standard_rating": {
+        "grade": "C",
+        "score": 47.0,
+        "label_cz": "Často se opakující letáková cena",
+        "is_yearly_low": true,
+        "history_mode": "flyer_only",
+        "components": {
+          "median_score": 26.1,
+          "rarity_score": 100.0,
+          "percentile_score": 28.0,
+          "market_score": null,
+          "median_180d_unit_price_czk": 219.0,
+          "min_180d_unit_price_czk": 199.0,
+          "max_180d_unit_price_czk": 239.0,
+          "regular_receipt_median_unit_price_czk": null,
+          "promo_weeks_ratio_26w": 0.0769,
+          "min_365d_unit_price_czk": 199.0,
+          "other_chains_median_unit_price_czk": null,
+          "sanity_cap_applied": false
+        },
+        "explanations": [
+          "Jednotková cena 199,00 Kč/kg je o 9,1 % nižší než 180denní medián (219,00 Kč/kg).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 2 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "C",
+        "score": 47.0,
+        "label_cz": "Často se opakující letáková cena",
+        "is_yearly_low": true,
+        "history_mode": "flyer_only",
+        "components": {
+          "median_score": 26.1,
+          "rarity_score": 100.0,
+          "percentile_score": 28.0,
+          "market_score": null,
+          "median_180d_unit_price_czk": 219.0,
+          "min_180d_unit_price_czk": 199.0,
+          "max_180d_unit_price_czk": 239.0,
+          "regular_receipt_median_unit_price_czk": null,
+          "promo_weeks_ratio_26w": 0.0769,
+          "min_365d_unit_price_czk": 199.0,
+          "other_chains_median_unit_price_czk": null,
+          "sanity_cap_applied": false
+        },
+        "explanations": [
+          "Jednotková cena 199,00 Kč/kg je o 9,1 % nižší než 180denní medián (219,00 Kč/kg).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 2 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců."
         ]
       },
       "shrinkflation": null
@@ -1703,14 +1780,14 @@
       "last_verified_at": "2026-12-31T12:36:19+00:00",
       "standard_rating": {
         "grade": "C",
-        "score": 40.0,
+        "score": 39.5,
         "label_cz": "Často se opakující letáková cena",
         "is_yearly_low": true,
         "history_mode": "flyer_only",
         "components": {
           "median_score": 6.1,
           "rarity_score": 100.0,
-          "percentile_score": 41.2,
+          "percentile_score": 38.9,
           "market_score": null,
           "median_180d_unit_price_czk": 234.0,
           "min_180d_unit_price_czk": 229.0,
@@ -1728,14 +1805,14 @@
       },
       "loyalty_rating": {
         "grade": "C",
-        "score": 40.0,
+        "score": 39.5,
         "label_cz": "Často se opakující letáková cena",
         "is_yearly_low": true,
         "history_mode": "flyer_only",
         "components": {
           "median_score": 6.1,
           "rarity_score": 100.0,
-          "percentile_score": 41.2,
+          "percentile_score": 38.9,
           "market_score": null,
           "median_180d_unit_price_czk": 234.0,
           "min_180d_unit_price_czk": 229.0,
@@ -1748,170 +1825,6 @@
         },
         "explanations": [
           "Jednotková cena 229,00 Kč/kg je o 2,1 % nižší než 180denní medián (234,00 Kč/kg).",
-          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 2 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců."
-        ]
-      },
-      "shrinkflation": null
-    },
-    {
-      "offer_id": "albert_supermarket:prod_ea5a5b193e3e:9821",
-      "product_id": "prod_ea5a5b193e3e",
-      "canonical_name": "Hamé Paštika",
-      "brand": "Hamé",
-      "category_slug": "pantry",
-      "subcategory_slug": "canned_sauces",
-      "ean_primary": null,
-      "chain_id": "albert",
-      "price_zone_id": "albert_supermarket",
-      "price_czk": 14.9,
-      "loyalty_price_czk": null,
-      "loyalty_only": false,
-      "unit_price_czk": 198.67,
-      "loyalty_unit_price_czk": null,
-      "package_size": 75.0,
-      "package_unit": "g",
-      "base_unit": "kg",
-      "is_per_100g": false,
-      "min_quantity": 1,
-      "valid_from": "2026-12-30",
-      "valid_to": "2027-01-03",
-      "last_verified_at": "2026-12-31T12:36:19+00:00",
-      "standard_rating": {
-        "grade": "C",
-        "score": 35.0,
-        "label_cz": "Často se opakující letáková cena",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": {
-          "median_score": 0.0,
-          "rarity_score": 100.0,
-          "percentile_score": 33.3,
-          "market_score": null,
-          "median_180d_unit_price_czk": 186.04,
-          "min_180d_unit_price_czk": 165.83,
-          "max_180d_unit_price_czk": 206.25,
-          "regular_receipt_median_unit_price_czk": null,
-          "promo_weeks_ratio_26w": 0.0385,
-          "min_365d_unit_price_czk": 165.83,
-          "other_chains_median_unit_price_czk": null,
-          "sanity_cap_applied": true
-        },
-        "explanations": [
-          "Jednotková cena 198,67 Kč/kg je o 6,8 % vyšší než 180denní medián (186,04 Kč/kg).",
-          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů."
-        ]
-      },
-      "loyalty_rating": {
-        "grade": "C",
-        "score": 35.0,
-        "label_cz": "Často se opakující letáková cena",
-        "is_yearly_low": false,
-        "history_mode": "flyer_only",
-        "components": {
-          "median_score": 0.0,
-          "rarity_score": 100.0,
-          "percentile_score": 33.3,
-          "market_score": null,
-          "median_180d_unit_price_czk": 186.04,
-          "min_180d_unit_price_czk": 165.83,
-          "max_180d_unit_price_czk": 206.25,
-          "regular_receipt_median_unit_price_czk": null,
-          "promo_weeks_ratio_26w": 0.0385,
-          "min_365d_unit_price_czk": 165.83,
-          "other_chains_median_unit_price_czk": null,
-          "sanity_cap_applied": true
-        },
-        "explanations": [
-          "Jednotková cena 198,67 Kč/kg je o 6,8 % vyšší než 180denní medián (186,04 Kč/kg).",
-          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů."
-        ]
-      },
-      "shrinkflation": {
-        "product_id": "prod_ea5a5b193e3e",
-        "price_zone_id": "albert_supermarket",
-        "old_valid_from": "2026-12-30",
-        "new_valid_from": "2027-01-04",
-        "old_package_size": 75.0,
-        "new_package_size": 48.0,
-        "package_unit": "g",
-        "base_unit": "kg",
-        "size_drop_pct": 36.0,
-        "old_unit_price_czk": 198.67,
-        "new_unit_price_czk": 206.25,
-        "unit_price_change_pct": 3.8,
-        "factual_summary_cz": "Zaznamenaná změna velikosti balení z 75 g na 48 g (-36 %); jednotková cena se změnila z 198,67 na 206,25 Kč/kg (+3,8 %)."
-      }
-    },
-    {
-      "offer_id": "albert_supermarket:prod_0dfd5b331d0e:3731",
-      "product_id": "prod_0dfd5b331d0e",
-      "canonical_name": "Česká chuť Kladenská pečeně",
-      "brand": "Česká chuť",
-      "category_slug": "meat",
-      "subcategory_slug": "meat_other",
-      "ean_primary": null,
-      "chain_id": "albert",
-      "price_zone_id": "albert_supermarket",
-      "price_czk": 19.9,
-      "loyalty_price_czk": null,
-      "loyalty_only": false,
-      "unit_price_czk": 199.0,
-      "loyalty_unit_price_czk": null,
-      "package_size": 100.0,
-      "package_unit": "g",
-      "base_unit": "kg",
-      "is_per_100g": true,
-      "min_quantity": 1,
-      "valid_from": "2026-12-23",
-      "valid_to": "2027-01-12",
-      "last_verified_at": "2026-12-31T12:36:19+00:00",
-      "standard_rating": {
-        "grade": "D",
-        "score": 33.6,
-        "label_cz": "Běžná nebo vyšší cena oproti 6měsíčnímu mediánu",
-        "is_yearly_low": true,
-        "history_mode": "flyer_only",
-        "components": {
-          "median_score": 0.0,
-          "rarity_score": 100.0,
-          "percentile_score": 26.1,
-          "market_score": null,
-          "median_180d_unit_price_czk": 199.0,
-          "min_180d_unit_price_czk": 199.0,
-          "max_180d_unit_price_czk": 239.0,
-          "regular_receipt_median_unit_price_czk": null,
-          "promo_weeks_ratio_26w": 0.0769,
-          "min_365d_unit_price_czk": 199.0,
-          "other_chains_median_unit_price_czk": null,
-          "sanity_cap_applied": false
-        },
-        "explanations": [
-          "Jednotková cena 199,00 Kč/kg odpovídá 180dennímu mediánu (199,00 Kč/kg).",
-          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 2 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců."
-        ]
-      },
-      "loyalty_rating": {
-        "grade": "D",
-        "score": 33.6,
-        "label_cz": "Běžná nebo vyšší cena oproti 6měsíčnímu mediánu",
-        "is_yearly_low": true,
-        "history_mode": "flyer_only",
-        "components": {
-          "median_score": 0.0,
-          "rarity_score": 100.0,
-          "percentile_score": 26.1,
-          "market_score": null,
-          "median_180d_unit_price_czk": 199.0,
-          "min_180d_unit_price_czk": 199.0,
-          "max_180d_unit_price_czk": 239.0,
-          "regular_receipt_median_unit_price_czk": null,
-          "promo_weeks_ratio_26w": 0.0769,
-          "min_365d_unit_price_czk": 199.0,
-          "other_chains_median_unit_price_czk": null,
-          "sanity_cap_applied": false
-        },
-        "explanations": [
-          "Jednotková cena 199,00 Kč/kg odpovídá 180dennímu mediánu (199,00 Kč/kg).",
           "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 2 z 26 týdnů – nejnižší zaznamenaná cena za 12 měsíců."
         ]
       },
@@ -1942,14 +1855,14 @@
       "last_verified_at": "2026-12-31T12:36:19+00:00",
       "standard_rating": {
         "grade": "D",
-        "score": 33.4,
+        "score": 33.2,
         "label_cz": "Běžná nebo vyšší cena oproti 6měsíčnímu mediánu",
         "is_yearly_low": false,
         "history_mode": "flyer_only",
         "components": {
           "median_score": 0.0,
           "rarity_score": 100.0,
-          "percentile_score": 20.0,
+          "percentile_score": 18.8,
           "market_score": 44.2,
           "median_180d_unit_price_czk": 18.45,
           "min_180d_unit_price_czk": 16.95,
@@ -1968,14 +1881,14 @@
       },
       "loyalty_rating": {
         "grade": "D",
-        "score": 33.4,
+        "score": 33.2,
         "label_cz": "Běžná nebo vyšší cena oproti 6měsíčnímu mediánu",
         "is_yearly_low": false,
         "history_mode": "flyer_only",
         "components": {
           "median_score": 0.0,
           "rarity_score": 100.0,
-          "percentile_score": 20.0,
+          "percentile_score": 18.8,
           "market_score": 44.2,
           "median_180d_unit_price_czk": 17.7,
           "min_180d_unit_price_czk": 16.95,
@@ -1993,6 +1906,97 @@
         ]
       },
       "shrinkflation": null
+    },
+    {
+      "offer_id": "albert_supermarket:prod_ea5a5b193e3e:9821",
+      "product_id": "prod_ea5a5b193e3e",
+      "canonical_name": "Hamé Paštika",
+      "brand": "Hamé",
+      "category_slug": "pantry",
+      "subcategory_slug": "canned_sauces",
+      "ean_primary": null,
+      "chain_id": "albert",
+      "price_zone_id": "albert_supermarket",
+      "price_czk": 14.9,
+      "loyalty_price_czk": null,
+      "loyalty_only": false,
+      "unit_price_czk": 198.67,
+      "loyalty_unit_price_czk": null,
+      "package_size": 75.0,
+      "package_unit": "g",
+      "base_unit": "kg",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2026-12-30",
+      "valid_to": "2027-01-03",
+      "last_verified_at": "2026-12-31T12:36:19+00:00",
+      "standard_rating": {
+        "grade": "D",
+        "score": 31.0,
+        "label_cz": "Běžná nebo vyšší cena oproti 6měsíčnímu mediánu",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": {
+          "median_score": 0.0,
+          "rarity_score": 100.0,
+          "percentile_score": 30.0,
+          "market_score": 0.0,
+          "median_180d_unit_price_czk": 186.04,
+          "min_180d_unit_price_czk": 165.83,
+          "max_180d_unit_price_czk": 206.25,
+          "regular_receipt_median_unit_price_czk": null,
+          "promo_weeks_ratio_26w": 0.0385,
+          "min_365d_unit_price_czk": 165.83,
+          "other_chains_median_unit_price_czk": 136.88,
+          "sanity_cap_applied": false
+        },
+        "explanations": [
+          "Jednotková cena 198,67 Kč/kg je o 6,8 % vyšší než 180denní medián (186,04 Kč/kg).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů.",
+          "Medián aktuálních cen tohoto produktu v ostatních sledovaných řetězcích činí 136,88 Kč/kg."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "D",
+        "score": 31.0,
+        "label_cz": "Běžná nebo vyšší cena oproti 6měsíčnímu mediánu",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": {
+          "median_score": 0.0,
+          "rarity_score": 100.0,
+          "percentile_score": 30.0,
+          "market_score": 0.0,
+          "median_180d_unit_price_czk": 186.04,
+          "min_180d_unit_price_czk": 165.83,
+          "max_180d_unit_price_czk": 206.25,
+          "regular_receipt_median_unit_price_czk": null,
+          "promo_weeks_ratio_26w": 0.0385,
+          "min_365d_unit_price_czk": 165.83,
+          "other_chains_median_unit_price_czk": 124.37,
+          "sanity_cap_applied": false
+        },
+        "explanations": [
+          "Jednotková cena 198,67 Kč/kg je o 6,8 % vyšší než 180denní medián (186,04 Kč/kg).",
+          "Tato nebo nižší letáková cena byla za posledních 26 týdnů zaznamenána ve 1 z 26 týdnů.",
+          "Medián aktuálních cen tohoto produktu v ostatních sledovaných řetězcích činí 124,37 Kč/kg."
+        ]
+      },
+      "shrinkflation": {
+        "product_id": "prod_ea5a5b193e3e",
+        "price_zone_id": "albert_supermarket",
+        "old_valid_from": "2026-12-30",
+        "new_valid_from": "2027-01-04",
+        "old_package_size": 75.0,
+        "new_package_size": 48.0,
+        "package_unit": "g",
+        "base_unit": "kg",
+        "size_drop_pct": 36.0,
+        "old_unit_price_czk": 198.67,
+        "new_unit_price_czk": 206.25,
+        "unit_price_change_pct": 3.8,
+        "factual_summary_cz": "Zaznamenaná změna velikosti balení z 75 g na 48 g (-36 %); jednotková cena se změnila z 198,67 na 206,25 Kč/kg (+3,8 %)."
+      }
     },
     {
       "offer_id": "albert_supermarket:prod_dfaf9855d055:9845",

@@ -96,6 +96,27 @@
         "last_verified_at": "2026-12-25T22:35:06+00:00"
       }
     ],
+    "globus_hypermarket": [
+      {
+        "id": 10947,
+        "product_id": "prod_f052d53ddd84",
+        "price_zone_id": "globus_hypermarket",
+        "flyer_id": 45,
+        "price_czk": 28.9,
+        "loyalty_price_czk": 25.9,
+        "unit_price_czk": 192.67,
+        "loyalty_unit_price_czk": 172.67,
+        "package_size": 150.0,
+        "package_unit": "g",
+        "is_per_100g": false,
+        "min_quantity": 1,
+        "loyalty_only": false,
+        "price_type": "flyer_promo",
+        "valid_from": "2027-01-02",
+        "valid_to": "2027-01-12",
+        "last_verified_at": "2027-01-02T11:43:42+00:00"
+      }
+    ],
     "albert_supermarket": [
       {
         "id": 10128,
@@ -118,6 +139,54 @@
       }
     ]
   },
-  "active_offers": [],
+  "active_offers": [
+    {
+      "offer_id": "globus_hypermarket:prod_f052d53ddd84:10947",
+      "product_id": "prod_f052d53ddd84",
+      "canonical_name": "OLMA Tradiční pomazánkové",
+      "brand": "Olma",
+      "category_slug": "dairy",
+      "subcategory_slug": "curd_spreads",
+      "ean_primary": null,
+      "chain_id": "globus",
+      "price_zone_id": "globus_hypermarket",
+      "price_czk": 28.9,
+      "loyalty_price_czk": 25.9,
+      "loyalty_only": false,
+      "unit_price_czk": 192.67,
+      "loyalty_unit_price_czk": 172.67,
+      "package_size": 150.0,
+      "package_unit": "g",
+      "base_unit": "kg",
+      "is_per_100g": false,
+      "min_quantity": 1,
+      "valid_from": "2027-01-02",
+      "valid_to": "2027-01-12",
+      "last_verified_at": "2027-01-02T11:43:42+00:00",
+      "standard_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "loyalty_rating": {
+        "grade": "INSUFFICIENT_DATA",
+        "score": null,
+        "label_cz": "Krátce sledovaný produkt",
+        "is_yearly_low": false,
+        "history_mode": "flyer_only",
+        "components": null,
+        "explanations": [
+          "Produkt zatím evidujeme jen krátce (1 výskytů). Pro objektivní skóre sbíráme další historii."
+        ]
+      },
+      "shrinkflation": null
+    }
+  ],
   "shrinkflation_events": []
 }
